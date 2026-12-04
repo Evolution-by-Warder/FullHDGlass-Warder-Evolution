@@ -2,13 +2,13 @@
 
 Preventívne ochrany časovačov rendererov a obmedzenie animácie počasia výhradne na MIPS/MIPSEL; oddelený priestor pre posuvník a text v náhľade korekcie obrazu. Po inštalácii reštartujte Enigma2.
 
-[Poznámky k vydaniu](docs/warder-1.0.93-release-notes.md). **OVERENÉ A PUBLIKOVANÉ:** [PR #203](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/pull/203), 24/24 CI SUCCESS na HEAD `3a38af2d4db09a0ab0f2f2cfaa33ae2bdc223177`, merge `5a10d4705c59427b56766f6ff35271e48626b34b`. [Publisher #45667865241](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45667865241) SUCCESS, produkčný commit `71c0bccad6f12f9124204b525d5b7babba7d5b04`. [Ostrý IPK](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/download/v1.0.93/enigma2-plugin-skins-fullhdglass_1.0.93_all.ipk), 18 844 132 B, SHA-256 `f41fce41cd6ffe12cac2d2c499a0fbcd443f5e2978cb1b5390bec89b567321da`. Stabilný a TEST feed 1.0.93 s totožným SHA-256; legacy update.json bez zmeny. Reálne dlhodobé MIPS a vizuálne overenie zatiaľ nedoložené.
+[Poznámky k vydaniu](docs/warder-1.0.93-release-notes.md). **OVERENÉ A PUBLIKOVANÉ:** [PR #203](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/pull/203), 24/24 CI SUCCESS na HEAD `3a38af2d4db09a0ab0f2f2cfaa33ae2bdc223177`, merge `5a10d4705c59427b56766f6ff35271e48626b34b`. [Publisher #45667865241](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45667865241) SUCCESS, produkčný commit `71c0bccad6f12f9124204b525d5b7babba7d5b04`. Ostrý IPK (historický záznam, pôvodná príloha vyradená), 18 844 132 B, SHA-256 `f41fce41cd6ffe12cac2d2c499a0fbcd443f5e2978cb1b5390bec89b567321da`. Stabilný a TEST feed 1.0.93 s totožným SHA-256; legacy update.json bez zmeny. Reálne dlhodobé MIPS a vizuálne overenie zatiaľ nedoložené.
 
 ## 1.0.92 — 24. november 2026
 
 V jednoduchom Multi EPG žlté/modré tlačidlo prepína predchádzajúci/nasledujúci program. Popisy EPG bez bočných posuvníkov sa plynulo posunú raz, vrátia na začiatok a zastavia. Podpora rozšírených balíkov provider piconov vrátane 60 bielych doplnkov. Po inštalácii reštartujte Enigma2.
 
-[Poznámky k vydaniu](docs/warder-1.0.92-release-notes.md). **OVERENÉ A PUBLIKOVANÉ:** PR #174, 20/20 workflowov, 25/25 CI kontrol, [publisher #45491518661](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45491518661) SUCCESS. [Ostrý IPK](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/download/v1.0.92/enigma2-plugin-skins-fullhdglass_1.0.92_all.ipk), 18 814 880 B, SHA-256 `c3fad7557e1b825e0b39db5e49c1e1eddee50654a0e8c5e0847ad73de945aa61`. Oba aktualizačné kanály 1.0.92. Úlohy #87, #97, #92, #98, #3 uzavreté; #111 zostáva otvorená. Fyzické overenie nového IPK zatiaľ nie je doložené.
+[Poznámky k vydaniu](docs/warder-1.0.92-release-notes.md). **OVERENÉ A PUBLIKOVANÉ:** PR #174, 20/20 workflowov, 25/25 CI kontrol, [publisher #45491518661](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45491518661) SUCCESS. Ostrý IPK (historický záznam, pôvodná príloha vyradená), 18 814 880 B, SHA-256 `c3fad7557e1b825e0b39db5e49c1e1eddee50654a0e8c5e0847ad73de945aa61`. Oba aktualizačné kanály 1.0.92. Úlohy #87, #97, #92, #98, #3 uzavreté; #111 zostáva otvorená. Fyzické overenie nového IPK zatiaľ nie je doložené.
 
 ## 1.0.91 — 24. november 2026
 
@@ -16,7 +16,7 @@ Plynulé rolovanie dlhých EPG popisov v druhom infobare a všetkých piatich re
 
 [Poznámky k vydaniu](docs/warder-1.0.91-release-notes.md).
 
-**OVERENÉ A PUBLIKOVANÉ:** PR #162, 19/19 CI, [publisher #45419653597](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45419653597) SUCCESS. [Ostrý IPK](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/download/v1.0.91/enigma2-plugin-skins-fullhdglass_1.0.91_all.ipk), 18 811 888 B, SHA-256 `009b40b036e753bd559d96b80655d7629503c9c5717d7f346ec4f3344c036f77`. Oba aktualizačné kanály 1.0.91.
+**OVERENÉ A PUBLIKOVANÉ:** PR #162, 19/19 CI, [publisher #45419653597](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45419653597) SUCCESS. Ostrý IPK (historický záznam, pôvodná príloha vyradená), 18 811 888 B, SHA-256 `009b40b036e753bd559d96b80655d7629503c9c5717d7f346ec4f3344c036f77`. Oba aktualizačné kanály 1.0.91.
 
 ## 1.0.90 — 24. november 2026
 
@@ -24,7 +24,7 @@ Obnovený výpis chýbajúcich ikon menu v /tmp/missing_menu_icons.txt bez dupli
 
 Podrobnosti: [poznámky k vydaniu](docs/warder-1.0.90-release-notes.md).
 
-**OVERENÉ A PUBLIKOVANÉ:** PR #161, 18/18 CI, [publisher #45365758190](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45365758190) SUCCESS. [Ostrý IPK](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/download/v1.0.90/enigma2-plugin-skins-fullhdglass_1.0.90_all.ipk), 18 811 074 B, SHA-256 `4c898a89e8d49f386bb62f75bc259e0a859d80e4fcb7c6d44c66766f4e7f0102`. Oba aktualizačné kanály 1.0.90.
+**OVERENÉ A PUBLIKOVANÉ:** PR #161, 18/18 CI, [publisher #45365758190](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45365758190) SUCCESS. Ostrý IPK (historický záznam, pôvodná príloha vyradená), 18 811 074 B, SHA-256 `4c898a89e8d49f386bb62f75bc259e0a859d80e4fcb7c6d44c66766f4e7f0102`. Oba aktualizačné kanály 1.0.90.
 
 ## 1.0.89 – 23. november 2026
 
@@ -36,7 +36,7 @@ Vo výbere piconov pribudla samostatná položka DTT ITALIA s 285 stanicovými r
 - Rozostup vo veľkých natívnych konfiguračných zoznamoch sa upravuje na 55 % ich šírky, so zachovaním najmenej 450 px pre hodnotu/posuvník; úzke pluginové okná, náhľady, systémový Enigma2 kód a vlastné nastavenia skinu sa nemenia.
 - Vstupný kontrolný IPK 1.0.88-test1: 6/6 úzko zameraných testov, overený kontrolný súčet; PR #157 absolvoval kontroly OpenATV a OpenPLi pred prípravou stabilnej verzie.
 - Vlastník výslovne nariadil zaradiť opravu do ostrej verzie. Opakované prijímačové vizuálne potvrdenie českým používateľom zatiaľ nemáme. Ostatné funkcie, grafika, picony, bezpečnostné opravy 1.0.87 aj nastavenia zostávajú zachované.
-- **OVERENÉ A PUBLIKOVANÉ:** PR #157 zlúčený do `main`, 24/24 CI úspešných. Oficiálny [Release v1.0.88](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.88) a [publikačný workflow #45252364033](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45252364033) **SUCCESS**. IPK 18 394 974 B, SHA-256 `0da1f61a4e675ffc7b548d423430e9673230551d5bbc24e77598d5128d687c28`; oba feedy `update-production.json` a `update-test.json` ukazujú na 1.0.88. Podrobnosti: [poznámky 1.0.88](docs/warder-1.0.88-release-notes.md).
+- **OVERENÉ A PUBLIKOVANÉ:** PR #157 zlúčený do `main`, 24/24 CI úspešných. Oficiálny Release v1.0.88 (historický záznam, pôvodná príloha vyradená) a [publikačný workflow #45252364033](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/actions/runs/45252364033) **SUCCESS**. IPK 18 394 974 B, SHA-256 `0da1f61a4e675ffc7b548d423430e9673230551d5bbc24e77598d5128d687c28`; oba feedy `update-production.json` a `update-test.json` ukazujú na 1.0.88. Podrobnosti: [poznámky 1.0.88](docs/warder-1.0.88-release-notes.md).
 
 ## 1.0.87 — 2026-11-23 — overené a publikované vydanie opravy SAT piconov
 
@@ -44,7 +44,7 @@ Vo výbere piconov pribudla samostatná položka DTT ITALIA s 285 stanicovými r
 - Pri dostatku miesta na internej flash (512 MiB pracovná rezerva navyše k 64 MiB systémovej rezerve) je zbytočný potvrdzovací dialóg vypnutý. Pri nedostatku miesta alebo priveľkom archíve zostávajú všetky bezpečnostné kontroly aktívne.
 - Prijímačové testy SF8008: 19,2°E 145 aktualizovaných PNG, 0 chýb; 23,5°E 184 PNG, výsledok „Stahování dokončeno“. Test upozornenia potvrdený vlastníkom.
 - Schválený a zlúčený PR #156; 18/18 relevantných CI úspešných. Oficiálny publikovací workflow #45245269154 úspešne vytvoril IPK 1.0.87 a aktualizoval produkčný aj testovací feed s rovnakým SHA-256.
-- Oficiálny Release: [v1.0.87](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.87). Úplné poznámky: [docs/warder-1.0.87-release-notes.md](docs/warder-1.0.87-release-notes.md). Existujúce grafiky, picony, konfigurácia a migrácia zostávajú nezmenené.
+- Oficiálny Release: v1.0.87 (historický záznam, pôvodná príloha vyradená). Úplné poznámky: [docs/warder-1.0.87-release-notes.md](docs/warder-1.0.87-release-notes.md). Existujúce grafiky, picony, konfigurácia a migrácia zostávajú nezmenené.
 
 ## 1.0.72 — 2026-11-08 — receiver-approved IPTV/CAID release
 
