@@ -1,3 +1,5 @@
+> Historický checkpoint. Menovité záznamy nižšie zachovávajú pôvod a počty v čase auditu. Na inštaláciu použi [aktuálne stabilné vydanie](CURRENT-RELEASE.md).
+
 # WARDER EVOLUTION — spoločný checkpoint po konzervatívnom uprataní (23. 11. 2026)
 
 **Rozsah schválenia:** vlastník 23. 11. 2026 požiadal o jednorazové odstránenie iba preukázateľne nepotrebných pomocných checkpointov/testovacích artefaktov v troch repozitároch, bez prepisovania histórie a bez zásahu do chránených grafík, záloh, produkčných artefaktov a aktuálne rozpracovaných úloh; schválené PR sa po úspešných relevantných kontrolách bezpečne zlučujú do `main`. Tento dokument je **jediný nový spoločný checkpoint**, nie automatická autorizácia ďalších mazaní.
@@ -145,23 +147,23 @@ Zmazať len ďalšie jednotlivo dokázané nepotrebné položky **po** preveren�
 
 | Release tag/odkaz | GitHub Release ID | Počet assetov | Veľkosť (B) | Bezpečnostný stav |
 |---|---|---:|---:|---|
-| [`radio-live-test124-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test124-20261119) | `450948394` | 3 | 18 325 205 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test125-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test125-20261119) | `450961338` | 3 | 18 330 843 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test126-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test126-20261119) | `450977851` | 3 | 18 331 345 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test127-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test127-20261119) | `451002406` | 3 | 18 332 523 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test128-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test128-20261119) | `451014439` | 3 | 18 336 895 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test129-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test129-20261119) | `451030981` | 3 | 18 339 557 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test130-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test130-20261119) | `451132817` | 3 | 18 340 387 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test131-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test131-20261119) | `451157691` | 3 | 18 342 831 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test132-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test132-20261119) | `451222303` | 3 | 18 343 219 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test133-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test133-20261119) | `451237908` | 3 | 18 343 853 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test134-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test134-20261119) | `451279436` | 3 | 18 344 641 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test135-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test135-20261119) | `451301242` | 3 | 18 344 641 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
-| [`radio-live-test136-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test136-20261119) | `451358455` | 3 | 18 345 141 | ZADRŽAŤ: priame odkazy v WARDER_PROGRESS |
-| [`radio-live-test137-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test137-20261119) | `451394561` | 3 | 18 346 171 | ZADRŽAŤ: priame odkazy v WARDER_PROGRESS |
-| [`radio-live-test138-20261119`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/radio-live-test138-20261119) | `451483754` | 3 | 18 346 797 | ZADRŽAŤ: aktívny ručný workflow + priame odkazy |
-| [`v1.0.78`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.78) | `440647553` | 2 | 18 111 158 | KANDIDÁT: mimo 4 ostrých; preveriť historické URL a backup |
-| [`v1.0.79`](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.79) | `441872495` | 2 | 18 124 736 | KANDIDÁT: mimo 4 ostrých; preveriť historické URL a backup |
+| `radio-live-test124-20261119` (historický test; nie je určený na aktuálnu inštaláciu) | `450948394` | 3 | 18 325 205 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test125-20261119` (historický test; nie je určený na aktuálnu inštaláciu) | `450961338` | 3 | 18 330 843 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test126-20261119` (historický záznam, pôvodná príloha vyradená) | `450977851` | 3 | 18 331 345 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test127-20261119` (historický záznam, pôvodná príloha vyradená) | `451002406` | 3 | 18 332 523 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test128-20261119` (historický záznam, pôvodná príloha vyradená) | `451014439` | 3 | 18 336 895 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test129-20261119` (historický záznam, pôvodná príloha vyradená) | `451030981` | 3 | 18 339 557 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test130-20261119` (historický záznam, pôvodná príloha vyradená) | `451132817` | 3 | 18 340 387 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test131-20261119` (historický záznam, pôvodná príloha vyradená) | `451157691` | 3 | 18 342 831 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test132-20261119` (historický záznam, pôvodná príloha vyradená) | `451222303` | 3 | 18 343 219 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test133-20261119` (historický záznam, pôvodná príloha vyradená) | `451237908` | 3 | 18 343 853 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test134-20261119` (historický záznam, pôvodná príloha vyradená) | `451279436` | 3 | 18 344 641 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test135-20261119` (historický záznam, pôvodná príloha vyradená) | `451301242` | 3 | 18 344 641 | KANDIDÁT: najprv obnovovacia kópia a externé odkazy |
+| `radio-live-test136-20261119` (historický test; nie je určený na aktuálnu inštaláciu) | `451358455` | 3 | 18 345 141 | ZADRŽAŤ: priame odkazy v WARDER_PROGRESS |
+| `radio-live-test137-20261119` (historický test; nie je určený na aktuálnu inštaláciu) | `451394561` | 3 | 18 346 171 | ZADRŽAŤ: priame odkazy v WARDER_PROGRESS |
+| `radio-live-test138-20261119` (historický test; nie je určený na aktuálnu inštaláciu) | `451483754` | 3 | 18 346 797 | ZADRŽAŤ: aktívny ručný workflow + priame odkazy |
+| `v1.0.78` (historický záznam, pôvodná príloha vyradená) | `440647553` | 2 | 18 111 158 | KANDIDÁT: mimo 4 ostrých; preveriť historické URL a backup |
+| `v1.0.79` (historický záznam, pôvodná príloha vyradená) | `441872495` | 2 | 18 124 736 | KANDIDÁT: mimo 4 ostrých; preveriť historické URL a backup |
 
 **Súčet:** 15 TEST = **275094049 B** (262.35 MiB), 2 prebytočné ostré = **36235894 B** (34.56 MiB). Dokopy 17 Releases, 49 assetov, **311329943 B**. Žiadna z týchto veľkostí nebola zatiaľ fyzicky uvoľnená. Release ID je jednoznačný cieľ pre prípadnú manuálnu operáciu; pred každou operáciou znovu potvrdiť tag, počet assetov, digest a hlavný feed.
 
