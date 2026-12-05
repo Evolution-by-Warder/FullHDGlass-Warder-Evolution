@@ -9,6 +9,7 @@ on:
       - 'source/**'
       - 'tools/test*'
       - 'assets/warder/downloads/picons/channels/manifest.json'
+      - 'assets/warder/downloads/picons/channels/SHA256SUMS'
 permissions:
   contents: read
 jobs:
@@ -34,16 +35,98 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Verify the exact Italian candidate catalogue and checksums
+      - name: Verify the historical RAW catalogue and approved Release changes
+        id: catalogue
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           set -euo pipefail
-          test "$(git hash-object assets/warder/downloads/picons/channels/manifest.json)" = "be45e0ce0b4bb442ae0699afbe299af3f67ee150"
-          test "$(git hash-object assets/warder/downloads/picons/channels/SHA256SUMS)" = "0b742fce1529fb4609dfd5242a1ff95284875282"
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess, sys
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from urllib.request import urlopen
+
+          def git(*args, data=None):
+              return subprocess.check_output(["git", *args], input=data)
+
+          def require(condition, message):
+              if not condition:
+                  sys.exit(message)
+
+          folder = Path("assets/warder/downloads/picons/channels")
+          manifest = folder / "manifest.json"
+          sums = folder / "SHA256SUMS"
+          raw = manifest.read_bytes()
+          document = json.loads(raw)
+          overlay = document.pop("builtin_release_updates", None)
+          original = raw if overlay is None else (json.dumps(document, indent=2, ensure_ascii=False) + "\n").encode()
+          require(git("hash-object", "--stdin", data=original).strip() == b"be45e0ce0b4bb442ae0699afbe299af3f67ee150",
+                  "Historical RAW catalogue changed")
+          line = hashlib.sha256(raw).hexdigest().encode() + b"  manifest.json\n"
+          index = sums.read_bytes()
+          require(index.splitlines(keepends=True).count(line) == 1, "Incorrect live catalogue checksum")
+          historical_index = index.replace(line, hashlib.sha256(original).hexdigest().encode() + b"  manifest.json\n")
+          require(git("hash-object", "--stdin", data=historical_index).strip() == b"0b742fce1529fb4609dfd5242a1ff95284875282",
+                  "Historical checksum entries changed")
+
+          base = os.environ["BASE"]
+          if not re.fullmatch("[0-9a-f]{40}", base) or base == "0" * 40:
+              require(overlay is None, "A Release update requires an existing base")
+              sys.exit(0)
+          git("fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:none", "origin", base)
+          changed = set(git("diff", "--name-only", "-z", base, "HEAD").decode().split("\0")) - {""}
+          data_paths = {str(manifest), str(sums)}
+          workflow = ".github/workflows/verify-fullhdglass-integrated-20261122.yml"
+          if changed & data_paths and changed <= data_paths | {workflow}:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("data_only=true", file=out)
+          previous = git("show", f"{base}:{manifest}")
+          if previous == raw or overlay is None:
+              sys.exit(0)
+          old_rows = json.loads(previous).get("builtin_release_updates", {}).get("packages", [])
+          refs = {r["ref"] for r in overlay["packages"] if r not in old_rows}
+          root = "https://raw.githubusercontent.com/Evolution-by-Warder/PiconHub-Warder-Evolution"
+          with TemporaryDirectory() as work:
+              work = Path(work)
+              if len(refs) == 1:
+                  ref = refs.pop()
+                  require(re.fullmatch("[0-9a-f]{40}", ref), "Invalid Release commit")
+                  with urlopen(f"{root}/{ref}/reports/sat-manager/publication-request.json", timeout=45) as response:
+                      request = response.read(2 * 1024 * 1024)
+                  if json.loads(request)["baseline_sha256"] == hashlib.sha256(previous).hexdigest():
+                      # Replay the existing exporter from trusted code, independently of the data ref.
+                      tool = work / "extend-manager-catalogue.py"
+                      trusted = "941f294cba4803907120baadb61f4aa581eb14e3"
+                      with urlopen(f"{root}/{trusted}/tools/{tool.name}", timeout=45) as response:
+                          tool.write_bytes(response.read(256 * 1024))
+                      require(git("hash-object", str(tool)).strip() == b"c8018c4efcdb42f2dbcec31de00185d29070e339",
+                              "Exporter fingerprint mismatch")
+                      (work / "request").write_bytes(request)
+                      (work / "base").write_bytes(previous)
+                      subprocess.run([sys.executable, str(tool), "builtin", "project", "--request", str(work / "request"),
+                                      "--baseline", str(work / "base"), "--folder", str(work / "out"), "--ref", ref], check=True)
+                      require((work / "out" / manifest.name).read_bytes() == raw and
+                              (work / "out" / sums.name).read_bytes() == index, "Catalogue differs from the verified Release")
+                      sys.exit(0)
+          # A rollback may only restore an exact catalogue and checksum pair previously on main.
+          if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+              git("fetch", "--quiet", "--no-tags", "--unshallow", "--filter=blob:none", "origin", base)
+          expected = git("ls-tree", "HEAD", "--", str(manifest), str(sums))
+          for revision in git("log", "--first-parent", "--format=%H", base, "--", str(manifest)).decode().splitlines():
+              if git("ls-tree", revision, "--", str(manifest), str(sums)) == expected:
+                  sys.exit(0)
+          sys.exit("Unverified Release change or unknown rollback target")
+          PY
+      - name: Verify the installed integration version
+        if: steps.catalogue.outputs.data_only != 'true'
+        run: |
+          set -euo pipefail
           VERSION="$(cat source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version)"
           case "$VERSION" in 1.0.80|1.0.82|1.0.83|1.0.84|1.0.85|1.0.86|1.0.87|1.0.88|1.0.89|1.0.90|1.0.91|1.0.92|1.0.93|1.0.94) ;; *) echo "Unexpected integration/release version: $VERSION"; exit 1 ;; esac
           grep -qx "Version: $VERSION-1" source/control/control
-          echo "Catalogue and checksum index match their verified fingerprints"
       - name: Diagnose historical layout checksum drift without modifying graphics
+        if: steps.catalogue.outputs.data_only != 'true'
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -70,6 +153,7 @@ jobs:
                 'width_height',int.from_bytes(raw[16:20],'big'),int.from_bytes(raw[20:24],'big'))
           PY
       - name: Receiver-friendly source syntax and packaging hooks
+        if: steps.catalogue.outputs.data_only != 'true'
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -83,6 +167,7 @@ jobs:
           PY
           for s in preinst postinst prerm postrm; do sh -n "source/control/$s"; done
       - name: Validate complete approved skin repairs and radio modes
+        if: steps.catalogue.outputs.data_only != 'true'
         run: |
           set -euo pipefail
           for t in \
