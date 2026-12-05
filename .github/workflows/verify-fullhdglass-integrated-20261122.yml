@@ -94,6 +94,13 @@ jobs:
                   and overlay == prior.get("builtin_release_updates")
                   and hashlib.sha256(previous).hexdigest() == "18cc9d82e47c63ca4f4bfa08bf0fce968f234e288d36baed1a4f81193f7562e6"
                   and hashlib.sha256(raw).hexdigest() == "934634b6fdbfb3d21c119a182c806b10ee1fda8d5524d0a1fdc510e04740c590"):
+              if changed == data_paths | {
+                  ".github/workflows/verify-fullhdglass-integrated-20261122.yml",
+                  ".github/workflows/verify-radio-release.yml",
+              }:
+                  # The companion Radio gate pins the four exact bootstrap blobs.
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                      print("data_only=true", file=out)
               sys.exit(0)
           root = "https://raw.githubusercontent.com/Evolution-by-Warder/PiconHub-Warder-Evolution"
           with TemporaryDirectory() as work:

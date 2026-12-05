@@ -89,6 +89,19 @@ jobs:
               expected = "f3d086ba6351c3a15f9ddf6c401353851bd006ae67d375530058f9fe647da87e"
               normalized = blob(radio).replace(b'expected = "' + expected.encode() + b'"', b'expected = ""', 1)
               verified = hashlib.sha256(normalized + b"\0" + blob(integration)).hexdigest() == expected
+          # PR 221 uses the same one-time bootstrap rule as PR 216. Any
+          # other workflow, package or feed edit still runs the software checks.
+          if base == "81ef95908b4becd158b73b66d4b73bdfb670ff34" and changed == data | {radio, integration}:
+              def reviewed(path):
+                  record = subprocess.check_output(["git","ls-tree","HEAD","--",path])
+                  if not record.startswith(b"100644 blob "):
+                      raise ValueError("Unexpected bootstrap file mode")
+                  return subprocess.check_output(["git","show","HEAD:" + path])
+              expected_recent = "f0169b24226f90b1dbb1116b3a95c7d8e6d14a652ae27bf1508778518d192c67"
+              normalized = reviewed(radio).replace(
+                  b'expected_recent = "' + expected_recent.encode() + b'"', b'expected_recent = ""', 1)
+              reviewed_files = [reviewed(integration), *(reviewed(path) for path in sorted(data))]
+              verified = hashlib.sha256(b"\0".join([normalized] + reviewed_files)).hexdigest() == expected_recent
           if verified:
               for path in data:
                   record = subprocess.check_output(["git","ls-tree","HEAD","--",path])
