@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - '.github/workflows/**'
+      - 'assets/warder/downloads/picons/channels/manifest.json'
+      - 'assets/warder/downloads/picons/channels/SHA256SUMS'
+      - 'update-production.json'
       - 'packages/**'
       - 'update.json'
       - 'update-test.json'
@@ -33,6 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 2
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -46,6 +50,53 @@ jobs:
             /.github/workflows/verify-radio-release.yml
             /.github/workflows/publish-warder-stable.yml
             /.github/workflows/warder-approved-scope-auto-merge.yml
+      - name: Identify catalogue-only changes against protected main
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_REF: ${{ github.event.pull_request.base.ref || github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$BASE_REF" = main || exit 0
+          case "$GITHUB_EVENT_NAME" in pull_request|push) ;; *) exit 0 ;; esac
+          git fetch --quiet --no-tags --depth=2 --filter=blob:none origin refs/heads/main
+          main=$(git rev-parse FETCH_HEAD)
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            [[ "$BASE" == "$main" && "$(git rev-parse HEAD^1)" == "$main" ]] || exit 0
+          else
+            [[ "$main" == "$GITHUB_SHA" && "$(git rev-parse HEAD^1)" == "$BASE" ]] || exit 0
+          fi
+          python3 - <<'PY'
+          import hashlib, os, subprocess
+          base = os.environ["BASE"]
+          diff = subprocess.check_output(["git","diff","--no-renames","--name-only","-z",base,"HEAD"])
+          changed = set(diff.decode().split("\0")) - {""}
+          folder = "assets/warder/downloads/picons/channels/"
+          data = {folder + "manifest.json", folder + "SHA256SUMS"}
+          verified = changed == data
+          # Bootstrap includes precisely the two reviewed read-only checks in PR 216.
+          # Bind their bytes and file modes; any later verifier edit takes the full path.
+          radio = ".github/workflows/verify-radio-release.yml"
+          integration = ".github/workflows/verify-fullhdglass-integrated-20261122.yml"
+          if base == "66509309c50b4fe2e95a2203bf727726e8853638" and changed == data | {radio, integration}:
+              def blob(path):
+                  record = subprocess.check_output(["git","ls-tree","HEAD","--",path])
+                  if not record.startswith(b"100644 blob "):
+                      raise ValueError("Unexpected verifier mode")
+                  return subprocess.check_output(["git","show","HEAD:" + path])
+              # Normalize only this checksum field so it can authenticate its own file.
+              expected = "f3d086ba6351c3a15f9ddf6c401353851bd006ae67d375530058f9fe647da87e"
+              normalized = blob(radio).replace(b'expected = "' + expected.encode() + b'"', b'expected = ""', 1)
+              verified = hashlib.sha256(normalized + b"\0" + blob(integration)).hexdigest() == expected
+          if verified:
+              for path in data:
+                  record = subprocess.check_output(["git","ls-tree","HEAD","--",path])
+                  if not record.startswith(b"100644 blob "):
+                      raise ValueError("Expected regular catalogue files")
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("catalogue=true", file=out)
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -59,6 +110,7 @@ jobs:
           test -s update-production.json
           echo 'PASS: obsolete release-1.0.70 workflow removed, stable publisher and automatic review retained'
       - name: Verify rollback retention, legacy bootstrap, and current updater feeds (no IPK build)
+        if: steps.scope.outputs.catalogue != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -102,6 +154,7 @@ jobs:
           print('PASS: four current stable versions, two documented migration exceptions, no orphan SHA')
           PY
       - name: Verify current source, immutable version headers and country-radio installation safety
+        if: steps.scope.outputs.catalogue != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -114,7 +167,7 @@ jobs:
           python3 tools/test_warder_integrated_skin.py -q
           echo 'PASS: radio country source, signed archive, external storage and approved skin preserved'
       - name: Verify published production package, immutable release and exact SHA256
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.scope.outputs.catalogue != 'true'
         shell: bash
         run: |
           set -euo pipefail

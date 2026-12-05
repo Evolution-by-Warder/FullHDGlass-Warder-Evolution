@@ -77,8 +77,7 @@ jobs:
           git("fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:none", "origin", base)
           changed = set(git("diff", "--name-only", "-z", base, "HEAD").decode().split("\0")) - {""}
           data_paths = {str(manifest), str(sums)}
-          workflow = ".github/workflows/verify-fullhdglass-integrated-20261122.yml"
-          if changed & data_paths and changed <= data_paths | {workflow}:
+          if changed == data_paths:
               with open(os.environ["GITHUB_OUTPUT"], "a") as out:
                   print("data_only=true", file=out)
           previous = git("show", f"{base}:{manifest}")
