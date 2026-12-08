@@ -1,0 +1,132 @@
+name: Verify OpenATV compatibility
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * *'
+  push:
+    branches: [main, warder-modernization-work, fix/opkg-numberzap-20261031]
+    paths:
+      - .github/workflows/verify-system-screen-compatibility.yml
+      - tools/check-openatv-interfaces.py
+      - tools/test-openatv-*.py
+      - tools/test-virtual-keyboard.py
+      - design/openatv-compatibility/**
+      - design/virtual-keyboard/**
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderEpgCompat.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderVideoCodec.py
+      - source/package-root/usr/share/enigma2/hd_glass17/skin.xml
+      - design/openatv81-compatibility/**
+      - tools/test-openatv81-animation.py
+      - tools/fetch-openatv81-fixture.py
+      - tools/openatv81_skin.py
+      - tools/audit-openatv-skin-bindings.py
+      - tools/test-native-screen-bindings.py
+      - tools/test-skin-binding-audit.py
+      - design/openatv81-bindings/**
+  pull_request:
+    paths: [source/**, tools/**, design/openatv*/**, .github/workflows/verify-system-screen-compatibility.yml]
+permissions:
+  contents: read
+# Keep the latest PR validation only; older queued commits are superseded.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    name: OpenATV ${{ matrix.upstream_ref }}
+    strategy:
+      fail-fast: false
+      matrix:
+        upstream_ref: ["8.0", 8.0-next, master]
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/warder
+            tools
+            design
+            source
+      - name: Classify changed files
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$BASE" "$PR_HEAD"
+          python3 .github/warder/picon-ci.py scope --base "$BASE" --head "$PR_HEAD" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.scope.outputs.skin == 'true'
+        with:
+          repository: openatv/enigma2
+          ref: ${{ matrix.upstream_ref }}
+          path: upstream/enigma2
+          sparse-checkout: lib/python
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: steps.scope.outputs.skin == 'true'
+        with:
+          python-version: '3.14'
+      - if: steps.scope.outputs.skin == 'true'
+        run: python -m pip install --quiet 'Pillow==12.3.0'
+      - name: Check reviewed exports, signatures and display contracts against current OpenATV
+        if: steps.scope.outputs.skin == 'true'
+        run: |
+          python tools/test-openatv-interface-guard.py -v
+          python tools/check-openatv-interfaces.py --manifest design/openatv-compatibility/interfaces.json --ref "${{ matrix.upstream_ref }}" --upstream upstream/enigma2/lib/python
+      - name: Exercise legacy and current EPG, system screens, codec and keyboard
+        if: steps.scope.outputs.skin == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/warder-openatv-before/Screens
+          curl --fail --location --silent --show-error --connect-timeout 15 --max-time 60 --retry 2 -o /tmp/warder-openatv-before/Screens/EpgSelection.py https://raw.githubusercontent.com/openatv/enigma2/13e055d3e172679c4c3fb16da1b0462d0bd8b660/lib/python/Screens/EpgSelection.py
+          WARDER_OPENATV_BEFORE=/tmp/warder-openatv-before WARDER_OPENATV_AFTER=upstream/enigma2/lib/python python tools/test-openatv-epg-compat.py -v
+          python tools/test-openatv-codec-compat.py -v
+          python tools/test-numberzap-picon.py -v
+          python tools/test-channel-picons.py --upstream upstream/enigma2/lib/python -v
+          python tools/test-channel-picon-settings.py -v
+          python tools/test-openatv-screen-compat.py --before /tmp/warder-openatv-before --after upstream/enigma2/lib/python -v
+          PINNED=$(python -c 'import json; print(json.load(open("design/virtual-keyboard/compatibility.json"))["upstream"])')
+          curl --fail --location --silent --show-error --connect-timeout 15 --max-time 60 --retry 2 -o /tmp/warder-keyboard-pinned.py "$PINNED"
+          python tools/test-virtual-keyboard.py --upstream /tmp/warder-keyboard-pinned.py --latest upstream/enigma2/lib/python/Screens/VirtualKeyBoard.py -v
+      - name: Verify uninstall only removes Warder-managed hdg17_files roots
+        if: steps.scope.outputs.skin == 'true'
+        run: python tools/test_uninstall_cleanup.py
+      - name: Reproduce and repair the reported OpenATV 8.1 animation crash
+        if: steps.scope.outputs.skin == 'true'
+        run: |
+          python tools/fetch-openatv81-fixture.py /tmp/warder-openatv81-pinned
+          python tools/test-openatv81-animation.py --upstream /tmp/warder-openatv81-pinned -v
+          python tools/test-opkg-screen-compat.py --upstream /tmp/warder-openatv81-pinned -v
+          python tools/test-config-font-compat.py -v
+      - name: Verify native wide config list spacing without affecting compact previews
+        if: steps.scope.outputs.skin == 'true'
+        run: python tools/test-native-config-spacing.py -v
+      - name: Verify native bindings and replay repaired screens
+        if: steps.scope.outputs.skin == 'true'
+        run: |
+          python tools/test-skin-binding-audit.py -v
+          python tools/test-wqhd-plugins.py -v
+          python tools/test-native-reference-scale.py --upstream upstream/enigma2/lib/python -v
+          python tools/audit-openatv-skin-bindings.py --upstream upstream/enigma2/lib/python --plugin-root source/package-root/usr/lib/enigma2/python
+          python tools/audit-openatv-skin-bindings.py --upstream upstream/enigma2/lib/python
+          python tools/test-native-screen-bindings.py --upstream upstream/enigma2/lib/python -v
+          python tools/test-framed-pig.py --upstream upstream/enigma2/lib/python -q
+
+

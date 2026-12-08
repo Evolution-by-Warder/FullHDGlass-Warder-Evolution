@@ -1,0 +1,151 @@
+name: FullHDGlass stable release preflight from runtime version (no publication)
+on:
+  pull_request:
+    paths:
+      - 'source/**'
+      - 'docs/warder-*'
+      - 'tools/**'
+      - '.github/workflows/fullhdglass-stable-1.0.82-preflight.yml'
+  workflow_dispatch:
+    inputs:
+      warder_software_approval:
+        description: Owner approval of exact base, head and installed software SHA-256
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify-stable-package:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/warder/
+            /source/
+            /tools/
+            /design/
+            /docs/
+            /reports/
+            /update-production.json
+            /assets/warder/downloads/picons/channels/manifest.json
+            /assets/warder/downloads/picons/channels/SHA256SUMS
+      - name: Classify changed files
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$BASE" "$PR_HEAD"
+          python3 .github/warder/picon-ci.py scope --base "$BASE" --head "$PR_HEAD" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.scope.outputs.skin == 'true'
+        with:
+          python-version: '3.11'
+      - name: Enforce release source, version and unchanged SAT assets
+        if: steps.scope.outputs.skin == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(cat source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version)"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "WARDER_VERSION=$VERSION" >> "$GITHUB_ENV"
+          grep -qx "Version: $VERSION-1" source/control/control
+          test "$(git hash-object assets/warder/downloads/picons/channels/manifest.json)" = be45e0ce0b4bb442ae0699afbe299af3f67ee150
+          test "$(git hash-object assets/warder/downloads/picons/channels/SHA256SUMS)" = 0b742fce1529fb4609dfd5242a1ff95284875282
+          test -s "docs/warder-$VERSION-release-notes.md"
+          test -s "docs/warder-$VERSION-update-text.json"
+          python3 tools/sync_header_version.py --check
+          for part in preinst postinst postrm prerm; do sh -n source/control/"$part"; done
+          python3 tools/test_iptv_infobar_service_name.py -q
+          python3 tools/test_warder_integrated_skin.py -q
+          python3 tools/test-radio-bundle-fetch.py -q
+          python3 tools/test-radio-approved-country-installer.py -q
+          python3 tools/test-radio-production-feed-1.0.83.py -q
+      - name: Verify the owner-approved installed software scope
+        if: github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != ''
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          policy="$RUNNER_TEMP/warder-ipk-policy"
+          mkdir -p "$policy"
+          git show "$GITHUB_SHA:tools/warder_ipk_policy.py" > "$policy/warder_ipk_policy.py"
+          python3 "$policy/warder_ipk_policy.py" --product FullHDGlass
+          printf 'PYTHONPATH=%s\n' "$policy${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+      - name: Materialize pinned bitrate verification reports and build stable IPK offline
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' && (steps.scope.outputs.skin == 'true') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,str(Path('tools').resolve()))
+          from bitrate_package import validate_helpers
+          proof=json.loads(Path('reports/bitrate-test5-20261101.json').read_text())
+          out=Path('packages/test')
+          out.mkdir(parents=True,exist_ok=True)
+          assert len(proof['builds'])==3
+          for name,report in zip(('arm','mipsel','aarch64'),proof['builds']):
+              filename='bitrate-helper-build.json' if name=='arm' else 'bitrate-helper-'+name+'-build.json'
+              (out/filename).write_text(json.dumps(report,indent=2)+'\n')
+          validate_helpers(Path.cwd())
+          PY
+          python3 tools/build-release-ipk.py
+          (cd packages && sha256sum -c "enigma2-plugin-skins-fullhdglass_${WARDER_VERSION}_all.ipk.sha256")
+      - name: Check real package metadata and key included fixes
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' && (steps.scope.outputs.skin == 'true') }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,tarfile,io,os
+          version=os.environ['WARDER_VERSION']
+          p=Path('packages/enigma2-plugin-skins-fullhdglass_'+version+'_all.ipk')
+          assert p.stat().st_size < 22*1024*1024
+          assert subprocess.check_output(['ar','t',str(p)],text=True).splitlines()==['debian-binary','control.tar.gz','data.tar.gz']
+          def open_tar(name):
+              data=subprocess.check_output(['ar','p',str(p),name])
+              return tarfile.open(fileobj=io.BytesIO(data),mode='r:gz')
+          with open_tar('control.tar.gz') as t:
+              control=t.extractfile('./control').read()
+              assert ('Version: '+version+'-1').encode() in control
+          with open_tar('data.tar.gz') as t:
+              names={m.name for m in t.getmembers()}
+              plug='./usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/'
+              conv='./usr/lib/enigma2/python/Components/Converter/g17ServiceNum.py'
+              assert t.extractfile(plug+'version').read().strip()==version.encode()
+              assert b'current_ref.getName()' in t.extractfile(conv).read()
+              assert b'cached_country_picon' in t.extractfile(plug+'screenSaver.py').read()
+              assert b'radioSaverDelay' in t.extractfile(plug+'plugin.py').read()
+              assert not any('radio-countries-bouquets.zip' in n for n in names)
+              icons=[n for n in names if n.startswith('./usr/share/enigma2/hd_glass17/icons_factory/') and n.endswith('.png')]
+              assert len(icons)==148,len(icons)
+              print('Stable '+version+' preflight package verified:',p.stat().st_size,'bytes',len(names),'members')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' && (steps.scope.outputs.skin == 'true') }}
+        with:
+          name: FullHDGlass-current-stable-preflight-not-published
+          path: |
+            packages/enigma2-plugin-skins-fullhdglass_${{ env.WARDER_VERSION }}_all.ipk
+            packages/enigma2-plugin-skins-fullhdglass_${{ env.WARDER_VERSION }}_all.ipk.sha256
+          retention-days: 30
+          if-no-files-found: error

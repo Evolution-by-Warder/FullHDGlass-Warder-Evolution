@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "product": "FullHDGlass Warder Evolution",
+  "approved_on": "2026-11-01",
+  "production_version": "1.0.61",
+  "approved_by": "repository owner",
+  "authorization": "Ok, vydaj ostru verziu a zapis vsade co treba",
+  "baseline": {
+    "version": "1.0.60-test3",
+    "source_commit": "36c9121577fe1d10ae17680f165e204de7ccf2cd",
+    "sha256": "1bc971df06467db57e527d249958b735146fc7abe9f86e17d3f4c29b45ba30e8",
+    "bytes": 17210058
+  },
+  "scope": "Opravy orezávania ponúk, hlavičiek a časovej osi EPG, popisov CoolTVGuide a displeja prijímača.",
+  "preview_assets": {
+    "help": {
+      "filename": "g17_setup_pict.zip",
+      "size": 27041172,
+      "sha256": "0bf966980978558170d43429b7ee8de312d0eb15d29978393a3c610af0bd2c31",
+      "url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/assets/warder/downloads/ui/help/g17_setup_pict.zip"
+    },
+    "types": {
+      "filename": "warder-infobar-types.zip",
+      "size": 2584364,
+      "sha256": "7cce388af950491a02106926d679a8254bc62313eaaccdd6fcf37b8ef585c22c",
+      "url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/assets/warder/downloads/ui/icon-set-previews/warder-infobar-types.zip"
+    }
+  },
+  "version_policy": "Normal 1.0.61 upgrades from 1.0.59 and all 1.0.60-test builds without forced installation. Published IPK bytes remain immutable.",
+  "transition_version": "1.0.18",
+  "expected_main_sha": "f33912e611e93a536aaaa1a6990dac64324a3bd5",
+  "package_id": "enigma2-plugin-skins-fullhdglass-warder-evolution",
+  "previous_production": {
+    "version": "1.0.59",
+    "package_url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/packages/enigma2-plugin-skins-fullhdglass_1.0.59_all.ipk",
+    "sha256": "2c4a1b53cd0817bf4a49e29a37284dd909b2ee3bfe4f9568c7d3845eaaf4faee",
+    "changelog": "Čitateľné farebné tlačidlá a trvalé Menu v LCD4linux, prehľadnejšie Rýchle menu a správne farebné prúžky aj na TV. Po aktualizácii reštartujte GUI."
+  },
+  "receiver_validation": "Owner approved the current TEST3 for normal release. This is not a claim of physical validation of all OpenATV versions or receiver models."
+}

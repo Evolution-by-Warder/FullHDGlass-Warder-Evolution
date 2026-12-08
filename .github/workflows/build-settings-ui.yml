@@ -1,0 +1,276 @@
+name: Build Warder settings release
+on:
+  push:
+    branches: [warder-modernization-work]
+    paths:
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderRadio.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderRadioCore/**
+      - tools/test-dab-shared-runtime.py
+      - design/settings-dab-logic.json
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderHelpArt.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warder-help-masks.json
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/images/warder-settings-background.png
+      - design/settings-header-asset.json
+      - tools/test-help-art.py
+      - tools/test-help-preview.py
+      - tools/build-help-previews.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderHelpPreview.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/WarderSettingsCanvas.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/plugin.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderDialogs.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderDialogSkins.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderTools.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderUiText.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/history.txt
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/history.txtSk
+      - source/package-root/usr/lib/enigma2/python/Components/g17ConfigList.py
+      - design/settings-batch261-logic.json
+      - design/settings-batch261-assets.json
+      - tools/optimize-png.py
+      - tools/test-settings-batch.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderTypePreviews.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warder-infobar-types.zip
+      - tools/build-type-previews.py
+      - tools/build-help-previews.py
+      - tools/test-help-art.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderPreviewAssets.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/preview-assets.json
+      - tools/test-settings-publisher.py
+      - tools/publish-settings-update.py
+      - tools/publish-native-skin.py
+      - tools/test-native-skin-publisher.py
+      - tools/test-settings-glass.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/WarderSettingsHeader.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/WarderSettingsPig.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderCanonicalPicons.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderPiconSync.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/g17provTV.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/g17satTV.py
+      - design/picon-package-inputs.json
+      - tools/build-canonical-picons.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/g17PicRef2.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/g17PicRef3.py
+      - tools/test-radio-picon.py
+      - tools/test-radio-stream-metadata.py
+      - source/package-root/usr/lib/enigma2/python/Components/Converter/WarderRadioMetadata.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/WarderRadioArtwork.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderRadioWindows.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/g17PicRef.py
+      - tools/test-startup-update.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderAutoUpdate.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderRadioUpdate.py
+      - tools/test-radio-weekly-update.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/g17RefTV.py
+      - tools/test-auxiliary-hybrid-runtime.py
+      - tools/test-canonical-picons.py
+      - docs/CURRENT-RELEASE.md
+      - design/live-update.json
+      - docs/PRODUCTION-APPROVAL.json
+      - tools/finalize-production.py
+      - tools/build-package-transition.py
+      - tools/publish-package-transition.py
+      - tools/test-package-transition.py
+      - tools/test-package-transition-publisher.py
+      - source/control/prerm
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderPackageTransition.py
+      - source/package-root/usr/share/enigma2/hd_glass17/skin.xml
+      - source/package-root/usr/share/enigma2/hd_glass17/buttons/vkey_*
+      - tools/test-radio-lyrics.py
+      - tools/test-history-radio-header.py
+      - design/radio-header/**
+      - design/radio-dab-split/**
+      - tools/test-dab-artwork-layout.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/WarderRadioDabSlideshow.py
+      - source/package-root/usr/lib/enigma2/python/Components/Renderer/WarderRadioCompactArtwork.py
+      - design/spinner-repair/production.json
+      - design/spinner-choice/**
+      - tools/build-spinner-themes.py
+      - tools/test-spinner-choice.py
+      - source/package-root/usr/share/enigma2/hd_glass17/spinner-themes/**
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderSpinner.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warder-spinners.json
+      - source/control/postinst
+      - source/package-root/usr/share/enigma2/hd_glass17/spinner/**
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderHistory.py
+      - tools/test-virtual-keyboard.py
+      - tools/check-openatv-interfaces.py
+      - tools/test-openatv-*.py
+      - design/openatv-compatibility/**
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderEpgCompat.py
+      - source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/warderVideoCodec.py
+      - design/virtual-keyboard/**
+      - tools/prune-stale-skin-packages.py
+      - tools/test-skin-package-retention.py
+      - tools/test-preview-assets.py
+      - tools/verify-preview-release-assets.py
+      - assets/warder/downloads/ui/icon-set-previews/warder-infobar-types.zip
+      - tools/consolidate-auxiliary-assets.py
+      - tools/check-auxiliary-layout.py
+      - source/control/control
+      - source/control/postinst
+      - tools/style-setup-screens.py
+      - tools/test-setup-style.py
+      - tools/build-setup-style-test.py
+      - tools/verify-setup-style-ipk.py
+      - tools/fixtures/setup-ui-1.0.15.json
+      - .github/workflows/build-settings-ui.yml
+      - .github/workflows/verify-radio-release.yml
+  workflow_dispatch:
+    inputs:
+      warder_software_approval:
+        description: Owner approval of exact base, head and installed software SHA-256
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: warder-settings-test
+  cancel-in-progress: true
+jobs:
+  openatv-compatibility:
+    uses: ./.github/workflows/verify-system-screen-compatibility.yml
+  settings-test:
+    needs: openatv-compatibility
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            source
+            tools
+            docs
+            design
+            .github
+            assets/warder/downloads/ui/icon-set-previews
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - name: Install radio verification dependencies
+        run: |
+          python3 -m pip install --quiet Pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Validate settings controllers and layouts
+        run: |
+          python3 tools/check-auxiliary-layout.py
+          curl --fail --location --silent --show-error --connect-timeout 15 --max-time 60 --retry 2 -o /tmp/warder-keyboard-pinned.py https://raw.githubusercontent.com/openatv/enigma2/830a20471cb3bc2ddc4f61b5e02348c71059f575/lib/python/Screens/VirtualKeyBoard.py
+          curl --fail --location --silent --show-error --connect-timeout 15 --max-time 60 --retry 2 -o /tmp/warder-keyboard-latest.py https://raw.githubusercontent.com/openatv/enigma2/master/lib/python/Screens/VirtualKeyBoard.py
+          python3 tools/test-virtual-keyboard.py --upstream /tmp/warder-keyboard-pinned.py --latest /tmp/warder-keyboard-latest.py -v
+          python3 tools/test-openatv-interface-guard.py -v
+          python3 tools/test-openatv-epg-compat.py -v
+          python3 tools/test-openatv-codec-compat.py -v
+          python3 tools/test-openatv-screen-compat.py -v
+          python3 tools/test-skin-package-retention.py -v
+          python3 tools/test-radio-spectrum.py -v
+          python3 tools/test-runtime-cleanup.py -v
+          python3 tools/test-radio-background.py -v
+          python3 tools/test-history-radio-header.py -v
+          python3 tools/test-dab-artwork-layout.py -v
+          python3 tools/test-spinner-candidate.py -v
+          python3 tools/test-spinner-choice.py -v
+          python3 tools/test-radio-lyrics.py -v
+          python3 tools/test-setup-style.py -v
+          python3 tools/test-help-preview.py -v
+          python3 tools/test-startup-update.py -q
+          python3 tools/test-radio-weekly-update.py -v
+          python3 tools/test-dab-shared-runtime.py -v
+          python3 tools/test-iptv-shared-runtime.py -v
+          python3 tools/test-radio-picon.py -v
+          python3 tools/test-radio-stream-metadata.py -v
+          python3 tools/test-runtime-safety.py
+          python3 tools/test-settings-publisher.py -v
+          python3 tools/test-native-skin-publisher.py -v
+          python3 tools/test-settings-glass.py -v
+          python3 tools/test-version-order.py
+          python3 tools/test-package-transition.py -v
+          python3 tools/test-package-transition-publisher.py -v
+          python3 tools/verify-radio-release.py
+      - name: Verify canonical optional archives and preview behaviour
+        run: |
+          REUSE=$(python3 -c 'import json; print(str(json.load(open("design/live-update.json")).get("reuse_verified_preview_archives",False)).lower())')
+          if [ "$REUSE" = true ]; then
+            curl --fail --location --silent --show-error -o /tmp/g17_setup_pict.zip https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/assets/warder/downloads/ui/help/g17_setup_pict.zip
+            python3 tools/test-settings-batch.py -v
+            python3 tools/test-preview-assets.py -v
+            python3 tools/verify-preview-release-assets.py --help-previews /tmp/g17_setup_pict.zip
+          else
+            python3 -m pip install --quiet Pillow
+            curl --fail --location --silent --show-error -o /tmp/warder-help.zip https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/81ff0fb83709344d696c73ed70530ef09651916b/assets/warder/downloads/ui/help/g17_setup_pict.zip
+            python3 tools/test-settings-batch.py -v
+            python3 tools/build-canonical-picons.py
+            python3 tools/test-canonical-picons.py --built-dir /tmp/warder-canonical-picons -q
+            python3 tools/test-auxiliary-hybrid-runtime.py
+            python3 tools/build-help-previews.py --bundle /tmp/warder-help.zip --output /tmp/g17_setup_pict.zip
+            python3 tools/test-preview-assets.py -v
+            python3 tools/verify-preview-release-assets.py --help-previews /tmp/g17_setup_pict.zip
+            python3 tools/test-help-art.py --bundle /tmp/warder-help.zip --prebuilt /tmp/g17_setup_pict.zip
+          fi
+      - name: Validate existing gettext catalogs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gettext ffmpeg
+          find source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/locale -name '*.po' -print0 | xargs -0 -I '{}' msgfmt --check -o /dev/null '{}'
+      - name: Verify live exact-song lookup without publishing lyrics
+        run: |
+          python3 tools/check-radio-lyrics-provider.py
+          python3 tools/check-radio-lyrics-provider.py --karaoke --allow-unavailable
+          python3 tools/check-radio-lyrics-provider.py --kytary --allow-unavailable
+          python3 tools/check-radio-lyrics-provider.py --supermusic
+      - name: Verify the owner-approved installed software scope
+        if: github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != ''
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          policy="$RUNNER_TEMP/warder-ipk-policy"
+          mkdir -p "$policy"
+          git show "$GITHUB_SHA:tools/warder_ipk_policy.py" > "$policy/warder_ipk_policy.py"
+          python3 "$policy/warder_ipk_policy.py" --product FullHDGlass
+          printf 'PYTHONPATH=%s\n' "$policy${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+      - name: Build numbered package and verify every payload byte
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        run: |
+          python3 tools/build-setup-style-test.py --help-previews /tmp/g17_setup_pict.zip
+          python3 tools/verify-setup-style-ipk.py --help-previews /tmp/g17_setup_pict.zip
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        with:
+          name: FullHDGlass-settings-release
+          path: packages/test/*
+          retention-days: 90
+      - name: Publish package and activate explicitly approved updater version
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          CURRENT=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/warder-modernization-work" --jq .object.sha)
+          if [[ "$CURRENT" != "$GITHUB_SHA" ]]; then
+            echo "Source advanced; skipping superseded release."
+            exit 0
+          fi
+          VERSION=$(cat source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version)
+          PACKAGE="packages/test/enigma2-plugin-skins-fullhdglass_${VERSION}_all.ipk"
+          DOWNLOAD="packages/test/enigma2-plugin-skins-fullhdglass_${VERSION}_all.ipk"
+          TAG="v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            mkdir -p /tmp/warder-verified-release
+            gh release download "$TAG" --pattern "$(basename "$PACKAGE")" --dir /tmp/warder-verified-release
+            cmp "$PACKAGE" "/tmp/warder-verified-release/$(basename "$PACKAGE")"
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --latest \
+              --title "FullHDGlass Warder Evolution ${VERSION}" \
+              --notes-file docs/CURRENT-RELEASE.md "$DOWNLOAD" "$DOWNLOAD.sha256"
+          fi
+          python3 tools/publish-native-skin.py --revision "$GITHUB_SHA" --preserve-picon-assets
+      - name: Keep current, previous and active migration packages only
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/prune-stale-skin-packages.py

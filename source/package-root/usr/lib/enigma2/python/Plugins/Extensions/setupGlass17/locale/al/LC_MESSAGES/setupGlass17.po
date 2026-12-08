@@ -1,0 +1,1894 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fhd glass17\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-01-15 16:56+0100\n"
+"PO-Revision-Date: 2022-01-15 16:56+0100\n"
+"Last-Translator: \n"
+"Language-Team: <shamann@pobox.sk>\n"
+"Language: sq_AL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
+"X-Poedit-Basepath: C:/temp/to_locale\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Generator: Poedit 2.1.1\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "No tuner data"
+msgstr "Nuk ka të dhëna për tunerin"
+
+msgid " failed"
+msgstr "deshtoi"
+
+msgid "AutoColors"
+msgstr "ngjyrat auto"
+
+msgid "White"
+msgstr "E bardhë"
+
+msgid "Green"
+msgstr "e gjelbër"
+
+msgid "Orange"
+msgstr "portokall"
+
+msgid "Red"
+msgstr "i kuq"
+
+msgid "Purple"
+msgstr "Vjollcë"
+
+msgid "Gray"
+msgstr "gri"
+
+msgid "Blue"
+msgstr "blu"
+
+msgid "Yellow"
+msgstr "i verdhë"
+
+msgid "Auto"
+msgstr "Automatikisht"
+
+msgid "Type"
+msgstr "Lloji"
+
+msgid "from image"
+msgstr "Nga imazhi i sistemit"
+
+msgid "G17 (Ch. Name)"
+msgstr "G17 (emri i kanalit)"
+
+msgid "Default"
+msgstr "I parazgjedhur"
+
+msgid "only Picon"
+msgstr "Vetëm pikoni"
+
+msgid "only Time"
+msgstr "Vetëm ora"
+
+msgid "VU+ (Ch. Name)"
+msgstr "VU+ (Emri i kanalit)"
+
+msgid "VU+ (Act. event)"
+msgstr "VU+ (Emisioni aktual)"
+
+msgid "VU+ (Ch. Name + Act. event)"
+msgstr "VU+ (Emri i kanalit + Emisioni aktual)"
+
+msgid "G17 (Act. event)"
+msgstr "G17 (programi aktual)"
+
+msgid "G17 (Ch. Name + Act. event)"
+msgstr "G17 (emri i kanalit + programi aktual)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Act. event)"
+msgstr "G17 (sipër: emri i kanalit, poshtë: programi aktual)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Snr and Agc)"
+msgstr "G17 (sipër: emri i kanalit, poshtë: SNR dhe AGC)"
+
+msgid "VU+ Ultimo"
+msgstr "VU+ Ultimo"
+
+msgid "Picon and Time"
+msgstr "Pikoni dhe ora"
+
+msgid "Default 2"
+msgstr "I parazgjedhur 2"
+
+msgid "VU+ Duo2 Snr,Agc"
+msgstr "VU+ Duo2 Snr,Agc"
+
+msgid "VU+ Duo2 Snr,Agc,RPM,Temp."
+msgstr "VU+ Duo2 Snr,Agc,RPM,Temp."
+
+msgid "VU+ 4k Snr,Agc"
+msgstr "VU+ 4k Snr,Agc"
+
+msgid "Duo2 Snr,Agc,RPM,Temp. 2"
+msgstr "Duo2 Snr,Agc,RPM,Temp. 2"
+
+msgid "Classical"
+msgstr "Klasik"
+
+msgid "with ZZPicon"
+msgstr "Me ZZPicon"
+
+msgid "with Picon 400x240"
+msgstr "me pikon 400 × 240"
+
+msgid "Glass17"
+msgstr "Glass17"
+
+msgid "Glass17(+next event)"
+msgstr "Glass17 (+ programi pasues)"
+
+msgid "with PIG(+next event)"
+msgstr "Me PIG (+ Emisioni pasues)"
+
+msgid "Glass17(+next, date)"
+msgstr "Glass17 (+ programi pasues, data)"
+
+msgid "New style"
+msgstr "Stil i ri"
+
+msgid "New style with PIG"
+msgstr "Stil i ri me PIG"
+
+msgid "PIG(+next event,left)"
+msgstr "PIG (+ Emisioni pasues, majtas)"
+
+msgid "PIG(+act,next,left)"
+msgstr "PIG (+ Emisioni aktual, Emisioni pasues, majtas)"
+
+msgid "The Core 88"
+msgstr "The Core 88"
+
+msgid "PIG(+several event)"
+msgstr "PIG (+ Disa emisione)"
+
+msgid "G17(+several event)"
+msgstr "G17 (+ disa programe)"
+
+msgid "New style(+several event)"
+msgstr "Stil i ri (+ Disa emisione)"
+
+msgid "PIG(+act,several,left)"
+msgstr "PIG (+ Emisioni aktual, Disa emisione, majtas)"
+
+msgid "with PIG"
+msgstr "Me PIG"
+
+msgid "G17 events"
+msgstr "Programet G17"
+
+msgid "Big Icons"
+msgstr "Ikona të mëdha"
+
+msgid "Poster"
+msgstr "Poster"
+
+msgid "PIG + PIP"
+msgstr "PIG + PIP"
+
+msgid "PIP"
+msgstr "PIP"
+
+msgid "yes"
+msgstr "Po"
+
+msgid "no"
+msgstr "Jo"
+
+msgid "Icons"
+msgstr "Ikona"
+
+msgid "Icons Right"
+msgstr "Ikonat djathtas"
+
+msgid "List"
+msgstr "Listë"
+
+msgid "List and Icon"
+msgstr "Listë dhe ikonë"
+
+msgid "Icons Bar"
+msgstr "Shirit ikonash"
+
+msgid "simply PIG"
+msgstr "Vetëm PIG"
+
+msgid "Sat and Prov"
+msgstr "Sateliti dhe operatori"
+
+msgid "only Sat"
+msgstr "Vetëm sateliti"
+
+msgid "only Prov"
+msgstr "Vetëm operatori"
+
+msgid "only Weather"
+msgstr "Vetëm moti"
+
+msgid "Sat and Weather"
+msgstr "Sateliti dhe moti"
+
+msgid "Prov and Weather"
+msgstr "Ofruesi dhe moti"
+
+msgid "Sat, Prov and Weather"
+msgstr "Sateliti, ofruesi dhe moti"
+
+msgid "InfoECM by Duri"
+msgstr "InfoECM nga Duri"
+
+msgid "None"
+msgstr "asnjë"
+
+msgid "Weather"
+msgstr "Mot"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Simple"
+msgstr "I thjeshtë"
+
+msgid "Ecminfo only"
+msgstr "Vetëm informacion ECM"
+
+msgid "Ecminfo and CAID"
+msgstr "Informacion ECM dhe CAID"
+
+msgid "CAID and SID"
+msgstr "CAID dhe SID"
+
+msgid "SID only"
+msgstr "Vetëm SID"
+
+msgid "CAID, SID, VPID"
+msgstr "CAID, SID, VPID"
+
+msgid "Percentage"
+msgstr "Përqindje"
+
+msgid "Colored gauge"
+msgstr "Tregues me ngjyra"
+
+msgid "System info"
+msgstr "Informacioni i sistemit"
+
+msgid "Event - extended description"
+msgstr "Emisioni – përshkrim i zgjeruar"
+
+msgid "Side infobar"
+msgstr "Shiriti anësor i informacionit"
+
+msgid "Event and side infobar"
+msgstr "Emisioni dhe shiriti anësor"
+
+msgid "Event - now and next"
+msgstr "Emisioni aktual / Emisioni pasues"
+
+msgid "Event now/next and side infobar"
+msgstr "Emisioni aktual / Emisioni pasues + Shiriti anësor i informacionit"
+
+msgid "Black"
+msgstr "E zezë"
+
+msgid "with PIG(+ch.name,number)"
+msgstr "Me PIG (+ Emri i kanalit, Numri)"
+
+msgid "no time"
+msgstr "Pa orë"
+
+msgid "with internet check"
+msgstr "Me kontroll të internetit"
+
+msgid "with frame"
+msgstr "Me kornizë"
+
+msgid "big"
+msgstr "I madh"
+
+msgid "Autostop"
+msgstr "Ndalim automatik"
+
+msgid "Roll back"
+msgstr "Lëviz prapa"
+
+msgid "Enhanced Weather"
+msgstr "Moti Enhanced"
+
+msgid "Satellite"
+msgstr "satelit"
+
+msgid "Name"
+msgstr "emër"
+
+msgid "Number"
+msgstr "numër"
+
+msgid "disabled"
+msgstr "Çaktivizuar"
+
+msgid "User defined path"
+msgstr "Shteg i përcaktuar nga përdoruesi"
+
+msgid "Static"
+msgstr "Statike"
+
+msgid "Dynamic"
+msgstr "Dinamike"
+
+msgid "Animation"
+msgstr "Animacion"
+
+msgid "Transponder data"
+msgstr "Të dhënat e transponderit"
+
+msgid "Real tuner data"
+msgstr "Të dhënat reale të tunerit"
+
+msgid "All available"
+msgstr "Të gjitha të disponueshmet"
+
+msgid "Selected in Netatmo plugin"
+msgstr "Zgjedhur në shtojcën Netatmo"
+
+msgid "IMDb"
+msgstr "IMDb"
+
+msgid "TMDb"
+msgstr "TMDb"
+
+msgid "Transparent"
+msgstr "E tejdukshme"
+
+msgid "Full HD GLass17 spinner"
+msgstr "Treguesi i ngarkimit FullHDGlass17"
+
+msgid "Full HD Glass17 Setup"
+msgstr "Cilësimet FullHDGlass17"
+
+msgid ""
+"Sorry, \"ftp\" is unavailable yet, check your internet connection or "
+"firewall settings !!!"
+msgstr ""
+"Më vjen keq, FTP nuk eshte aktiv, kontrollo lidhjen e internetit ose "
+"firewall-in !!"
+
+msgid "OLED type"
+msgstr "Lloji i OLED"
+
+msgid "Set OLED off in Standby"
+msgstr "Vendos OLED off  ne Standby"
+
+msgid "Listbox font size"
+msgstr "Madhësia e shkronjave të listës"
+
+msgid "Mute picture transparency"
+msgstr "Transparenca e figurës së heshtjes"
+
+msgid "Set binaries"
+msgstr "Zgjidh binaries"
+
+msgid "Style:"
+msgstr "Stili:"
+
+msgid "Title color:"
+msgstr "Ngjyra e titullit:"
+
+msgid "Picon default, marker, next ..."
+msgstr "Pikoni i parazgjedhur, shënuesi, tjetri ..."
+
+msgid "Icons type"
+msgstr "Lloji i ikones"
+
+msgid "Menu type"
+msgstr "Lloji i menuse"
+
+msgid "Permanent Extra Infobar"
+msgstr "Panel shtesë informacioni i përhershëm"
+
+msgid "Standard Infobar type"
+msgstr "Lloji i panelit standard të informacionit"
+
+msgid "Volume type"
+msgstr "Lloji i volumit"
+
+msgid "Set Volume and Mute positions"
+msgstr "Zgjidh pozicionin e Volume dhe Mute"
+
+msgid "Channel selection type"
+msgstr "Lloji i zgjedhjes se kanalit"
+
+msgid "Movie selection type"
+msgstr "Lloji i përzgjedhjes së filmave"
+
+msgid "EPG selection type"
+msgstr "Lloji i selektimit te EPG"
+
+msgid "EventView type"
+msgstr "Lloji i shfaqjes së programit"
+
+msgid "PIG type"
+msgstr "Zgjidh llojin e PIG"
+
+msgid "Extendend description font size"
+msgstr "Madhësia e shkronjave të përshkrimit të zgjeruar"
+
+msgid "color"
+msgstr "ngjyrë"
+
+msgid "Channel selection font size"
+msgstr "Madhësia e shkronjave të listës së kanaleve"
+
+msgid "EPG list font size"
+msgstr "Madhësia e shkronjave të listës EPG"
+
+msgid "Dish screen"
+msgstr "ekran pjatë"
+
+msgid "AudioSelection"
+msgstr "Zgjedhja e audios"
+
+msgid "Set PluginBrowser - OE 2.0"
+msgstr "Vendos PluginBrowser - OE 2.0"
+
+msgid "Set user encoding.conf"
+msgstr "Zgjidh user encoding.conf"
+
+msgid "ChannelSelection 2xOK"
+msgstr "Zgjedhja e kanalit (2×OK)"
+
+msgid "Enable windowstylescrollbar"
+msgstr "Aktivizo windowstylescrollbar"
+
+msgid "On/Off icons"
+msgstr "Ikona ndezur/fikur"
+
+msgid "Service scan long list"
+msgstr "Lista e zgjeruar e skanimit të shërbimeve"
+
+msgid "Extended Number ZAP Picon Size"
+msgstr "Madhësia e pikonit gjatë zgjedhjes së kanalit me numra"
+
+msgid "GUI will now be restarted to activate restored options:"
+msgstr "Aparati do të ristartoje qe te aktivizohen opsionet e rikthimit:"
+
+msgid "GUI will now be restarted, updated files founded !!!"
+msgstr "Aparati do te ristartoje, file i perditesuar u gjend !!!"
+
+msgid "ECM and TP Status"
+msgstr "Gjendja e ECM dhe transponderit"
+
+msgid "No data"
+msgstr "Nuk ka te dhena"
+
+msgid "No info from Cam"
+msgstr "Nuk ka informacion nga Cam"
+
+msgid "Bitrate Stopped"
+msgstr "Bitrate ndaloi"
+
+msgid "No info about Caids"
+msgstr "Nuk ka informacion per kete Caid"
+
+msgid "Free To Air"
+msgstr "I lire"
+
+msgid "Starting Bitrate"
+msgstr " Bitrate po fillon"
+
+msgid "Bitrate"
+msgstr "Shpejtësia e biteve"
+
+msgid "Btr: too high - stopped"
+msgstr "Btr: teper e larte- ndaloi"
+
+msgid "Bitrate stopped"
+msgstr "Bitrate ndaloi"
+
+msgid "Preparing Bitrate"
+msgstr "Po pergatitet Bitrate"
+
+msgid "Error reading CaIds !!!"
+msgstr "Error ne leximin e Caid !!!"
+
+msgid "Unsuported CA found, no correct ECM info !!!"
+msgstr "Kjo CA nuk suportohet, informacioni i ECM jo i sakte !!!"
+
+msgid "Available:"
+msgstr "E vlefshme:"
+
+msgid "Used:"
+msgstr "Perdoret:"
+
+msgid "Remaining:"
+msgstr "e mbetur:"
+
+msgid "Radio"
+msgstr "Radio"
+
+msgid "Streaming service"
+msgstr "shërbimi streaming"
+
+msgid "IP stream"
+msgstr "Transmetim IP"
+
+msgid "Save"
+msgstr "Rezervo"
+
+msgid "Cancel"
+msgstr "Anulo"
+
+msgid "Download menu"
+msgstr "Menuja e shkarkimit"
+
+msgid "Changelog"
+msgstr "Ndryshimet me te fundit"
+
+msgid "Update"
+msgstr "Përditëso"
+
+msgid "Restore config"
+msgstr "Rikthe konfigurimin"
+
+msgid "Reset all settings of FHDG 17"
+msgstr "Rivendos të gjitha cilësimet e FHDG 17"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "EXTRA INFOBAR"
+msgstr "PANEL SHTESË INFORMACIONI"
+
+msgid "INFOBAR"
+msgstr "Shiriti i informacionit"
+
+msgid "POSTER"
+msgstr "POSTERI"
+
+msgid "HDD/SSD"
+msgstr "HDD/SSD"
+
+msgid "NETWORK"
+msgstr "RRJETI"
+
+msgid "MENU"
+msgstr "Menyja"
+
+msgid "CHANNEL SELECTION"
+msgstr "CHANNEL PËRZGJEDHJA"
+
+msgid "EPG SELECTION"
+msgstr "ZGJEDHJA E EPG"
+
+msgid "EVENT VIEW"
+msgstr "DETAJET E PROGRAMIT"
+
+msgid "SPECIAL INFO"
+msgstr "INFO SPECIALE"
+
+msgid "USER INFO"
+msgstr "Të dhëna Përdoruesi"
+
+msgid "NETATMO"
+msgstr "NETATMO"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "TUNER"
+msgstr "Sintonizuesi"
+
+msgid "ENHANCED WEATHER"
+msgstr "MOTI ENHANCED"
+
+msgid "WEATHER"
+msgstr "MOTI"
+
+msgid "PATHS"
+msgstr "Rrugët e skedarëve të konfigurimit të skin-it"
+
+msgid "VOLUME"
+msgstr "VOLUMI"
+
+msgid "LISTBOX FONT SIZE"
+msgstr "MADHËSIA E SHKRONJAVE TË LISTËS"
+
+msgid "ANIMATIONS"
+msgstr "ANIMACIONET"
+
+msgid "OTHER"
+msgstr "TË TJERA"
+
+msgid "Color(s)"
+msgstr "Ngjyra(t)"
+
+msgid "ECM line type"
+msgstr "Lloji i ECM line"
+
+msgid "ECM refresh time"
+msgstr "Intervali i rifreskimit të ECM"
+
+msgid "Enable show address in ECM info"
+msgstr "Trego adresen ne   ECM info"
+
+msgid "ECM info from current displayed channel only"
+msgstr "Informacion ECM vetëm për kanalin që shfaqet aktualisht"
+
+msgid "Display CW0/1 in Side bar"
+msgstr "Shfaq CW0/1 në shiritin anësor"
+
+msgid "Show PID in ECM line"
+msgstr "Shfaq PID në rreshtin ECM"
+
+msgid "Show CHID in ECM line"
+msgstr "Shfaq CHID në rreshtin ECM"
+
+msgid "ECM line"
+msgstr "Rreshti ECM"
+
+msgid "ECM Labels"
+msgstr "Etiketat ECM"
+
+msgid "ECM Values"
+msgstr "Vlerat ECM"
+
+msgid "Enable Enhanced Infobar"
+msgstr "Aktivizo Enhanced Infobar"
+
+msgid "Vertical Offset"
+msgstr "Zhvendosja vertikale"
+
+msgid "Date format"
+msgstr "Formati i datës"
+
+msgid "Second picon type"
+msgstr "Lloji i dyte i piconit"
+
+msgid "Animated Weather Icons"
+msgstr "Ikona të animuara të motit"
+
+msgid "Animation speed (ms)"
+msgstr "Shpejtësia e animacionit (ms)"
+
+msgid "Enable icon"
+msgstr "Aktivizo ikonën"
+
+msgid "Enable icon of Unknown CAID"
+msgstr "Aktivizo ikonën për CAID të panjohur"
+
+msgid "Audio type of current track"
+msgstr "Formati i pistës aktuale zanore"
+
+msgid "Progressive/Interlace detection"
+msgstr "Zbulimi i skanimit progresiv ose të ndërthurur"
+
+msgid "Tuner info"
+msgstr "Informacion për tunerin"
+
+msgid "Hide SNR/AGC (Q/S) if value is 0"
+msgstr "Fshih SNR/AGC (Q/S) nëse vlera është 0"
+
+msgid "CI info"
+msgstr "Informacion CI"
+
+msgid "Enable full bitrate info"
+msgstr "Aktivizo informacionin per bitrate"
+
+msgid "Bitrate auto stop limit"
+msgstr "Bitrate auto ndalim limit"
+
+msgid "Enable eBitrateCalculator"
+msgstr "Aktivizo eBitrateCalculator"
+
+msgid "Show Satellite position in TP info"
+msgstr "Trego pozicionin e satelitit ne informacionin e TP"
+
+msgid "Provider"
+msgstr "Operatori"
+
+msgid "Temp/RPM"
+msgstr "Temp/RPM"
+
+msgid "CPU/Mem"
+msgstr "CPU/Mem"
+
+msgid "Temp. HDD/SSD"
+msgstr "Temp. HDD/SSD"
+
+msgid "Progress bar pixmap"
+msgstr "Figura e shiritit të përparimit"
+
+msgid "Progress bar background pixmap"
+msgstr "Figura e sfondit të shiritit të përparimit"
+
+msgid "CPU/Mem, RPM/Temp, Provider"
+msgstr "CPU/Mem, RPM/Temp, Operatori"
+
+msgid "TP type"
+msgstr "Lloji i transponderit"
+
+msgid "TP info"
+msgstr "Të dhënat e transponderit"
+
+msgid "Video resolution"
+msgstr "Rezolucioni i videos"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Time"
+msgstr "Ora"
+
+msgid "Seconds"
+msgstr "Sekonda"
+
+msgid "Channel name"
+msgstr "Emri i kanalit"
+
+msgid "Event now"
+msgstr "Programi aktual"
+
+msgid "Event next"
+msgstr "Programi pasues"
+
+msgid "Progress bar foreground"
+msgstr "Pjesa e përparme e shiritit të përparimit"
+
+msgid "Progress bar background"
+msgstr "Sfondi i shiritit të përparimit"
+
+msgid "Enable typewriting"
+msgstr "Aktivizo typewriting"
+
+msgid "Ignore infobar timeout"
+msgstr "Shmang timeout per infobar"
+
+msgid "Enable fade"
+msgstr "Aktivizo zbehjen"
+
+msgid "Speed of fade"
+msgstr "Shpejtesia e zbehjes"
+
+msgid "Enable fade in"
+msgstr "Aktivizo zbehje ne"
+
+msgid "Show recording icon"
+msgstr "Shfaq ikonën e regjistrimit"
+
+msgid "Channel name type"
+msgstr "Channel Emri lloj"
+
+msgid "Set Position"
+msgstr "Zgjidh pozicionin"
+
+msgid "Size"
+msgstr "Madhësia"
+
+msgid "Search delay (s)"
+msgstr "Vonesa e kërkimit (s)"
+
+msgid "Erase poster cache"
+msgstr "Pastro memorien e posterave"
+
+msgid "Removing current Poster"
+msgstr "Po hiqet posteri aktual"
+
+msgid "Movieplayer infobar HDD/SSD state"
+msgstr "Gjendja HDD/SSD në panelin e luajtësit të videos"
+
+msgid "Enable HDD/SSD power state check"
+msgstr "Aktivizo kerkuesin per gjendjen e energjise se HDD/SSD"
+
+msgid "Wake up HDD/SSD if needed"
+msgstr "Wake up HDD/SSD nëse është e nevojshme"
+
+msgid "Enable control of network status"
+msgstr "Aktivizo kontrollin e gjendjes se network-ut"
+
+msgid "IP Address"
+msgstr "IP Adresa"
+
+msgid "Network speed"
+msgstr "Shpejtësia e rrjetit"
+
+msgid "Menu Icons"
+msgstr "Ikonat e menysë"
+
+msgid "Enable empty icons in Menu type - Icons"
+msgstr "Aktivizo ikonat bosh në llojin Menu Icons"
+
+msgid "Enable Animation (Menu: Icons/Icons Bar)"
+msgstr "Aktivizo Animation (Menu: Icons/Icons Bar)"
+
+msgid "Display remaining time in extra EPG"
+msgstr "Shfaq kohën e mbetur në EPG-në shtesë"
+
+msgid "Text rolling type"
+msgstr "Lloji i Tekst fillim"
+
+msgid "Text rolling start delay"
+msgstr "Tekst fillim kodrina vonesë"
+
+msgid "Service name font size"
+msgstr "Madhësia e shkronjave të emrit të kanalit"
+
+msgid "Service info font size"
+msgstr "Madhësia e shkronjave të informacionit të kanalit"
+
+msgid "Line height"
+msgstr "Lartësia e rreshtit"
+
+msgid "EPG Description"
+msgstr "Përshkrimi EPG"
+
+msgid "EPG Description - selected"
+msgstr "Përshkrimi EPG (i zgjedhur)"
+
+msgid "Channel name - selected"
+msgstr "Emri i kanalit (i zgjedhur)"
+
+msgid "Enable Special info timeout"
+msgstr "Aktivizo timeout Speciale info"
+
+msgid "extensions"
+msgstr "zgjatje"
+
+msgid "Special info in main menu"
+msgstr "info veçantë në menynë kryesore"
+
+msgid "Enable Permanent User info"
+msgstr "Aktivizo informacionin e perhershem te  perdoruesit"
+
+msgid "User info act./next switching"
+msgstr "Informacioni i perdoruesit  act./next switching"
+
+msgid "Station"
+msgstr "Stacioni"
+
+msgid "Stations switch time"
+msgstr "Intervali i ndërrimit të stacioneve"
+
+msgid "Enable OLED off in standby"
+msgstr "Aktivizo fikjen e  OLED ne standby"
+
+msgid "Number of tuners"
+msgstr "Numri i Tuners"
+
+msgid "Hide tuner in standby or missing tuner"
+msgstr "Fshih tunerin në gjendje pritjeje ose kur mungon"
+
+msgid "Active"
+msgstr "aktiv"
+
+msgid "Active in the background"
+msgstr "aktive në sfond"
+
+msgid "Standby mode"
+msgstr "modaliteti i pritjes"
+
+msgid "Missing"
+msgstr "i humbur"
+
+msgid "Recording"
+msgstr "Regjistrim"
+
+msgid "Recording and live"
+msgstr "Regjistrim dhe transmetim drejtpërdrejt"
+
+msgid "Show Astronomical Information"
+msgstr "Trego Informacion Astronomical"
+
+msgid "Temperature unit"
+msgstr "Njësia e temperaturës"
+
+msgid "UV index"
+msgstr "Indeksi UV"
+
+msgid "Wind speed"
+msgstr "Shpejtësia e erës"
+
+msgid "Weather Title"
+msgstr "Titulli i motit"
+
+msgid "Weather location"
+msgstr "Vendndodhja moti"
+
+msgid "Error"
+msgstr "gabim"
+
+msgid "Reconnect time"
+msgstr "reconnect kohë"
+
+msgid "Display nighttime icons"
+msgstr "Shfaq ikonat e natës"
+
+msgid "Enable next city in Weather"
+msgstr "Aktivizo qytet tjetër në mot"
+
+msgid "API-Key OpenWeatherMap"
+msgstr "Çelësi API i OpenWeatherMap"
+
+msgid "Forecast for more days"
+msgstr "Parashikimi për më shumë ditë"
+
+msgid "More days switch time"
+msgstr "Intervali i ndërrimit të ditëve shtesë"
+
+msgid "Show yesterday"
+msgstr "Shfaq ditën e djeshme"
+
+msgid "Find a city"
+msgstr "të gjejnë një qytet"
+
+msgid "Weather Icons"
+msgstr "Ikona motit"
+
+msgid "State"
+msgstr "Gjendja"
+
+msgid "Warm"
+msgstr "i ngrohtë"
+
+msgid "Cold"
+msgstr "Ftohtë"
+
+msgid "Fair"
+msgstr "i drejtë"
+
+msgid "temperature"
+msgstr "temperaturë"
+
+msgid "Picons/Icons path"
+msgstr "Rrugendodhja (path) e Picons/Icons"
+
+msgid "FHDG Configuration file"
+msgstr "Skedari i konfigurimit FHDG"
+
+msgid "Path to satellites.xml"
+msgstr "Shtegu për te satellites.xml"
+
+msgid "Bigger"
+msgstr "Më i madh"
+
+msgid "Big"
+msgstr "I madh"
+
+msgid "Medium"
+msgstr "Mesatar"
+
+msgid "Small"
+msgstr "I vogël"
+
+msgid "Smaller"
+msgstr "Më i vogël"
+
+msgid "Enable Animations"
+msgstr "Aktivizo animacionet"
+
+msgid "(Infobar) Picon"
+msgstr "(Paneli i informacionit) Pikon"
+
+msgid "(Infobar) Second Picon"
+msgstr "(Paneli i informacionit) Pikoni i dytë"
+
+msgid "(Infobar) Poster"
+msgstr "(Paneli i informacionit) Poster"
+
+msgid "(Infobar) ECM line"
+msgstr "(Paneli i informacionit) Rreshti ECM"
+
+msgid "(Infobar) TP info/type"
+msgstr "(Paneli i informacionit) Informacioni/lloji i transponderit"
+
+msgid "(Menu) Big Icons/Icons"
+msgstr "(Menyja) Ikona të mëdha/ikona"
+
+msgid "(Channel selection) picon/Prov/Sat"
+msgstr "(Lista e kanaleve) pikon/ofrues/satelit"
+
+msgid "VTi SplitScreen"
+msgstr "Ekran i ndarë VTi"
+
+msgid "Reference separating char"
+msgstr "Shenja ndarëse e referencave"
+
+msgid "Ignore leading 0 in time"
+msgstr "Shpërfill zeron fillestare te ora"
+
+msgid "Ignore leading 0 in date"
+msgstr "Shpërfill zeron fillestare te data"
+
+msgid "Calculation of channel numbers"
+msgstr "Llogaritja e numrave të kanaleve"
+
+msgid "Enable CAID PIDs"
+msgstr "Aktivizo CAID PIDs"
+
+msgid "Neutrino keymap"
+msgstr "Skema e tasteve Neutrino"
+
+msgid "Full HD Glass17 spinner"
+msgstr "Treguesi i ngarkimit FullHDGlass17"
+
+msgid "Localization of the skin"
+msgstr "Vendndodhja e skinit"
+
+msgid "Enable Clear memory"
+msgstr "Aktivizo pastrimin e memorjes"
+
+msgid "Enable user encoding.conf"
+msgstr "Aktivizo user encoding.conf"
+
+msgid "RadioScreenSaver"
+msgstr "Mbrojtësi i ekranit për radion"
+
+msgid "IPTV Radio Detection"
+msgstr "Zbulimi i radios IPTV"
+
+msgid "Exit"
+msgstr "Dalje"
+
+msgid "now?"
+msgstr "tani?"
+
+msgid "Erase finished successfully!"
+msgstr "Fshirja përfundoi me sukses!"
+
+msgid "Color Sample"
+msgstr "Mostër ngjyre"
+
+msgid "Version:"
+msgstr "Versioni:"
+
+msgid "Extra Screen"
+msgstr "Ekrani Extra"
+
+msgid ""
+"Website: www.hdglass16.eu, Donation: PayPal account \"hd_glass@pobox.sk\""
+msgstr "Faqja: www.hdglass16.eu. Dhurime në llogarinë PayPal hd_glass@pobox.sk"
+
+msgid "None files detected!"
+msgstr "Nuk ndodhet asnje file!"
+
+msgid "Error reading version info!"
+msgstr "Gabim ne leximin e informacionit te versionit!"
+
+msgid "New version:"
+msgstr "Version i ri:"
+
+msgid "detected"
+msgstr "zbuluar"
+
+msgid "You have actual version installed, no update needed."
+msgstr "Keni të instaluar versionin aktual; nuk nevojitet përditësim."
+"You keni versionin me te fundit te instaluar, nuk ka nevoje per perditesim."
+
+msgid "Installing package:"
+msgstr "Instalimi i paketës:"
+
+msgid "Error while downloading file!"
+msgstr "Gabim gjate shkarkimit te file!"
+
+msgid "Update finished successfully!"
+msgstr "Perditesimi i mbaruar me sukses!"
+
+msgid "Do you want restart GUI to activate version"
+msgstr "Doni te ristartoni aparatin qe te aktivizoni versionin"
+
+msgid "Restart GUI now?"
+msgstr "Ristarto aparatin tani?"
+
+msgid "Error while updating to new version!!!"
+msgstr "Gabim gjate perditesimit te versionit te ri!!!"
+
+msgid "The file satellites.xml do not exists in selected dir"
+msgstr "Skedari satellites.xml nuk ekziston në dosjen e zgjedhur"
+
+msgid "GUI will now be restarted to activate changes in:"
+msgstr "Aparati do te ristartoje qe te aktivizohen ndryshimet:"
+
+msgid "Sorry, cannot create dir on path:"
+msgstr "Me vjen keq, nuk mund te krijojme direktori ne kete rrugendodhje:"
+
+msgid "Fade cannot be used, alhpa file missing!!!"
+msgstr "Zbehja nuk mund te perdoret, file  alhpa mungon!!!"
+
+msgid "HDD/SSD power state check is not available for SH4"
+msgstr "Kontrolli i gjendjes se HDD/SSD nuk eshte i vlefshem per SH4"
+
+msgid "Set Clear memory"
+msgstr "Pastro memorjen"
+
+msgid "Set original encoding.conf"
+msgstr "Vendos encoding.conf origjinal"
+
+msgid "is incorrect, please, select existing/correct screen !!!"
+msgstr "nuk eshte i sakte, ju lutem zgjidhni existing/correct screen !!!"
+
+msgid "is incorrect, please, select correct icons !!!"
+msgstr "nuk eshte i sakte, ju lutem, zgjidhni ikones e duhur!!!"
+
+msgid "is incorrect, style will not be changed!!!"
+msgstr "nuk eshte i sakte, stili nuk mund te ndryshohet!!!"
+
+msgid "Save again to apply all setup changes without style change"
+msgstr "Rezervoni perseri qe te aktivizoni ndryshimet pa ndryshuar stilin"
+
+msgid "Special Info type"
+msgstr "Lloj i veçantë Info"
+
+msgid "User info type"
+msgstr "Lloji i informacionit te perdoruesit"
+
+msgid "HDD/SSD state"
+msgstr "Gjendja e HDD/SSD "
+
+msgid "10 days forecast"
+msgstr "Parashikimi për 10 ditë"
+
+msgid "Do you want restart GUI to activate the screen:"
+msgstr "Deshironi te ristartoni apartin per te aktivizuar ekranin:"
+
+msgid "Config loaded successfully!"
+msgstr "Konfigurimi i ngarkuar me sukses"
+
+msgid "Welcome in setup"
+msgstr "Miresevini ne instalim"
+
+msgid "Wait for the file downloads to complete"
+msgstr "Prisni derisa të përfundojë shkarkimi i skedarëve"
+
+msgid "Select"
+msgstr "Zgjidh"
+
+msgid "Cleaning Picons"
+msgstr "Pastrim Picons"
+
+msgid "Start Download"
+msgstr "Nis shkarkimin"
+
+msgid "picon white"
+msgstr "Pikone të bardha"
+
+msgid "picon black"
+msgstr "Pikone të zeza"
+
+msgid "picon 400x240"
+msgstr "Pikone 400 × 240"
+
+msgid "picon 220x132"
+msgstr "Pikone 220 × 132"
+
+msgid "piconProv 220x132"
+msgstr "Pikone të ofruesve 220 × 132"
+
+msgid "piconSat 220x132"
+msgstr "Pikone të satelitëve 220 × 132"
+
+msgid "piconProv black"
+msgstr "Pikone të zeza të ofruesve"
+
+msgid "piconSat black"
+msgstr "Pikone të zeza të satelitëve"
+
+msgid "piconCam black"
+msgstr "Pikone të zeza CAM"
+
+msgid "piconWeather black"
+msgstr "Pikone të zeza të motit"
+
+msgid "piconProv white"
+msgstr "Pikone të bardha të ofruesve"
+
+msgid "piconSat white"
+msgstr "Pikone të bardha të satelitëve"
+
+msgid "piconCam white"
+msgstr "Pikone të bardha CAM"
+
+msgid "piconWeather white"
+msgstr "Pikone të bardha të motit"
+
+msgid "picon OLED"
+msgstr "Pikone OLED"
+
+msgid "ZZPicon"
+msgstr "ZZPicon"
+
+msgid "Help"
+msgstr "Ndihmë"
+
+msgid "Set of icons and prewievs"
+msgstr "Paketë ikonash dhe pamjesh paraprake"
+
+msgid "ExtraScreens graphics"
+msgstr "Grafikë për ekranet shtesë"
+
+msgid "Menu icons"
+msgstr "Ikonat e menysë"
+
+msgid "Weather icons"
+msgstr "Ikonat e motit"
+
+msgid "Channelselection icons"
+msgstr "Ikonat e listës së kanaleve"
+
+msgid "Result"
+msgstr "Rezultati"
+
+msgid "ERROR"
+msgstr "GABIM"
+
+msgid "Tool 7zip is missing, you can download it from DOWNLOAD MENU"
+msgstr "Mjeti 7zip mungon; mund ta shkarkoni nga MENYJA E SHKARKIMEVE"
+
+msgid "SUCCESSFUL"
+msgstr "ME SUKSES"
+
+msgid "Total:"
+msgstr "Totali:"
+
+msgid "Deleted:"
+msgstr "U fshinë:"
+
+msgid "Sorry, too low free space"
+msgstr "Na vjen keq, hapësirë ​​shumë të ulët të lirë"
+
+msgid "Required"
+msgstr "i nevojshëm"
+
+msgid "Free"
+msgstr "falas"
+
+msgid "failed"
+msgstr "deshtoi"
+
+msgid "file(s) downloaded/updated."
+msgstr "file(s)  u shkarkuan/u perditesuar"
+
+msgid "file(s) from"
+msgstr "file(s) nga"
+
+msgid "Loading URL tools failed"
+msgstr "Ngarkimi i mjeteve URL dështoi"
+
+msgid "Internet connection failed"
+msgstr "Lidhja me internetin dështoi"
+
+msgid "Unknown error detected, try again!!!"
+msgstr "Ka nje gabim, provoni perseri!!!"
+
+msgid "Previews downloaded successfully!"
+msgstr "Previews u shkarkuan me sukses!"
+
+msgid "Previews:"
+msgstr "Pamje paraprake:"
+
+msgid "Delete"
+msgstr "Fshij"
+
+msgid "Edit color"
+msgstr "ndrysho ngjyren"
+
+msgid "Style menu"
+msgstr "ndrysho menun"
+
+msgid "Sorry, you have entered a wrong color:"
+msgstr "Me vjen keq, ju keni vendosur nje ngjyre te gabuar:"
+
+msgid "Sorry, writing color:"
+msgstr "Me vjen keq, ngjyra e shkruar:"
+
+msgid "failed !!!"
+msgstr "deshtoi !!!"
+
+msgid "Color:"
+msgstr "ngjyra:"
+
+msgid "writed successfully !!!"
+msgstr "u shkrua me sukses !!!"
+
+msgid "Sorry, write to g17Screens.cfg failed !!!"
+msgstr "Shkrimi në g17Screens.cfg dështoi!"
+
+msgid "Changes writed successfully !!!"
+msgstr "Ndryshimet u shkruan me sukses !!!"
+
+msgid "Edit"
+msgstr "Ndrysho"
+
+msgid "Picon path"
+msgstr "Shtegu i pikoneve"
+
+msgid "Choose Icons"
+msgstr "Zgjidh ikonat"
+
+msgid "No Changelog info !!!"
+msgstr "Nuk ka informacion per ndryshimet !!!"
+
+msgid "Edit line"
+msgstr "ndrysho linjë"
+
+msgid "Delete line"
+msgstr "Fshij linjë"
+
+msgid "Add line"
+msgstr "Shto linjë"
+
+msgid "up"
+msgstr "lart"
+
+msgid "down"
+msgstr "poshtë"
+
+msgid "Please enter a city name"
+msgstr "Ju lutem shkruani një emrin e qytetit"
+
+msgid "Website data reading timeout"
+msgstr "U tejkalua koha e pritjes gjatë leximit të të dhënave të faqes"
+
+msgid "None city detected"
+msgstr "Asnjë qytet i zbuluar"
+
+#: Warder TEST194
+msgid "Choose satellite positions for channel picon downloads and updates."
+msgstr "Zgjidh pozicionet satelitore për shkarkimin dhe përditësimin e pikonave të kanaleve."
+
+#: Warder TEST194
+msgid "Choose picon resolution for channel lists and skin screens."
+msgstr "Zgjidh rezolucionin e pikonave për listat e kanaleve dhe ekranet e skin-it."
+
+#: Warder TEST194
+msgid "Choose transparent, black or white channel picon artwork."
+msgstr "Zgjidh pikonat transparente, të zeza ose të bardha."
+
+#: Warder TEST194
+msgid "Choose where channel picons are downloaded and updated."
+msgstr "Zgjidh vendndodhjen ku shkarkohen dhe përditësohen pikonat e kanaleve."
+
+#: Warder TEST194
+msgid "Choose whether to sync picons from TV lists or download full selected packages."
+msgstr "Zgjidh nëse pikonat sinkronizohen me listat TV apo shkarkohen paketat e plota të zgjedhura."
+
+#: Warder TEST194
+msgid "No position selected"
+msgstr "Nuk u zgjodh asnjë pozicion"
+
+#: Warder TEST194
+msgid "Select at least one satellite position."
+msgstr "Zgjidh të paktën një pozicion satelitor."
+
+#: Warder TEST194
+msgid "Updated:"
+msgstr "Përditësuar:"
+
+#: Warder TEST194
+msgid "Selected upstream picons were not installed:"
+msgstr "Pikonat upstream të zgjedhura nuk u instaluan:"
+
+#: Warder TEST194
+msgid "selected receiver service(s) have no matching picon in the selected packages."
+msgstr "shërbime të zgjedhura të marrësit nuk kanë pikonë përkatëse në paketat e zgjedhura."
+
+msgid "Choose an available channel picon size and the large channel selection icon package."
+msgstr "Zgjidhni madhësinë e disponueshme të pikonëve të kanaleve dhe paketën e ikonave të mëdha për listën e kanaleve."
+
+msgid "Choose a channel picon colour supported at the selected size."
+msgstr "Zgjidhni një ngjyrë pikoni që ofrohet për madhësinë e zgjedhur."
+
+msgid "Choose the available provider picon variant."
+msgstr "Zgjidhni variantin e disponueshëm të pikonëve të operatorëve."
+
+msgid "Choose the available satellite picon variant."
+msgstr "Zgjidhni variantin e disponueshëm të pikonëve të satelitëve."
+
+msgid "Choose black or white CAM picons."
+msgstr "Zgjidhni pikonët CAM të zinj ose të bardhë."
+
+msgid "Choose black or white weather information picons."
+msgstr "Zgjidhni pikonët e zinj ose të bardhë për informacionin e motit."
+
+msgid "Provider picons"
+msgstr "Pikonët e operatorëve"
+
+msgid "Satellite picons"
+msgstr "Pikonët e satelitëve"
+
+msgid "CAM picons"
+msgstr "Pikonët CAM"
+
+msgid "Weather picons"
+msgstr "Pikonët e motit"
+
+msgid "Large for selected channel selection types"
+msgstr "Ikona të mëdha për pamjet e zgjedhura të listës së kanaleve"
+
+msgid "No legacy picon archive is available for the selected positions and variant."
+msgstr "Për pozicionet dhe variantin e zgjedhur nuk disponohet asnjë arkiv i vjetër pikonësh."
+
+msgid "Invalid picon destination"
+msgstr "Vendndodhje e pavlefshme për pikonët"
+
+msgid "Large channel selection icons (710 x 682)"
+msgstr "Ikona të mëdha për listën e kanaleve (710 x 682)"
+
+# TEST196 Warder picon settings
+msgid "Satellite positions"
+msgstr "Pozicionet satelitore"
+
+# TEST196 Warder picon settings
+msgid "Picon resolution"
+msgstr "Rezolucioni i pikonëve"
+
+# TEST196 Warder picon settings
+msgid "Picon colour"
+msgstr "Ngjyra e pikonëve"
+
+# TEST196 Warder picon settings
+msgid "Picon location"
+msgstr "Vendndodhja e pikonëve"
+
+# TEST196 Warder picon settings
+msgid "Update method"
+msgstr "Metoda e përditësimit"
+
+# TEST196 Warder picon settings
+msgid "No resolution selected"
+msgstr "Nuk është zgjedhur rezolucioni"
+
+# TEST196 Warder picon settings
+msgid "No colour selected"
+msgstr "Nuk është zgjedhur ngjyra"
+
+# TEST196 Warder picon settings
+msgid "No update method selected"
+msgstr "Nuk është zgjedhur mënyra e përditësimit"
+
+# TEST196 Warder picon settings
+msgid "Receiver memory"
+msgstr "Memoria e marrësit"
+
+# TEST196 Warder picon settings
+msgid "Hard disk"
+msgstr "Disku i ngurtë"
+
+# TEST196 Warder picon settings
+msgid "USB storage"
+msgstr "Memoria USB"
+
+# TEST196 Warder picon settings
+msgid "SD card"
+msgstr "Kartë SD"
+
+# TEST196 Warder picon settings
+msgid "MMC storage"
+msgstr "Memoria MMC"
+
+# TEST196 Warder picon settings
+msgid "Root picon directory"
+msgstr "Dosja rrënjë e pikoneve"
+
+# TEST196 Warder picon settings
+msgid "User defined"
+msgstr "Përcaktuar nga përdoruesi"
+
+# TEST196 Warder picon settings
+msgid "User defined..."
+msgstr "Përcaktuar nga përdoruesi..."
+
+# TEST196 Warder picon settings
+msgid "50 x 30 - Mini picons"
+msgstr "50 × 30 – Pikone të vogla"
+
+# TEST196 Warder picon settings
+msgid "220 x 132 - Picons"
+msgstr "220 × 132 – Piktograme"
+
+# TEST196 Warder picon settings
+msgid "400 x 240 - Large picons"
+msgstr "400 × 240 – Pikone të mëdha"
+
+# TEST196 Warder picon settings
+msgid "710 x 682 - Large icons for selected channel list types"
+msgstr "710 × 682 – Ikona të mëdha për llojet e zgjedhura të listës së kanaleve"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV lists"
+msgstr "Sinkronizo me listat TV"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV and radio lists"
+msgstr "Sinkronizo me listat TV dhe radio"
+
+# TEST196 Warder picon settings
+msgid "Copy all; replace current selected-position picons"
+msgstr "Kopjo të gjitha; zëvendëso pikonet e pozicioneve të zgjedhura"
+
+# TEST196 Warder picon settings
+msgid "Copy all; incremental update"
+msgstr "Kopjo të gjitha; përditësim gradual"
+
+# TEST196 Warder picon settings
+msgid "Download destination:"
+msgstr "Destinacioni i shkarkimit:"
+
+# TEST196 Warder picon settings
+msgid "Choose 50 x 30, 220 x 132, 400 x 240 or 710 x 682 channel selection icons."
+msgstr "Zgjidhni ikona të listës së kanaleve me përmasa 50 × 30, 220 × 132, 400 × 240 ose 710 × 682."
+
+# TEST196 Warder picon settings
+msgid "Choose how channel picons are synchronized or copied for selected positions."
+msgstr "Zgjidhni mënyrën e sinkronizimit ose kopjimit të pikoneve për pozicionet e zgjedhura."
+
+# TEST196 Warder picon settings
+msgid "Choose a resolution, colour, location and update method before downloading."
+msgstr "Para shkarkimit, zgjidhni rezolucionin, ngjyrën, vendndodhjen dhe mënyrën e përditësimit."
+
+# TEST196 Warder picon settings
+msgid "Create picon directory?"
+msgstr "Të krijohet dosja e pikoneve?"
+
+# TEST196 Warder picon settings
+msgid "Cannot create picon destination"
+msgstr "Nuk mund të krijohet destinacioni i pikoneve"
+
+# TEST196 Warder picon settings
+msgid "Picon destination is not writable"
+msgstr "Nuk mund të shkruhet në destinacionin e pikoneve"
+
+# TEST196 Warder picon settings
+msgid "Select an existing directory."
+msgstr "Zgjidhni një dosje ekzistuese."
+
+# TEST196 Warder picon settings
+msgid "Cannot read picon destination"
+msgstr "Nuk mund të lexohet destinacioni i pikoneve"
+
+# TEST196 Warder picon settings
+msgid "Could not remove stale selected-position picon"
+msgstr "Nuk u hoq dot pikoni i vjetër i pozicionit të zgjedhur"
+
+# TEST196 Warder picon settings
+msgid "Could not replace selected-position picons safely."
+msgstr "Pikonet e pozicioneve të zgjedhura nuk u zëvendësuan dot në mënyrë të sigurt."
+
+# TEST196 Warder picon settings
+msgid "selected receiver services have no matching picon in the selected packages."
+msgstr "Shërbimet e zgjedhura të marrësit nuk kanë pikone përkatëse në paketat e zgjedhura."
+
+# TEST196 Warder picon settings
+msgid "%d picon successfully updated"
+msgstr "%d pikon u përditësua me sukses"
+
+# TEST196 Warder picon settings
+msgid "%d picons successfully updated"
+msgstr "%d pikone u përditësuan me sukses"
+
+# TEST196 Warder picon settings
+msgid "%d service selected"
+msgstr "%d shërbim u zgjodh"
+
+# TEST196 Warder picon settings
+msgid "%d services selected"
+msgstr "%d shërbime u zgjodhën"
+
+# TEST196 localized download results
+msgid "No picons were downloaded."
+msgstr "Nuk u shkarkua asnjë pikon."
+
+# TEST196 localized download results
+msgid "%d of %d picons failed to install"
+msgstr "Instalimi dështoi për %d nga %d pikone"
+# TEST196 storage safety
+msgid "Selected storage is not mounted"
+msgstr "Hapësira e zgjedhur e ruajtjes nuk është montuar"
+
+msgid "Provider logos"
+msgstr "Logot e ofruesve"
+
+msgid "TV platform and service provider logos."
+msgstr "Logot e platformave TV dhe të ofruesve të shërbimeve."
+
+msgid "Satellite logos"
+msgstr "Logot satelitore"
+
+msgid "Satellite logos and graphical identifiers."
+msgstr "Logot e satelitëve dhe shenjat grafike identifikuese."
+
+msgid "%s / %s: %d picons updated; %d failures"
+msgstr "%s / %s: %d pikone u përditësuan; %d dështime"
+
+msgid "Total: %d picons updated"
+msgstr "Gjithsej: %d pikone u përditësuan"
+
+msgid "Failures: %d"
+msgstr "Dështime: %d"
+
+msgid "PARTIAL SUCCESS"
+msgstr "SUKSES I PJESSHËM"
+
+
+# Completed operation result dialog button.
+msgid "Close"
+msgstr "Mbyll"
+
+# TEST202 auxiliary composite result counts.
+msgid "Fallback %d/%d; safe overlay %d/%d; errors %d"
+msgstr "Rezervë %d/%d; shtresë e sigurt %d/%d; gabime %d"
+
+# Warder selector summary
+msgid "FastScan tables selected"
+msgstr "U zgjodhën tabelat FastScan"
+
+msgid "Archive extraction failed"
+msgstr "Shpaketimi i arkivit dështoi"
+
+msgid "Catalog"
+msgstr "Katalogu"
+
+msgid "Channel manifest verified"
+msgstr "Manifesti i kanaleve u verifikua"
+
+msgid "Channel picons"
+msgstr "Logot e kanaleve"
+
+msgid "Choose a resolution, colour and update method before downloading."
+msgstr "Para shkarkimit, zgjidhni rezolucionin, ngjyrën dhe mënyrën e përditësimit."
+
+msgid "Completed steps"
+msgstr "Hapat e përfunduar"
+
+msgid "Confirm selection"
+msgstr "Konfirmo zgjedhjen"
+
+msgid "Download catalog verified"
+msgstr "Katalogu i shkarkimeve u verifikua"
+
+msgid "Download completed"
+msgstr "Shkarkimi përfundoi"
+
+msgid "Download completed with errors"
+msgstr "Shkarkimi përfundoi me gabime"
+
+msgid "Download is not available yet."
+msgstr "Skedari nuk mund të shkarkohet ende."
+
+msgid "Download progress"
+msgstr "Ecuria e shkarkimit"
+
+msgid "Downloaded package checksum does not match!"
+msgstr "Shuma e kontrollit e paketës së shkarkuar nuk përputhet!"
+
+msgid "Downloading"
+msgstr "Duke shkarkuar"
+
+msgid "Extracting"
+msgstr "Duke shpaketuar"
+
+msgid "Invalid Warder download catalog entry."
+msgstr "Zë i pavlefshëm në katalogun e shkarkimeve të Warder."
+
+msgid "Invalid extraction path"
+msgstr "Shteg i pavlefshëm për shpaketimin"
+
+msgid "Invalid update metadata."
+msgstr "Të dhëna të pavlefshme për përditësimin."
+
+msgid "Preparing channel packages"
+msgstr "Duke përgatitur paketat e kanaleve"
+
+msgid "Preparing downloads"
+msgstr "Duke përgatitur shkarkimet"
+
+msgid "Preserved legacy archive is not available in Warder migration catalogue"
+msgstr "Arkivi i vjetër i ruajtur nuk gjendet në katalogun e migrimit të Warder"
+
+msgid "Prime Time clock"
+msgstr "Ora e shikueshmërisë më të lartë"
+
+msgid "Select country"
+msgstr "Zgjidh shtetin"
+
+msgid "Show Prime Time for selected channel"
+msgstr "Shfaq orarin e shikueshmërisë më të lartë për kanalin e zgjedhur"
+
+msgid "Sorry, download server is unavailable, check your internet connection !!!"
+msgstr "Serveri i shkarkimeve nuk është i disponueshëm. Kontrolloni lidhjen me internetin."
+
+msgid "System spinner restore failed"
+msgstr "Rikthimi i animacionit të pritjes së sistemit dështoi"
+
+msgid "System spinner restored"
+msgstr "Animacioni i pritjes së sistemit u rikthye"
+
+msgid "This download is not available in Warder repository yet."
+msgstr "Ky skedar nuk gjendet ende në depon e Warder."
+
+msgid "Unsafe Warder download catalog entry."
+msgstr "Zë i pasigurt në katalogun e shkarkimeve të Warder."
+
+msgid "Verifying"
+msgstr "Duke verifikuar"
+
+msgid "Verifying and installing"
+msgstr "Duke verifikuar dhe instaluar"
+
+msgid "Warder channel picon publication is currently unavailable."
+msgstr "Logot e kanaleve të publikuara nga Warder nuk janë të disponueshme për momentin."
+
+msgid "Warder channel picons"
+msgstr "Logot e kanaleve të Warder"
+
+msgid "Warder picons were skipped; other selected downloads will continue."
+msgstr "Logot e Warder u anashkaluan. Shkarkimet e tjera të zgjedhura do të vazhdojnë."
+
+msgid "picons"
+msgstr "logo kanalesh"
+
+msgid "7zip is not available for this receiver architecture."
+msgstr "7zip nuk është i disponueshëm për arkitekturën e këtij marrësi."
+
+msgid "Back"
+msgstr "Prapa"
+
+msgid "Channel-list picon source"
+msgstr "Burimi i pikonëve në listën e kanaleve"
+
+msgid "Choose the waiting animation. Save to apply it after a GUI restart."
+msgstr "Zgjidh animacionin e pritjes. Ruaje për ta zbatuar pas rinisjes së GUI."
+
+msgid "Choose where to save the backup configuration file hdg17.conf. Default: /usr/share/enigma2/hd_glass17/. Press OK to choose another folder, then SAVE to save the backup."
+msgstr "Zgjidhni dosjen për skedarin rezervë të konfigurimit hdg17.conf. Parazgjedhja: /usr/share/enigma2/hd_glass17/. Shtypni OK për dosje tjetër, pastaj SAVE për ta ruajtur."
+
+msgid "Choose with OK"
+msgstr "Zgjidh me OK"
+
+msgid "Configure the FullHDGlass skin"
+msgstr "Konfiguro temën FullHDGlass"
+
+msgid "Confirm"
+msgstr "Konfirmo"
+
+msgid "DAB+ information"
+msgstr "Informacione DAB+"
+
+msgid "Default spinner of image"
+msgstr "Animacioni i parazgjedhur i imazhit"
+
+msgid "Dove"
+msgstr "Pëllumbi"
+
+msgid "Downloading selected spinner..."
+msgstr "Duke shkarkuar animacionin e zgjedhur…"
+
+msgid "Enable this option to display your own channel picons from a selected folder. Downloads still use Warder storage; your folder is never modified."
+msgstr "Aktivizojeni për të shfaqur pikonët tuaj nga dosja e zgjedhur. Shkarkimet vazhdojnë të përdorin hapësirën Warder dhe dosja juaj mbetet e paprekur."
+
+msgid "FullHDGlass configuration"
+msgstr "FullHDGlass Warder Evolution"
+
+msgid "Install 7zip from the Download menu, then retry the selected download."
+msgstr "Instaloni 7zip nga menyja e shkarkimeve dhe provoni përsëri shkarkimin e zgjedhur."
+
+msgid "Loading spinner list..."
+msgstr "Duke ngarkuar animacionet…"
+
+msgid "Online list unavailable. Installed spinners are available."
+msgstr "Lista në internet nuk është e disponueshme. Animacionet e instaluara janë të disponueshme."
+
+msgid "Prefer 50x30"
+msgstr "Jepi përparësi 50×30"
+
+msgid "Press OK to choose a folder containing your channel picons. The skin only reads PNG files here for InfoBars and channel lists; it never downloads, changes or deletes them."
+msgstr "Shtypni OK për të zgjedhur dosjen me pikonët e kanaleve tuaja. Tema vetëm lexon skedarët PNG për shiritat e informacionit dhe listat e kanaleve. Në këtë dosje nuk shkarkon, ndryshon apo fshin skedarë."
+
+msgid "Radio mode"
+msgstr "Mënyra radio"
+
+msgid "Selected settings"
+msgstr "Cilësimet e zgjedhura"
+
+msgid "Spinner download failed. Try again."
+msgstr "Shkarkimi dështoi. Provo sërish."
+
+msgid "Storage for downloaded graphics sets, picons and other skin data. Saving a changed path creates hdg17_files here."
+msgstr "Vend për paketat grafike, pikonët dhe të dhëna të tjera të shkarkuara të skin-it. Ruajtja e rrugës së ndryshuar krijon këtu hdg17_files."
+
+msgid "Storage for graphics sets, picons and data"
+msgstr "Ruajtja e paketave grafike, pikonëve dhe të dhënave"
+
+msgid "System setting"
+msgstr "Cilësimi i sistemit"
+
+msgid "System setting keeps the image's original picon lookup. Prefer 50x30 uses picon_50x30, then picon for each missing logo. Save and restart the GUI."
+msgstr "Cilësimi i sistemit ruan kërkimin origjinal të pikonëve nga imazhi. Me përparësi 50×30 kërkohet fillimisht te picon_50x30 dhe për çdo logo që mungon te picon. Ruajeni dhe rinisni ndërfaqen grafike."
+
+msgid "The spinner could not be changed. Your existing files were preserved."
+msgstr "Animacioni nuk mund të ndryshohej. Skedarët ekzistues u ruajtën."
+
+msgid "Unable to restore bundled default icons. Please reinstall the skin."
+msgstr "Ikonat e parazgjedhura nuk u rikthyen. Riinstaloni skin-in."
+
+msgid "Add Timer"
+msgstr "Shto kohëmatës"
+
+msgid "Available space"
+msgstr "Hapësira e lirë"
+
+msgid "Broadcast:"
+msgstr "Transmetimi:"
+
+msgid "Choose another location"
+msgstr "Zgjidh vendndodhje tjetër"
+
+msgid "Continue anyway"
+msgstr "Vazhdo gjithsesi"
+
+msgid "Country:"
+msgstr "Shteti:"
+
+msgid "Custom picon location"
+msgstr "Vendndodhja e personalizuar e piconëve"
+
+msgid "Duration:"
+msgstr "Kohëzgjatja:"
+
+msgid "EPG Search"
+msgstr "Kërko në EPG"
+
+msgid "EPG Search is not installed."
+msgstr "Shtojca EPG Search nuk është instaluar."
+
+msgid "FullHDGlass skin storage"
+msgstr "Hapësira e skin-it FullHDGlass"
+
+msgid "Genre:"
+msgstr "Zhanri:"
+
+msgid "Goto Date/Time"
+msgstr "Kalo te data/ora"
+
+msgid "Internal storage download warning"
+msgstr "Kujdes! Shkarkim në hapësirën e brendshme"
+
+msgid "Large downloads can fill receiver memory."
+msgstr "Shkarkimet e mëdha mund të mbushin kujtesën e marrësit."
+
+msgid "Own picon folder"
+msgstr "Dosja e pikoneve"
+
+msgid "PROGRAM INFO"
+msgstr "Informacion për emisionin"
+
+msgid "Paths for Skin Data, Picons and Settings"
+msgstr "Shtigjet e të dhënave, piconëve dhe cilësimeve"
+
+msgid "Rating:"
+msgstr "Vlerësimi:"
+
+msgid "Selected picon folder does not exist."
+msgstr "Dosja e zgjedhur e pikoneve nuk ekziston."
+
+msgid "Spinner"
+msgstr "Treguesi i pritjes"
+
+msgid "Station name:"
+msgstr "Emri i stacionit:"
+
+msgid "Station:"
+msgstr "Stacioni:"
+
+msgid "Use own channel picons"
+msgstr "Pikonet personale"
+
+msgid "Year:"
+msgstr "Viti:"

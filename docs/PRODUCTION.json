@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "product": "FullHDGlass",
+  "status": "production-update-active",
+  "approved_on": "2026-11-05",
+  "approval": "Explicit owner request on 2026-11-05 to add the channel-list picon selector immediately and restore the pre-1.0.68 native image lookup as the default for existing users.",
+  "source_branch": "release/channel-picons-1.0.69-20261105",
+  "source_commit": "cdf8172b59e116b2c2ecbbe1cdab06c8ce69d574",
+  "package_id": "enigma2-plugin-skins-fullhdglass-warder-evolution",
+  "release": {
+    "version": "1.0.69",
+    "package_url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/packages/enigma2-plugin-skins-fullhdglass_1.0.69_all.ipk",
+    "sha256": "ed6ce655b3506606c9f424b5b55854453dd39bce7aac2572691c4318c1c07f4e",
+    "changelog": "Nová voľba Zdroj piconov v zozname staníc vo VÝBER KANÁLOV, hneď pod Typ. Predvolené Systémové nastavenie obnovuje pôvodné vyhľadávanie spred 1.0.68. Preferovať 50×30 je voliteľné a zachováva náhradu z picon. Po aktualizácii reštartujte GUI.",
+    "tag": "v1.0.69",
+    "url": "https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/download/v1.0.69/enigma2-plugin-skins-fullhdglass_1.0.69_all.ipk",
+    "bytes": 17255968,
+    "notes_i18n": {
+      "sk": "Nová voľba Zdroj piconov v zozname staníc vo VÝBER KANÁLOV, hneď pod Typ. Predvolené Systémové nastavenie obnovuje pôvodné vyhľadávanie spred 1.0.68. Preferovať 50×30 je voliteľné a zachováva náhradu z picon. Po aktualizácii reštartujte GUI.",
+      "cs": "Nová volba Zdroj piconů v seznamu stanic ve VÝBĚRU KANÁLŮ, hned pod Typ. Výchozí Systémové nastavení obnovuje původní vyhledávání před 1.0.68. Preferovat 50×30 je volitelné a zachovává náhradu z picon. Po aktualizaci restartujte GUI.",
+      "en": "Adds Channel-list picon source below Type in Channel Selection. System setting restores the original lookup by default. Prefer 50x30 is explicit opt-in with shared picon fallback. Restart the GUI after updating.",
+      "de": "Neue Picon-Quelle der Senderliste unter Typ. Die Systemeinstellung stellt standardmäßig die ursprüngliche Suche wieder her. 50×30 bevorzugen ist optional, mit Ersatz aus picon. Nach dem Update die GUI neu starten.",
+      "pl": "Nowe źródło piconów listy kanałów pod pozycją Typ. Domyślne ustawienie systemowe przywraca pierwotne wyszukiwanie. Preferuj 50×30 jest opcjonalne, z zastępowaniem z picon. Po aktualizacji uruchom ponownie GUI.",
+      "hu": "Új piconforrás a csatornalista Típus sora alatt. Alapértelmezésben a rendszer eredeti keresése érvényes. Az 50×30 mód külön választható, picon tartalékkal. Frissítés után indítsd újra a GUI-t.",
+      "ru": "Новый источник пиконов списка каналов под пунктом Тип. По умолчанию восстановлен исходный системный поиск. Режим 50×30 включается отдельно, с заменой из picon. После обновления перезапустите GUI.",
+      "fr": "Nouvelle source de picons sous Type dans la sélection des chaînes. Le réglage système rétablit par défaut la recherche d’origine. Préférer 50×30 est facultatif, avec remplacement depuis picon. Redémarrez l’interface après la mise à jour.",
+      "it": "Nuova origine picon sotto Tipo nell’elenco canali. L’impostazione di sistema ripristina la ricerca originale predefinita. Preferisci 50×30 è opzionale, con recupero da picon. Riavviare la GUI dopo l’aggiornamento.",
+      "es": "Nuevo origen de picons bajo Tipo en la lista de canales. El ajuste del sistema restaura por defecto la búsqueda original. Preferir 50×30 es opcional, con sustitución desde picon. Reinicie la interfaz tras actualizar."
+    },
+    "release_url": "https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.69"
+  },
+  "preview_assets": {
+    "help": {
+      "filename": "g17_setup_pict.zip",
+      "size": 27041172,
+      "sha256": "0bf966980978558170d43429b7ee8de312d0eb15d29978393a3c610af0bd2c31",
+      "url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/assets/warder/downloads/ui/help/g17_setup_pict.zip"
+    },
+    "types": {
+      "filename": "warder-infobar-types.zip",
+      "size": 2584364,
+      "sha256": "7cce388af950491a02106926d679a8254bc62313eaaccdd6fcf37b8ef585c22c",
+      "url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/assets/warder/downloads/ui/icon-set-previews/warder-infobar-types.zip"
+    }
+  },
+  "baseline": {
+    "version": "1.0.40-test2",
+    "source_commit": "2ea52ae40075944ca94fdcce1613db1faa59d82a",
+    "sha256": "07b1768dc735b92d92cdd1139a26b921c7abec57a41ad0ffd790ab16d0f23547",
+    "bytes": 14759486
+  },
+  "validation": {
+    "ci": "passed",
+    "workflow_run": 42068718755,
+    "public_ipk_verified": true,
+    "channel_picon_lookup_verified": true,
+    "channel_picon_default_system_verified": true,
+    "all_other_payload_bytes_preserved": true,
+    "physical_receiver_tested": false,
+    "verified_source_workflow_run": 42067107460
+  },
+  "accepted_spectrum": {
+    "baseline": "1.0.40-test2",
+    "columns": 84,
+    "column_width": 3,
+    "gap": 1,
+    "widget_size": [
+      350,
+      126
+    ],
+    "colours": "Original TEST2, brighter previews rejected and reverted",
+    "frames": 48,
+    "interval_ms": 100,
+    "decoded_rgba_pixel_budget_bytes": 8467200,
+    "renderer_and_all_source_frame_bytes_identical_to_test2": true
+  },
+  "version_policy": "1.0.69 restores the original image picon lookup by default and adds an explicit 50x30 option; previous packages and the legacy migration bridge remain immutable.",
+  "legacy_bridge": {
+    "version": "1.0.18",
+    "update_json_unchanged": true,
+    "native_test_channel": "update-test.json follows the verified stable production release; it is no longer the migration bridge"
+  },
+  "receiver_validation": "Owner authorized normal publication for receiver feedback; physical confirmation of the picon change is pending.",
+  "existing_startup_update_check_preserved": true,
+  "satellite_automation_modified": false,
+  "lyrics_published": false,
+  "peer_production": {
+    "fullhdglass": "1.0.69",
+    "gsu": "13.41-r4",
+    "piconhub": "0.1.40"
+  },
+  "updater_channel_repair": {
+    "date": "2026-10-29",
+    "reason": "Installed TEST2 selected TEST URL containing old 1.0.18 and therefore did not offer production 1.0.41.",
+    "test_feed_now_matches_production": true,
+    "installed_test2_automatic_and_manual_offer_regression_verified": true,
+    "runtime_or_package_changed": false,
+    "record": "docs/UPDATE-CHANNEL-REPAIR-2026-10-29.json"
+  },
+  "download_naming_changed_on": "2026-10-30",
+  "package_identity_unchanged": true,
+  "auxiliary_asset_policy": "Shared assets/warder/downloads only; release attachments contain installable packages and checksums.",
+  "keyboard_compatibility": {
+    "report": "reports/virtual-keyboard-fix-20261030.json",
+    "daily_monitor": ".github/workflows/verify-system-screen-compatibility.yml",
+    "required_release_gate": true,
+    "owner_confirmation": {
+      "date": "2026-10-30",
+      "statement": "Teraz to je ako ma byt",
+      "scope": "Correct virtual keyboard display confirmed on the physical receiver with the owner screenshot.",
+      "visible_elements": [
+        "plugin account-name prompt",
+        "input line",
+        "INS mode",
+        "aligned key grid",
+        "locale",
+        "TEXT/INFO/HELP",
+        "four coloured button captions"
+      ]
+    }
+  },
+  "previous_production": {
+    "version": "1.0.63",
+    "tag": "v1.0.63",
+    "url": "https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/download/v1.0.63/enigma2-plugin-skins-fullhdglass_1.0.63_all.ipk",
+    "sha256": "b0695cf36b9382a0319e83f1c26a63c689d684108c49b14b5595e029f4ab6c03",
+    "bytes": 17214876,
+    "notes": "Spoločná verzia pre OpenPLi a OpenATV. Opravený prehliadač pluginov a výška jeho riadkov, natívne väzby obrazoviek, klávesnica, potvrdzovacie a informačné okná a voliteľné časovače. Rámiky v 15 rozloženiach náhľadu zostávajú zachované; video zohľadňuje posunutie a zmenšenie OSD. Zahrnuté sú úpravy pre OpenATV 8.1, GLES a WQHD. Existujúce nastavenia vrátane používateľskej veľkosti písma zostávajú zachované. Po aktualizácii reštartujte GUI.",
+    "notes_i18n": {
+      "cs": "Společné vydání pro OpenPLi a OpenATV. Opravy instalace, kompatibility a zobrazení; dosavadní nastavení zůstávají zachována. Po aktualizaci restartujte GUI.",
+      "de": "Gemeinsame Ausgabe für OpenPLi und OpenATV. Korrekturen an Installation, Kompatibilität und Darstellung; vorhandene Einstellungen bleiben erhalten. Nach dem Update die GUI neu starten.",
+      "pl": "Wspólne wydanie dla OpenPLi i OpenATV. Poprawki instalacji, zgodności i wyświetlania; dotychczasowe ustawienia pozostają zachowane. Po aktualizacji uruchom ponownie GUI.",
+      "hu": "Közös kiadás OpenPLi és OpenATV rendszerekhez. Telepítési, kompatibilitási és megjelenítési javítások; a meglévő beállítások megmaradnak. Frissítés után indítsd újra a GUI-t.",
+      "ru": "Общий выпуск для OpenPLi и OpenATV. Исправлены установка, совместимость и отображение; существующие настройки сохраняются. После обновления перезапустите GUI.",
+      "fr": "Version commune pour OpenPLi et OpenATV. Corrections d’installation, de compatibilité et d’affichage ; les réglages existants sont conservés. Redémarrez l’interface après la mise à jour.",
+      "it": "Versione comune per OpenPLi e OpenATV. Correzioni di installazione, compatibilità e visualizzazione; le impostazioni esistenti vengono conservate. Riavviare la GUI dopo l’aggiornamento.",
+      "es": "Versión común para OpenPLi y OpenATV. Correcciones de instalación, compatibilidad y visualización; se conservan los ajustes existentes. Reinicie la interfaz tras actualizar.",
+      "sk": "Spoločná verzia pre OpenPLi a OpenATV. Opravený prehliadač pluginov a výška jeho riadkov, natívne väzby obrazoviek, klávesnica, potvrdzovacie a informačné okná a voliteľné časovače. Rámiky v 15 rozloženiach náhľadu zostávajú zachované; video zohľadňuje posunutie a zmenšenie OSD. Zahrnuté sú úpravy pre OpenATV 8.1, GLES a WQHD. Existujúce nastavenia vrátane používateľskej veľkosti písma zostávajú zachované. Po aktualizácii reštartujte GUI.",
+      "en": "Common OpenPLi and OpenATV release. Fixes plugin-browser content and row heights, native screen bindings, keyboard, confirmation/information dialogs and optional timers. Preserves preview frames in 15 layouts and aligns video with a shifted or reduced OSD. Includes OpenATV 8.1, GLES and WQHD compatibility work. Existing settings, including custom font sizes, are preserved. Restart the GUI after updating."
+    },
+    "release_url": "https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.63",
+    "package_url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/packages/enigma2-plugin-skins-fullhdglass_1.0.63_all.ipk",
+    "changelog": "Spoločná verzia pre OpenPLi a OpenATV. Opravený prehliadač pluginov a výška jeho riadkov, natívne väzby obrazoviek, klávesnica, potvrdzovacie a informačné okná a voliteľné časovače. Rámiky v 15 rozloženiach náhľadu zostávajú zachované; video zohľadňuje posunutie a zmenšenie OSD. Zahrnuté sú úpravy pre OpenATV 8.1, GLES a WQHD. Existujúce nastavenia vrátane používateľskej veľkosti písma zostávajú zachované. Po aktualizácii reštartujte GUI."
+  },
+  "previous_bitrate_receiver_validation": "Owner confirmed fast startup and real video/audio bitrate on GigaBlue with FTA and encrypted services. A user follow-up relayed by the owner on 2026-11-01 confirms functional, fast bitrate on Dreambox DM920 / OpenATV 8.0.2 Devel for satellite and terrestrial TV, with no further issue reported so far. MIPS, DM900, ONE and TWO hardware validation remains pending.",
+  "package_source_commit": "cdf8172b59e116b2c2ecbbe1cdab06c8ce69d574",
+  "accepted_candidate": {
+    "version": "1.0.64-test2",
+    "sha256": "81af4c1a2774036002318717b2ebf5c29ae6d3e113fe9f81fc8c1540e991d323"
+  },
+  "documentation_checkpoint": {
+    "date": "2026-11-05",
+    "status": "stable-publication-updater-and-verification-complete",
+    "web_copy": "docs/CURRENT-RELEASE.md",
+    "web_copy_language": "sk",
+    "web_copy_archived": true,
+    "separate_website_publication_performed": false
+  },
+  "activation_commit": "43e899fd5ba584c18f1e1357c1333ecc24f80fb6",
+  "native_test_mirror_commit": "cb5bc6bc1f0d41e20c254cc3f1c4fc131537b4e6",
+  "previous_release": {
+    "version": "1.0.68",
+    "package_url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/packages/enigma2-plugin-skins-fullhdglass_1.0.68_all.ipk",
+    "sha256": "28f83dd386dd81e7e4427bbf943ea2bccbffd9e774682b453940d851590061a2",
+    "changelog": "Obnovené samostatné picony 50×30 v zozname staníc. Chýbajúce malé logo sa automaticky použije zo spoločného priečinka picon; veľké náhľady si zachovajú vlastnú sadu. Používa sa nastavená cesta skinu. Po aktualizácii reštartujte GUI.",
+    "tag": "v1.0.68",
+    "url": "https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/download/v1.0.68/enigma2-plugin-skins-fullhdglass_1.0.68_all.ipk",
+    "bytes": 17254618,
+    "notes_i18n": {
+      "sk": "Obnovené samostatné picony 50×30 v zozname staníc. Chýbajúce malé logo sa automaticky použije zo spoločného priečinka picon; veľké náhľady si zachovajú vlastnú sadu. Používa sa nastavená cesta skinu. Po aktualizácii reštartujte GUI.",
+      "cs": "Obnovené samostatné picony 50×30 v seznamu stanic. Chybějící malé logo se automaticky použije ze společné složky picon; velké náhledy si zachovají vlastní sadu. Používá se nastavená cesta skinu. Po aktualizaci restartujte GUI.",
+      "en": "Restores separate 50x30 channel-list picons with a per-service fallback to the shared picon folder. Large selected previews retain their own artwork. Uses the skin's configured data path. Restart the GUI after updating.",
+      "de": "Separate 50x30-Picons in der Senderliste mit Ersatz aus dem gemeinsamen picon-Ordner. Große Vorschauen behalten ihre eigenen Grafiken. Der konfigurierte Datenpfad wird verwendet. Nach dem Update die GUI neu starten.",
+      "pl": "Osobne picony 50x30 na liście kanałów z zastępowaniem brakujących ikon z folderu picon. Duże podglądy zachowują własne grafiki. Używana jest ustawiona ścieżka danych. Po aktualizacji uruchom ponownie GUI.",
+      "hu": "Külön 50x30 piconok a csatornalistában, hiányzó ikon esetén a közös picon mappa használatával. A nagy előnézetek megtartják saját képeiket. A beállított adatútvonal érvényes. Frissítés után indítsd újra a GUI-t.",
+      "ru": "Отдельные пиконы 50x30 в списке каналов с заменой отсутствующих из общей папки picon. Большие превью сохраняют свои изображения. Используется настроенный путь данных. После обновления перезапустите GUI.",
+      "fr": "Picons 50x30 distincts dans la liste des chaînes, avec remplacement des icônes absentes depuis le dossier picon commun. Les grands aperçus conservent leurs images. Le chemin configuré est utilisé. Redémarrez l’interface après la mise à jour.",
+      "it": "Picon 50x30 separati nell’elenco canali, con recupero delle icone mancanti dalla cartella picon condivisa. Le anteprime grandi conservano le proprie immagini. Viene usato il percorso configurato. Riavviare la GUI dopo l’aggiornamento.",
+      "es": "Picons 50x30 independientes en la lista de canales, con sustitución de los ausentes desde la carpeta picon compartida. Las vistas grandes conservan sus imágenes. Se utiliza la ruta configurada. Reinicie la interfaz tras actualizar."
+    },
+    "release_url": "https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.68"
+  },
+  "previous_receiver_confirmation": {
+    "received_on": "2026-11-05",
+    "source": "Reporting user's reply relayed by the project owner",
+    "status": "requested_behavior_confirmed",
+    "statement": "ano super je to ono přesně tak to bylo",
+    "release_context": "1.0.68",
+    "image_previously_reported": "OpenATV 8.1",
+    "specific_receiver_not_identified": true,
+    "all_three_reported_receivers_tested": false,
+    "installed_version_independently_verified": false
+  },
+  "publication_tool_commit": "ec93c488c90b797694eb0b51ac3a3c0b27d1a1dd"
+}

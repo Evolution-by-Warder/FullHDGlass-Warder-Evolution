@@ -1,0 +1,1898 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fhd glass17 Persian translation\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-01-15 16:59+0100\n"
+"PO-Revision-Date: 2022-01-15 16:59+0100\n"
+"Last-Translator: \n"
+"Language-Team: Persian Professionals <persianpros@yahoo.com>\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
+"X-Poedit-Basepath: C:/temp/to_locale\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Generator: Poedit 2.1.1\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "No tuner data"
+msgstr "هیچ داده ای از تیونر"
+
+msgid " failed"
+msgstr "ناموفق"
+
+msgid "AutoColors"
+msgstr "ألوان السيارات"
+
+msgid "White"
+msgstr "سفید"
+
+msgid "Green"
+msgstr "أخضر"
+
+msgid "Orange"
+msgstr "البرتقالي"
+
+msgid "Red"
+msgstr "أحمر"
+
+msgid "Purple"
+msgstr "بنفش"
+
+msgid "Gray"
+msgstr "اللون الرمادي"
+
+msgid "Blue"
+msgstr "أزرق"
+
+msgid "Yellow"
+msgstr "أصفر"
+
+msgid "Auto"
+msgstr "خودکار"
+
+msgid "Type"
+msgstr "نوع"
+
+msgid "from image"
+msgstr "از ایمیج سیستم"
+
+msgid "G17 (Ch. Name)"
+msgstr "G17 (نام کانال)"
+
+msgid "Default"
+msgstr "پیش‌فرض"
+
+msgid "only Picon"
+msgstr "فقط پیکون"
+
+msgid "only Time"
+msgstr "فقط ساعت"
+
+msgid "VU+ (Ch. Name)"
+msgstr "VU+ (نام کانال)"
+
+msgid "VU+ (Act. event)"
+msgstr "VU+ (برنامهٔ فعلی)"
+
+msgid "VU+ (Ch. Name + Act. event)"
+msgstr "VU+ (نام کانال + برنامهٔ فعلی)"
+
+msgid "G17 (Act. event)"
+msgstr "G17 (برنامهٔ جاری)"
+
+msgid "G17 (Ch. Name + Act. event)"
+msgstr "G17 (نام کانال + برنامهٔ جاری)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Act. event)"
+msgstr "G17 (بالا: نام کانال، پایین: برنامهٔ جاری)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Snr and Agc)"
+msgstr "G17 (بالا: نام کانال، پایین: SNR و AGC)"
+
+msgid "VU+ Ultimo"
+msgstr "VU+ Ultimo"
+
+msgid "Picon and Time"
+msgstr "پیکون و ساعت"
+
+msgid "Default 2"
+msgstr "پیش‌فرض 2"
+
+msgid "VU+ Duo2 Snr,Agc"
+msgstr "VU+ Duo2 Snr,Agc"
+
+msgid "VU+ Duo2 Snr,Agc,RPM,Temp."
+msgstr "VU+ Duo2 Snr,Agc,RPM,Temp."
+
+msgid "VU+ 4k Snr,Agc"
+msgstr "VU+ 4k Snr,Agc"
+
+msgid "Duo2 Snr,Agc,RPM,Temp. 2"
+msgstr "Duo2 Snr,Agc,RPM,Temp. 2"
+
+msgid "Classical"
+msgstr "کلاسیک"
+
+msgid "with ZZPicon"
+msgstr "با ZZPicon"
+
+msgid "with Picon 400x240"
+msgstr "با پیکون 400 × 240"
+
+msgid "Glass17"
+msgstr "Glass17"
+
+msgid "Glass17(+next event)"
+msgstr "Glass17 (+ برنامهٔ بعدی)"
+
+msgid "with PIG(+next event)"
+msgstr "با PIG (+ برنامهٔ بعدی)"
+
+msgid "Glass17(+next, date)"
+msgstr "Glass17 (+ برنامهٔ بعدی و تاریخ)"
+
+msgid "New style"
+msgstr "سبک جدید"
+
+msgid "New style with PIG"
+msgstr "سبک جدید با PIG"
+
+msgid "PIG(+next event,left)"
+msgstr "PIG (+ برنامهٔ بعدی, چپ)"
+
+msgid "PIG(+act,next,left)"
+msgstr "PIG (+ برنامهٔ فعلی, برنامهٔ بعدی, چپ)"
+
+msgid "The Core 88"
+msgstr "The Core 88"
+
+msgid "PIG(+several event)"
+msgstr "PIG (+ چند برنامه)"
+
+msgid "G17(+several event)"
+msgstr "G17 (+ چند برنامه)"
+
+msgid "New style(+several event)"
+msgstr "سبک جدید (+ چند برنامه)"
+
+msgid "PIG(+act,several,left)"
+msgstr "PIG (+ برنامهٔ فعلی, چند برنامه, چپ)"
+
+msgid "with PIG"
+msgstr "با PIG"
+
+msgid "G17 events"
+msgstr "برنامه‌های G17"
+
+msgid "Big Icons"
+msgstr "آیکون‌های بزرگ"
+
+msgid "Poster"
+msgstr "پوستر"
+
+msgid "PIG + PIP"
+msgstr "PIG + PIP"
+
+msgid "PIP"
+msgstr "PIP"
+
+msgid "yes"
+msgstr "بله"
+
+msgid "no"
+msgstr "خیر"
+
+msgid "Icons"
+msgstr "آیکون ها"
+
+msgid "Icons Right"
+msgstr "نمادها در سمت راست"
+
+msgid "List"
+msgstr "فهرست"
+
+msgid "List and Icon"
+msgstr "فهرست و نماد"
+
+msgid "Icons Bar"
+msgstr "نوار نمادها"
+
+msgid "simply PIG"
+msgstr "فقط PIG"
+
+msgid "Sat and Prov"
+msgstr "ماهواره و ارائه‌دهنده"
+
+msgid "only Sat"
+msgstr "فقط ماهواره"
+
+msgid "only Prov"
+msgstr "فقط ارائه‌دهنده"
+
+msgid "only Weather"
+msgstr "فقط آب‌وهوا"
+
+msgid "Sat and Weather"
+msgstr "ماهواره و آب‌وهوا"
+
+msgid "Prov and Weather"
+msgstr "ارائه‌دهنده و آب‌وهوا"
+
+msgid "Sat, Prov and Weather"
+msgstr "ماهواره، ارائه‌دهنده و آب‌وهوا"
+
+msgid "InfoECM by Duri"
+msgstr "اطلاعات ECM از Duri"
+
+msgid "None"
+msgstr "لا شيء"
+
+msgid "Weather"
+msgstr "حالة الطقس"
+
+msgid "Standard"
+msgstr "استاندارد"
+
+msgid "Simple"
+msgstr "ساده"
+
+msgid "Ecminfo only"
+msgstr "فقط اطلاعات ECM"
+
+msgid "Ecminfo and CAID"
+msgstr "اطلاعات ECM و CAID"
+
+msgid "CAID and SID"
+msgstr "CAID و SID"
+
+msgid "SID only"
+msgstr "فقط SID"
+
+msgid "CAID, SID, VPID"
+msgstr "CAID، SID، VPID"
+
+msgid "Percentage"
+msgstr "درصد"
+
+msgid "Colored gauge"
+msgstr "نشانگر رنگی"
+
+msgid "System info"
+msgstr "اطلاعات سیستم"
+
+msgid "Event - extended description"
+msgstr "برنامه – شرح تکمیلی"
+
+msgid "Side infobar"
+msgstr "نوار اطلاعات کناری"
+
+msgid "Event and side infobar"
+msgstr "برنامه و نوار اطلاعات کناری"
+
+msgid "Event - now and next"
+msgstr "برنامهٔ فعلی / برنامهٔ بعدی"
+
+msgid "Event now/next and side infobar"
+msgstr "برنامهٔ فعلی / برنامهٔ بعدی + نوار اطلاعات کناری"
+
+msgid "Black"
+msgstr "سیاه"
+
+msgid "with PIG(+ch.name,number)"
+msgstr "با PIG (+ نام کانال, شماره)"
+
+msgid "no time"
+msgstr "بدون ساعت"
+
+msgid "with internet check"
+msgstr "با بررسی اتصال اینترنت"
+
+msgid "with frame"
+msgstr "با قاب"
+
+msgid "big"
+msgstr "بزرگ"
+
+msgid "Autostop"
+msgstr "توقف خودکار"
+
+msgid "Roll back"
+msgstr "پیمایش معکوس"
+
+msgid "Enhanced Weather"
+msgstr "الطقس المحسن"
+
+msgid "Satellite"
+msgstr "قمر"
+
+msgid "Name"
+msgstr "اسم"
+
+msgid "Number"
+msgstr "عدد"
+
+msgid "disabled"
+msgstr "غیرفعال"
+
+msgid "User defined path"
+msgstr "مسیر تعریف‌شده توسط کاربر"
+
+msgid "Static"
+msgstr "ثابت"
+
+msgid "Dynamic"
+msgstr "پویا"
+
+msgid "Animation"
+msgstr "پویانمایی"
+
+msgid "Transponder data"
+msgstr "اطلاعات ترانسپوندر"
+
+msgid "Real tuner data"
+msgstr "داده‌های واقعی تیونر"
+
+msgid "All available"
+msgstr "همه موارد موجود"
+
+msgid "Selected in Netatmo plugin"
+msgstr "انتخاب‌شده در افزونه Netatmo"
+
+msgid "IMDb"
+msgstr "IMDb"
+
+msgid "TMDb"
+msgstr "TMDb"
+
+msgid "Transparent"
+msgstr "شفاف"
+
+msgid "Full HD GLass17 spinner"
+msgstr "نشانگر بارگذاری FullHDGlass17"
+
+msgid "Full HD Glass17 Setup"
+msgstr "تنظیمات FullHDGlass17"
+
+msgid ""
+"Sorry, \"ftp\" is unavailable yet, check your internet connection or "
+"firewall settings !!!"
+msgstr ""
+"متاسفانه دسترسی از نوع اف تی پی در حال حاضر مقدور نمی باشد پس بنابراین وضعیت "
+"اینترنت یا تنظیمات فایروال را چک کنید !!"
+
+msgid "OLED type"
+msgstr "نوع OLED"
+
+msgid "Set OLED off in Standby"
+msgstr "تنظیم مد دیود ساطع کننده نور ارگانیک به حالت استندبای"
+
+msgid "Listbox font size"
+msgstr "اندازه قلم فهرست"
+
+msgid "Mute picture transparency"
+msgstr "شفافیت تصویر بی‌صدا"
+
+msgid "Set binaries"
+msgstr "تنظیم فایل‌های اجرایی"
+
+msgid "Style:"
+msgstr "سبک:"
+
+msgid "Title color:"
+msgstr "رنگ عنوان : "
+
+msgid "Picon default, marker, next ..."
+msgstr "پیکون پیش‌فرض، نشانگر، بعدی ..."
+
+msgid "Icons type"
+msgstr "نوع آیکون ها"
+
+msgid "Menu type"
+msgstr "نوع منو"
+
+msgid "Permanent Extra Infobar"
+msgstr "نوار اطلاعات اضافی دائمی"
+
+msgid "Standard Infobar type"
+msgstr "نوع نوار اطلاعات استاندارد"
+
+msgid "Volume type"
+msgstr "نوع میزان صدا "
+
+msgid "Set Volume and Mute positions"
+msgstr "تنظیم حجم صدا و موقعیت موت "
+
+msgid "Channel selection type"
+msgstr "نوع انتخاب کانال"
+
+msgid "Movie selection type"
+msgstr "نوع انتخاب فیلم"
+
+msgid "EPG selection type"
+msgstr "نوع انتخاب برنامه راهنمای الکترونیک"
+
+msgid "EventView type"
+msgstr "نوع نمایش برنامه"
+
+msgid "PIG type"
+msgstr "نوع PIG"
+
+msgid "Extendend description font size"
+msgstr "اندازهٔ قلم توضیحات کامل"
+
+msgid "color"
+msgstr "اللون"
+
+msgid "Channel selection font size"
+msgstr "اندازهٔ قلم فهرست کانال‌ها"
+
+msgid "EPG list font size"
+msgstr "اندازهٔ قلم فهرست EPG"
+
+msgid "Dish screen"
+msgstr "صفحهٔ آنتن"
+
+msgid "AudioSelection"
+msgstr "انتخاب صدا"
+
+msgid "Set PluginBrowser - OE 2.0"
+msgstr "OE.20تنظیم پلاگین مرورگر برای  "
+
+msgid "Set user encoding.conf"
+msgstr "   بکار گرفته شده encoding.conf تنظیم"
+
+msgid "ChannelSelection 2xOK"
+msgstr "انتخاب کانال (۲ بار OK)"
+
+msgid "Enable windowstylescrollbar"
+msgstr "فعال کردن نوار پیمایش به سبک پنجره"
+
+msgid "On/Off icons"
+msgstr "آیکون‌های روشن/خاموش"
+
+msgid "Service scan long list"
+msgstr "فهرست بلند اسکن سرویس‌ها"
+
+msgid "Extended Number ZAP Picon Size"
+msgstr "اندازهٔ پیکون در انتخاب عددی کانال"
+
+msgid "GUI will now be restarted to activate restored options:"
+msgstr "رابط کاربری برای فعال‌سازی گزینه‌های بازیابی‌شده اکنون دوباره راه‌اندازی می‌شود:"
+"در حال راه اندازی دوباره به منظور فعال سازی گزینه های بازسازی شده است GUI "
+
+msgid "GUI will now be restarted, updated files founded !!!"
+msgstr "فایل‌های به‌روزشده پیدا شدند؛ رابط کاربری اکنون دوباره راه‌اندازی می‌شود!"
+"در حال راه اندازی دوباره به منظور بروزرسانی فایل های تاسیس شده است GUI "
+
+msgid "ECM and TP Status"
+msgstr "وضعیت ECM و ترانسپوندر"
+
+msgid "No data"
+msgstr "هیچ داده ای "
+
+msgid "No info from Cam"
+msgstr "هیچ داده ای از کم"
+
+msgid "Bitrate Stopped"
+msgstr "توقف نرخ بیت"
+
+msgid "No info about Caids"
+msgstr " Caids نبود هیچ اطلاعاتی در خصوص"
+
+msgid "Free To Air"
+msgstr "آزاد از هوا ( منظور کانال های رایگان )"
+
+msgid "Starting Bitrate"
+msgstr "شروع به کار نرخ بیت"
+
+msgid "Bitrate"
+msgstr "نرخ بیت"
+
+msgid "Btr: too high - stopped"
+msgstr "Btr: خیلی زیاد - متوقف شد"
+
+msgid "Bitrate stopped"
+msgstr "توقف نرخ بیت"
+
+msgid "Preparing Bitrate"
+msgstr "در حال آماده سازی نرخ بیت"
+
+msgid "Error reading CaIds !!!"
+msgstr "!!! CaIds  خطا در خواندن"
+
+msgid "Unsuported CA found, no correct ECM info !!!"
+msgstr "ECMناسازگار پیدا شد و اطلاعات نادرست  CA"
+
+msgid "Available:"
+msgstr "موجود"
+
+msgid "Used:"
+msgstr "مصرف شده :"
+
+msgid "Remaining:"
+msgstr "موارد باقیمانده :"
+
+msgid "Radio"
+msgstr "رادیو"
+
+msgid "Streaming service"
+msgstr "سرویس پخش جریانی"
+
+msgid "IP stream"
+msgstr "جریان IP"
+
+msgid "Save"
+msgstr "ذخیره سازی"
+
+msgid "Cancel"
+msgstr "لغو کردن"
+
+msgid "Download menu"
+msgstr "دانلود منو :"
+
+msgid "Changelog"
+msgstr "تغییرات سیستمی"
+
+msgid "Update"
+msgstr "به‌روزرسانی"
+
+msgid "Restore config"
+msgstr "استعادة التكوين"
+
+msgid "Reset all settings of FHDG 17"
+msgstr "بازنشانی تمام تنظیمات FHDG 17"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "EXTRA INFOBAR"
+msgstr "نوار اطلاعات اضافی"
+
+msgid "INFOBAR"
+msgstr "نوار اطلاعات"
+
+msgid "POSTER"
+msgstr "پوستر"
+
+msgid "HDD/SSD"
+msgstr "HDD/SSD"
+
+msgid "NETWORK"
+msgstr "شبکه"
+
+msgid "MENU"
+msgstr "منو"
+
+msgid "CHANNEL SELECTION"
+msgstr "انتخاب کانال"
+
+msgid "EPG SELECTION"
+msgstr "انتخاب EPG"
+
+msgid "EVENT VIEW"
+msgstr "جزئیات برنامه"
+
+msgid "SPECIAL INFO"
+msgstr "اطلاعات ویژه"
+
+msgid "USER INFO"
+msgstr "اطلاعات کاربر"
+
+msgid "NETATMO"
+msgstr "NETATMO"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "TUNER"
+msgstr "تیونر"
+
+msgid "ENHANCED WEATHER"
+msgstr "آب‌وهوای پیشرفته"
+
+msgid "WEATHER"
+msgstr "آب‌وهوا"
+
+msgid "PATHS"
+msgstr "مسیرهای فایل‌های پیکربندی پوسته"
+
+msgid "VOLUME"
+msgstr "بلندی صدا"
+
+msgid "LISTBOX FONT SIZE"
+msgstr "اندازهٔ قلم فهرست"
+
+msgid "ANIMATIONS"
+msgstr "انیمیشن‌ها"
+
+msgid "OTHER"
+msgstr "سایر موارد"
+
+msgid "Color(s)"
+msgstr "رنگ(ها)"
+
+msgid "ECM line type"
+msgstr "نوع سطر ECM"
+
+msgid "ECM refresh time"
+msgstr "فاصلهٔ نوسازی ECM"
+
+msgid "Enable show address in ECM info"
+msgstr "ECM فعال سازی آدرس در اطلاعات"
+
+msgid "ECM info from current displayed channel only"
+msgstr "نمایش اطلاعات ECM فقط برای کانال در حال نمایش"
+
+msgid "Display CW0/1 in Side bar"
+msgstr "نمایش CW0/1 در نوار کناری"
+
+msgid "Show PID in ECM line"
+msgstr "نمایش PID در سطر ECM"
+
+msgid "Show CHID in ECM line"
+msgstr "نمایش CHID در سطر ECM"
+
+msgid "ECM line"
+msgstr "سطر ECM"
+
+msgid "ECM Labels"
+msgstr "برچسب‌های ECM"
+
+msgid "ECM Values"
+msgstr "مقادیر ECM"
+
+msgid "Enable Enhanced Infobar"
+msgstr "فعال سازی نوار اطلاعات پیشرفته"
+
+msgid "Vertical Offset"
+msgstr "جابجایی عمودی"
+
+msgid "Date format"
+msgstr "قالب تاریخ"
+
+msgid "Second picon type"
+msgstr "دومین نوع آیکون تصویری"
+
+msgid "Animated Weather Icons"
+msgstr "نمادهای متحرک آب‌وهوا"
+
+msgid "Animation speed (ms)"
+msgstr "سرعت انیمیشن (میلی‌ثانیه)"
+
+msgid "Enable icon"
+msgstr "فعال‌سازی نماد"
+
+msgid "Enable icon of Unknown CAID"
+msgstr "فعال‌سازی نماد CAID ناشناخته"
+
+msgid "Audio type of current track"
+msgstr "قالب ترک صوتی فعلی"
+
+msgid "Progressive/Interlace detection"
+msgstr "تشخیص اسکن پیش‌رونده یا درهم‌بافته"
+
+msgid "Tuner info"
+msgstr "اطلاعات تیونر"
+
+msgid "Hide SNR/AGC (Q/S) if value is 0"
+msgstr "پنهان کردن SNR/AGC (Q/S) در صورت صفر بودن مقدار"
+
+msgid "CI info"
+msgstr "اطلاعات CI"
+
+msgid "Enable full bitrate info"
+msgstr "فعال سازی کامل اطلاعات میزان ارسال بیت"
+
+msgid "Bitrate auto stop limit"
+msgstr "آستانهٔ توقف خودکار سنجش نرخ بیت"
+
+msgid "Enable eBitrateCalculator"
+msgstr "فعال‌سازی eBitrateCalculator"
+
+msgid "Show Satellite position in TP info"
+msgstr "TP نمایش موقعیت ماهواره ها در اطلاعات  "
+
+msgid "Provider"
+msgstr "ارائه‌دهنده"
+
+msgid "Temp/RPM"
+msgstr "Temp/RPM"
+
+msgid "CPU/Mem"
+msgstr "CPU/Mem"
+
+msgid "Temp. HDD/SSD"
+msgstr "Temp. HDD/SSD"
+
+msgid "Progress bar pixmap"
+msgstr "تصویر نوار پیشرفت"
+
+msgid "Progress bar background pixmap"
+msgstr "تصویر پس‌زمینهٔ نوار پیشرفت"
+
+msgid "CPU/Mem, RPM/Temp, Provider"
+msgstr "CPU/Mem, RPM/Temp, ارائه‌دهنده"
+
+msgid "TP type"
+msgstr "نوع ترانسپوندر"
+
+msgid "TP info"
+msgstr "اطلاعات ترانسپوندر"
+
+msgid "Video resolution"
+msgstr "وضوح تصویر"
+
+msgid "Date"
+msgstr "تاریخ"
+
+msgid "Time"
+msgstr "زمان"
+
+msgid "Seconds"
+msgstr "ثانیه"
+
+msgid "Channel name"
+msgstr "نام کانال"
+
+msgid "Event now"
+msgstr "برنامهٔ جاری"
+
+msgid "Event next"
+msgstr "برنامهٔ بعدی"
+
+msgid "Progress bar foreground"
+msgstr "پیش‌زمینهٔ نوار پیشرفت"
+
+msgid "Progress bar background"
+msgstr "پس‌زمینهٔ نوار پیشرفت"
+
+msgid "Enable typewriting"
+msgstr "فعال سازی نوع نوشتن"
+
+msgid "Ignore infobar timeout"
+msgstr "نادیده گرفتن زمان بسته شدن نوار اطلاعات"
+
+msgid "Enable fade"
+msgstr "فعال سازی محو شدن"
+
+msgid "Speed of fade"
+msgstr "میزان سرعت محو شدن"
+
+msgid "Enable fade in"
+msgstr "فعال سازی محو شدن در"
+
+msgid "Show recording icon"
+msgstr "نمایش نماد ضبط"
+
+msgid "Channel name type"
+msgstr "اسم القناة نوع"
+
+msgid "Set Position"
+msgstr "تنظیم موقعیت"
+
+msgid "Size"
+msgstr "اندازه"
+
+msgid "Search delay (s)"
+msgstr "تأخیر جست‌وجو (ثانیه)"
+
+msgid "Erase poster cache"
+msgstr "پاک کردن حافظهٔ پنهان پوسترها"
+
+msgid "Removing current Poster"
+msgstr "در حال حذف پوستر فعلی"
+
+msgid "Movieplayer infobar HDD/SSD state"
+msgstr "وضعیت HDD/SSD در نوار اطلاعات پخش‌کنندهٔ ویدئو"
+
+msgid "Enable HDD/SSD power state check"
+msgstr "فعال سازی بررسی وضعیت میزان توان هارد اکسترنال"
+
+msgid "Wake up HDD/SSD if needed"
+msgstr "استيقظ HDD/SSD إذا لزم الأمر"
+
+msgid "Enable control of network status"
+msgstr "فعال سازی کنترل وضعیت شبکه"
+
+msgid "IP Address"
+msgstr "IP عنوان"
+
+msgid "Network speed"
+msgstr "سرعت شبکه"
+
+msgid "Menu Icons"
+msgstr "نمادهای منو"
+
+msgid "Enable empty icons in Menu type - Icons"
+msgstr "فعال کردن آیکون های خالی در نوع منو - آیکن"
+
+msgid "Enable Animation (Menu: Icons/Icons Bar)"
+msgstr "فعال کردن پویانمایی منو در حالت نمادها یا نوار نمادها"
+
+msgid "Display remaining time in extra EPG"
+msgstr "نمایش زمان باقی‌مانده در EPG اضافی"
+
+msgid "Text rolling type"
+msgstr "نوع پیمایش متن"
+
+msgid "Text rolling start delay"
+msgstr "النص بداية المتداول تأخير"
+
+msgid "Service name font size"
+msgstr "اندازهٔ قلم نام کانال"
+
+msgid "Service info font size"
+msgstr "اندازهٔ قلم اطلاعات کانال"
+
+msgid "Line height"
+msgstr "ارتفاع سطر"
+
+msgid "EPG Description"
+msgstr "شرح EPG"
+
+msgid "EPG Description - selected"
+msgstr "شرح EPG (انتخاب‌شده)"
+
+msgid "Channel name - selected"
+msgstr "نام کانال (انتخاب‌شده)"
+
+msgid "Enable Special info timeout"
+msgstr "تمكين معلومات الخاصة مهلة"
+
+msgid "extensions"
+msgstr "افزونه‌ها"
+
+msgid "Special info in main menu"
+msgstr "معلومات خاصة في القائمة الرئيسية"
+
+msgid "Enable Permanent User info"
+msgstr "فعال سازی دائمی نوار اطلاعات کاربری"
+
+msgid "User info act./next switching"
+msgstr "اطلاعات کاربری فعال ./ سوئیچ بعدی"
+
+msgid "Station"
+msgstr "ایستگاه"
+
+msgid "Stations switch time"
+msgstr "فاصلهٔ زمانی تغییر ایستگاه‌ها"
+
+msgid "Enable OLED off in standby"
+msgstr "فعال سازی دیود ساطع کننده ی نور ارگانیک در مد استندبای"
+
+msgid "Number of tuners"
+msgstr "تعداد تیونرها"
+
+msgid "Hide tuner in standby or missing tuner"
+msgstr "پنهان کردن تیونر در حالت آماده‌به‌کار یا هنگام نبود تیونر"
+
+msgid "Active"
+msgstr "فعال"
+
+msgid "Active in the background"
+msgstr "فعال در پس‌زمینه"
+
+msgid "Standby mode"
+msgstr "حالت آماده‌به‌کار"
+
+msgid "Missing"
+msgstr "موجود نیست"
+
+msgid "Recording"
+msgstr "ضبط"
+
+msgid "Recording and live"
+msgstr "ضبط و پخش زنده"
+
+msgid "Show Astronomical Information"
+msgstr "نمایش اطلاعات نجومی"
+
+msgid "Temperature unit"
+msgstr "واحد دما"
+
+msgid "UV index"
+msgstr "شاخص UV"
+
+msgid "Wind speed"
+msgstr "سرعت باد"
+
+msgid "Weather Title"
+msgstr "عنوان آب‌وهوا"
+
+msgid "Weather location"
+msgstr "حالة الطقس في بلدة"
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Reconnect time"
+msgstr "إعادة الاتصال مرة"
+
+msgid "Display nighttime icons"
+msgstr "نمایش نمادهای شبانه"
+
+msgid "Enable next city in Weather"
+msgstr "فعال کردن نمایش شهر بعدی در بخش آب‌وهوا"
+
+msgid "API-Key OpenWeatherMap"
+msgstr "کلید API سرویس OpenWeatherMap"
+
+msgid "Forecast for more days"
+msgstr "پیش‌بینی روزهای بیشتر"
+
+msgid "More days switch time"
+msgstr "فاصلهٔ زمانی جابه‌جایی بین روزهای اضافی"
+
+msgid "Show yesterday"
+msgstr "نمایش دیروز"
+
+msgid "Find a city"
+msgstr "العثور على المدينة"
+
+msgid "Weather Icons"
+msgstr "ايقونات الطقس"
+
+msgid "State"
+msgstr "وضعیت"
+
+msgid "Warm"
+msgstr "دافئ"
+
+msgid "Cold"
+msgstr "برد"
+
+msgid "Fair"
+msgstr "سوق"
+
+msgid "temperature"
+msgstr "درجة الحرارة"
+
+msgid "Picons/Icons path"
+msgstr "مسیر آیکون ها / آیکون های تصویری"
+
+msgid "FHDG Configuration file"
+msgstr "فایل پیکربندی FHDG"
+
+msgid "Path to satellites.xml"
+msgstr "مسیر فایل satellites.xml"
+
+msgid "Bigger"
+msgstr "بزرگ‌تر"
+
+msgid "Big"
+msgstr "بزرگ"
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "Small"
+msgstr "کوچک"
+
+msgid "Smaller"
+msgstr "کوچک‌تر"
+
+msgid "Enable Animations"
+msgstr "فعال‌سازی پویانمایی‌ها"
+
+msgid "(Infobar) Picon"
+msgstr "(نوار اطلاعات) پیکون"
+
+msgid "(Infobar) Second Picon"
+msgstr "(نوار اطلاعات) پیکون دوم"
+
+msgid "(Infobar) Poster"
+msgstr "(نوار اطلاعات) پوستر"
+
+msgid "(Infobar) ECM line"
+msgstr "(نوار اطلاعات) سطر ECM"
+
+msgid "(Infobar) TP info/type"
+msgstr "(نوار اطلاعات) اطلاعات/نوع ترانسپوندر"
+
+msgid "(Menu) Big Icons/Icons"
+msgstr "(منو) نمادهای بزرگ/نمادها"
+
+msgid "(Channel selection) picon/Prov/Sat"
+msgstr "(فهرست کانال‌ها) پیکون/ارائه‌دهنده/ماهواره"
+
+msgid "VTi SplitScreen"
+msgstr "صفحهٔ تقسیم‌شدهٔ VTi"
+
+msgid "Reference separating char"
+msgstr "نویسهٔ جداکنندهٔ شناسه‌ها"
+
+msgid "Ignore leading 0 in time"
+msgstr "نادیده گرفتن صفر ابتدایی در ساعت"
+
+msgid "Ignore leading 0 in date"
+msgstr "نادیده گرفتن صفر ابتدایی در تاریخ"
+
+msgid "Calculation of channel numbers"
+msgstr "محاسبهٔ شمارهٔ کانال‌ها"
+
+msgid "Enable CAID PIDs"
+msgstr "CAID PIDs فعال سازی"
+
+msgid "Neutrino keymap"
+msgstr "راهنمای کلید نیترو"
+
+msgid "Full HD Glass17 spinner"
+msgstr "نشانگر بارگذاری FullHDGlass17"
+
+msgid "Localization of the skin"
+msgstr "تمرکز بروی قسمت خاصی از پوسته "
+
+msgid "Enable Clear memory"
+msgstr "فعال سازی پاک سازی حافظه"
+
+msgid "Enable user encoding.conf"
+msgstr "   بکار گرفته شده encoding.conf فعال سازی"
+
+msgid "RadioScreenSaver"
+msgstr "محافظ صفحهٔ رادیو"
+
+msgid "IPTV Radio Detection"
+msgstr "شناسایی رادیوی IPTV"
+
+msgid "Exit"
+msgstr "خروج"
+
+msgid "now?"
+msgstr "حالا ؟"
+
+msgid "Erase finished successfully!"
+msgstr "حذف با موفقیت به پایان رسید!"
+
+msgid "Color Sample"
+msgstr "نمونهٔ رنگ"
+
+msgid "Version:"
+msgstr "نسخه :"
+
+msgid "Extra Screen"
+msgstr "صفحه نمایش خیلی پهن "
+
+msgid ""
+"Website: www.hdglass16.eu, Donation: PayPal account \"hd_glass@pobox.sk\""
+msgstr "وبگاه: www.hdglass16.eu. کمک مالی از طریق حساب PayPal به نشانی hd_glass@pobox.sk"
+
+msgid "None files detected!"
+msgstr "هیچ فایل شناسایی نشد !"
+
+msgid "Error reading version info!"
+msgstr "خطا در خواندن اطلاعات نسخه ! "
+
+msgid "New version:"
+msgstr "نسخه جدید :"
+
+msgid "detected"
+msgstr "تشخیص داده شد "
+
+msgid "You have actual version installed, no update needed."
+msgstr "شما یک نسخه نصب شده کامل را دارید و نیازی به بروز رسانی ندارید "
+
+msgid "Installing package:"
+msgstr "نصب بسته نرم افزاری :"
+
+msgid "Error while downloading file!"
+msgstr "خطا در هنگام دانلود فایل ها !"
+
+msgid "Update finished successfully!"
+msgstr "بروزرسانی با موفقیت انجام شد !"
+
+msgid "Do you want restart GUI to activate version"
+msgstr "آیا برای فعال‌سازی نسخه می‌خواهید رابط کاربری را دوباره راه‌اندازی کنید؟"
+"آیا به منظور فعال سازی نسخه نصب شده می خواهید یک رسیتارت گرافیکی بکنید ؟"
+
+msgid "Restart GUI now?"
+msgstr "ریستارت گرافیکی حالا ؟"
+
+msgid "Error while updating to new version!!!"
+msgstr "خطا در هنگام بروزرسانی نسخه جدید !!!"
+
+msgid "The file satellites.xml do not exists in selected dir"
+msgstr "فایل satellites.xml در پوشهٔ انتخاب‌شده وجود ندارد"
+
+msgid "GUI will now be restarted to activate changes in:"
+msgstr "ریستارت گرافیکی به منظور فعال سازی تغییرات در حال انجام است"
+
+msgid "Sorry, cannot create dir on path:"
+msgstr "با عرض پوزش نمی توان بروی آن مسیر دایرکتوری ایجاد کرد"
+
+msgid "Fade cannot be used, alhpa file missing!!!"
+msgstr "محو سازی نمی تواند به کار گرفته شود فایل آلفا از بین رفته اند !!!"
+
+msgid "HDD/SSD power state check is not available for SH4"
+msgstr " مقدور نیستSH4 بررسی وضعیت توان هارد اکسترنال برای معماری"
+
+msgid "Set Clear memory"
+msgstr "تنظیم پاک سازی حافظه "
+
+msgid "Set original encoding.conf"
+msgstr "   اصلی  encoding.conتنظیم "
+
+msgid "is incorrect, please, select existing/correct screen !!!"
+msgstr "نادرست است؛ لطفاً صفحهٔ موجود و صحیح را انتخاب کنید!"
+"صحیح نمی باشد لطفا مورد موجود را انتخاب کنید و صفحه نمایش را تصحیح کنید "
+
+msgid "is incorrect, please, select correct icons !!!"
+msgstr "صحیح نمی باشد لطفا آیکون درست را انتخاب نمایید"
+
+msgid "is incorrect, style will not be changed!!!"
+msgstr "صحیح نمی باشد سبک موجود تغییر نخواهد کرد  "
+
+msgid "Save again to apply all setup changes without style change"
+msgstr "برای اعمال همهٔ تغییرات بدون عوض شدن سبک، دوباره ذخیره کنید"
+"به منظور اعمال راه اندازی کلی و عدم تغییر در سبک موجود دوباره ذخیره سازی کنید"
+
+msgid "Special Info type"
+msgstr "نوع اطلاعات ویژه"
+
+msgid "User info type"
+msgstr "نوع اطلاعات کلربری :"
+
+msgid "HDD/SSD state"
+msgstr "وضعیت هارد اکسترنال :"
+
+msgid "10 days forecast"
+msgstr "پیش‌بینی ۱۰ روزه"
+
+msgid "Do you want restart GUI to activate the screen:"
+msgstr "آیا منظور فعال سازی صفحه نمایش تمایل به ریستارت گرافیکی دارید :"
+
+msgid "Config loaded successfully!"
+msgstr "تحميل التكوين بنجاح"
+
+msgid "Welcome in setup"
+msgstr "خوش آمدید به نصب "
+
+msgid "Wait for the file downloads to complete"
+msgstr "تا پایان دانلود فایل‌ها صبر کنید"
+
+msgid "Select"
+msgstr "انتخاب"
+
+msgid "Cleaning Picons"
+msgstr "Picons تنظيف"
+
+msgid "Start Download"
+msgstr "شروع دانلود"
+
+msgid "picon white"
+msgstr "پیکون‌های سفید"
+
+msgid "picon black"
+msgstr "پیکون‌های سیاه"
+
+msgid "picon 400x240"
+msgstr "پیکون‌های 400 × 240"
+
+msgid "picon 220x132"
+msgstr "پیکون‌های 220 × 132"
+
+msgid "piconProv 220x132"
+msgstr "پیکون‌های ارائه‌دهندگان 220 × 132"
+
+msgid "piconSat 220x132"
+msgstr "پیکون‌های ماهواره‌ها 220 × 132"
+
+msgid "piconProv black"
+msgstr "پیکون‌های سیاه ارائه‌دهندگان"
+
+msgid "piconSat black"
+msgstr "پیکون‌های سیاه ماهواره‌ها"
+
+msgid "piconCam black"
+msgstr "پیکون‌های سیاه CAM"
+
+msgid "piconWeather black"
+msgstr "پیکون‌های سیاه آب‌وهوا"
+
+msgid "piconProv white"
+msgstr "پیکون‌های سفید ارائه‌دهندگان"
+
+msgid "piconSat white"
+msgstr "پیکون‌های سفید ماهواره‌ها"
+
+msgid "piconCam white"
+msgstr "پیکون‌های سفید CAM"
+
+msgid "piconWeather white"
+msgstr "پیکون‌های سفید آب‌وهوا"
+
+msgid "picon OLED"
+msgstr "پیکون‌های OLED"
+
+msgid "ZZPicon"
+msgstr "ZZPicon"
+
+msgid "Help"
+msgstr "راهنما"
+
+msgid "Set of icons and prewievs"
+msgstr "مجموعهٔ نمادها و پیش‌نمایش‌ها"
+
+msgid "ExtraScreens graphics"
+msgstr "تصاویر گرافیکی صفحه‌های اضافی"
+
+msgid "Menu icons"
+msgstr "نمادهای منو"
+
+msgid "Weather icons"
+msgstr "نمادهای آب‌وهوا"
+
+msgid "Channelselection icons"
+msgstr "نمادهای فهرست کانال‌ها"
+
+msgid "Result"
+msgstr "نتیجه"
+
+msgid "ERROR"
+msgstr "خطا"
+
+msgid "Tool 7zip is missing, you can download it from DOWNLOAD MENU"
+msgstr "ابزار 7zip موجود نیست؛ می‌توانید آن را از منوی دانلود دریافت کنید"
+
+msgid "SUCCESSFUL"
+msgstr "موفق"
+
+msgid "Total:"
+msgstr "مجموع :"
+
+msgid "Deleted:"
+msgstr "حذف :"
+
+msgid "Sorry, too low free space"
+msgstr "با عرض پوزش، فضای آزاد بیش از حد کم"
+
+msgid "Required"
+msgstr "مطلوب"
+
+msgid "Free"
+msgstr "حر"
+
+msgid "failed"
+msgstr "ناموفق بود"
+
+msgid "file(s) downloaded/updated."
+msgstr "دانود فایل یا فایل ها / بروزرسانی شد"
+
+msgid "file(s) from"
+msgstr "فایل یا فایل ها از "
+
+msgid "Loading URL tools failed"
+msgstr "بارگذاری ابزارهای URL ناموفق بود"
+
+msgid "Internet connection failed"
+msgstr "اتصال به اینترنت برقرار نشد"
+
+msgid "Unknown error detected, try again!!!"
+msgstr "یک خطای ناشناس مشاهده گردید لطفا دوباره تلاش نمایید"
+
+msgid "Previews downloaded successfully!"
+msgstr "پیش نمایش دانلود موفقیت آمیز !"
+
+msgid "Previews:"
+msgstr "پیش نمایش "
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Edit color"
+msgstr "ویرایش رنگ"
+
+msgid "Style menu"
+msgstr "استایل منو"
+
+msgid "Sorry, you have entered a wrong color:"
+msgstr "با عرض پوزش شما یک رنگ نادرست را وارد نموده اید"
+
+msgid "Sorry, writing color:"
+msgstr "با عرض پوزش رنگ را بنویسیذ"
+
+msgid "failed !!!"
+msgstr "ناموفق !!!"
+
+msgid "Color:"
+msgstr "رنگ !!!"
+
+msgid "writed successfully !!!"
+msgstr "بازنویسی موفقیت آمیز !!!"
+
+msgid "Sorry, write to g17Screens.cfg failed !!!"
+msgstr "نوشتن در g17Screens.cfg ناموفق بود!"
+
+msgid "Changes writed successfully !!!"
+msgstr "تغییرات نوشتن موفقیت آمیز"
+
+msgid "Edit"
+msgstr "ویرایش"
+
+msgid "Picon path"
+msgstr "مسیر پیکون‌ها"
+
+msgid "Choose Icons"
+msgstr "انتخاب آیکون"
+
+msgid "No Changelog info !!!"
+msgstr "هیچ اطلاعاتی از تغییرات سیستمی "
+
+msgid "Edit line"
+msgstr "تحرير الخط"
+
+msgid "Delete line"
+msgstr "حذف الخط"
+
+msgid "Add line"
+msgstr "إضافة خط"
+
+msgid "up"
+msgstr "فوق"
+
+msgid "down"
+msgstr "أسفل"
+
+msgid "Please enter a city name"
+msgstr "الرجاء إدخال اسم المدينة"
+
+msgid "Website data reading timeout"
+msgstr "زمان انتظار برای خواندن داده‌های وب‌سایت به پایان رسید"
+
+msgid "None city detected"
+msgstr "لا شيء المدينة المكتشفة"
+
+#: Warder TEST194
+msgid "Choose satellite positions for channel picon downloads and updates."
+msgstr "موقعیت‌های ماهواره‌ای را برای دریافت و به‌روزرسانی پیکون کانال‌ها انتخاب کنید."
+
+#: Warder TEST194
+msgid "Choose picon resolution for channel lists and skin screens."
+msgstr "وضوح پیکون‌ها را برای فهرست کانال‌ها و صفحه‌های پوسته انتخاب کنید."
+
+#: Warder TEST194
+msgid "Choose transparent, black or white channel picon artwork."
+msgstr "پیکون شفاف، سیاه یا سفید کانال را انتخاب کنید."
+
+#: Warder TEST194
+msgid "Choose where channel picons are downloaded and updated."
+msgstr "محل دریافت و به‌روزرسانی پیکون‌های کانال را انتخاب کنید."
+
+#: Warder TEST194
+msgid "Choose whether to sync picons from TV lists or download full selected packages."
+msgstr "همگام‌سازی با فهرست‌های تلویزیون یا دریافت بسته‌های کامل انتخاب‌شده را انتخاب کنید."
+
+#: Warder TEST194
+msgid "No position selected"
+msgstr "هیچ موقعیتی انتخاب نشده است"
+
+#: Warder TEST194
+msgid "Select at least one satellite position."
+msgstr "دست‌کم یک موقعیت ماهواره‌ای انتخاب کنید."
+
+#: Warder TEST194
+msgid "Updated:"
+msgstr "به‌روزرسانی شد:"
+
+#: Warder TEST194
+msgid "Selected upstream picons were not installed:"
+msgstr "پیکون‌های upstream انتخاب‌شده نصب نشدند:"
+
+#: Warder TEST194
+msgid "selected receiver service(s) have no matching picon in the selected packages."
+msgstr "سرویس‌های انتخاب‌شدهٔ گیرنده در بسته‌های انتخاب‌شده پیکون متناظر ندارند."
+
+msgid "Choose an available channel picon size and the large channel selection icon package."
+msgstr "اندازهٔ موجود برای پیکون کانال‌ها و بستهٔ نمادهای بزرگ فهرست کانال را انتخاب کنید."
+
+msgid "Choose a channel picon colour supported at the selected size."
+msgstr "یکی از رنگ‌های موجود برای اندازهٔ انتخاب‌شدهٔ پیکون کانال را انتخاب کنید."
+
+msgid "Choose the available provider picon variant."
+msgstr "گونهٔ موجود پیکون ارائه‌دهندگان را انتخاب کنید."
+
+msgid "Choose the available satellite picon variant."
+msgstr "گونهٔ موجود پیکون ماهواره‌ها را انتخاب کنید."
+
+msgid "Choose black or white CAM picons."
+msgstr "پیکون‌های سیاه یا سفید CAM را انتخاب کنید."
+
+msgid "Choose black or white weather information picons."
+msgstr "پیکون‌های سیاه یا سفید اطلاعات هواشناسی را انتخاب کنید."
+
+msgid "Provider picons"
+msgstr "پیکون‌های ارائه‌دهندگان"
+
+msgid "Satellite picons"
+msgstr "پیکون‌های ماهواره‌ها"
+
+msgid "CAM picons"
+msgstr "پیکون‌های CAM"
+
+msgid "Weather picons"
+msgstr "پیکون‌های هواشناسی"
+
+msgid "Large for selected channel selection types"
+msgstr "نمادهای بزرگ برای حالت‌های منتخب فهرست کانال"
+
+msgid "No legacy picon archive is available for the selected positions and variant."
+msgstr "برای موقعیت‌ها و گونهٔ انتخاب‌شده هیچ بایگانی قدیمی پیکون موجود نیست."
+
+msgid "Invalid picon destination"
+msgstr "مقصد پیکون نامعتبر است"
+
+msgid "Large channel selection icons (710 x 682)"
+msgstr "نمادهای بزرگ فهرست کانال (710 x 682)"
+
+# TEST196 Warder picon settings
+msgid "Satellite positions"
+msgstr "موقعیت‌های ماهواره‌ای"
+
+# TEST196 Warder picon settings
+msgid "Picon resolution"
+msgstr "وضوح پیکون‌ها"
+
+# TEST196 Warder picon settings
+msgid "Picon colour"
+msgstr "رنگ پیکون‌ها"
+
+# TEST196 Warder picon settings
+msgid "Picon location"
+msgstr "محل ذخیره پیکون‌ها"
+
+# TEST196 Warder picon settings
+msgid "Update method"
+msgstr "روش به‌روزرسانی"
+
+# TEST196 Warder picon settings
+msgid "No resolution selected"
+msgstr "هیچ وضوح تصویری انتخاب نشده است"
+
+# TEST196 Warder picon settings
+msgid "No colour selected"
+msgstr "هیچ رنگی انتخاب نشده است"
+
+# TEST196 Warder picon settings
+msgid "No update method selected"
+msgstr "هیچ روش به‌روزرسانی انتخاب نشده است"
+
+# TEST196 Warder picon settings
+msgid "Receiver memory"
+msgstr "حافظه گیرنده"
+
+# TEST196 Warder picon settings
+msgid "Hard disk"
+msgstr "دیسک سخت"
+
+# TEST196 Warder picon settings
+msgid "USB storage"
+msgstr "حافظه USB"
+
+# TEST196 Warder picon settings
+msgid "SD card"
+msgstr "کارت SD"
+
+# TEST196 Warder picon settings
+msgid "MMC storage"
+msgstr "حافظه MMC"
+
+# TEST196 Warder picon settings
+msgid "Root picon directory"
+msgstr "پوشهٔ اصلی پیکون‌ها"
+
+# TEST196 Warder picon settings
+msgid "User defined"
+msgstr "تعریف‌شده توسط کاربر"
+
+# TEST196 Warder picon settings
+msgid "User defined..."
+msgstr "تعریف‌شده توسط کاربر..."
+
+# TEST196 Warder picon settings
+msgid "50 x 30 - Mini picons"
+msgstr "50 × 30 – پیکون‌های کوچک"
+
+# TEST196 Warder picon settings
+msgid "220 x 132 - Picons"
+msgstr "220 × 132 – پیکون‌ها"
+
+# TEST196 Warder picon settings
+msgid "400 x 240 - Large picons"
+msgstr "400 × 240 – پیکون‌های بزرگ"
+
+# TEST196 Warder picon settings
+msgid "710 x 682 - Large icons for selected channel list types"
+msgstr "710 × 682 – نمادهای بزرگ برای انواع انتخاب‌شدهٔ فهرست کانال‌ها"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV lists"
+msgstr "همگام‌سازی با فهرست‌های تلویزیونی"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV and radio lists"
+msgstr "همگام‌سازی با فهرست‌های تلویزیون و رادیو"
+
+# TEST196 Warder picon settings
+msgid "Copy all; replace current selected-position picons"
+msgstr "کپی همه؛ جایگزینی پیکون‌های فعلی موقعیت‌های انتخاب‌شده"
+
+# TEST196 Warder picon settings
+msgid "Copy all; incremental update"
+msgstr "کپی همه؛ به‌روزرسانی تدریجی"
+
+# TEST196 Warder picon settings
+msgid "Download destination:"
+msgstr "مقصد دانلود:"
+
+# TEST196 Warder picon settings
+msgid "Choose 50 x 30, 220 x 132, 400 x 240 or 710 x 682 channel selection icons."
+msgstr "نمادهای فهرست کانال با اندازهٔ 50 × 30، 220 × 132، 400 × 240 یا 710 × 682 را انتخاب کنید."
+
+# TEST196 Warder picon settings
+msgid "Choose how channel picons are synchronized or copied for selected positions."
+msgstr "روش همگام‌سازی یا کپی پیکون‌های کانال برای موقعیت‌های انتخاب‌شده را تعیین کنید."
+
+# TEST196 Warder picon settings
+msgid "Choose a resolution, colour, location and update method before downloading."
+msgstr "پیش از دانلود، وضوح تصویر، رنگ، محل ذخیره و روش به‌روزرسانی را انتخاب کنید."
+
+# TEST196 Warder picon settings
+msgid "Create picon directory?"
+msgstr "پوشهٔ پیکون ساخته شود؟"
+
+# TEST196 Warder picon settings
+msgid "Cannot create picon destination"
+msgstr "ایجاد پوشهٔ مقصد پیکون‌ها ممکن نیست"
+
+# TEST196 Warder picon settings
+msgid "Picon destination is not writable"
+msgstr "نوشتن در مقصد پیکون‌ها ممکن نیست"
+
+# TEST196 Warder picon settings
+msgid "Select an existing directory."
+msgstr "یک پوشهٔ موجود را انتخاب کنید."
+
+# TEST196 Warder picon settings
+msgid "Cannot read picon destination"
+msgstr "خواندن پوشهٔ مقصد پیکون‌ها ممکن نیست"
+
+# TEST196 Warder picon settings
+msgid "Could not remove stale selected-position picon"
+msgstr "پیکون قدیمی موقعیت انتخاب‌شده حذف نشد"
+
+# TEST196 Warder picon settings
+msgid "Could not replace selected-position picons safely."
+msgstr "جایگزینی امن پیکون‌های موقعیت‌های انتخاب‌شده ممکن نشد."
+
+# TEST196 Warder picon settings
+msgid "selected receiver services have no matching picon in the selected packages."
+msgstr "سرویس‌های انتخاب‌شدهٔ گیرنده در بسته‌های انتخابی پیکون مطابق ندارند."
+
+# TEST196 Warder picon settings
+msgid "%d picon successfully updated"
+msgstr "%d پیکون با موفقیت به‌روزرسانی شد"
+
+# TEST196 Warder picon settings
+msgid "%d picons successfully updated"
+msgstr "%d پیکون با موفقیت به‌روزرسانی شدند"
+
+# TEST196 Warder picon settings
+msgid "%d service selected"
+msgstr "%d سرویس انتخاب شد"
+
+# TEST196 Warder picon settings
+msgid "%d services selected"
+msgstr "%d سرویس انتخاب شدند"
+
+# TEST196 localized download results
+msgid "No picons were downloaded."
+msgstr "هیچ پیکونی دانلود نشد."
+
+# TEST196 localized download results
+msgid "%d of %d picons failed to install"
+msgstr "نصب %d پیکون از %d پیکون ناموفق بود"
+# TEST196 storage safety
+msgid "Selected storage is not mounted"
+msgstr "فضای ذخیره‌سازی انتخاب‌شده متصل نیست"
+
+msgid "Provider logos"
+msgstr "نشان‌واره‌های ارائه‌دهندگان"
+
+msgid "TV platform and service provider logos."
+msgstr "نشان‌واره‌های پلتفرم‌های تلویزیونی و ارائه‌دهندگان خدمات."
+
+msgid "Satellite logos"
+msgstr "نشان‌واره‌های ماهواره‌ها"
+
+msgid "Satellite logos and graphical identifiers."
+msgstr "نشان‌واره‌های ماهواره‌ها و شناسه‌های گرافیکی."
+
+msgid "%s / %s: %d picons updated; %d failures"
+msgstr "%s / %s: تعداد %d پیکون به‌روزرسانی شد؛ %d خطا"
+
+msgid "Total: %d picons updated"
+msgstr "مجموع: %d پیکون به‌روزرسانی شد"
+
+msgid "Failures: %d"
+msgstr "خطاها: %d"
+
+msgid "PARTIAL SUCCESS"
+msgstr "موفقیت نسبی"
+
+
+# Completed operation result dialog button.
+msgid "Close"
+msgstr "بستن"
+
+# TEST202 auxiliary composite result counts.
+msgid "Fallback %d/%d; safe overlay %d/%d; errors %d"
+msgstr "جایگزین %d/%d؛ لایه امن %d/%d؛ خطاها %d"
+
+# Warder selector summary
+msgid "FastScan tables selected"
+msgstr "جدول‌های FastScan انتخاب شدند"
+
+msgid "Archive extraction failed"
+msgstr "استخراج بایگانی انجام نشد"
+
+msgid "Catalog"
+msgstr "فهرست"
+
+msgid "Channel manifest verified"
+msgstr "فهرست مشخصات کانال‌ها تأیید شد"
+
+msgid "Channel picons"
+msgstr "نشان‌های کانال‌ها"
+
+msgid "Choose a resolution, colour and update method before downloading."
+msgstr "پیش از بارگیری، وضوح، رنگ و روش به‌روزرسانی را انتخاب کنید."
+
+msgid "Completed steps"
+msgstr "مراحل انجام‌شده"
+
+msgid "Confirm selection"
+msgstr "تأیید انتخاب"
+
+msgid "Download catalog verified"
+msgstr "فهرست بارگیری‌ها تأیید شد"
+
+msgid "Download completed"
+msgstr "بارگیری به پایان رسید"
+
+msgid "Download completed with errors"
+msgstr "بارگیری با خطا به پایان رسید"
+
+msgid "Download is not available yet."
+msgstr "این فایل هنوز برای بارگیری در دسترس نیست."
+
+msgid "Download progress"
+msgstr "پیشرفت بارگیری"
+
+msgid "Downloaded package checksum does not match!"
+msgstr "مجموع مقابله‌ای بستهٔ بارگیری‌شده مطابقت ندارد!"
+
+msgid "Downloading"
+msgstr "در حال بارگیری"
+
+msgid "Extracting"
+msgstr "در حال استخراج"
+
+msgid "Invalid Warder download catalog entry."
+msgstr "مدخل نامعتبر در فهرست بارگیری‌های Warder."
+
+msgid "Invalid extraction path"
+msgstr "مسیر استخراج نامعتبر است"
+
+msgid "Invalid update metadata."
+msgstr "فراداده‌های به‌روزرسانی نامعتبر است."
+
+msgid "Preparing channel packages"
+msgstr "در حال آماده‌سازی بسته‌های کانال"
+
+msgid "Preparing downloads"
+msgstr "در حال آماده‌سازی بارگیری‌ها"
+
+msgid "Preserved legacy archive is not available in Warder migration catalogue"
+msgstr "بایگانی قدیمی نگه‌داشته‌شده در فهرست مهاجرت Warder موجود نیست"
+
+msgid "Prime Time clock"
+msgstr "ساعت شروع پربیننده‌ترین زمان پخش"
+
+msgid "Select country"
+msgstr "انتخاب کشور"
+
+msgid "Show Prime Time for selected channel"
+msgstr "نمایش زمان پربینندهٔ پخش برای کانال انتخاب‌شده"
+
+msgid "Sorry, download server is unavailable, check your internet connection !!!"
+msgstr "سرور بارگیری در دسترس نیست. اتصال اینترنت را بررسی کنید."
+
+msgid "System spinner restore failed"
+msgstr "بازیابی پویانمایی انتظار سیستم انجام نشد"
+
+msgid "System spinner restored"
+msgstr "پویانمایی انتظار سیستم بازیابی شد"
+
+msgid "This download is not available in Warder repository yet."
+msgstr "این فایل هنوز در مخزن Warder در دسترس نیست."
+
+msgid "Unsafe Warder download catalog entry."
+msgstr "مدخل ناامن در فهرست بارگیری‌های Warder."
+
+msgid "Verifying"
+msgstr "در حال بررسی"
+
+msgid "Verifying and installing"
+msgstr "در حال بررسی و نصب"
+
+msgid "Warder channel picon publication is currently unavailable."
+msgstr "نشان‌های کانال منتشرشده توسط Warder در حال حاضر در دسترس نیستند."
+
+msgid "Warder channel picons"
+msgstr "نشان‌های کانال Warder"
+
+msgid "Warder picons were skipped; other selected downloads will continue."
+msgstr "از نشان‌های Warder صرف‌نظر شد. بارگیری سایر موارد انتخاب‌شده ادامه می‌یابد."
+
+msgid "picons"
+msgstr "نشان‌های کانال"
+
+msgid "7zip is not available for this receiver architecture."
+msgstr "7zip برای معماری این گیرنده در دسترس نیست."
+
+msgid "Back"
+msgstr "بازگشت"
+
+msgid "Channel-list picon source"
+msgstr "منبع پیکون‌های فهرست کانال"
+
+msgid "Choose the waiting animation. Save to apply it after a GUI restart."
+msgstr "پویانمایی انتظار را انتخاب کنید. پس از ذخیره و راه‌اندازی مجدد رابط اعمال می‌شود."
+
+msgid "Choose where to save the backup configuration file hdg17.conf. Default: /usr/share/enigma2/hd_glass17/. Press OK to choose another folder, then SAVE to save the backup."
+msgstr "پوشه ذخیره نسخه پشتیبان تنظیمات hdg17.conf را انتخاب کنید. مسیر پیش‌فرض: /usr/share/enigma2/hd_glass17/. برای انتخاب پوشه دیگر OK و برای ذخیره نسخه پشتیبان SAVE را بزنید."
+
+msgid "Choose with OK"
+msgstr "انتخاب با OK"
+
+msgid "Configure the FullHDGlass skin"
+msgstr "تنظیم پوستهٔ FullHDGlass"
+
+msgid "Confirm"
+msgstr "تأیید"
+
+msgid "DAB+ information"
+msgstr "اطلاعات DAB+"
+
+msgid "Default spinner of image"
+msgstr "انیمیشن پیش‌فرض ایمیج"
+
+msgid "Dove"
+msgstr "کبوتر"
+
+msgid "Downloading selected spinner..."
+msgstr "در حال دریافت پویانمایی انتخاب‌شده…"
+
+msgid "Enable this option to display your own channel picons from a selected folder. Downloads still use Warder storage; your folder is never modified."
+msgstr "با فعال کردن این گزینه، پیکون‌های کانال از پوشهٔ انتخابی شما نمایش داده می‌شوند. فایل‌های بارگیری‌شده همچنان در فضای Warder ذخیره می‌شوند و پوشهٔ شما دست‌نخورده می‌ماند."
+
+msgid "FullHDGlass configuration"
+msgstr "FullHDGlass Warder Evolution"
+
+msgid "Install 7zip from the Download menu, then retry the selected download."
+msgstr "7zip را از منوی بارگیری نصب کنید و بارگیری انتخاب‌شده را دوباره انجام دهید."
+
+msgid "Loading spinner list..."
+msgstr "در حال بارگیری فهرست پویانمایی‌ها…"
+
+msgid "Online list unavailable. Installed spinners are available."
+msgstr "فهرست آنلاین در دسترس نیست. پویانمایی‌های نصب‌شده در دسترس هستند."
+
+msgid "Prefer 50x30"
+msgstr "اولویت با ۵۰×۳۰"
+
+msgid "Press OK to choose a folder containing your channel picons. The skin only reads PNG files here for InfoBars and channel lists; it never downloads, changes or deletes them."
+msgstr "برای انتخاب پوشهٔ پیکون‌های کانال، OK را بزنید. پوسته فقط فایل‌های PNG را برای نوارهای اطلاعات و فهرست کانال‌ها می‌خواند و در این پوشه هیچ فایلی بارگیری، ویرایش یا حذف نمی‌کند."
+
+msgid "Radio mode"
+msgstr "حالت رادیو"
+
+msgid "Selected settings"
+msgstr "تنظیمات انتخاب‌شده"
+
+msgid "Spinner download failed. Try again."
+msgstr "دریافت ناموفق بود. دوباره تلاش کنید."
+
+msgid "Storage for downloaded graphics sets, picons and other skin data. Saving a changed path creates hdg17_files here."
+msgstr "محل نگهداری مجموعه‌های گرافیکی، پیکون‌ها و دیگر داده‌های دانلودشده پوسته. با ذخیره مسیر تغییر‌یافته، پوشه hdg17_files اینجا ساخته می‌شود."
+
+msgid "Storage for graphics sets, picons and data"
+msgstr "محل ذخیره بسته‌های گرافیکی، پیکون‌ها و داده‌ها"
+
+msgid "System setting"
+msgstr "تنظیم سیستم"
+
+msgid "System setting keeps the image's original picon lookup. Prefer 50x30 uses picon_50x30, then picon for each missing logo. Save and restart the GUI."
+msgstr "تنظیم سیستم روش اصلی ایمیج برای یافتن پیکون‌ها را حفظ می‌کند. با اولویت ۵۰×۳۰ ابتدا picon_50x30 و برای هر نشانِ یافت‌نشده سپس picon جست‌وجو می‌شود. تنظیمات را ذخیره و رابط گرافیکی را بازراه‌اندازی کنید."
+
+msgid "The spinner could not be changed. Your existing files were preserved."
+msgstr "تغییر پویانمایی ممکن نشد. پرونده‌های موجود شما حفظ شدند."
+
+msgid "Unable to restore bundled default icons. Please reinstall the skin."
+msgstr "بازیابی نمادهای پیش‌فرض ممکن نشد. پوسته را دوباره نصب کنید."
+
+msgid "Add Timer"
+msgstr "افزودن زمان‌بندی"
+
+msgid "Available space"
+msgstr "فضای آزاد"
+
+msgid "Broadcast:"
+msgstr "پخش:"
+
+msgid "Choose another location"
+msgstr "انتخاب محل دیگر"
+
+msgid "Continue anyway"
+msgstr "ادامه با این حال"
+
+msgid "Country:"
+msgstr "کشور:"
+
+msgid "Custom picon location"
+msgstr "مسیر دلخواه پیکون‌ها"
+
+msgid "Duration:"
+msgstr "مدت:"
+
+msgid "EPG Search"
+msgstr "جست‌وجو در EPG"
+
+msgid "EPG Search is not installed."
+msgstr "افزونهٔ EPG Search نصب نشده است."
+
+msgid "FullHDGlass skin storage"
+msgstr "فضای ذخیره‌سازی پوسته FullHDGlass"
+
+msgid "Genre:"
+msgstr "ژانر:"
+
+msgid "Goto Date/Time"
+msgstr "رفتن به تاریخ/زمان"
+
+msgid "Internal storage download warning"
+msgstr "هشدار! دانلود در حافظه داخلی"
+
+msgid "Large downloads can fill receiver memory."
+msgstr "دانلودهای بزرگ ممکن است حافظه گیرنده را پر کنند."
+
+msgid "Own picon folder"
+msgstr "پوشه پیکون‌های شخصی"
+
+msgid "PROGRAM INFO"
+msgstr "اطلاعات برنامه"
+
+msgid "Paths for Skin Data, Picons and Settings"
+msgstr "مسیر داده‌های پوسته، پیکون‌ها و تنظیمات"
+
+msgid "Rating:"
+msgstr "امتیاز:"
+
+msgid "Selected picon folder does not exist."
+msgstr "پوشه پیکون انتخاب‌شده وجود ندارد."
+
+msgid "Spinner"
+msgstr "نشانگر انتظار"
+
+msgid "Station name:"
+msgstr "نام ایستگاه:"
+
+msgid "Station:"
+msgstr "ایستگاه:"
+
+msgid "Use own channel picons"
+msgstr "پیکون‌های شخصی شبکه‌ها"
+
+msgid "Year:"
+msgstr "سال:"

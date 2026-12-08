@@ -1,0 +1,55 @@
+name: Kontrola prírastkov hlavnej vetvy
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/warder-obsah.yml']
+permissions: {contents: read}
+jobs:
+  obsah:
+    name: warder-obsah
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Overiť nové Git objekty a distribučné cesty
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --no-tags --filter=blob:none origin "$BASE" "$HEAD"
+          git merge-base --is-ancestor "$BASE" "$HEAD"
+          test "$(git rev-list --count "$BASE..$HEAD")" -le 60
+          # The same verifier supplies only exact SHA-checked, catalogue-bound part objects.
+          allow=$(mktemp)
+          helper=$(mktemp)
+          trap 'rm -f "$allow" "$helper"' EXIT
+          git show "$HEAD:.github/warder/picon-ci.py" > "$helper"
+          python3 "$helper" selftest
+          # After introduction, the protected base supplies the exemption policy.
+          # A new verifier itself is always reviewed manually before it can become trusted.
+          if git cat-file -e "$BASE:.github/warder/picon-ci.py" 2>/dev/null; then
+            git show "$BASE:.github/warder/picon-ci.py" > "$helper"
+          fi
+          python3 "$helper" object-gate --base "$BASE" --head "$HEAD" --output "$allow"
+          while read -r rev; do
+            while IFS= read -r -d '' path; do
+              read -r mode type object _ < <(git ls-tree "$rev" -- "$path")
+              case "/${path,,}/" in
+                *.zip.part*/)
+                  grep -Fqx "$object $path" "$allow" || { echo 'Zakázaný pracovný alebo distribučný súbor'; exit 1; } ;;
+                */dist/*|*/build/*|*/__pycache__/*|*/node_modules/*|*/.cache/*|*/backups/*|*.ipk/|*.deb/|*.zip/|*.gz/|*.7z/|*.xz/|*.pyc/|*.bundle/|*.bak/|*.log/) echo 'Zakázaný pracovný alebo distribučný súbor'; exit 1 ;;
+              esac
+              test "$type" = blob && [[ "$mode" = 100644 || "$mode" = 100755 ]]
+              test "$(git cat-file -s "$object")" -le 5242880
+            done < <(git diff-tree --root -m -r --no-commit-id --no-renames --diff-filter=AMT --name-only -z "$rev")
+          done < <(git rev-list "$BASE..$HEAD")
+          git rev-list --objects --no-object-names "$HEAD" "^$BASE" |
+            git cat-file --batch-check='%(objectname) %(objectsize)' |
+            awk 'FILENAME == ARGV[1] {allowed[$1]=1; next}
+              $1 in allowed {pinned+=$2; next}
+              {sum+=$2} END {printf "Nové Git objekty mimo presne schválenej dávky: %.0f B (dávka %.0f B)\n",sum,pinned; exit(sum>8388608)}' "$allow" -

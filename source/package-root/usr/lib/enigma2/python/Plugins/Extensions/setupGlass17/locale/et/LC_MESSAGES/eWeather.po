@@ -1,0 +1,6381 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: hd glass16\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2016-12-21 11:10+0100\n"
+"PO-Revision-Date: 2017-12-17 11:41+0100\n"
+"Last-Translator: \n"
+"Language-Team: shamann@pobox.sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Generator: Poedit 1.8.8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: et\n"
+"X-Poedit-SearchPath-0: c:/temp/to_locale\n"
+
+msgid "Forecast for"
+msgstr "Ilmaennustus"
+
+msgid "Nighttime"
+msgstr "öösel"
+
+msgid "Updated at"
+msgstr "Uuendatud kell"
+
+msgid "City"
+msgstr "Linn"
+
+msgid "Latitude"
+msgstr "Laiuskraad"
+
+msgid "Longtitude"
+msgstr "Pikkuskraad"
+
+msgid "Pressure"
+msgstr "Rõhk"
+
+msgid "Realfeel"
+msgstr "Tajutav temp."
+
+msgid "Humidity"
+msgstr "Niiskus"
+
+msgid "Wind"
+msgstr "Tuul"
+
+msgid "Visibility"
+msgstr "Nähtavus"
+
+msgid "Precip"
+msgstr "Sademehulk"
+
+msgid "Uvindex"
+msgstr "UV-indeks"
+
+msgid "sun"
+msgstr "Päike"
+
+msgid "moon"
+msgstr "Kuu"
+
+msgid "mercury"
+msgstr "Merkuur"
+
+msgid "venus"
+msgstr "Veenus"
+
+msgid "mars"
+msgstr "Marss"
+
+msgid "jupiter"
+msgstr "Jupiter"
+
+msgid "saturn"
+msgstr "Saturn"
+
+msgid "uranus"
+msgstr "Uraan"
+
+msgid "neptune"
+msgstr "Neptuun"
+
+msgid "pluto"
+msgstr "Pluuto"
+
+msgid "Steady"
+msgstr "Stabiilne"
+
+msgid "N"
+msgstr "Põhja-"
+
+msgid "Sunday"
+msgstr "Pühapäev"
+
+msgid "Saturday"
+msgstr "Laupäev"
+
+msgid "Tuesday"
+msgstr "Teisipäev"
+
+msgid "Monday"
+msgstr "Esmaspäev"
+
+msgid "Thursday"
+msgstr "Neljapäev"
+
+msgid "Wednesday"
+msgstr "Kolmapäev"
+
+msgid "Friday"
+msgstr "Reede"
+
+msgid "NE"
+msgstr "Kirdepoolne"
+
+msgid "SE"
+msgstr "Kagu-"
+
+msgid "warmer"
+msgstr "soojem"
+
+msgid "Daytime"
+msgstr "päeval"
+
+msgid "----"
+msgstr "----"
+
+msgid "Low"
+msgstr "Madal"
+
+msgid "sunny"
+msgstr "Päikeseline"
+
+msgid "S"
+msgstr "Lõunapoolne"
+
+msgid "Change city"
+msgstr "Muuda linna"
+
+msgid "Rising"
+msgstr "Tõuseb"
+
+msgid "Please enter a city name"
+msgstr "Sisesta linna nimi"
+
+msgid "Select city"
+msgstr "Vali linn"
+
+msgid "ESE"
+msgstr "Ida-kagu"
+
+msgid "ENE"
+msgstr "ida-kirde"
+
+msgid "W"
+msgstr "Lääne-"
+
+msgid "sunshine"
+msgstr "päikeseline"
+
+msgid "SW"
+msgstr "Edela-"
+
+msgid "WSW"
+msgstr "lääne-edela"
+
+msgid "WNW"
+msgstr "lääne-loode"
+
+msgid "Location"
+msgstr "Asukoht"
+
+msgid "Very high"
+msgstr "Väga kõrge"
+
+msgid "sun and clouds"
+msgstr "päike ja pilved"
+
+msgid "thunderstorm"
+msgstr "Äikesevihm"
+
+msgid "thunderstorms"
+msgstr "Äikesevihmad"
+
+msgid "thundershower"
+msgstr "Äikesevihm"
+
+msgid "ice"
+msgstr "jää"
+
+msgid "very hot"
+msgstr "Väga kuum"
+
+msgid "windy"
+msgstr "tuuline"
+
+msgid "Change Units to"
+msgstr "Muuda mõõtühikud"
+
+msgid "sunlit"
+msgstr "Päikeseküllane"
+
+msgid "then showers"
+msgstr "seejärel hoovihmad"
+
+msgid "fog"
+msgstr "Udu"
+
+msgid "snow"
+msgstr "Lumi"
+
+msgid "breezy"
+msgstr "tuuline"
+
+msgid "then some sun"
+msgstr "seejärel päikest"
+
+msgid "warm"
+msgstr "soe"
+
+msgid "then t-storms"
+msgstr "seejärel äikesetormid"
+
+
+msgid "Clear sky"
+msgstr "Selge taevas"
+
+msgid "Mainly clear"
+msgstr "Peamiselt selge"
+
+msgid "Partly cloudy"
+msgstr "Osaliselt pilves"
+
+msgid "Overcast"
+msgstr "Pilves"
+
+msgid "Depositing rime fog"
+msgstr "Jäätuv udu"
+
+msgid "Dense drizzle"
+msgstr "Tugev uduvihm"
+
+msgid "Slight rain"
+msgstr "Nõrk vihm"
+
+msgid "Heavy rain"
+msgstr "Tugev vihm"
+
+msgid "Heavy freezing rain"
+msgstr "Tugev jäätuv vihm"
+
+msgid "Slight snow"
+msgstr "Nõrk lumesadu"
+
+msgid "Heavy snow"
+msgstr "Tugev lumesadu"
+
+msgid "Snow grains"
+msgstr "Lumeterad"
+
+msgid "Rain showers"
+msgstr "Vihmahood"
+
+msgid "Heavy rain showers"
+msgstr "Tugevad vihmahood"
+
+msgid "Snow showers"
+msgstr "Lumehood"
+
+msgid "Heavy snow showers"
+msgstr "Tugevad lumehood"
+
+msgid "Thunderstorm with hail"
+msgstr "Äike rahega"
+
+msgid "Thunderstorm with heavy hail"
+msgstr "Äike tugeva rahega"
+
+msgid "Unknown"
+msgstr "Tundmatu"
+
+msgid "Fog"
+msgstr "Udu"
+
+msgid "Light drizzle"
+msgstr "Nõrk uduvihm"
+
+msgid "Drizzle"
+msgstr "Uduvihm"
+
+msgid "Freezing drizzle"
+msgstr "Jäätuv uduvihm"
+
+msgid "Rain"
+msgstr "Vihm"
+
+msgid "Freezing rain"
+msgstr "Jäätuv vihm"
+
+msgid "Snow"
+msgstr "Lumi"
+
+msgid "Thunderstorm"
+msgstr "Äike"
+
+
+msgid "to rain"
+msgstr "vihmaks"
+
+msgid "a p.m. snow shower in spots"
+msgstr "pärastlõunal kohati lumehooge"
+
+msgid "a passing flurry late"
+msgstr "hiljem mööduv kerge lumesadu"
+
+msgid "sleet and freezing rain late"
+msgstr "hiljem lörts ja jäätuv vihm"
+
+msgid "a chance for snow"
+msgstr "võimalik lumesadu"
+
+msgid "a little wintry mix"
+msgstr "veidi segasademeid"
+
+msgid "turning colder in the morning"
+msgstr "hommikul läheb külmemaks"
+
+msgid "a few flurries"
+msgstr "üksikud kerged lumehood"
+
+msgid "a few snowflakes late"
+msgstr "hiljem üksikud lumehelbed"
+
+msgid "snow and rain in the morning"
+msgstr "hommikul lumi ja vihm"
+
+msgid "a couple of a.m. snow showers"
+msgstr "hommikul paar lumehoogu"
+
+msgid "a couple of p.m. snow showers"
+msgstr "pärastlõunal paar lumehoogu"
+
+msgid "perhaps snow late"
+msgstr "hiljem võib sadada lund"
+
+msgid "a snow squall early"
+msgstr "varahommikul tugev lumehoog"
+
+msgid "a snow squall late"
+msgstr "hiljem tugev lumehoog"
+
+msgid "a little snow in the evening"
+msgstr "õhtul veidi lund"
+
+msgid "a snow shower late"
+msgstr "hiljem lumehoog"
+
+msgid "a morning flurry"
+msgstr "hommikune kerge lumesadu"
+
+msgid "comfortable"
+msgstr "mõnus ilm"
+
+msgid "remaining warm"
+msgstr "püsib soe"
+
+msgid "pleasantly warm"
+msgstr "mõnusalt soe"
+
+msgid "beautiful"
+msgstr "ilus ilm"
+
+msgid "a p.m. shower or thunderstorm"
+msgstr "pärastlõunal hoovihm või äike"
+
+msgid "delightful"
+msgstr "suurepärane ilm"
+
+msgid "a couple of heavy t-storms"
+msgstr "paar tugevat äikesetormi"
+
+msgid "a p.m. shower in the area"
+msgstr "pärastlõunal piirkonnas hoovihm"
+
+msgid "a quick shower"
+msgstr "lühiajaline hoovihm"
+
+msgid "a morning shower or t-storm"
+msgstr "hommikul hoovihm või äike"
+
+msgid "nice"
+msgstr "ilus ilm"
+
+msgid "pleasant"
+msgstr "meeldiv ilm"
+
+msgid "a damaging thunderstorm"
+msgstr "purustav äikesetorm"
+
+msgid "a p.m. thunderstorm or two"
+msgstr "pärastlõunal üks või kaks äikesetormi"
+
+msgid "a few strong p.m. t-storms"
+msgstr "pärastlõunal mõned tugevad äikesetormid"
+
+msgid "a severe thunderstorm"
+msgstr "tugev äikesetorm"
+
+msgid "an a.m. thunderstorm in spots"
+msgstr "hommikul kohati äike"
+
+msgid "seasonably warm"
+msgstr "aastaajale omaselt soe"
+
+msgid "a shower or t-storm early"
+msgstr "varakult hoovihm või äike"
+
+msgid "an a.m. thunderstorm or two"
+msgstr "hommikul üks või kaks äikesetormi"
+
+msgid "very warm"
+msgstr "väga soe"
+
+msgid "mild"
+msgstr "mahe ilm"
+
+msgid "a shower or t-storm"
+msgstr "hoovihm või äike"
+
+msgid "a p.m. thunderstorm in spots"
+msgstr "pärastlõunal kohati äike"
+
+msgid "partly sunny and seasonable"
+msgstr "osaliselt päikeseline ja aastaajale omane"
+
+msgid "breezy and pleasant"
+msgstr "tuuline ja meeldiv"
+
+msgid "not as cool"
+msgstr "enam mitte nii jahe"
+
+msgid "a snow squall in the evening"
+msgstr "õhtul tugev lumehoog"
+
+msgid "chilly with some sun"
+msgstr "jahe, kohati päikeseline"
+
+msgid "cold with periods of sun"
+msgstr "külm, aeg-ajalt paistab päike"
+
+msgid "mixed with snow early"
+msgstr "varakult sekka lund"
+
+msgid "breezy and cold"
+msgstr "tuuline ja külm"
+
+msgid "blowing snow"
+msgstr "tuisk"
+
+msgid "snow late in the p.m."
+msgstr "hilisel pärastlõunal lumi"
+
+msgid "breezy and quite cold"
+msgstr "tuuline ja üsna külm"
+
+msgid "very cold with snow"
+msgstr "väga külm ja sajab lund"
+
+msgid "cloudy with snow showers late"
+msgstr "pilves, hiljem lumehood"
+
+msgid "cold with snow"
+msgstr "külm ja lumine"
+
+msgid "cold with snow at times"
+msgstr "külm, aeg-ajalt sajab lund"
+
+msgid "late snow showers"
+msgstr "hiljem lumehood"
+
+msgid "snow at times"
+msgstr "aeg-ajalt sajab lund"
+
+msgid "low clouds and not as cold"
+msgstr "madal pilvisus, ilm pole enam nii külm"
+
+msgid "late rain"
+msgstr "hiljem vihm"
+
+msgid "clearing and very cold"
+msgstr "selgineb, väga külm"
+
+msgid "cloudy and very cold"
+msgstr "pilves ja väga külm"
+
+msgid "but cold"
+msgstr "kuid külm"
+
+msgid "windy with periods of snow"
+msgstr "tuuline, aeg-ajalt sajab lund"
+
+msgid "clear and quite cold"
+msgstr "selge ja üsna külm"
+
+msgid "cloudy and not as cool"
+msgstr "pilves, kuid mitte enam nii jahe"
+
+msgid "snow and rain late"
+msgstr "hiljem lumi ja vihm"
+
+msgid "not as cold with clearing"
+msgstr "selgineb ja läheb soojemaks"
+
+msgid "cloudy and milder"
+msgstr "pilves ja mahedam"
+
+msgid "sunshine and not as cold"
+msgstr "päikeseline ja mitte enam nii külm"
+
+msgid "mostly cloudy and very cold"
+msgstr "enamasti pilves ja väga külm"
+
+msgid "turning out clear and frigid"
+msgstr "selgineb ja läheb pakaseliseks"
+
+msgid "sunny and very cold"
+msgstr "päikeseline ja väga külm"
+
+msgid "partly sunny and very cold"
+msgstr "osaliselt päikeseline ja väga külm"
+
+msgid "windy and frigid"
+msgstr "tuuline ja pakaseline"
+
+msgid "windy and very cold"
+msgstr "tuuline ja väga külm"
+
+msgid "brisk and very cold"
+msgstr "karge ja väga külm"
+
+msgid "partly sunny and quite cold"
+msgstr "osaliselt päikeseline ja üsna külm"
+
+msgid "frigid with a bit of snow"
+msgstr "pakaseline, veidi lund"
+
+msgid "frigid with some sun"
+msgstr "pakaseline, kohati päikeseline"
+
+msgid "mostly sunny and quite cold"
+msgstr "enamasti päikeseline ja üsna külm"
+
+msgid "mainly clear and very cold"
+msgstr "peamiselt selge ja väga külm"
+
+msgid "an afternoon snow showers"
+msgstr "pärastlõunased lumehood"
+
+msgid "mostly cloudy and frigid"
+msgstr "enamasti pilves ja pakaseline"
+
+msgid "frigid with periods of snow"
+msgstr "pakaseline, aeg-ajalt sajab lund"
+
+msgid "cloudy and frigid"
+msgstr "pilves ja pakaseline"
+
+msgid "quite cold"
+msgstr "üsna külm"
+
+msgid "cold with icy mix"
+msgstr "külm, jäised segasademed"
+
+msgid "some ice early"
+msgstr "varakult veidi jääd"
+
+msgid "overcast and frigid"
+msgstr "lauspilves ja pakaseline"
+
+msgid "breezy and very cold"
+msgstr "tuuline ja väga külm"
+
+msgid "cloudy and bitterly cold"
+msgstr "pilves ja käre pakane"
+
+msgid "mostly sunny and very cold"
+msgstr "enamasti päikeseline ja väga külm"
+
+msgid "brisk and cold"
+msgstr "karge ja külm"
+
+msgid "brisk and chilly"
+msgstr "karge ja jahe"
+
+msgid "bitterly cold with clearing"
+msgstr "käre pakane, taevas selgineb"
+
+msgid "frigid with increasing clouds"
+msgstr "pakaseline, pilvisus tiheneb"
+
+msgid "but very cold"
+msgstr "kuid väga külm"
+
+msgid "rather cloudy and very cold"
+msgstr "üsna pilves ja väga külm"
+
+msgid "very cold with clouds and sun"
+msgstr "väga külm, pilved ja päike"
+
+msgid "very cold with snow at times"
+msgstr "väga külm, aeg-ajalt sajab lund"
+
+msgid "partly sunny and frigid"
+msgstr "osaliselt päikeseline ja pakaseline"
+
+msgid "mainly cloudy and frigid"
+msgstr "peamiselt pilves ja pakaseline"
+
+msgid "partly cloudy and very cold"
+msgstr "vahelduva pilvisusega ja väga külm"
+
+msgid "a bit of evening snow"
+msgstr "õhtul veidi lund"
+
+msgid "afternoon flurries"
+msgstr "pärastlõunal kerged lumehood"
+
+msgid "then flurries"
+msgstr "seejärel kerged lumehood"
+
+msgid "chilly with a little snow"
+msgstr "jahe, veidi lund"
+
+msgid "very cold"
+msgstr "väga külm"
+
+msgid "overcast with a bit of snow"
+msgstr "lauspilves, veidi lund"
+
+msgid "a snow shower this afternoon"
+msgstr "täna pärastlõunal lumehoog"
+
+msgid "rain to snow"
+msgstr "vihm läheb üle lumeks"
+
+msgid "a little wintry mix late"
+msgstr "hiljem veidi segasademeid"
+
+msgid "p.m. snow showers"
+msgstr "pärastlõunal lumehood"
+
+msgid "a wintry mix late"
+msgstr "hiljem segasademed"
+
+msgid "watch for ice late"
+msgstr "hiljem oht jäite tekkeks"
+
+msgid "then a bit of ice"
+msgstr "seejärel veidi jäidet"
+
+msgid "a bit of snow and ice later"
+msgstr "hiljem veidi lund ja jäidet"
+
+msgid "evening snow showers"
+msgstr "õhtused lumehood"
+
+
+msgid "overcast and seasonably cold"
+msgstr "Lauspilves ja aastaajale omaselt külm"
+
+msgid "variably cloudy and chilly"
+msgstr "Vahelduva pilvisusega ja jahe"
+
+msgid "a few flurries in the morning"
+msgstr "Hommikul üksikud kerged lumehood"
+
+msgid "cloudy and seasonably cool"
+msgstr "Pilves ja aastaajale omaselt jahe"
+
+msgid "cloudy with snow tapering off"
+msgstr "Pilves, lumesadu nõrgeneb"
+
+msgid "snow tapering to flurries"
+msgstr "Lumesadu nõrgeneb kergeteks lumehoogudeks"
+
+msgid "frigid with tapering off"
+msgstr "Pakaseline, sadu vaibub"
+
+msgid "frigid with patchy clouds"
+msgstr "Pakaseline ja kohatiste pilvedega"
+
+msgid "snow tapering off"
+msgstr "Lumesadu vaibub"
+
+msgid "rain and snow"
+msgstr "Vihm ja lumi"
+
+msgid "snow and rain"
+msgstr "Lumi ja vihm"
+
+msgid "snow showers in the morning"
+msgstr "Hommikul lumehood"
+
+msgid "wet snow"
+msgstr "Märg lumi"
+
+msgid "breezy and mild"
+msgstr "Tuuline ja mahe"
+
+msgid "snow in the evening"
+msgstr "Õhtul lumesadu"
+
+msgid "snow of varying rates"
+msgstr "Vahelduva tugevusega lumesadu"
+
+msgid "morning snow showers"
+msgstr "Hommikused lumehood"
+
+msgid "clouds with snow late"
+msgstr "Pilves, hiljem lumesadu"
+
+msgid "snow late this morning"
+msgstr "Ennelõuna lõpus lumesadu"
+
+msgid "some snow"
+msgstr "Kohati lund"
+
+msgid "freezing fog this morning"
+msgstr "Täna hommikul jäätuv udu"
+
+msgid "mostly cloudy and milder"
+msgstr "Enamasti pilves ja mahedam"
+
+msgid "a little snow this afternoon"
+msgstr "Täna pärastlõunal veidi lund"
+
+msgid "afternoon snow showers"
+msgstr "Pärastlõunased lumehood"
+
+msgid "windy with snow"
+msgstr "Tuuline ja lumine"
+
+msgid "breezy with periods of snow"
+msgstr "Tuuline, aeg-ajalt lumesadu"
+
+msgid "snow much of the time"
+msgstr "Suurema osa ajast sajab lund"
+
+msgid "periods of snow and rain"
+msgstr "Aeg-ajalt lumi ja vihm"
+
+msgid "breezy with snow"
+msgstr "Tuuline, sajab lund"
+
+msgid "late snow"
+msgstr "Hiljem lumesadu"
+
+msgid "mainly cloudy with flurries"
+msgstr "Peamiselt pilves, kerged lumehood"
+
+msgid "p.m. snow"
+msgstr "Pärastlõunal lumesadu"
+
+msgid "rain mixing in"
+msgstr "Sekka sajab vihma"
+
+msgid "then snow"
+msgstr "Seejärel lumesadu"
+
+msgid "rather cloudy and not as cold"
+msgstr "Üsna pilves ja mitte enam nii külm"
+
+msgid "a flurry in the p.m."
+msgstr "Pärastlõunal kerge lumehoog"
+
+msgid "cloudy with a flurry"
+msgstr "Pilves, kohati kerge lumehoog"
+
+msgid "cooler with a little snow"
+msgstr "Jahedam, veidi lund"
+
+msgid "a bit of ice and rain"
+msgstr "Veidi jäidet ja vihma"
+
+msgid "rather cloudy with rain late"
+msgstr "Üsna pilves, hiljem vihm"
+
+msgid "a little icy mix early"
+msgstr "Varakult veidi jäiseid segasademeid"
+
+msgid "afternoon snow"
+msgstr "Pärastlõunal lumi"
+
+msgid "an a.m. rain and sleet shower"
+msgstr "Hommikul vihma- ja lörtsihoog"
+
+msgid "periods of wet snow"
+msgstr "Aeg-ajalt märg lumi"
+
+msgid "late-night snow"
+msgstr "Hilisõhtul lumesadu"
+
+msgid "a little icy mix in the a.m."
+msgstr "Hommikul veidi jäiseid segasademeid"
+
+msgid "breezy and mild with rain"
+msgstr "Tuuline ja mahe, sajab vihma"
+
+msgid "snow and sleet at times"
+msgstr "Aeg-ajalt lumi ja lörts"
+
+msgid "breezy in the afternoon"
+msgstr "Pärastlõunal tuuline"
+
+msgid "evening rain and drizzle"
+msgstr "Õhtul vihm ja uduvihm"
+
+msgid "then ice"
+msgstr "Seejärel jäide"
+
+msgid "warmer late"
+msgstr "Hiljem soojem"
+
+msgid "a wintry mix this morning"
+msgstr "Täna hommikul segasademed"
+
+msgid "a bit of snow in the evening"
+msgstr "Õhtul veidi lund"
+
+msgid "becoming partly cloudy"
+msgstr "Pilvisus hõreneb"
+
+msgid "a bit of wintry mix"
+msgstr "Veidi talviseid segasademeid"
+
+msgid "cloudy with snow"
+msgstr "Pilves ja lumesadu"
+
+msgid "p.m. flurries"
+msgstr "Pärastlõunal kerged lumehood"
+
+msgid "early snow"
+msgstr "Varakult lumesadu"
+
+msgid "rain and ice in the evening"
+msgstr "Õhtul vihm ja jäide"
+
+msgid "a wintry mix in the morning"
+msgstr "Hommikul talvised segasademed"
+
+msgid "milder with clouds and sun"
+msgstr "Mahedam, pilved ja päike"
+
+msgid "milder with low clouds"
+msgstr "Mahedam, madalad pilved"
+
+msgid "a bit of rain and sleet later"
+msgstr "Hiljem veidi vihma ja lörtsi"
+
+msgid "snow showers this evening"
+msgstr "Täna õhtul lumehood"
+
+msgid "a bit of ice in the morning"
+msgstr "Hommikul veidi jäidet"
+
+msgid "a bit of snow and sleet late"
+msgstr "Hiljem veidi lund ja lörtsi"
+
+msgid "Add City"
+msgstr "Lisa linn"
+
+msgid "Delete City"
+msgstr "Kustuta linn"
+
+msgid "Change Temperature Unit"
+msgstr "Muuda temperatuuriühikut"
+
+msgid "chilly with variable clouds"
+msgstr "Jahe, vahelduv pilvisus"
+
+msgid "a little icy mix this morning"
+msgstr "Täna hommikul veidi jäiseid segasademeid"
+
+msgid "on-and-off snow"
+msgstr "Vahelduv lumesadu"
+
+msgid "patchy fog freezing late"
+msgstr "Hiljem kohati jäätuv udu"
+
+msgid "dull and dreary"
+msgstr "Hall ja sombune"
+
+msgid "a snow squall in the p.m."
+msgstr "Pärastlõunal tugev lumehoog"
+
+msgid "partly sunny with flurries"
+msgstr "Osaliselt päikeseline, kerged lumehood"
+
+msgid "cloudy with snow showers"
+msgstr "Pilves, lumehood"
+
+msgid "mostly sunny and chilly"
+msgstr "Enamasti päikeseline ja jahe"
+
+msgid "colder with periods of sun"
+msgstr "Külmem, aeg-ajalt paistab päike"
+
+msgid "decreasing clouds and colder"
+msgstr "Pilvisus väheneb ja läheb külmemaks"
+
+msgid "clouds breaking and chilly"
+msgstr "Pilved hajuvad, jahe"
+
+msgid "windy and cold"
+msgstr "Tuuline ja külm"
+
+msgid "chilly with partial sunshine"
+msgstr "Jahe, kohati päikeseline"
+
+msgid "chilly whit partial sunshine"
+msgstr "Jahe, kohati päikeseline"
+
+msgid "chilly whit some sun"
+msgstr "Jahe, kohati päikest"
+
+msgid "then sun"
+msgstr "Seejärel päike"
+
+msgid "an evening shower in the area"
+msgstr "Õhtul piirkonnas hoovihm"
+
+msgid "cold whit rain and drizzle"
+msgstr "Külm, vihm ja uduvihm"
+
+msgid "breezy and cool"
+msgstr "Tuuline ja jahe"
+
+msgid "becoming cloudy and mild"
+msgstr "Läheb pilviseks ja mahedaks"
+
+msgid "a p.m. t-storm"
+msgstr "Pärastlõunal äikesetorm"
+
+msgid "warm and humid with clearing"
+msgstr "Soe ja niiske, taevas selgineb"
+
+msgid "then rain"
+msgstr "Seejärel vihm"
+
+msgid "a strong t-storm late"
+msgstr "Hiljem tugev äikesetorm"
+
+msgid "a t-storm late"
+msgstr "Hiljem äikesetorm"
+
+msgid "a t-storm around late"
+msgstr "Hiljem piirkonnas äikesetorm"
+
+msgid "warm and hamid"
+msgstr "Soe ja niiske"
+
+msgid "breezy and nice"
+msgstr "Tuuline ja meeldiv"
+
+msgid "Moderate"
+msgstr "Mõõdukas"
+
+msgid "partly sunny"
+msgstr "Osaliselt päikeseline"
+
+msgid "variable clouds with a shower"
+msgstr "Vahelduv pilvisus, hoovihm"
+
+msgid "partly sunny with a shower"
+msgstr "Osaliselt päikeseline, hoovihm"
+
+msgid "NNE"
+msgstr "Põhja-kirde"
+
+msgid "showers around"
+msgstr "Ümbruskonnas hoovihmad"
+
+msgid "a shower and t-storm around"
+msgstr "Ümbruskonnas hoovihm ja äike"
+
+msgid "spotty afternoon showers"
+msgstr "Pärastlõunal kohati hoovihmad"
+
+msgid "mostly cloudy with a shower"
+msgstr "Enamasti pilves, hoovihm"
+
+msgid "mostly cloudy with a t-storm"
+msgstr "Enamasti pilves, äikesetorm"
+
+msgid "mostly cloudy"
+msgstr "Enamasti pilves"
+
+msgid "a couple of showers"
+msgstr "Paar hoovihma"
+
+msgid "a shower in the p.m."
+msgstr "Pärastlõunal hoovihm"
+
+msgid "partly cloudy"
+msgstr "Vahelduva pilvisusega"
+
+msgid "clear"
+msgstr "Selge"
+
+msgid "partly cloudy with a shower"
+msgstr "Vahelduva pilvisusega, hoovihm"
+
+msgid "overcast with occasional rain"
+msgstr "Lauspilves, aeg-ajalt vihm"
+
+msgid "overcast"
+msgstr "Lauspilves"
+
+msgid "None city founded"
+msgstr "Linna ei leitud"
+
+msgid "Select City"
+msgstr "Vali linn"
+
+msgid "spotty showers"
+msgstr "Kohatised hoovihmad"
+
+msgid "sun and some clouds"
+msgstr "Päike ja mõned pilved"
+
+msgid "E"
+msgstr "Ida"
+
+msgid "SSW"
+msgstr "Lõuna-edela"
+
+msgid "sunshine and some clouds"
+msgstr "Päikesepaiste ja mõned pilved"
+
+msgid "periods of clouds and sun"
+msgstr "Vaheldumisi pilvi ja päikest"
+
+msgid "warmer with clouds and sun"
+msgstr "Soojem, pilved ja päike"
+
+msgid "NNW"
+msgstr "Põhja-loode"
+
+msgid "partly sunny and hot"
+msgstr "Osaliselt päikeseline ja kuum"
+
+msgid "sunny and very warm"
+msgstr "Päikeseline ja väga soe"
+
+msgid "times of clouds and sun"
+msgstr "Vaheldumisi pilvi ja päikest"
+
+msgid "sunny and unseasonably hot"
+msgstr "Päikeseline ja aastaaja kohta ebatavaliselt kuum"
+
+msgid "blazing sunshine and warmer"
+msgstr "Ere päikesepaiste ja soojem"
+
+msgid "hot with sunshine"
+msgstr "Kuum ja päikeseline"
+
+msgid "rain/snow"
+msgstr "Vihm/lumi"
+
+msgid "partly sunny and milder"
+msgstr "Osaliselt päikeseline ja mahedam"
+
+msgid "breezy with clouds and sun"
+msgstr "Tuuline, pilved ja päike"
+
+msgid "mostly sunny"
+msgstr "Enamasti päikeseline"
+
+msgid "more clouds than sun"
+msgstr "Rohkem pilvi kui päikest"
+
+msgid "chilly with rain"
+msgstr "Jahe ja vihmane"
+
+msgid "partly sunny and chilly"
+msgstr "Osaliselt päikeseline ja jahe"
+
+msgid "Decreasing"
+msgstr "Väheneb"
+
+msgid "clouds and sun"
+msgstr "Pilved ja päike"
+
+msgid "cloudy with a few showers"
+msgstr "Pilves, üksikud hoovihmad"
+
+msgid "rain and drizzle"
+msgstr "Vihm ja uduvihm"
+
+msgid "NW"
+msgstr "Loode"
+
+msgid "cloudy with a chance of rain"
+msgstr "Pilves, võimalik vihm"
+
+msgid "chance of a shower"
+msgstr "Hoovihma võimalus"
+
+msgid "a little morning rain"
+msgstr "Hommikul veidi vihma"
+
+msgid "sunny to partly cloudy"
+msgstr "Päikeseline kuni vahelduva pilvisusega"
+
+msgid "increasing amounts of sun"
+msgstr "Üha rohkem päikest"
+
+msgid "rain and drizzle in the p.m."
+msgstr "Pärastlõunal vihm ja uduvihm"
+
+msgid "cloudy with a touch of rain"
+msgstr "Pilves, veidi vihma"
+
+msgid "SSE"
+msgstr "Lõuna-kagu"
+
+msgid "cloudy"
+msgstr "Pilves"
+
+msgid "rain"
+msgstr "Vihm"
+
+msgid "increasing cloudiness"
+msgstr "Pilvisus suureneb"
+
+msgid "sunshine and patchy clouds"
+msgstr "Päikesepaiste ja kohatised pilved"
+
+msgid "some sun"
+msgstr "Kohati päikest"
+
+msgid "then turning cloudy"
+msgstr "Seejärel läheb pilviseks"
+
+msgid "partly sunny and mild"
+msgstr "Osaliselt päikeseline ja mahe"
+
+msgid "an afternoon shower in spots"
+msgstr "Pärastlõunal kohati hoovihm"
+
+msgid "nice and warm"
+msgstr "Meeldivalt soe"
+
+msgid "low clouds"
+msgstr "Madalad pilved"
+
+msgid "mostly sunny and pleasant"
+msgstr "Enamasti päikeseline ja meeldiv"
+
+msgid "partly sunny and cooler"
+msgstr "Osaliselt päikeseline ja jahedam"
+
+msgid "partly sunny and warm"
+msgstr "Osaliselt päikeseline ja soe"
+
+msgid "partial sunshine"
+msgstr "Kohatine päikesepaiste"
+
+msgid "plenty of sunshine"
+msgstr "Palju päikest"
+
+msgid "turning out clear"
+msgstr "Taevas selgineb"
+
+msgid "mainly clear"
+msgstr "Peamiselt selge"
+
+msgid "considerable cloudiness"
+msgstr "Rohkelt pilvi"
+
+msgid "some sun with a stray shower"
+msgstr "Kohati päikest ja üksik hoovihm"
+
+msgid "variably cloudy"
+msgstr "Vahelduvalt pilves"
+
+msgid "a t-storm"
+msgstr "Äikesetorm"
+
+msgid "variable cloudiness"
+msgstr "Vahelduv pilvisus"
+
+msgid "sunshine and unseasonably hot"
+msgstr "Päikeseline ja aastaaja kohta ebatavaliselt kuum"
+
+msgid "a thunderstorm in spots"
+msgstr "Kohati äike"
+
+msgid "mostly sunny and nice"
+msgstr "Enamasti päikeseline ja ilus"
+
+msgid "a morning shower"
+msgstr "Hommikune hoovihm"
+
+msgid "variable clouds"
+msgstr "Vahelduvad pilved"
+
+msgid "becoming clear"
+msgstr "Taevas selgineb"
+
+msgid "clear to partly cloudy"
+msgstr "Selge kuni vahelduva pilvisusega"
+
+msgid "a thunderstorm this morning"
+msgstr "Täna hommikul äike"
+
+msgid "clouds and sun with a shower"
+msgstr "Pilved, päike ja hoovihm"
+
+msgid "rather cloudy with a shower"
+msgstr "Üsna pilves, hoovihm"
+
+msgid "periods of sun"
+msgstr "Aeg-ajalt päikest"
+
+msgid "a little rain"
+msgstr "Veidi vihma"
+
+msgid "a thunderstorm this afternoon"
+msgstr "Täna pärastlõunal äikesetorm"
+
+msgid "a t-storm late this afternoon"
+msgstr "Hilisel pärastlõunal äikesetorm"
+
+msgid "patchy clouds"
+msgstr "Kohatised pilved"
+
+msgid "cloudy with rain tapering off"
+msgstr "Pilves, vihm vaibub"
+
+msgid "a couple of evening showers"
+msgstr "Õhtul paar hoovihma"
+
+msgid "plenty of clouds"
+msgstr "Palju pilvi"
+
+msgid "cooler"
+msgstr "Jahedam"
+
+msgid "light rain"
+msgstr "Nõrk vihm"
+
+msgid "a passing shower or two"
+msgstr "Üks või kaks mööduvat hoovihma"
+
+msgid "mostly sunny and comfortable"
+msgstr "Enamasti päikeseline ja mõnus"
+
+msgid "sunny and pleasant"
+msgstr "Päikeseline ja meeldiv"
+
+msgid "a passing afternoon shower"
+msgstr "Pärastlõunal mööduv hoovihm"
+
+msgid "cloudy with a little rain"
+msgstr "Pilves, veidi vihma"
+
+msgid "cloudy to partly sunny"
+msgstr "Pilves, hiljem osaliselt päikeseline"
+
+msgid "rather cloudy"
+msgstr "Üsna pilves"
+
+msgid "sun mixing with clouds"
+msgstr "Päike vaheldub pilvedega"
+
+msgid "cooler with periods of sun"
+msgstr "Jahedam, aeg-ajalt päikest"
+
+msgid "cloudy with a passing shower"
+msgstr "Pilves, mööduv hoovihm"
+
+msgid "beautiful with sun and clouds"
+msgstr "Ilus ilm päikese ja pilvedega"
+
+msgid "partly sunny and warmer"
+msgstr "Osaliselt päikeseline ja soojem"
+
+msgid "mostly sunny and very warm"
+msgstr "Enamasti päikeseline ja väga soe"
+
+msgid "turning cloudy"
+msgstr "Läheb pilviseks"
+
+msgid "a thunderstorm in the area"
+msgstr "Piirkonnas äikesetorm"
+
+msgid "couple of thunderstorms"
+msgstr "Paar äikesetormi"
+
+msgid "mainly cloudy with a t-storm"
+msgstr "Peamiselt pilves, äikesetorm"
+
+msgid "an afternoon t-storm or two"
+msgstr "Pärastlõunal üks või kaks äikesetormi"
+
+msgid "cloudy with a stray t-storm"
+msgstr "Pilves, üksik äikesetorm"
+
+msgid "partly sunny with a t-storm"
+msgstr "Osaliselt päikeseline, äikesetorm"
+
+msgid "cloudy with a thunderstorm"
+msgstr "Pilves ja äikesetorm"
+
+msgid "a morning t-storm in spots"
+msgstr "Hommikul kohati äike"
+
+msgid "cloudy with spotty showers"
+msgstr "Pilves, kohati hoovihmad"
+
+msgid "clouds"
+msgstr "Pilved"
+
+msgid "mostly sunny and breezy"
+msgstr "Enamasti päikeseline ja tuuline"
+
+msgid "cloudy and breezy"
+msgstr "Pilves ja tuuline"
+
+msgid "strong afternoon t-storms"
+msgstr "Pärastlõunal tugevad äikesetormid"
+
+msgid "plenty of sun"
+msgstr "Palju päikest"
+
+msgid "not as hot with a shower"
+msgstr "Mitte enam nii kuum, hoovihm"
+
+msgid "a t-storm around in the p.m."
+msgstr "Pärastlõunal ümbruskonnas äikesetorm"
+
+msgid "sunshine and very warm"
+msgstr "Päikeseline ja väga soe"
+
+msgid "sunny and remaining very warm"
+msgstr "Päikeseline, püsib väga soe"
+
+msgid "turning cloudy and hot"
+msgstr "Läheb pilviseks ja kuumaks"
+
+msgid "a strong afternoon t-storm"
+msgstr "Pärastlõunal tugev äikesetorm"
+
+msgid "comfortable with some sun"
+msgstr "Mõnus ilm, kohati päikest"
+
+msgid "partly sunny and comfortable"
+msgstr "Osaliselt päikeseline ja mõnus"
+
+msgid "a t-storm in the afternoon"
+msgstr "Pärastlõunal äikesetorm"
+
+msgid "a strong t-storm in spots"
+msgstr "Kohati tugev äikesetorm"
+
+msgid "partly sunny and pleasant"
+msgstr "Osaliselt päikeseline ja meeldiv"
+
+msgid "clouds and sunshine"
+msgstr "Pilved ja päikesepaiste"
+
+msgid "sun and areas of high clouds"
+msgstr "Päike ja kohati kõrgpilved"
+
+msgid "a shower or t-storm in spots"
+msgstr "Kohati hoovihm või äike"
+
+msgid "periods of sun with a t-storm"
+msgstr "Aeg-ajalt päikest ja äikesetorm"
+
+msgid "some rain and a thunderstorm"
+msgstr "Veidi vihma ja äikesetorm"
+
+msgid "an afternoon shower"
+msgstr "Pärastlõunane hoovihm"
+
+msgid "breezy and cooler with rain"
+msgstr "Tuuline ja jahedam, vihm"
+
+msgid "morning rain"
+msgstr "Hommikune vihm"
+
+msgid "pleasant with clouds and sun"
+msgstr "Meeldiv, pilved ja päike"
+
+msgid "rain and a thunderstorm"
+msgstr "Vihm ja äikesetorm"
+
+msgid "t-storms possible in the a.m."
+msgstr "Hommikul võimalikud äikesetormid"
+
+msgid "a few showers"
+msgstr "Mõned hoovihmad"
+
+msgid "sunny and comfortable"
+msgstr "Päikeseline ja mõnus"
+
+msgid "a passing morning shower"
+msgstr "Hommikul mööduv hoovihm"
+
+msgid "pleasant with some sun"
+msgstr "Meeldiv, kohati päikest"
+
+msgid "a shower in the afternoon"
+msgstr "Pärastlõunal hoovihm"
+
+msgid "brilliant sunshine"
+msgstr "Särav päikesepaiste"
+
+msgid "partly sunny and very warm"
+msgstr "Osaliselt päikeseline ja väga soe"
+
+msgid "a stray afternoon t-storm"
+msgstr "Pärastlõunal üksik äikesetorm"
+
+msgid "partly sunny and less humid"
+msgstr "Osaliselt päikeseline ja vähem niiske"
+
+msgid "cloudy with a shower or two"
+msgstr "Pilves, üks või kaks hoovihma"
+
+msgid "a few afternoon showers"
+msgstr "Pärastlõunal mõned hoovihmad"
+
+msgid "clouds breaking for some sun"
+msgstr "Pilved hajuvad, kohati päikest"
+
+msgid "spotty morning showers"
+msgstr "Hommikul kohati hoovihmad"
+
+msgid "nice with sunshine"
+msgstr "Ilus ja päikeseline"
+
+msgid "rain tapering off"
+msgstr "Vihm vaibub"
+
+msgid "brief afternoon showers"
+msgstr "Pärastlõunal lühiajalised hoovihmad"
+
+msgid "very warm with hazy sunshine"
+msgstr "Väga soe, päike läbi vine"
+
+msgid "mostly clear"
+msgstr "Enamasti selge"
+
+msgid "partly sunny and nice"
+msgstr "Osaliselt päikeseline ja ilus"
+
+msgid "mostly cloudy and very warm"
+msgstr "Enamasti pilves ja väga soe"
+
+msgid "mostly sunny and less humid"
+msgstr "Enamasti päikeseline ja vähem niiske"
+
+msgid "sunny and not as warm"
+msgstr "Päikeseline, kuid mitte enam nii soe"
+
+msgid "humid with periods of sun"
+msgstr "Niiske, aeg-ajalt päikest"
+
+msgid "a p.m. t-storm in spots"
+msgstr "Pärastlõunal kohati äike"
+
+msgid "some sun with a thunderstorm"
+msgstr "Kohati päikest ja äikesetorm"
+
+msgid "hazy sun"
+msgstr "Päike läbi vine"
+
+msgid "increasing clouds"
+msgstr "Pilvisus tiheneb"
+
+msgid "very warm with sunshine"
+msgstr "Väga soe ja päikeseline"
+
+msgid "sunshine mixing with clouds"
+msgstr "Päikesepaiste vaheldub pilvedega"
+
+msgid "intervals of clouds and sun"
+msgstr "Vaheldumisi pilvi ja päikest"
+
+msgid "clearing and spotty showers"
+msgstr "Selgineb, kohati hoovihmad"
+
+msgid "hazy sunshine"
+msgstr "Päikesepaiste läbi vine"
+
+msgid "sun through high clouds"
+msgstr "Päike paistab läbi kõrgpilvede"
+
+msgid "a shower"
+msgstr "Hoovihm"
+
+msgid "pleasant with sunny intervals"
+msgstr "Meeldiv, vahepeal päikest"
+
+msgid "some sun with a shower"
+msgstr "Kohati päikest ja hoovihm"
+
+msgid "a.m. showers"
+msgstr "Hommikused hoovihmad"
+
+msgid "an a.m. shower"
+msgstr "Hommikune hoovihm"
+
+msgid "mostly cloudy with a t-shower"
+msgstr "Enamasti pilves, äikesevihm"
+
+msgid "sun and clouds with a t-storm"
+msgstr "Päike, pilved ja äikesetorm"
+
+msgid "pleasant with plenty of sun"
+msgstr "Meeldiv ja päikeserohke"
+
+msgid "cooler with a thunderstorm"
+msgstr "Jahedam, äikesetorm"
+
+msgid "clouds and sun with a t-storm"
+msgstr "Pilved, päike ja äikesetorm"
+
+msgid "a couple of afternoon showers"
+msgstr "Pärastlõunal paar hoovihma"
+
+msgid "clouds giving way to some sun"
+msgstr "Pilved taanduvad ja päike tuleb välja"
+
+msgid "a shower around"
+msgstr "Ümbruskonnas hoovihm"
+
+msgid "pleasant with sunshine"
+msgstr "Meeldiv ja päikeseline"
+
+msgid "a p.m. shower in places"
+msgstr "Pärastlõunal kohati hoovihm"
+
+msgid "rain in the afternoon"
+msgstr "Pärastlõunal vihm"
+
+msgid "sunny and beautiful"
+msgstr "Päikeseline ja ilus"
+
+msgid "a blend of sun and clouds"
+msgstr "Päikese ja pilvede vaheldumine"
+
+msgid "very warm with plenty of sun"
+msgstr "Väga soe ja rohkelt päikest"
+
+msgid "nice with plenty of sun"
+msgstr "Ilus ja päikeserohke"
+
+msgid "clouds and breaks of sun"
+msgstr "Pilved ja päikeselised selgimised"
+
+msgid "clearing"
+msgstr "Selgineb"
+
+msgid "hazy sunshine and very warm"
+msgstr "Väga soe, päikesepaiste läbi vine"
+
+msgid "mostly sunny and hot"
+msgstr "Enamasti päikeseline ja kuum"
+
+msgid "sunny and hot"
+msgstr "Päikeseline ja kuum"
+
+msgid "pleasant with sun and clouds"
+msgstr "Meeldiv, päike ja pilved"
+
+msgid "a bit of morning rain"
+msgstr "Hommikul veidi vihma"
+
+msgid "some brightening"
+msgstr "Kohati selgineb"
+
+msgid "periods of rain"
+msgstr "Aeg-ajalt vihm"
+
+msgid "some sun with a shower or two"
+msgstr "Kohati päikest, üks või kaks hoovihma"
+
+msgid "an afternoon thundershower"
+msgstr "Pärastlõunane äikesevihm"
+
+msgid "a couple of p.m. t-showers"
+msgstr "Pärastlõunal paar äikesevihma"
+
+msgid "downpours in the afternoon"
+msgstr "Pärastlõunal paduvihmahood"
+
+msgid "high clouds and pleasant"
+msgstr "Kõrgpilved ja meeldiv ilm"
+
+msgid "sunny and pleasantly warm"
+msgstr "Päikeseline ja mõnusalt soe"
+
+msgid "sunny and remaining warm"
+msgstr "Päikeseline, püsib soe"
+
+msgid "breezy with clearing"
+msgstr "Tuuline, taevas selgineb"
+
+msgid "a stray morning thunderstorm"
+msgstr "Hommikul üksik äikesetorm"
+
+msgid "a passing shower"
+msgstr "Mööduv hoovihm"
+
+msgid "a brief afternoon shower"
+msgstr "Pärastlõunal lühike hoovihm"
+
+msgid "a stray afternoon shower"
+msgstr "Pärastlõunal üksik hoovihm"
+
+msgid "heavy showers in the morning"
+msgstr "Hommikul tugevad hoovihmad"
+
+msgid "occasional afternoon rain"
+msgstr "Pärastlõunal aeg-ajalt vihma"
+
+msgid "cooler with a few showers"
+msgstr "Jahedam, mõned hoovihmad"
+
+msgid "sunshine and warmer"
+msgstr "Päikeseline ja soojem"
+
+msgid "mostly sunny and summerlike"
+msgstr "Enamasti päikeseline ja suviselt soe"
+
+msgid "hot with periods of sun"
+msgstr "Kuum, aeg-ajalt päikest"
+
+msgid "partly sunny and not as hot"
+msgstr "Osaliselt päikeseline ja mitte enam nii kuum"
+
+msgid "mostly sunny and hotter"
+msgstr "Enamasti päikeseline ja kuumem"
+
+msgid "periods of sun with a shower"
+msgstr "Aeg-ajalt päikest ja hoovihm"
+
+msgid "a brief shower or two"
+msgstr "Üks või kaks lühikest hoovihma"
+
+msgid "nice with periods of sun"
+msgstr "Ilus ilm, aeg-ajalt päikest"
+
+msgid "low clouds and warmer"
+msgstr "Madalad pilved ja soojem"
+
+msgid "cloudy and not as hot"
+msgstr "Pilves ja mitte enam nii kuum"
+
+msgid "very warm with clouds and sun"
+msgstr "Väga soe, pilved ja päike"
+
+msgid "sunny with low humidity"
+msgstr "Päikeseline, madal õhuniiskus"
+
+msgid "overcast with a thunderstorm"
+msgstr "Lauspilves, äikesetorm"
+
+msgid "some sun with a quick shower"
+msgstr "Kohati päikest ja lühike hoovihm"
+
+msgid "cloudy with showers around"
+msgstr "Pilves, ümbruskonnas hoovihmad"
+
+msgid "rain and drizzle in the a.m."
+msgstr "Hommikul vihm ja uduvihm"
+
+msgid "light rain shower"
+msgstr "Nõrk vihmahoog"
+
+msgid "partly sunny and breezy"
+msgstr "Osaliselt päikeseline ja tuuline"
+
+msgid "very warm with some sun"
+msgstr "Väga soe, kohati päikest"
+
+msgid "increasing cloudiness and hot"
+msgstr "Kuum, pilvisus suureneb"
+
+msgid "not as hot with some sun"
+msgstr "Pole enam nii kuum, kohati päikest"
+
+msgid "mostly cloudy and hotter"
+msgstr "Enamasti pilves ja kuumem"
+
+msgid "not as warm"
+msgstr "Pole enam nii soe"
+
+msgid "mild with plenty of sunshine"
+msgstr "Mahe ja päikeserohke"
+
+msgid "cloudy and colder"
+msgstr "Pilves ja külmem"
+
+msgid "warmer with partial sunshine"
+msgstr "Soojem, kohati päikeseline"
+
+msgid "some sun with a stray t-storm"
+msgstr "Kohati päikest, võimalik üksik äikesetorm"
+
+msgid "beautiful with plenty of sun"
+msgstr "Ilus ja päikeserohke ilm"
+
+msgid "mostly cloudy and comfortable"
+msgstr "Enamasti pilves, kuid mõnus ilm"
+
+msgid "brief showers"
+msgstr "Lühiajalised hoovihmad"
+
+msgid "colder in the afternoon"
+msgstr "Pärastlõunal külmem"
+
+msgid "a bit of afternoon rain"
+msgstr "Pärastlõunal veidi vihma"
+
+msgid "mostly sunny and warmer"
+msgstr "Enamasti päikeseline ja soojem"
+
+msgid "partly sunny and summerlike"
+msgstr "Osaliselt päikeseline ja suviselt soe"
+
+msgid "cloudy with a shower"
+msgstr "Pilves, hoovihm"
+
+msgid "delightful with sunshine"
+msgstr "Mõnus ja päikeseline"
+
+msgid "cloudy and warm"
+msgstr "Pilves ja soe"
+
+msgid "remaining cloudy"
+msgstr "Püsib pilves"
+
+msgid "on-and-off rain and drizzle"
+msgstr "Vahelduv vihm ja uduvihm"
+
+msgid "cool with periods of rain"
+msgstr "Jahe, aeg-ajalt vihma"
+
+msgid "delightful with some sun"
+msgstr "Mõnus ilm, kohati päikest"
+
+msgid "p.m. downpours"
+msgstr "Pärastlõunased paduvihmahood"
+
+msgid "mostly sunny and windy"
+msgstr "Enamasti päikeseline ja tuuline"
+
+msgid "showers around in the p.m."
+msgstr "Pärastlõunal ümbruskonnas hoovihmad"
+
+msgid "a shower in the morning"
+msgstr "Hommikul hoovihm"
+
+msgid "mainly cloudy"
+msgstr "Peamiselt pilves"
+
+msgid "sunshine and pleasant"
+msgstr "Päikeseline ja meeldiv"
+
+msgid "a strong t-storm"
+msgstr "Tugev äikesetorm"
+
+msgid "clouds limiting sun"
+msgstr "Pilved varjavad päikest"
+
+msgid "clouds limiting sunshine"
+msgstr "Pilved piiravad päikesepaistet"
+
+msgid "times of sun and clouds"
+msgstr "Vaheldumisi päikest ja pilvi"
+
+msgid "clouds yielding to sun"
+msgstr "Pilved taanduvad, päike tuleb välja"
+
+msgid "clearing and pleasant"
+msgstr "Taevas selgineb, meeldiv ilm"
+
+msgid "sunny intervals"
+msgstr "Päikeselised selgimised"
+
+msgid "warm with plenty of sunshine"
+msgstr "Soe ja päikeserohke"
+
+msgid "hot with considerable clouds"
+msgstr "Kuum ja rohkelt pilvi"
+
+msgid "pleasant and warmer"
+msgstr "Meeldiv ja soojem"
+
+msgid "mostly sunny and warm"
+msgstr "Enamasti päikeseline ja soe"
+
+msgid "cloudy with showers"
+msgstr "Pilves, hoovihmad"
+
+msgid "some sunshine with a shower"
+msgstr "Kohati päikesepaistet ja hoovihm"
+
+msgid "an afternoon thunderstorm"
+msgstr "Pärastlõunane äikesetorm"
+
+msgid "sun and clouds with a shower"
+msgstr "Päike ja pilved, hoovihm"
+
+msgid "a morning t-storm in the area"
+msgstr "Hommikul piirkonnas äikesetorm"
+
+msgid "occasional rain and a t-storm"
+msgstr "Aeg-ajalt vihm ja äikesetorm"
+
+msgid "occasional rain"
+msgstr "Aeg-ajalt vihma"
+
+msgid "a thundershower in spots"
+msgstr "Kohati äikesevihm"
+
+msgid "sunny and nice"
+msgstr "Päikeseline ja ilus"
+
+msgid "cloudy with a shower in spots"
+msgstr "Pilves, kohati hoovihm"
+
+msgid "hot with clouds and sunshine"
+msgstr "Kuum, pilved ja päikesepaiste"
+
+msgid "hot with clouds and sun"
+msgstr "Kuum, pilved ja päike"
+
+msgid "warm with some sun"
+msgstr "Soe, kohati päikest"
+
+msgid "breezy and warm with some sun"
+msgstr "Tuuline ja soe, kohati päikest"
+
+msgid "mild with partial sunshine"
+msgstr "Mahe, kohati päikeseline"
+
+msgid "cooler with periods of rain"
+msgstr "Jahedam, aeg-ajalt vihma"
+
+msgid "some sun with showers around"
+msgstr "Kohati päikest, ümbruskonnas hoovihmad"
+
+msgid "pleasant with clouds breaking"
+msgstr "Meeldiv, pilved hajuvad"
+
+msgid "cloudy and mild"
+msgstr "Pilves ja mahe"
+
+msgid "mild with clouds and sun"
+msgstr "Mahe, pilved ja päike"
+
+msgid "a strong t-storm possible"
+msgstr "Võimalik tugev äikesetorm"
+
+msgid "strong thunderstorms possible"
+msgstr "Võimalikud tugevad äikesetormid"
+
+msgid "some clouds"
+msgstr "Mõned pilved"
+
+msgid "a little rain in the morning"
+msgstr "Hommikul veidi vihma"
+
+msgid "a t-storm possible"
+msgstr "Võimalik äikesetorm"
+
+msgid "partly sunny and delightful"
+msgstr "Osaliselt päikeseline ja mõnus"
+
+msgid "partly sunny and beautiful"
+msgstr "Osaliselt päikeseline ja ilus"
+
+msgid "unseasonably hot"
+msgstr "Aastaaja kohta ebatavaliselt kuum"
+
+msgid "summerlike"
+msgstr "Suviselt soe"
+
+msgid "nice with plenty of sunshine"
+msgstr "Ilus ja päikeserohke"
+
+msgid "abundant sunshine"
+msgstr "Rohkelt päikesepaistet"
+
+msgid "mostly sunny and beautiful"
+msgstr "Enamasti päikeseline ja ilus"
+
+msgid "cloudy with occasional rain"
+msgstr "Pilves, aeg-ajalt vihm"
+
+msgid "downpours in the a.m."
+msgstr "Hommikul paduvihmahood"
+
+msgid "warmer with increasing clouds"
+msgstr "Soojem, pilvisus tiheneb"
+
+msgid "a touch of morning rain"
+msgstr "Hommikul veidi vihma"
+
+msgid "turning out cloudy"
+msgstr "Läheb pilviseks"
+
+msgid "nice with clouds and sun"
+msgstr "Ilus ilm, pilved ja päike"
+
+msgid "cloudy and humid with showers"
+msgstr "Pilves ja niiske, hoovihmad"
+
+msgid "partly sunny and humid"
+msgstr "Osaliselt päikeseline ja niiske"
+
+msgid "a morning t-storm"
+msgstr "Hommikune äikesetorm"
+
+msgid "hot with plenty of sun"
+msgstr "Kuum ja päikeserohke"
+
+msgid "episodes of sunshine"
+msgstr "Aeg-ajalt päikesepaistet"
+
+msgid "blowing dust"
+msgstr "Tuulega lendlev tolm"
+
+msgid "blowing dust with high clouds"
+msgstr "Tuulega lendlev tolm ja kõrgpilved"
+
+msgid "showers and a heavier t-storm"
+msgstr "Hoovihmad ja tugevam äikesetorm"
+
+msgid "cooler with a shower in spots"
+msgstr "Jahedam, kohati hoovihm"
+
+msgid "not as warm with some sun"
+msgstr "Pole enam nii soe, kohati päikest"
+
+msgid "cloudy and comfortable"
+msgstr "Pilves, kuid mõnus"
+
+msgid "sunshine and humid"
+msgstr "Päikeseline ja niiske"
+
+msgid "partly sunny and cool"
+msgstr "Osaliselt päikeseline ja jahe"
+
+msgid "an afternoon shower or two"
+msgstr "Pärastlõunal üks või kaks hoovihma"
+
+msgid "windy with plenty of sunshine"
+msgstr "Tuuline ja päikeserohke"
+
+msgid "thickening clouds"
+msgstr "Pilvisus tiheneb"
+
+msgid "a thick cloud cover"
+msgstr "Tihe pilvkate"
+
+msgid "downpours in the morning"
+msgstr "Hommikul paduvihmahood"
+
+msgid "a little afternoon rain"
+msgstr "Pärastlõunal veidi vihma"
+
+msgid "sunlit and pleasant"
+msgstr "Päikeseline ja meeldiv"
+
+msgid "a couple of morning t-storms"
+msgstr "Hommikul paar äikesetormi"
+
+msgid "a strong morning thunderstorm"
+msgstr "Hommikul tugev äikesetorm"
+
+msgid "decreasing clouds"
+msgstr "Pilvisus väheneb"
+
+msgid "mostly sunny with a t-storm"
+msgstr "Enamasti päikeseline, äikesetorm"
+
+msgid "sunlit and very warm"
+msgstr "Päikeseline ja väga soe"
+
+msgid "a heavy t-storm in the p.m."
+msgstr "Pärastlõunal tugev äikesetorm"
+
+msgid "hot with hazy sunshine"
+msgstr "Kuum, päikesepaiste läbi vine"
+
+msgid "not as warm with a t-storm"
+msgstr "Pole enam nii soe, äikesetorm"
+
+msgid "breezy with variable clouds"
+msgstr "Tuuline, vahelduv pilvisus"
+
+msgid "turning sunny and nice"
+msgstr "Läheb päikeseliseks ja ilusaks"
+
+msgid "warm with clouds limiting sun"
+msgstr "Soe, pilved varjavad päikest"
+
+msgid "mostly cloudy and cooler"
+msgstr "Enamasti pilves ja jahedam"
+
+msgid "cloudy with a quick shower"
+msgstr "Pilves, lühike hoovihm"
+
+msgid "cloudy most of the time"
+msgstr "Suurema osa ajast pilves"
+
+msgid "very hot with a few showers"
+msgstr "Väga kuum, mõned hoovihmad"
+
+msgid "a stray thunderstorm"
+msgstr "Üksik äikesetorm"
+
+msgid "a thunderstorm or two"
+msgstr "Üks või kaks äikesetormi"
+
+msgid "a t-storm around in the a.m."
+msgstr "Hommikul ümbruskonnas äikesetorm"
+
+msgid "occasional rain and drizzle"
+msgstr "Aeg-ajalt vihm ja uduvihm"
+
+msgid "a couple of showers possible"
+msgstr "Võimalik paar hoovihma"
+
+msgid "a t-storm or two"
+msgstr "Üks või kaks äikesetormi"
+
+msgid "mostly sunny and humid"
+msgstr "Enamasti päikeseline ja niiske"
+
+msgid "very warm with high clouds"
+msgstr "Väga soe ja kõrgpilved"
+
+msgid "afternoon thunderstorms"
+msgstr "Pärastlõunased äikesetormid"
+
+msgid "a shower or thunderstorm"
+msgstr "Hoovihm või äikesetorm"
+
+msgid "a p.m. t-storm in the area"
+msgstr "Pärastlõunal piirkonnas äikesetorm"
+
+msgid "hot with high clouds"
+msgstr "Kuum ja kõrgpilved"
+
+msgid "windy and cooler with rain"
+msgstr "Tuuline ja jahedam, vihm"
+
+msgid "decreasing clouds and warmer"
+msgstr "Pilvisus väheneb ja läheb soojemaks"
+
+msgid "a heavy shower in the morning"
+msgstr "Hommikul tugev hoovihm"
+
+msgid "sunny and breezy"
+msgstr "Päikeseline ja tuuline"
+
+msgid "becoming cloudy and very warm"
+msgstr "Läheb pilviseks ja väga soojaks"
+
+msgid "turning sunny and pleasant"
+msgstr "Läheb päikeseliseks ja meeldivaks"
+
+msgid "mainly cloudy and warm"
+msgstr "Peamiselt pilves ja soe"
+
+msgid "sunshine and a few clouds"
+msgstr "Päikesepaiste ja mõned pilved"
+
+msgid "cooler with a shower"
+msgstr "Jahedam, hoovihm"
+
+msgid "cloudy with a bit of rain"
+msgstr "Pilves, veidi vihma"
+
+msgid "summerlike with some sun"
+msgstr "Suviselt soe, kohati päikest"
+
+msgid "variable clouds with showers"
+msgstr "Vahelduv pilvisus ja hoovihmad"
+
+msgid "mostly cloudy and warmer"
+msgstr "Enamasti pilves ja soojem"
+
+msgid "a t-storm in spots"
+msgstr "Kohati äikesetorm"
+
+msgid "mostly sunny with a shower"
+msgstr "Enamasti päikeseline, hoovihm"
+
+msgid "sunny intervals with a shower"
+msgstr "Päikeselised selgimised ja hoovihm"
+
+msgid "mostly cloudy and humid"
+msgstr "Enamasti pilves ja niiske"
+
+msgid "turning colder this afternoon"
+msgstr "Täna pärastlõunal läheb külmemaks"
+
+msgid "variably cloudy with a shower"
+msgstr "Vahelduva pilvisusega, hoovihm"
+
+msgid "sunny and warmer"
+msgstr "Päikeseline ja soojem"
+
+msgid "mild with periods of sun"
+msgstr "Mahe, aeg-ajalt päikest"
+
+msgid "mostly cloudy and summerlike"
+msgstr "Enamasti pilves, suviselt soe"
+
+msgid "brilliant sunshine and hot"
+msgstr "Särav päikesepaiste ja kuum"
+
+msgid "sunshine and hot"
+msgstr "Päikeseline ja kuum"
+
+msgid "hot with abundant sunshine"
+msgstr "Kuum ja rohkelt päikesepaistet"
+
+msgid "windy with a shower or two"
+msgstr "Tuuline, üks või kaks hoovihma"
+
+msgid "overcast with a shower"
+msgstr "Lauspilves, hoovihm"
+
+msgid "abundant sunshine and hot"
+msgstr "Rohkelt päikesepaistet ja kuum"
+
+msgid "mostly sunny and very hot"
+msgstr "Enamasti päikeseline ja väga kuum"
+
+msgid "clouding up"
+msgstr "Pilvisus tiheneb"
+
+msgid "sunshine and nice"
+msgstr "Päikeseline ja ilus"
+
+msgid "cloudy and humid"
+msgstr "Pilves ja niiske"
+
+msgid "humid with low clouds"
+msgstr "Niiske ja madalad pilved"
+
+msgid "clearing and warmer"
+msgstr "Selgineb ja läheb soojemaks"
+
+msgid "gusty thunderstorms possible"
+msgstr "Võimalikud tugevate tuulepuhangutega äikesetormid"
+
+msgid "very warm with periods of sun"
+msgstr "Väga soe, aeg-ajalt päikest"
+
+msgid "times of clouds and sunshine"
+msgstr "Vaheldumisi pilvi ja päikesepaistet"
+
+msgid "some sun with a brief shower"
+msgstr "Kohati päikest ja lühike hoovihm"
+
+msgid "mainly cloudy and very warm"
+msgstr "Peamiselt pilves ja väga soe"
+
+msgid "t-storms"
+msgstr "Äikesetormid"
+
+msgid "sunshine with a shower"
+msgstr "Päikesepaiste ja hoovihm"
+
+msgid "cooler with sun and clouds"
+msgstr "Jahedam, päike ja pilved"
+
+msgid "cooler with a stray shower"
+msgstr "Jahedam, üksik hoovihm"
+
+msgid "becoming cloudy"
+msgstr "Läheb pilviseks"
+
+msgid "some sun with spotty showers"
+msgstr "Kohati päikest ja üksikud hoovihmad"
+
+msgid "sunshine and delightful"
+msgstr "Päikeseline ja mõnus"
+
+msgid "moderate rain"
+msgstr "Mõõdukas vihm"
+
+msgid "heavy rain and a thunderstorm"
+msgstr "Tugev vihm ja äikesetorm"
+
+msgid "sunny and not as cool"
+msgstr "Päikeseline ja mitte enam nii jahe"
+
+msgid "considerable clouds"
+msgstr "Rohkelt pilvi"
+
+msgid "mild with sun and some clouds"
+msgstr "Mahe, päike ja mõned pilved"
+
+msgid "pleasant with some sunshine"
+msgstr "Meeldiv, kohati päikesepaiste"
+
+msgid "warmer with a thunderstorm"
+msgstr "Soojem, äikesetorm"
+
+msgid "sunny and mild"
+msgstr "Päikeseline ja mahe"
+
+msgid "warmer with plenty of sun"
+msgstr "Soojem ja päikeserohke"
+
+msgid "more sun than clouds"
+msgstr "Päikest rohkem kui pilvi"
+
+msgid "showers in the afternoon"
+msgstr "Pärastlõunal hoovihmad"
+
+msgid "cooler with a passing shower"
+msgstr "Jahedam, mööduv hoovihm"
+
+msgid "cloudy with a stray shower"
+msgstr "Pilves, üksik hoovihm"
+
+msgid "hazy sun and very warm"
+msgstr "Päike läbi vine ja väga soe"
+
+msgid "clearing and hot"
+msgstr "Selgineb ja läheb kuumaks"
+
+msgid "sun followed by some clouds"
+msgstr "Päikesele järgnevad mõned pilved"
+
+msgid "cool with rain and drizzle"
+msgstr "Jahe, vihm ja uduvihm"
+
+msgid "sunny and delightful"
+msgstr "Päikeseline ja mõnus"
+
+msgid "cooler with rain and drizzle"
+msgstr "Jahedam, vihm ja uduvihm"
+
+msgid "overcast and very warm"
+msgstr "Lauspilves ja väga soe"
+
+msgid "hot with increasing clouds"
+msgstr "Kuum, pilvisus tiheneb"
+
+msgid "mostly cloudy and very hot"
+msgstr "Enamasti pilves ja väga kuum"
+
+msgid "mostly sunny and not as hot"
+msgstr "Enamasti päikeseline, kuid mitte enam nii kuum"
+
+msgid "brilliant sunshine and warm"
+msgstr "Särav päikesepaiste ja soe"
+
+msgid "rather cloudy and very warm"
+msgstr "Üsna pilves ja väga soe"
+
+msgid "cooler with clouds and sun"
+msgstr "Jahedam, pilved ja päike"
+
+msgid "hot with brilliant sunshine"
+msgstr "Kuum ja särav päikesepaiste"
+
+msgid "clouds rolling in"
+msgstr "Pilved saabuvad"
+
+msgid "a little rain this morning"
+msgstr "Täna hommikul veidi vihma"
+
+msgid "hot with more sun than clouds"
+msgstr "Kuum, päikest rohkem kui pilvi"
+
+msgid "mostly cloudy and hot"
+msgstr "Enamasti pilves ja kuum"
+
+msgid "mainly cloudy and hot"
+msgstr "Peamiselt pilves ja kuum"
+
+msgid "partly to mostly sunny"
+msgstr "Osaliselt kuni enamasti päikeseline"
+
+msgid "turning sunny and hot"
+msgstr "Läheb päikeseliseks ja kuumaks"
+
+msgid "partly sunny and windy"
+msgstr "Osaliselt päikeseline ja tuuline"
+
+msgid "cool with some sun"
+msgstr "Jahe, kohati päikest"
+
+msgid "cooler with spotty showers"
+msgstr "Jahedam, kohati hoovihmad"
+
+msgid "mainly cloudy with a shower"
+msgstr "Peamiselt pilves, hoovihm"
+
+msgid "cloudy with a t-storm or two"
+msgstr "Pilves, üks või kaks äikesetormi"
+
+msgid "rain shower"
+msgstr "Vihmahoog"
+
+msgid "cooler with showers around"
+msgstr "Jahedam, ümbruskonnas hoovihmad"
+
+msgid "warm with plenty of sun"
+msgstr "Soe ja päikeserohke"
+
+msgid "some sun with showers"
+msgstr "Kohati päikest ja hoovihmad"
+
+msgid "morning showers"
+msgstr "Hommikused hoovihmad"
+
+msgid "a stray thundershower"
+msgstr "Üksik äikesevihm"
+
+msgid "rain and drizzle this morning"
+msgstr "Täna hommikul vihm ja uduvihm"
+
+msgid "mostly cloudy with showers"
+msgstr "Enamasti pilves, hoovihmad"
+
+msgid "partly sunny and not as warm"
+msgstr "Osaliselt päikeseline, kuid mitte enam nii soe"
+
+msgid "a shower in spots"
+msgstr "Kohati hoovihm"
+
+msgid "cloudy and warm with a shower"
+msgstr "Pilves ja soe, hoovihm"
+
+msgid "showers around in the morning"
+msgstr "Hommikul ümbruskonnas hoovihmad"
+
+msgid "more sunshine than clouds"
+msgstr "Päikesepaistet rohkem kui pilvi"
+
+msgid "warmer with a shower in spots"
+msgstr "Soojem, kohati hoovihm"
+
+msgid "cloudy and cold"
+msgstr "Pilves ja külm"
+
+msgid "sunshine and remaining warm"
+msgstr "Päikeseline, püsib soe"
+
+msgid "nice and warm with sunshine"
+msgstr "Ilus ja soe, päikeseline"
+
+msgid "a morning shower in places"
+msgstr "Hommikul kohati hoovihm"
+
+msgid "turning sunny and beautiful"
+msgstr "Läheb päikeseliseks ja ilusaks"
+
+msgid "nice with sun"
+msgstr "Ilus ja päikeseline"
+
+msgid "areas of low clouds"
+msgstr "Kohati madalad pilved"
+
+msgid "warm with clouds and sun"
+msgstr "Soe, pilved ja päike"
+
+msgid "mostly cloudy and warm"
+msgstr "Enamasti pilves ja soe"
+
+msgid "cooler with downpours"
+msgstr "Jahedam, paduvihmahood"
+
+msgid "fog in the a.m."
+msgstr "Hommikul udu"
+
+msgid "rather cloudy with a t-storm"
+msgstr "Üsna pilves, äikesetorm"
+
+msgid "turning cloudy and very warm"
+msgstr "Läheb pilviseks ja väga soojaks"
+
+msgid "a stray afternoon t-shower"
+msgstr "Pärastlõunal üksik äikesevihm"
+
+msgid "low clouds and colder"
+msgstr "Madalad pilved ja külmem"
+
+msgid "mostly sunny and mild"
+msgstr "Enamasti päikeseline ja mahe"
+
+msgid "clouds and showers around"
+msgstr "Ümbruskonnas pilved ja hoovihmad"
+
+msgid "a couple of morning showers"
+msgstr "Hommikul paar hoovihma"
+
+msgid "cooler with showers"
+msgstr "Jahedam, hoovihmad"
+
+msgid "sunshine with low humidity"
+msgstr "Päikesepaiste ja madal õhuniiskus"
+
+msgid "dense fog"
+msgstr "Tihe udu"
+
+msgid "some sun with low humidity"
+msgstr "Kohati päikest ja madal õhuniiskus"
+
+msgid "mostly cloudy and mild"
+msgstr "Enamasti pilves ja mahe"
+
+msgid "delightful with plenty of sun"
+msgstr "Mõnus ja päikeserohke"
+
+msgid "hot with plenty of sunshine"
+msgstr "Kuum ja päikeserohke"
+
+msgid "light fog"
+msgstr "Kerge udu"
+
+msgid "spotty showers in the morning"
+msgstr "Hommikul kohati hoovihmad"
+
+msgid "beautiful with sunshine"
+msgstr "Ilus ja päikeseline"
+
+msgid "hotter with a thunderstorm"
+msgstr "Kuumem, äikesetorm"
+
+msgid "overcast with spotty showers"
+msgstr "Lauspilves, kohati hoovihmad"
+
+msgid "increasing clouds and warm"
+msgstr "Pilvisus tiheneb ja ilm on soe"
+
+msgid "sunshine and beautiful"
+msgstr "Päikeseline ja ilus"
+
+msgid "plenty of clouds with showers"
+msgstr "Rohkelt pilvi ja hoovihmad"
+
+msgid "a shower in places"
+msgstr "Kohati hoovihm"
+
+msgid "breezy with partial sunshine"
+msgstr "Tuuline, kohati päikeseline"
+
+msgid "brief showers in the morning"
+msgstr "Hommikul lühiajalised hoovihmad"
+
+msgid "showers and thunderstorms"
+msgstr "Hoovihmad ja äikesetormid"
+
+msgid "heavy rain"
+msgstr "Tugev vihm"
+
+msgid "a downpour in the afternoon"
+msgstr "Pärastlõunal paduvihmahoog"
+
+msgid "a stray morning shower"
+msgstr "Hommikul üksik hoovihm"
+
+msgid "nice with partial sunshine"
+msgstr "Ilus, kohati päikeseline"
+
+msgid "sunny and seasonably warm"
+msgstr "Päikeseline ja aastaajale omaselt soe"
+
+msgid "mostly cloudy and cool"
+msgstr "Enamasti pilves ja jahe"
+
+msgid "downpours"
+msgstr "Paduvihmahood"
+
+msgid "spotty showers this afternoon"
+msgstr "Täna pärastlõunal kohati hoovihmad"
+
+msgid "windy with decreasing clouds"
+msgstr "Tuuline, pilvisus väheneb"
+
+msgid "warmer with high clouds"
+msgstr "Soojem, kõrgpilved"
+
+msgid "warmer with a passing shower"
+msgstr "Soojem, mööduv hoovihm"
+
+msgid "high clouds and very warm"
+msgstr "Kõrgpilved ja väga soe"
+
+msgid "a few morning showers"
+msgstr "Hommikul mõned hoovihmad"
+
+msgid "nice with brilliant sunshine"
+msgstr "Ilus ja särav päikesepaiste"
+
+msgid "warmer with some sun"
+msgstr "Soojem, kohati päikest"
+
+msgid "high clouds and cooler"
+msgstr "Kõrgpilved ja jahedam"
+
+msgid "not as warm with a shower"
+msgstr "Pole enam nii soe, hoovihm"
+
+msgid "heavy thunderstorms"
+msgstr "Tugevad äikesetormid"
+
+msgid "turning cloudy and warm"
+msgstr "Läheb pilviseks ja soojaks"
+
+msgid "some sun with a few showers"
+msgstr "Kohati päikest ja mõned hoovihmad"
+
+msgid "shower and thunderstorm"
+msgstr "Hoovihm ja äikesetorm"
+
+msgid "mostly cloudy and windy"
+msgstr "Enamasti pilves ja tuuline"
+
+msgid "cloudy and very warm"
+msgstr "Pilves ja väga soe"
+
+msgid "clouds breaking"
+msgstr "Pilved hajuvad"
+
+msgid "showers"
+msgstr "Hoovihmad"
+
+msgid "a stray shower in the morning"
+msgstr "Hommikul üksik hoovihm"
+
+msgid "mild with sun and clouds"
+msgstr "Mahe, päike ja pilved"
+
+msgid "an afternoon t-storm"
+msgstr "Pärastlõunane äikesetorm"
+
+msgid "not as warm with high clouds"
+msgstr "Pole enam nii soe, kõrgpilved"
+
+msgid "clearing and warm"
+msgstr "Selgineb ja soe"
+
+msgid "humid with clouds and sun"
+msgstr "Niiske, pilved ja päike"
+
+msgid "humid with partial sunshine"
+msgstr "Niiske, kohati päikeseline"
+
+msgid "nice with some sun"
+msgstr "Ilus, kohati päikest"
+
+msgid "turning cloudy and mild"
+msgstr "Läheb pilviseks ja mahedaks"
+
+msgid "cloudy and cooler"
+msgstr "Pilves ja jahedam"
+
+msgid "a brief shower this afternoon"
+msgstr "Täna pärastlõunal lühike hoovihm"
+
+msgid "cooler with partial sunshine"
+msgstr "Jahedam, kohati päikeseline"
+
+msgid "mostly cloudy and breezy"
+msgstr "Enamasti pilves ja tuuline"
+
+msgid "turning cloudy and warmer"
+msgstr "Läheb pilviseks ja soojemaks"
+
+msgid "a stray a.m. t-storm"
+msgstr "Hommikul üksik äikesetorm"
+
+msgid "nice with abundant sunshine"
+msgstr "Ilus ja väga päikeseline"
+
+msgid "sun and areas of low clouds"
+msgstr "Päike ja kohati madalad pilved"
+
+msgid "cool with clouds and sun"
+msgstr "Jahe, pilved ja päike"
+
+msgid "drizzle"
+msgstr "Uduvihm"
+
+msgid "mostly sunny and delightful"
+msgstr "Enamasti päikeseline ja mõnus"
+
+msgid "pleasant with periods of sun"
+msgstr "Meeldiv, aeg-ajalt päikest"
+
+msgid "hotter with a stray t-storm"
+msgstr "Kuumem, üksik äikesetorm"
+
+msgid "a thunderstorm"
+msgstr "Äikesetorm"
+
+msgid "a thunderstorm possible"
+msgstr "Võimalik äikesetorm"
+
+msgid "cool with clouds breaking"
+msgstr "Jahe, pilved hajuvad"
+
+msgid "abundant sunshine and nice"
+msgstr "Rohkelt päikest ja ilus ilm"
+
+msgid "not as hot"
+msgstr "Pole enam nii kuum"
+
+msgid "fog will lift this morning"
+msgstr "Udu hajub täna hommikul"
+
+msgid "a shower or two"
+msgstr "Üks või kaks hoovihma"
+
+msgid "sun yielding to clouds"
+msgstr "Päike taandub pilvede ees"
+
+msgid "shower"
+msgstr "Hoovihm"
+
+msgid "overcast and warm"
+msgstr "Lauspilves ja soe"
+
+msgid "very windy"
+msgstr "Väga tuuline"
+
+msgid "increasing clouds and hot"
+msgstr "Kuum, pilvisus tiheneb"
+
+msgid "windy in the a.m."
+msgstr "Hommikul tuuline"
+
+msgid "high clouds"
+msgstr "Kõrgpilved"
+
+msgid "hazy sunshine and hot"
+msgstr "Päikesepaiste läbi vine ja kuum"
+
+msgid "a bit of rain in the morning"
+msgstr "Hommikul veidi vihma"
+
+msgid "sunshine and hotter"
+msgstr "Päikeseline ja kuumem"
+
+msgid "warm with abundant sunshine"
+msgstr "Soe ja rohkelt päikest"
+
+msgid "a shower in the a.m."
+msgstr "Hommikul hoovihm"
+
+msgid "hot with variable cloudiness"
+msgstr "Kuum, vahelduv pilvisus"
+
+msgid "variable clouds with t-storms"
+msgstr "Vahelduv pilvisus ja äikesetormid"
+
+msgid "summerlike with sunshine"
+msgstr "Suviselt soe ja päikeseline"
+
+msgid "sunny and not as hot"
+msgstr "Päikeseline, kuid mitte enam nii kuum"
+
+msgid "warmer with a heavy t-storm"
+msgstr "Soojem, tugev äikesetorm"
+
+msgid "very warm with lots of sun"
+msgstr "Väga soe ja palju päikest"
+
+msgid "cooler with a shower or two"
+msgstr "Jahedam, üks või kaks hoovihma"
+
+msgid "cooler with some brightening"
+msgstr "Jahedam, kohati selgineb"
+
+msgid "hot with variable clouds"
+msgstr "Kuum, vahelduvad pilved"
+
+msgid "sunshine with a stray shower"
+msgstr "Päikesepaiste ja üksik hoovihm"
+
+msgid "hot with some sun"
+msgstr "Kuum, kohati päikest"
+
+msgid "cloudy with a strong t-storm"
+msgstr "Pilves, tugev äikesetorm"
+
+msgid "windy with plenty of sun"
+msgstr "Tuuline ja päikeserohke"
+
+msgid "breezy with high clouds"
+msgstr "Tuuline ja kõrgpilved"
+
+msgid "humid with periods of rain"
+msgstr "Niiske, aeg-ajalt vihm"
+
+msgid "overcast with a stray t-storm"
+msgstr "Lauspilves, üksik äikesetorm"
+
+msgid "beautiful with clouds and sun"
+msgstr "Ilus, pilved ja päike"
+
+msgid "mist"
+msgstr "Uduvine"
+
+msgid "sunny and cooler"
+msgstr "Päikeseline ja jahedam"
+
+msgid "a bit of rain"
+msgstr "Veidi vihma"
+
+msgid "an a.m. shower or two"
+msgstr "Hommikul üks või kaks hoovihma"
+
+msgid "some sun with a little rain"
+msgstr "Kohati päikest ja veidi vihma"
+
+msgid "sunny and warm"
+msgstr "Päikeseline ja soe"
+
+msgid "hazy"
+msgstr "Vinega"
+
+msgid "windy this afternoon"
+msgstr "Täna pärastlõunal tuuline"
+
+msgid "low clouds and breezy"
+msgstr "Madalad pilved ja tuuline"
+
+msgid "cooler with thunderstorms"
+msgstr "Jahedam, äikesetormid"
+
+msgid "cloudy with a stray t-shower"
+msgstr "Pilves, üksik äikesevihm"
+
+msgid "beautiful with some sun"
+msgstr "Ilus, kohati päikest"
+
+msgid "nice and warm with some sun"
+msgstr "Ilus ja soe, kohati päikest"
+
+msgid "some sunshine"
+msgstr "Veidi päikesepaistet"
+
+msgid "windy with showers"
+msgstr "Tuuline, hoovihmad"
+
+msgid "windy with occasional rain"
+msgstr "Tuuline, aeg-ajalt vihm"
+
+msgid "hazy sunshine and less humid"
+msgstr "Päikesepaiste läbi vine ja vähem niiske"
+
+msgid "foggy"
+msgstr "Udune"
+
+msgid "morning downpours"
+msgstr "Hommikused paduvihmahood"
+
+msgid "cloudy and not as warm"
+msgstr "Pilves ja mitte enam nii soe"
+
+msgid "cooler with a touch of rain"
+msgstr "Jahedam, veidi vihma"
+
+msgid "low clouds may break"
+msgstr "Madal pilvisus võib hõreneda"
+
+msgid "showers late this morning"
+msgstr "Ennelõuna lõpus hoovihmad"
+
+msgid "cloudy with a thundershower"
+msgstr "Pilves, äikesevihm"
+
+msgid "breezy with some sun"
+msgstr "Tuuline, kohati päikest"
+
+msgid "afternoon showers"
+msgstr "Pärastlõunased hoovihmad"
+
+msgid "cloudy and cool with a shower"
+msgstr "Pilves ja jahe, hoovihm"
+
+msgid "mostly cloudy and not as warm"
+msgstr "Enamasti pilves ja mitte enam nii soe"
+
+msgid "cooler with rain tapering off"
+msgstr "Jahedam, vihm vaibub"
+
+msgid "cooler with occasional rain"
+msgstr "Jahedam, aeg-ajalt vihma"
+
+msgid "cloudy with heavy showers"
+msgstr "Pilves, tugevad hoovihmad"
+
+msgid "cloudy with a t-storm"
+msgstr "Pilves, äikesetorm"
+
+msgid "cooler with rain"
+msgstr "Jahedam ja vihmane"
+
+msgid "a morning shower in spots"
+msgstr "Hommikul kohati hoovihm"
+
+msgid "cloudy and less humid"
+msgstr "Pilves ja vähem niiske"
+
+msgid "more clouds than sunshine"
+msgstr "Pilvi rohkem kui päikesepaistet"
+
+msgid "cloudy and warmer"
+msgstr "Pilves ja soojem"
+
+msgid "less humid with some sun"
+msgstr "Vähem niiske, kohati päikest"
+
+msgid "some brightening and humid"
+msgstr "Kohati selgineb, niiske"
+
+msgid "variably cloudy and humid"
+msgstr "Vahelduva pilvisusega ja niiske"
+
+msgid "abundant sunshine and warmer"
+msgstr "Rohkelt päikest ja soojem"
+
+msgid "becoming windier and cooler"
+msgstr "Läheb tuulisemaks ja jahedamaks"
+
+msgid "a t-storm in the p.m."
+msgstr "Pärastlõunal äikesetorm"
+
+msgid "dull and dreary with showers"
+msgstr "Hall ja sombune, hoovihmad"
+
+msgid "clearing and very warm"
+msgstr "Selgineb ja väga soe"
+
+msgid "cool with decreasing clouds"
+msgstr "Jahe, pilvisus väheneb"
+
+msgid "breezy with sunny intervals"
+msgstr "Tuuline, päikeselised selgimised"
+
+msgid "a morning shower in the area"
+msgstr "Hommikul piirkonnas hoovihm"
+
+msgid "a few showers in the morning"
+msgstr "Hommikul mõned hoovihmad"
+
+msgid "cloudy with times of rain"
+msgstr "Pilves, aeg-ajalt vihma"
+
+msgid "rain becoming steadier"
+msgstr "Vihmasadu muutub püsivamaks"
+
+msgid "sunny and pleasantly cool"
+msgstr "Päikeseline ja mõnusalt jahe"
+
+msgid "sunny and hotter"
+msgstr "Päikeseline ja kuumem"
+
+msgid "cloudy with rain and drizzle"
+msgstr "Pilves, vihm ja uduvihm"
+
+msgid "very hot with some sun"
+msgstr "Väga kuum, kohati päikest"
+
+msgid "brilliant sunshine and nice"
+msgstr "Särav päikesepaiste ja ilus ilm"
+
+msgid "hotter with abundant sunshine"
+msgstr "Kuumem ja väga päikeseline"
+
+msgid "hot with some sunshine"
+msgstr "Kuum, kohati päikesepaistet"
+
+msgid "mainly cloudy and summerlike"
+msgstr "Peamiselt pilves ja suviselt soe"
+
+msgid "summerlike with a shower"
+msgstr "Suviselt soe, hoovihm"
+
+msgid "comfortable with sunshine"
+msgstr "Mõnus ja päikeseline"
+
+msgid "humid with some sun"
+msgstr "Niiske, kohati päikest"
+
+msgid "rainy spells in the morning"
+msgstr "Hommikul vihmaperioodid"
+
+msgid "sunshine and cooler"
+msgstr "Päikeseline ja jahedam"
+
+msgid "cooler with clouds breaking"
+msgstr "Jahedam, pilved hajuvad"
+
+msgid "showers around this afternoon"
+msgstr "Täna pärastlõunal ümbruskonnas hoovihmad"
+
+msgid "some sun with a thundershower"
+msgstr "Kohati päikest ja äikesevihm"
+
+msgid "warm with increasing clouds"
+msgstr "Soe, pilvisus suureneb"
+
+msgid "rather cloudy and warmer"
+msgstr "Üsna pilves ja soojem"
+
+msgid "a stray a.m. t-shower"
+msgstr "Hommikul üksik äikesevihm"
+
+msgid "brief morning showers"
+msgstr "Hommikused lühiajalised hoovihmad"
+
+msgid "hotter with sunshine"
+msgstr "Kuumem ja päikeseline"
+
+msgid "a thunderstorm around"
+msgstr "Ümbruskonnas äikesetorm"
+
+msgid "periods of rain and a t-storm"
+msgstr "Aeg-ajalt vihm ja äikesetorm"
+
+msgid "a thunderstorm in the morning"
+msgstr "Hommikul äikesetorm"
+
+msgid "warm with sunny intervals"
+msgstr "Soe, päikeselised selgimised"
+
+msgid "a little a.m. rain"
+msgstr "Hommikul veidi vihma"
+
+msgid "sunny and windy"
+msgstr "Päikeseline ja tuuline"
+
+msgid "turning cloudy and summerlike"
+msgstr "Läheb pilviseks, suviselt soe"
+
+msgid "pleasantly warm with sunshine"
+msgstr "Mõnusalt soe ja päikeseline"
+
+msgid "low clouds and humid"
+msgstr "Madalad pilved ja niiske"
+
+msgid "cloudy with thunderstorms"
+msgstr "Pilves, äikesetormid"
+
+msgid "breezy this morning"
+msgstr "Täna hommikul tuuline"
+
+msgid "rain at times"
+msgstr "Aeg-ajalt vihma"
+
+msgid "warmer with low clouds"
+msgstr "Soojem, madalad pilved"
+
+msgid "a touch of rain"
+msgstr "Veidi vihma"
+
+msgid "warmer with sunny intervals"
+msgstr "Soojem, päikeselised selgimised"
+
+msgid "humid with clouds breaking"
+msgstr "Niiske, pilved hajuvad"
+
+msgid "cloudy and cool with showers"
+msgstr "Pilves ja jahe, hoovihmad"
+
+msgid "hot with sun"
+msgstr "Kuum ja päikeseline"
+
+msgid "a morning thunderstorm"
+msgstr "Hommikune äikesetorm"
+
+msgid "humid with rain and drizzle"
+msgstr "Niiske, vihm ja uduvihm"
+
+msgid "hot with more clouds than sun"
+msgstr "Kuum, pilvi rohkem kui päikest"
+
+msgid "rather cloudy and summerlike"
+msgstr "Üsna pilves ja suviselt soe"
+
+msgid "sunshine and not as hot"
+msgstr "Päikeseline, kuid mitte enam nii kuum"
+
+msgid "nice with sun and some clouds"
+msgstr "Ilus, päike ja mõned pilved"
+
+msgid "windy with a little rain"
+msgstr "Tuuline, veidi vihma"
+
+msgid "a shower late this afternoon"
+msgstr "Hilisel pärastlõunal hoovihm"
+
+msgid "warm with variable clouds"
+msgstr "Soe, vahelduv pilvisus"
+
+msgid "a.m. rain"
+msgstr "Hommikune vihm"
+
+msgid "cooler with heavy showers"
+msgstr "Jahedam, tugevad hoovihmad"
+
+msgid "sunny and cool"
+msgstr "Päikeseline ja jahe"
+
+msgid "colder with showers around"
+msgstr "Külmem, ümbruskonnas hoovihmad"
+
+msgid "a couple of morning t-showers"
+msgstr "Hommikul paar äikesevihma"
+
+msgid "a morning shower or two"
+msgstr "Hommikul üks või kaks hoovihma"
+
+msgid "sunshine with a thunderstorm"
+msgstr "Päikesepaiste ja äikesetorm"
+
+msgid "a passing shower this morning"
+msgstr "Täna hommikul mööduv hoovihm"
+
+msgid "lots of sun"
+msgstr "Palju päikest"
+
+msgid "cloudy and hot"
+msgstr "Pilves ja kuum"
+
+msgid "partly sunny and hotter"
+msgstr "Osaliselt päikeseline ja kuumem"
+
+msgid "turning cloudy and less humid"
+msgstr "Läheb pilviseks ja vähem niiskeks"
+
+msgid "warmer with abundant sunshine"
+msgstr "Soojem ja väga päikeseline"
+
+msgid "turning sunny"
+msgstr "Läheb päikeseliseks"
+
+msgid "warm and humid with some sun"
+msgstr "Soe ja niiske, kohati päikest"
+
+msgid "heavy morning rain"
+msgstr "Hommikul tugev vihm"
+
+msgid "cooler with rain at times"
+msgstr "Jahedam, aeg-ajalt vihma"
+
+msgid "rain and a t-storm"
+msgstr "Vihm ja äikesetorm"
+
+msgid "much colder"
+msgstr "Palju külmem"
+
+msgid "low clouds breaking"
+msgstr "Madal pilvisus hõreneb"
+
+msgid "warm with sun"
+msgstr "Soe ja päikeseline"
+
+msgid "colder"
+msgstr "Külmem"
+
+msgid "milder"
+msgstr "Mahedam"
+
+msgid "abundant sunshine and breezy"
+msgstr "Rohkelt päikest ja tuuline"
+
+msgid "low humidity with some sun"
+msgstr "Madal õhuniiskus, kohati päikest"
+
+msgid "a strong thunderstorm"
+msgstr "Tugev äikesetorm"
+
+msgid "strong thunderstorms"
+msgstr "Tugevad äikesetormid"
+
+msgid "warmer with spotty showers"
+msgstr "Soojem, kohati hoovihmad"
+
+msgid "nice with periods of sunshine"
+msgstr "Ilus, aeg-ajalt päikesepaistet"
+
+msgid "light snow shower"
+msgstr "Nõrk lumehoog"
+
+msgid "low clouds break for some sun"
+msgstr "Madalad pilved hajuvad, kohati päikest"
+
+msgid "cooler with decreasing clouds"
+msgstr "Jahedam, pilvisus väheneb"
+
+msgid "sun followed by clouds"
+msgstr "Päikesele järgnevad pilved"
+
+msgid "clouds break for sun"
+msgstr "Pilved hajuvad ja päike tuleb välja"
+
+msgid "increasing clouds and hotter"
+msgstr "Kuumem, pilvisus tiheneb"
+
+msgid "summerlike with a few showers"
+msgstr "Suviselt soe, mõned hoovihmad"
+
+msgid "a stray t-storm"
+msgstr "Üksik äikesetorm"
+
+msgid "sunshine and less humid"
+msgstr "Päikeseline ja vähem niiske"
+
+msgid "sunny and less humid"
+msgstr "Päikeseline ja vähem niiske"
+
+msgid "hotter with plenty of sun"
+msgstr "Kuumem ja päikeserohke"
+
+msgid "very warm with sun and clouds"
+msgstr "Väga soe, päike ja pilved"
+
+msgid "some sun with a t-storm"
+msgstr "Kohati päikest ja äikesetorm"
+
+msgid "not as hot with a t-storm"
+msgstr "Pole enam nii kuum, äikesetorm"
+
+msgid "mild with thickening clouds"
+msgstr "Mahe, pilvisus tiheneb"
+
+msgid "milder with periods of sun"
+msgstr "Mahedam, aeg-ajalt päikest"
+
+msgid "warmer with sun"
+msgstr "Soojem ja päikeseline"
+
+msgid "a morning thunderstorm or two"
+msgstr "Hommikul üks või kaks äikesetormi"
+
+msgid "strong t-storms"
+msgstr "Tugevad äikesetormid"
+
+msgid "decreasing clouds and humid"
+msgstr "Pilvisus väheneb, niiske"
+
+msgid "afternoon rain"
+msgstr "Pärastlõunane vihm"
+
+msgid "high clouds and warmer"
+msgstr "Kõrgpilved ja soojem"
+
+msgid "afternoon thundershowers"
+msgstr "Pärastlõunased äikesevihmad"
+
+msgid "cooler with a stray t-shower"
+msgstr "Jahedam, üksik äikesevihm"
+
+msgid "hot with partial sunshine"
+msgstr "Kuum, kohati päikeseline"
+
+msgid "heavy thunderstorm"
+msgstr "Tugev äikesetorm"
+
+msgid "nice with clouds and sunshine"
+msgstr "Ilus, pilved ja päikesepaiste"
+
+msgid "warm with sun and clouds"
+msgstr "Soe, päike ja pilved"
+
+msgid "warm with clouds and sunshine"
+msgstr "Soe, pilved ja päikesepaiste"
+
+msgid "cooler with low clouds"
+msgstr "Jahedam, madalad pilved"
+
+msgid "warmer with a shower or two"
+msgstr "Soojem, üks või kaks hoovihma"
+
+msgid "a stray t-shower"
+msgstr "Üksik äikesevihm"
+
+msgid "a gusty breeze with clearing"
+msgstr "Puhanguline tuul, taevas selgineb"
+
+msgid "clouds and limited sun"
+msgstr "Pilved ja vähene päikesepaiste"
+
+msgid "warm with decreasing clouds"
+msgstr "Soe, pilvisus väheneb"
+
+msgid "mostly cloudy and not as hot"
+msgstr "Enamasti pilves ja mitte enam nii kuum"
+
+msgid "areas of fog in the morning"
+msgstr "Hommikul kohati udu"
+
+msgid "windy in the morning"
+msgstr "Hommikul tuuline"
+
+msgid "windy in the afternoon"
+msgstr "Pärastlõunal tuuline"
+
+msgid "variably cloudy with showers"
+msgstr "Vahelduv pilvisus ja hoovihmad"
+
+msgid "humid with cloudy spells"
+msgstr "Niiske, aeg-ajalt pilves"
+
+msgid "hot with sunny intervals"
+msgstr "Kuum, päikeselised selgimised"
+
+msgid "sunshine and very hot"
+msgstr "Päikeseline ja väga kuum"
+
+msgid "very hot with clouds and sun"
+msgstr "Väga kuum, pilved ja päike"
+
+msgid "nice with sunny intervals"
+msgstr "Ilus, päikeselised selgimised"
+
+msgid "not as cool with clearing"
+msgstr "Selgineb ja pole enam nii jahe"
+
+msgid "rather cloudy with showers"
+msgstr "Üsna pilves, hoovihmad"
+
+msgid "a cooling t-storm in the p.m."
+msgstr "Pärastlõunal äikesetorm toob jahedust"
+
+msgid "rather cloudy and mild"
+msgstr "Üsna pilves ja mahe"
+
+msgid "turning cloudy and colder"
+msgstr "Läheb pilviseks ja külmemaks"
+
+msgid "warmer with a stray shower"
+msgstr "Soojem, üksik hoovihm"
+
+msgid "cool with clearing"
+msgstr "Jahe, taevas selgineb"
+
+msgid "breezy and nice with sunshine"
+msgstr "Tuuline, ilus ja päikeseline"
+
+msgid "thunderstorms this morning"
+msgstr "Täna hommikul äikesetormid"
+
+msgid "sunny much of the time"
+msgstr "Suurema osa ajast päikeseline"
+
+msgid "high clouds and summerlike"
+msgstr "Kõrgpilved ja suviselt soe"
+
+msgid "occasional morning rain"
+msgstr "Hommikul aeg-ajalt vihma"
+
+msgid "milder with sun"
+msgstr "Mahedam ja päikeseline"
+
+msgid "colder with spotty showers"
+msgstr "Külmem, kohati hoovihmad"
+
+msgid "low humidity with sunshine"
+msgstr "Madal õhuniiskus ja päikesepaiste"
+
+msgid "warmer with sunshine"
+msgstr "Soojem ja päikeseline"
+
+msgid "breezy with sunshine"
+msgstr "Tuuline ja päikeseline"
+
+msgid "not as warm with rain"
+msgstr "Vihmane ja mitte enam nii soe"
+
+msgid "breezy with rain"
+msgstr "Tuuline ja vihmane"
+
+msgid "decreasing clouds and breezy"
+msgstr "Pilvisus väheneb, tuuline"
+
+msgid "warmer with sun and clouds"
+msgstr "Soojem, päike ja pilved"
+
+msgid "turning sunny and summerlike"
+msgstr "Läheb päikeseliseks ja suviselt soojaks"
+
+msgid "cool with partial sunshine"
+msgstr "Jahe, kohati päikeseline"
+
+msgid "a p.m. t-storm possible"
+msgstr "Pärastlõunal võimalik äikesetorm"
+
+msgid "cloudy and windy"
+msgstr "Pilves ja tuuline"
+
+msgid "chance of a thunderstorm"
+msgstr "Äikesetormi võimalus"
+
+msgid "periods of sunshine"
+msgstr "Aeg-ajalt päikesepaistet"
+
+msgid "a bit of snow and rain"
+msgstr "Veidi lund ja vihma"
+
+msgid "nice with sun and clouds"
+msgstr "Ilus, päike ja pilved"
+
+msgid "warmer with periods of sun"
+msgstr "Soojem, aeg-ajalt päikest"
+
+msgid "partly sunny and not as cool"
+msgstr "Osaliselt päikeseline ja mitte enam nii jahe"
+
+msgid "warm with periods of sun"
+msgstr "Soe, aeg-ajalt päikest"
+
+msgid "clouds breaking and very warm"
+msgstr "Pilved hajuvad, väga soe"
+
+msgid "sunshine and not as warm"
+msgstr "Päikeseline, kuid mitte enam nii soe"
+
+msgid "clearing and not as warm"
+msgstr "Selgineb, kuid pole enam nii soe"
+
+msgid "chance for rain"
+msgstr "Vihma võimalus"
+
+msgid "warmer with some sunshine"
+msgstr "Soojem, kohati päikesepaistet"
+
+msgid "showers in the morning"
+msgstr "Hommikul hoovihmad"
+
+msgid "a strong a.m. t-storm"
+msgstr "Hommikul tugev äikesetorm"
+
+msgid "mostly sunny and cooler"
+msgstr "Enamasti päikeseline ja jahedam"
+
+msgid "turning cloudy and hotter"
+msgstr "Läheb pilviseks ja kuumemaks"
+
+msgid "breezy in the a.m."
+msgstr "Hommikul tuuline"
+
+msgid "a little rain this afternoon"
+msgstr "Täna pärastlõunal veidi vihma"
+
+msgid "humid with variable clouds"
+msgstr "Niiske, vahelduv pilvisus"
+
+msgid "cold with clouds and sun"
+msgstr "Külm, pilved ja päike"
+
+msgid "windy with a passing shower"
+msgstr "Tuuline, mööduv hoovihm"
+
+msgid "windy with clouds and sun"
+msgstr "Tuuline, pilved ja päike"
+
+msgid "cloudy and windy with showers"
+msgstr "Pilves ja tuuline, hoovihmad"
+
+msgid "windy with periods of rain"
+msgstr "Tuuline, aeg-ajalt vihm"
+
+msgid "less humid with plenty of sun"
+msgstr "Vähem niiske ja päikeserohke"
+
+msgid "low clouds and cool"
+msgstr "Madalad pilved ja jahe"
+
+msgid "clouds and a t-storm in spots"
+msgstr "Kohati pilved ja äikesetorm"
+
+msgid "not as warm with showers"
+msgstr "Hoovihmad, pole enam nii soe"
+
+msgid "increasing clouds and warmer"
+msgstr "Pilvisus suureneb ja läheb soojemaks"
+
+msgid "hot with clearing"
+msgstr "Kuum, taevas selgineb"
+
+msgid "clearing and summerlike"
+msgstr "Selgineb, suviselt soe"
+
+msgid "overcast with a few showers"
+msgstr "Lauspilves, mõned hoovihmad"
+
+msgid "still cloudy"
+msgstr "Endiselt pilves"
+
+msgid "sunshine and summerlike"
+msgstr "Päikeseline ja suviselt soe"
+
+msgid "windy with rain and a t-storm"
+msgstr "Tuuline, vihm ja äikesetorm"
+
+msgid "hotter with blazing sunshine"
+msgstr "Kuumem ja särav päikesepaiste"
+
+msgid "mostly sunny and not as warm"
+msgstr "Enamasti päikeseline, mitte enam nii soe"
+
+msgid "breezy with plenty of sun"
+msgstr "Tuuline ja päikeserohke"
+
+msgid "turning cloudy with a shower"
+msgstr "Läheb pilviseks, hoovihm"
+
+msgid "a heavy afternoon t-storm"
+msgstr "Pärastlõunal tugev äikesetorm"
+
+msgid "milder with increasing clouds"
+msgstr "Mahedam, pilvisus suureneb"
+
+msgid "overcast with a little rain"
+msgstr "Lauspilves, veidi vihma"
+
+msgid "turning cloudy and very hot"
+msgstr "Läheb pilviseks ja väga kuumaks"
+
+msgid "humid with a t-storm in spots"
+msgstr "Niiske, kohati äikesetorm"
+
+msgid "very warm with hazy sun"
+msgstr "Väga soe, päike läbi vine"
+
+msgid "clouds and a stray t-storm"
+msgstr "Pilved ja üksik äikesetorm"
+
+msgid "not as warm with morning rain"
+msgstr "Hommikune vihm, mitte enam nii soe"
+
+msgid "some brightening and warm"
+msgstr "Kohati selgineb, soe"
+
+msgid "overcast with showers around"
+msgstr "Lauspilves, ümbruskonnas hoovihmad"
+
+msgid "a heavy thunderstorm"
+msgstr "Tugev äikesetorm"
+
+msgid "low clouds and cooler"
+msgstr "Madalad pilved ja jahedam"
+
+msgid "clouds giving way to sun"
+msgstr "Pilved taanduvad, ilmub päike"
+
+msgid "humid with rain"
+msgstr "Niiske ja vihmane"
+
+msgid "humid with rain and a t-storm"
+msgstr "Niiske, vihm ja äikesetorm"
+
+msgid "becoming cloudy and hot"
+msgstr "Läheb pilviseks ja kuumaks"
+
+msgid "a brief t-storm in the p.m."
+msgstr "Pärastlõunal lühike äikesetorm"
+
+msgid "hot and humid with some sun"
+msgstr "Kuum ja niiske, kohati päikest"
+
+msgid "a little morning snow"
+msgstr "Hommikul veidi lund"
+
+msgid "breezy with sun and clouds"
+msgstr "Tuuline, päike ja pilved"
+
+msgid "rain/drizzle"
+msgstr "Vihm/uduvihm"
+
+msgid "variably cloudy and very warm"
+msgstr "Vahelduva pilvisusega ja väga soe"
+
+msgid "very windy this morning"
+msgstr "Täna hommikul väga tuuline"
+
+msgid "breezy with rain and drizzle"
+msgstr "Tuuline, vihm ja uduvihm"
+
+msgid "a touch of afternoon rain"
+msgstr "Pärastlõunal veidi vihma"
+
+msgid "hazy clouds"
+msgstr "Pilved läbi vine"
+
+msgid "hotter with a t-storm around"
+msgstr "Kuumem, ümbruskonnas äikesetorm"
+
+msgid "sunny and milder"
+msgstr "Päikeseline ja mahedam"
+
+msgid "mild with sunny intervals"
+msgstr "Mahe, päikeselised selgimised"
+
+msgid "a little afternoon snow"
+msgstr "Pärastlõunal veidi lund"
+
+msgid "chilly with plenty of sun"
+msgstr "Jahe ja päikeserohke"
+
+msgid "remaining cloudy and warmer"
+msgstr "Püsib pilves ja läheb soojemaks"
+
+msgid "mostly cloudy with a downpour"
+msgstr "Enamasti pilves, paduvihmahoog"
+
+msgid "a downpour this morning"
+msgstr "Täna hommikul paduvihmahoog"
+
+msgid "cloudy and becoming rainy"
+msgstr "Pilves, hakkab sadama vihma"
+
+msgid "cooler with some sun"
+msgstr "Jahedam, kohati päikest"
+
+msgid "showers of rain and snow"
+msgstr "Vihma- ja lumehood"
+
+msgid "brief a.m. showers"
+msgstr "Hommikused lühikesed hoovihmad"
+
+msgid "mainly cloudy with showers"
+msgstr "Peamiselt pilves, hoovihmad"
+
+msgid "mostly cloudy and chilly"
+msgstr "Enamasti pilves ja jahe"
+
+msgid "abundant sunshine and warm"
+msgstr "Rohkelt päikest ja soe"
+
+msgid "cooler with a little rain"
+msgstr "Jahedam, veidi vihma"
+
+msgid "hotter"
+msgstr "Kuumem"
+
+msgid "winds gradually subsiding"
+msgstr "Tuul vaibub järk-järgult"
+
+msgid "beautiful with periods of sun"
+msgstr "Ilus, aeg-ajalt päikest"
+
+msgid "cloudy with a heavy shower"
+msgstr "Pilves, tugev hoovihm"
+
+msgid "heavy rain shower"
+msgstr "Tugev vihmahoog"
+
+msgid "milder with brief showers"
+msgstr "Mahedam, lühikesed hoovihmad"
+
+msgid "remaining warm with some sun"
+msgstr "Püsib soe, kohati päikest"
+
+msgid "mild with abundant sunshine"
+msgstr "Mahe ja väga päikeseline"
+
+msgid "hot with decreasing clouds"
+msgstr "Kuum, pilvisus väheneb"
+
+msgid "seasonably warm with sunshine"
+msgstr "Aastaajale omaselt soe ja päikeseline"
+
+msgid "cooler with a thundershower"
+msgstr "Jahedam, äikesevihm"
+
+msgid "turning cloudy and cooler"
+msgstr "Läheb pilviseks ja jahedamaks"
+
+msgid "warmer with a shower"
+msgstr "Soojem, hoovihm"
+
+msgid "mild with some sun"
+msgstr "Mahe, kohati päikest"
+
+msgid "windy with showers around"
+msgstr "Tuuline, ümbruskonnas hoovihmad"
+
+msgid "windy with a stray shower"
+msgstr "Tuuline, üksik hoovihm"
+
+msgid "overcast with showers"
+msgstr "Lauspilves, hoovihmad"
+
+msgid "a heavy t-storm in the a.m."
+msgstr "Hommikul tugev äikesetorm"
+
+msgid "remaining cloudy with showers"
+msgstr "Püsib pilves, hoovihmad"
+
+msgid "warm with variable cloudiness"
+msgstr "Soe, vahelduv pilvisus"
+
+msgid "mainly cloudy and cooler"
+msgstr "Peamiselt pilves ja jahedam"
+
+msgid "warm with some brightening"
+msgstr "Soe, kohati selgineb"
+
+msgid "a few showers this afternoon"
+msgstr "Täna pärastlõunal mõned hoovihmad"
+
+msgid "a shower possible"
+msgstr "Võimalik hoovihm"
+
+msgid "clouds breaking and beautiful"
+msgstr "Pilved hajuvad, ilus ilm"
+
+msgid "low clouds and chilly"
+msgstr "Madalad pilved ja jahe"
+
+msgid "chilly with clouds and sun"
+msgstr "Jahe, pilved ja päike"
+
+msgid "windy with brilliant sunshine"
+msgstr "Tuuline ja särav päikesepaiste"
+
+msgid "high clouds and breezy"
+msgstr "Kõrgpilved ja tuuline"
+
+msgid "hot with sun and some clouds"
+msgstr "Kuum, päike ja mõned pilved"
+
+msgid "warm with occasional rain"
+msgstr "Soe, aeg-ajalt vihma"
+
+msgid "warmer with clearing"
+msgstr "Soojem, taevas selgineb"
+
+msgid "not as warm this afternoon"
+msgstr "Täna pärastlõunal mitte enam nii soe"
+
+msgid "warmer with a brief shower"
+msgstr "Soojem, lühike hoovihm"
+
+msgid "a brief shower"
+msgstr "Lühike hoovihm"
+
+msgid "windy this morning"
+msgstr "Täna hommikul tuuline"
+
+msgid "periods of rain this morning"
+msgstr "Täna hommikul aeg-ajalt vihma"
+
+msgid "cool with occasional rain"
+msgstr "Jahe, aeg-ajalt vihma"
+
+msgid "a shower late this morning"
+msgstr "Ennelõuna lõpus hoovihm"
+
+msgid "sunshine and pleasantly warm"
+msgstr "Päikeseline ja mõnusalt soe"
+
+msgid "heavy afternoon showers"
+msgstr "Pärastlõunal tugevad hoovihmad"
+
+msgid "warmer with a stray t-storm"
+msgstr "Soojem, üksik äikesetorm"
+
+msgid "mostly cloudy and not as cool"
+msgstr "Enamasti pilves, mitte enam nii jahe"
+
+msgid "an a.m. flurry"
+msgstr "Hommikul kerge lumehoog"
+
+msgid "turning colder this morning"
+msgstr "Täna hommikul läheb külmemaks"
+
+msgid "high clouds and nice"
+msgstr "Kõrgpilved ja ilus ilm"
+
+msgid "cloudy with downpours"
+msgstr "Pilves, paduvihmahood"
+
+msgid "cloudy with a shower possible"
+msgstr "Pilves, võimalik hoovihm"
+
+msgid "overcast with a bit of rain"
+msgstr "Lauspilves, veidi vihma"
+
+msgid "breezy and colder with rain"
+msgstr "Tuuline ja külmem, vihm"
+
+msgid "cloudy with afternoon rain"
+msgstr "Pilves, pärastlõunal vihm"
+
+msgid "overcast with a shower or two"
+msgstr "Lauspilves, üks või kaks hoovihma"
+
+msgid "sunshine and comfortable"
+msgstr "Päikeseline ja mõnus"
+
+msgid "clouds yielding to some sun"
+msgstr "Pilved taanduvad, kohati päikest"
+
+msgid "cool with periods of sun"
+msgstr "Jahe, aeg-ajalt päikest"
+
+msgid "high clouds and hot"
+msgstr "Kõrgpilved ja kuum"
+
+msgid "warmer with clouds"
+msgstr "Soojem, pilved"
+
+msgid "mostly sunny and cool"
+msgstr "Enamasti päikeseline ja jahe"
+
+msgid "cloudy spells with a t-storm"
+msgstr "Pilvised perioodid ja äikesetorm"
+
+msgid "humid"
+msgstr "Niiske"
+
+msgid "cloudy with rain beginning"
+msgstr "Pilves, hakkab sadama vihma"
+
+msgid "hot with rain and drizzle"
+msgstr "Kuum, vihm ja uduvihm"
+
+msgid "still cloudy with showers"
+msgstr "Endiselt pilves, hoovihmad"
+
+msgid "variably cloudy with t-storms"
+msgstr "Vahelduva pilvisusega, äikesetormid"
+
+msgid "decreasing clouds and cooler"
+msgstr "Pilvisus väheneb ja läheb jahedamaks"
+
+msgid "cooler with a shower possible"
+msgstr "Jahedam, võimalik hoovihm"
+
+msgid "afternoon t-storms"
+msgstr "Pärastlõunased äikesetormid"
+
+msgid "sunshine and seasonably warm"
+msgstr "Päikeseline ja aastaajale omaselt soe"
+
+msgid "very hot with high clouds"
+msgstr "Väga kuum, kõrgpilved"
+
+msgid "heavy a.m. showers"
+msgstr "Hommikul tugevad hoovihmad"
+
+msgid "milder with thickening clouds"
+msgstr "Mahedam, pilvisus tiheneb"
+
+msgid "overcast and windy"
+msgstr "Lauspilves ja tuuline"
+
+msgid "very warm and humid with rain"
+msgstr "Väga soe ja niiske, vihm"
+
+msgid "hot with clouds rolling in"
+msgstr "Kuum, pilved saabuvad"
+
+msgid "cloudy and cool"
+msgstr "Pilves ja jahe"
+
+msgid "clearing and showers around"
+msgstr "Selgineb, ümbruskonnas hoovihmad"
+
+msgid "breezy with decreasing clouds"
+msgstr "Tuuline, pilvisus väheneb"
+
+msgid "pleasant and not as cool"
+msgstr "Meeldiv ja mitte enam nii jahe"
+
+msgid "turning sunny and delightful"
+msgstr "Läheb päikeseliseks ja mõnusaks"
+
+msgid "pleasantly warm with some sun"
+msgstr "Mõnusalt soe, kohati päikest"
+
+msgid "not as warm with rain ending"
+msgstr "Vihm lõpeb, pole enam nii soe"
+
+msgid "becoming windier and colder"
+msgstr "Läheb tuulisemaks ja külmemaks"
+
+msgid "increasingly windy"
+msgstr "Tuul tugevneb"
+
+msgid "cool with low clouds"
+msgstr "Jahe, madalad pilved"
+
+msgid "a snow squall in the morning"
+msgstr "Hommikul tugev lumehoog"
+
+msgid "a shower in the area"
+msgstr "Piirkonnas hoovihm"
+
+msgid "mostly cloudy with t-storms"
+msgstr "Enamasti pilves, äikesetormid"
+
+msgid "sunshine and mild"
+msgstr "Päikeseline ja mahe"
+
+msgid "clearing and cooler"
+msgstr "Selgineb ja läheb jahedamaks"
+
+msgid "cloudy with rain ending"
+msgstr "Pilves, vihm lõpeb"
+
+msgid "mild with variable cloudiness"
+msgstr "Mahe, vahelduv pilvisus"
+
+msgid "cool with rain"
+msgstr "Jahe ja vihmane"
+
+msgid "clouds breaking and pleasant"
+msgstr "Pilved hajuvad, meeldiv ilm"
+
+msgid "windy and cooler"
+msgstr "Tuuline ja jahedam"
+
+msgid "still cloudy and warmer"
+msgstr "Endiselt pilves ja soojem"
+
+msgid "a brief morning shower or two"
+msgstr "Hommikul üks või kaks lühikest hoovihma"
+
+msgid "overcast with brief showers"
+msgstr "Lauspilves, lühikesed hoovihmad"
+
+msgid "sunlit and comfortable"
+msgstr "Päikeseline ja mõnus"
+
+msgid "clouds and sun with showers"
+msgstr "Pilved, päike ja hoovihmad"
+
+msgid "cooler with variable clouds"
+msgstr "Jahedam, vahelduv pilvisus"
+
+msgid "partly sunny and very hot"
+msgstr "Osaliselt päikeseline ja väga kuum"
+
+msgid "very windy in the morning"
+msgstr "Hommikul väga tuuline"
+
+msgid "rain in the morning"
+msgstr "Hommikul vihm"
+
+msgid "rather cloudy and hot"
+msgstr "Üsna pilves ja kuum"
+
+msgid "decreasing clouds and warm"
+msgstr "Pilvisus väheneb ja ilm on soe"
+
+msgid "hot with sun and clouds"
+msgstr "Kuum, päike ja pilved"
+
+msgid "increasing clouds and milder"
+msgstr "Pilvisus tiheneb ja läheb mahedamaks"
+
+msgid "a gusty morning breeze"
+msgstr "Hommikul puhanguline tuul"
+
+msgid "showers late this afternoon"
+msgstr "Hilisel pärastlõunal hoovihmad"
+
+msgid "cloudy with a brief shower"
+msgstr "Pilves, lühike hoovihm"
+
+msgid "a shower this afternoon"
+msgstr "Täna pärastlõunal hoovihm"
+
+msgid "a p.m. rain or snow shower"
+msgstr "Pärastlõunal vihma- või lumehoog"
+
+msgid "turning cloudy and milder"
+msgstr "Läheb pilviseks ja mahedamaks"
+
+msgid "couple of showers"
+msgstr "Paar hoovihma"
+
+msgid "warmer with showers"
+msgstr "Soojem, hoovihmad"
+
+msgid "breezy in the morning"
+msgstr "Hommikul tuuline"
+
+msgid "a t-shower in spots"
+msgstr "Kohati äikesevihm"
+
+msgid "cooler with a brief shower"
+msgstr "Jahedam, lühike hoovihm"
+
+msgid "mild with clouds and sunshine"
+msgstr "Mahe, pilved ja päikesepaiste"
+
+msgid "a couple of t-showers"
+msgstr "Paar äikesevihma"
+
+msgid "cooler with a stray t-storm"
+msgstr "Jahedam, üksik äikesetorm"
+
+msgid "strong winds subsiding"
+msgstr "Tugev tuul vaibub"
+
+msgid "windy with spotty showers"
+msgstr "Tuuline, kohati hoovihmad"
+
+msgid "becoming cloudy and cooler"
+msgstr "Läheb pilviseks ja jahedamaks"
+
+msgid "partly sunny with a t-shower"
+msgstr "Osaliselt päikeseline, äikesevihm"
+
+msgid "variably cloudy and breezy"
+msgstr "Vahelduva pilvisusega ja tuuline"
+
+msgid "chilly with low clouds"
+msgstr "Jahe, madalad pilved"
+
+msgid "cooler with sunny intervals"
+msgstr "Jahedam, päikeselised selgimised"
+
+msgid "cooler with high clouds"
+msgstr "Jahedam, kõrgpilved"
+
+msgid "an a.m. rain or snow shower"
+msgstr "Hommikul vihma- või lumehoog"
+
+msgid "sunny and cooler but pleasant"
+msgstr "Päikeseline ja jahedam, kuid meeldiv"
+
+msgid "a downpour in the morning"
+msgstr "Hommikul paduvihmahoog"
+
+msgid "windy with sunshine"
+msgstr "Tuuline ja päikeseline"
+
+msgid "sunshine with a thundershower"
+msgstr "Päikesepaiste ja äikesevihm"
+
+msgid "mostly sunny and milder"
+msgstr "Enamasti päikeseline ja mahedam"
+
+msgid "cooler with sun"
+msgstr "Jahedam ja päikeseline"
+
+msgid "warm with plenty of clouds"
+msgstr "Soe, rohkelt pilvi"
+
+msgid "increasing clouds and humid"
+msgstr "pilvisus suureneb, õhk on niiske"
+
+msgid "turning out cloudy and warmer"
+msgstr "ilm läheb pilviseks ja soojemaks"
+
+msgid "thunderstorms this afternoon"
+msgstr "täna pärastlõunal on äikest"
+
+msgid "cool with plenty of sun"
+msgstr "jahe ja rohkelt päikest"
+
+msgid "rain ending"
+msgstr "vihm lakkab"
+
+msgid "a shower late"
+msgstr "hiljem hoovihm"
+
+msgid "a touch of evening rain"
+msgstr "õhtul veidi vihma"
+
+msgid "mild with periods of rain"
+msgstr "pehme ilm ja vahetevahel vihma"
+
+msgid "High"
+msgstr "Kõrgeim"
+
+msgid "clear and warm"
+msgstr "selge ja soe"
+
+msgid "an a.m. t-storm"
+msgstr "hommikul äikest"
+
+msgid "a t-storm late this morning"
+msgstr "täna hommiku lõpus äikest"
+
+msgid "mainly clear and mild"
+msgstr "enamasti selge ja pehme ilm"
+
+msgid "partly cloudy and mild"
+msgstr "vahelduv pilvisus, pehme ilm"
+
+msgid "showers around late"
+msgstr "hiljem ümbruskonnas hoovihmu"
+
+msgid "overcast and mild"
+msgstr "lausaliselt pilves, pehme ilm"
+
+msgid "partly cloudy and colder"
+msgstr "vahelduv pilvisus ja külmem ilm"
+
+msgid "a shower early"
+msgstr "algul hoovihm"
+
+msgid "mainly clear with a shower"
+msgstr "enamasti selge, võimalik hoovihm"
+
+msgid "clouds and spotty showers"
+msgstr "pilvi ja kohati hoovihma"
+
+msgid "cold with clearing"
+msgstr "külm, pilvisus hõreneb"
+
+msgid "clear and cold"
+msgstr "selge ja külm"
+
+msgid "mostly cloudy and colder"
+msgstr "enamasti pilves ja külmem"
+
+msgid "partly cloudy and cold"
+msgstr "vahelduv pilvisus ja külm"
+
+msgid "mainly clear and cold"
+msgstr "enamasti selge ja külm"
+
+msgid "clear and very warm"
+msgstr "selge ja väga soe"
+
+msgid "chilly with patchy clouds"
+msgstr "kõle, kohati pilvi"
+
+msgid "cloudy with a shower late"
+msgstr "pilves, hiljem hoovihm"
+
+msgid "clear and dry"
+msgstr "selge ja kuiv"
+
+msgid "a strong thunderstorm early"
+msgstr "algul tugev äike"
+
+msgid "a thunderstorm around early"
+msgstr "algul ümbruskonnas äikest"
+
+msgid "partly cloudy and very warm"
+msgstr "vahelduv pilvisus ja väga soe ilm"
+
+msgid "mainly clear and very warm"
+msgstr "enamasti selge ja väga soe"
+
+msgid "a strong evening thunderstorm"
+msgstr "õhtul tugev äike"
+
+msgid "a couple of evening t-storms"
+msgstr "õhtul paar äikesehoogu"
+
+msgid "turning out clear and chilly"
+msgstr "ilm selgineb ja läheb kõledaks"
+
+msgid "clear and chilly"
+msgstr "selge ja kõle"
+
+msgid "a thunderstorm in spots early"
+msgstr "algul kohati äikest"
+
+msgid "showers late"
+msgstr "hiljem hoovihma"
+
+msgid "some rain and a t-storm late"
+msgstr "hiljem veidi vihma ja äikest"
+
+msgid "brief showers late"
+msgstr "hiljem lühikesi hoovihmu"
+
+msgid "clearing and a stray t-storm"
+msgstr "pilvisus hõreneb, üksikutes kohtades äikest"
+
+msgid "cloudy with showers late"
+msgstr "pilves, hiljem hoovihma"
+
+msgid "mostly cloudy and cold"
+msgstr "enamasti pilves ja külm"
+
+msgid "rain and drizzle late"
+msgstr "hiljem vihma ja uduvihma"
+
+msgid "heavy showers early"
+msgstr "algul tugevaid hoovihmu"
+
+msgid "a thunderstorm in spots late"
+msgstr "hiljem kohati äikest"
+
+msgid "a strong late-night t-storm"
+msgstr "hilisööl tugev äike"
+
+msgid "very warm with patchy clouds"
+msgstr "väga soe, kohati pilvi"
+
+msgid "mainly clear and warm"
+msgstr "enamasti selge ja soe"
+
+msgid "clear and cool"
+msgstr "selge ja jahe"
+
+msgid "clear and humid"
+msgstr "selge, õhk on niiske"
+
+msgid "mainly cloudy and humid"
+msgstr "enamasti pilves, õhk on niiske"
+
+msgid "patchy clouds and humid"
+msgstr "kohati pilvi, õhk on niiske"
+
+msgid "mainly clear and humid"
+msgstr "enamasti selge, õhk on niiske"
+
+msgid "overcast and humid"
+msgstr "lausaliselt pilves, õhk on niiske"
+
+msgid "a touch of late-night rain"
+msgstr "hilisööl veidi vihma"
+
+msgid "brief showers early"
+msgstr "algul lühikesi hoovihmu"
+
+msgid "a strong thunderstorm late"
+msgstr "hiljem tugev äike"
+
+msgid "a stray thunderstorm late"
+msgstr "hiljem üksikutes kohtades äikest"
+
+msgid "mainly clear and cool"
+msgstr "enamasti selge ja jahe"
+
+msgid "some clouds with a shower"
+msgstr "veidi pilvi, võimalik hoovihm"
+
+msgid "clear and very humid"
+msgstr "selge, õhk on väga niiske"
+
+msgid "partly cloudy with a t-storm"
+msgstr "vahelduv pilvisus, võimalik äike"
+
+msgid "early showers"
+msgstr "algul hoovihma"
+
+msgid "a shower in the area late"
+msgstr "hiljem ümbruskonnas hoovihm"
+
+msgid "clear and cooler"
+msgstr "selge ja jahedam"
+
+msgid "late-night rain"
+msgstr "hilisööl vihma"
+
+msgid "brief late-night showers"
+msgstr "hilisööl lühikesi hoovihmu"
+
+msgid "a passing late-night shower"
+msgstr "hilisööl mööduv hoovihm"
+
+msgid "a couple of t-storms late"
+msgstr "hiljem paar äikesehoogu"
+
+msgid "heavy t-storms late"
+msgstr "hiljem tugevad äikesehood"
+
+msgid "clear and colder"
+msgstr "selge ja külmem"
+
+msgid "patchy clouds and very warm"
+msgstr "kohati pilvi, väga soe"
+
+msgid "partly cloudy and chilly"
+msgstr "vahelduv pilvisus ja kõle ilm"
+
+msgid "a stray evening thunderstorm"
+msgstr "õhtul üksikutes kohtades äikest"
+
+msgid "cloudy with thundershowers"
+msgstr "pilves, äikesevihmad"
+
+msgid "a little rain in the evening"
+msgstr "õhtul veidi vihma"
+
+msgid "a couple of showers late"
+msgstr "hiljem paar hoovihma"
+
+msgid "a late-night shower or two"
+msgstr "hilisööl üks või kaks hoovihma"
+
+msgid "breezy early"
+msgstr "algul tuulehooge"
+
+msgid "cloudy with a t-storm late"
+msgstr "pilves, hiljem äikest"
+
+msgid "mainly clear and cooler"
+msgstr "enamasti selge ja jahedam"
+
+msgid "turning out clear and warm"
+msgstr "ilm selgineb ja läheb soojaks"
+
+msgid "spotty showers late"
+msgstr "hiljem kohati hoovihma"
+
+msgid "clear and mild"
+msgstr "selge ja pehme ilm"
+
+msgid "partly cloudy and warm"
+msgstr "vahelduv pilvisus, soe"
+
+msgid "a stray t-storm this evening"
+msgstr "täna õhtul üksikutes kohtades äikest"
+
+msgid "an evening t-storm in spots"
+msgstr "õhtul kohati äikest"
+
+msgid "a shower or two early"
+msgstr "algul üks või kaks hoovihma"
+
+msgid "a thunderstorm this evening"
+msgstr "täna õhtul äikest"
+
+msgid "showers around this evening"
+msgstr "täna õhtul ümbruskonnas hoovihma"
+
+msgid "spotty evening showers"
+msgstr "õhtul kohati hoovihma"
+
+msgid "not as cool late"
+msgstr "hiljem vähem jahe"
+
+msgid "rising temperatures late"
+msgstr "hiljem temperatuur tõuseb"
+
+msgid "overcast and becoming rainy"
+msgstr "lausaliselt pilves, hakkab sadama"
+
+msgid "heavy rain developing"
+msgstr "algab tugev vihmasadu"
+
+msgid "heavy evening rain"
+msgstr "õhtul tugev vihm"
+
+msgid "showers around in the evening"
+msgstr "õhtul ümbruskonnas hoovihma"
+
+msgid "humid with patchy clouds"
+msgstr "õhk on niiske, kohati pilvi"
+
+msgid "increasing amounts of clouds"
+msgstr "pilvisus tiheneb"
+
+msgid "rather cloudy and cooler"
+msgstr "üsna pilves ja jahedam"
+
+msgid "rain and drizzle early"
+msgstr "algul vihma ja uduvihma"
+
+msgid "a stray t-storm early"
+msgstr "algul üksikutes kohtades äikest"
+
+msgid "a few late-night showers"
+msgstr "hilisööl mõni hoovihm"
+
+msgid "humid with increasing clouds"
+msgstr "õhk on niiske, pilvisus suureneb"
+
+msgid "a late-night t-storm in spots"
+msgstr "hilisööl kohati äikest"
+
+msgid "some rain and a t-storm early"
+msgstr "algul veidi vihma ja äikest"
+
+msgid "clouds with a shower late"
+msgstr "pilvi, hiljem hoovihm"
+
+msgid "a thunderstorm around late"
+msgstr "hiljem ümbruskonnas äikest"
+
+msgid "mainly clear and chilly"
+msgstr "enamasti selge ja kõle"
+
+msgid "an evening thundershower"
+msgstr "õhtul äikesevihm"
+
+msgid "a little late-night rain"
+msgstr "hilisööl veidi vihma"
+
+msgid "a little evening rain"
+msgstr "õhtul veidi vihma"
+
+msgid "partly cloudy and humid"
+msgstr "vahelduv pilvisus, õhk on niiske"
+
+msgid "mainly clear and very humid"
+msgstr "enamasti selge, õhk on väga niiske"
+
+msgid "turning clear"
+msgstr "ilm selgineb"
+
+msgid "an evening shower or t-storm"
+msgstr "õhtul hoovihm või äike"
+
+msgid "rain and a thunderstorm late"
+msgstr "hiljem vihma ja äikest"
+
+msgid "an evening t-storm or two"
+msgstr "õhtul üks või kaks äikesehoogu"
+
+msgid "late-night showers"
+msgstr "hilisööl hoovihma"
+
+msgid "windy early"
+msgstr "algul tuuline"
+
+msgid "clouds and a few showers"
+msgstr "pilvi ja mõni hoovihm"
+
+msgid "partly cloudy and windy"
+msgstr "vahelduv pilvisus ja tuuline ilm"
+
+msgid "occasional rain late"
+msgstr "hiljem aeg-ajalt vihma"
+
+msgid "thunderstorms late"
+msgstr "hiljem äikesehood"
+
+msgid "an evening thunderstorm"
+msgstr "õhtul äikest"
+
+msgid "mainly cloudy and chilly"
+msgstr "enamasti pilves ja kõle"
+
+msgid "spotty late-night showers"
+msgstr "hilisööl kohati hoovihma"
+
+msgid "a t-shower in spots early"
+msgstr "algul kohati äikesevihma"
+
+msgid "very warm with clearing"
+msgstr "väga soe, pilvisus hõreneb"
+
+msgid "partly to mostly cloudy"
+msgstr "vahelduv pilvisus, kohati valdavalt pilves"
+
+msgid "a late-night shower"
+msgstr "hilisööl hoovihm"
+
+msgid "partly cloudy and cool"
+msgstr "vahelduv pilvisus ja jahe ilm"
+
+msgid "a t-storm around this evening"
+msgstr "täna õhtul ümbruskonnas äikest"
+
+msgid "partly cloudy and very humid"
+msgstr "vahelduv pilvisus, õhk on väga niiske"
+
+msgid "clear and much colder"
+msgstr "selge ja tuntavalt külmem"
+
+msgid "downpours early"
+msgstr "algul paduvihmahood"
+
+msgid "patchy clouds and chilly"
+msgstr "kohati pilvi, kõle ilm"
+
+msgid "a few evening showers"
+msgstr "õhtul mõni hoovihm"
+
+msgid "a thundershower late"
+msgstr "hiljem äikesevihm"
+
+msgid "early rain"
+msgstr "algul vihma"
+
+msgid "heavy evening thunderstorms"
+msgstr "õhtul tugevad äikesehood"
+
+msgid "patchy clouds with a shower"
+msgstr "kohati pilvi, võimalik hoovihm"
+
+msgid "overcast with showers late"
+msgstr "lausaliselt pilves, hiljem hoovihma"
+
+msgid "patchy clouds and warm"
+msgstr "kohati pilvi, soe"
+
+msgid "heavy showers late"
+msgstr "hiljem tugevaid hoovihmu"
+
+msgid "a thunderstorm or two late"
+msgstr "hiljem üks või kaks äikesehoogu"
+
+msgid "mild with increasing clouds"
+msgstr "pehme ilm, pilvisus tiheneb"
+
+msgid "a heavy t-storm early"
+msgstr "algul tugev äike"
+
+msgid "clear and warmer"
+msgstr "selge ja soojem"
+
+msgid "mainly clear and not as warm"
+msgstr "enamasti selge, vähem soe"
+
+msgid "turning cloudy and humid"
+msgstr "ilm läheb pilviseks ja niiskeks"
+
+msgid "showers around early"
+msgstr "algul ümbruskonnas hoovihma"
+
+msgid "mainly clear and warmer"
+msgstr "enamasti selge ja soojem"
+
+msgid "chilly with periods of rain"
+msgstr "kõle, vahetevahel vihma"
+
+msgid "periods of rain late"
+msgstr "hiljem vahetevahel vihma"
+
+msgid "a bit of evening rain"
+msgstr "õhtul veidi vihma"
+
+msgid "becoming clear and chilly"
+msgstr "ilm selgineb ja läheb kõledaks"
+
+msgid "a thundershower in spots late"
+msgstr "hiljem kohati äikesevihma"
+
+msgid "a couple of t-showers late"
+msgstr "hiljem paar äikesevihmahoogu"
+
+msgid "a couple of strong t-storms"
+msgstr "paar tugevat äikesehoogu"
+
+msgid "heavy showers in the evening"
+msgstr "õhtul tugevaid hoovihmu"
+
+msgid "a thundershower"
+msgstr "äikesevihm"
+
+msgid "considerable clouds and humid"
+msgstr "rohkelt pilvi, õhk on niiske"
+
+msgid "brilliant sunshine and warmer"
+msgstr "ere päikesepaiste, ilm soojeneb"
+
+msgid "rainy times in the afternoon"
+msgstr "pärastlõunal vahetevahel vihma"
+
+msgid "not as warm with low clouds"
+msgstr "vähem soe, madalad pilved"
+
+msgid "mostly clear with a shower"
+msgstr "enamasti selge, võimalik hoovihm"
+
+msgid "a thunderstorm in the evening"
+msgstr "õhtul äikest"
+
+msgid "colder with snow and rain"
+msgstr "külmem, lund ja vihma"
+
+msgid "windy and humid with rain"
+msgstr "tuuline ja niiske, sajab vihma"
+
+msgid "a heavy morning shower or two"
+msgstr "hommikul üks või kaks tugevat hoovihma"
+
+msgid "heavy showers this morning"
+msgstr "täna hommikul tugevaid hoovihmu"
+
+msgid "cooler with clearing"
+msgstr "jahedam, pilvisus hõreneb"
+
+msgid "overcast with a brief shower"
+msgstr "lausaliselt pilves, lühike hoovihm"
+
+msgid "cloudy with a downpour late"
+msgstr "pilves, hiljem paduvihmahoog"
+
+msgid "breezy and nice with some sun"
+msgstr "mõnus ilm, veidi päikest ja tuulehooge"
+
+msgid "a couple of t-showers early"
+msgstr "algul paar äikesevihmahoogu"
+
+msgid "clouds breaking with a shower"
+msgstr "pilvisus hõreneb, võimalik hoovihm"
+
+msgid "not as warm with downpours"
+msgstr "vähem soe, paduvihmahood"
+
+msgid "low clouds followed by sun"
+msgstr "madalad pilved hajuvad, ilm läheb päikeseliseks"
+
+msgid "a downpour early"
+msgstr "algul paduvihmahoog"
+
+msgid "becoming cloudy and warm"
+msgstr "ilm läheb pilviseks ja soojaks"
+
+msgid "late downpours"
+msgstr "hiljem paduvihmahood"
+
+msgid "warmer with some brightening"
+msgstr "soojem, taevas läheb veidi heledamaks"
+
+msgid "a quick afternoon shower"
+msgstr "pärastlõunal lühike hoovihm"
+
+msgid "becoming cloudy with a shower"
+msgstr "pilvisus tiheneb, võimalik hoovihm"
+
+msgid "low clouds breaking and humid"
+msgstr "madalad pilved hajuvad, õhk on niiske"
+
+msgid "cool with increasing clouds"
+msgstr "jahe, pilvisus suureneb"
+
+msgid "be advised for strong winds"
+msgstr "tähelepanu, tugev tuul"
+
+msgid "humid with plenty of sunshine"
+msgstr "õhk on niiske, rohkelt päikest"
+
+msgid "otherwise"
+msgstr "muidu"
+
+msgid "cool with patchy clouds"
+msgstr "jahe, kohati pilvi"
+
+msgid "colder with a little rain"
+msgstr "külmem, veidi vihma"
+
+msgid "drizzle/rain"
+msgstr "uduvihm või vihm"
+
+msgid "showers this morning"
+msgstr "täna hommikul hoovihma"
+
+msgid "late-night thunderstorms"
+msgstr "hilisööl äikesehood"
+
+msgid "mostly cloudy with downpours"
+msgstr "enamasti pilves, paduvihmahood"
+
+msgid "showers and thunderstorm"
+msgstr "hoovihmad ja äike"
+
+msgid "clear and unseasonably cold"
+msgstr "selge ja aastaaja kohta külm"
+
+msgid "clearing and humid"
+msgstr "pilvisus hõreneb, õhk on niiske"
+
+msgid "a bit of late-night rain"
+msgstr "hilisööl veidi vihma"
+
+msgid "times of rain"
+msgstr "vahetevahel vihma"
+
+msgid "rather cloudy and chilly"
+msgstr "üsna pilves ja kõle"
+
+msgid "a shower or two late"
+msgstr "hiljem üks või kaks hoovihma"
+
+msgid "warm with patchy clouds"
+msgstr "soe, kohati pilvi"
+
+msgid "hot with periods of sunshine"
+msgstr "palav, vahetevahel päikest"
+
+msgid "cloudy with late-night rain"
+msgstr "pilves, hilisööl vihma"
+
+msgid "cloudy with downpours late"
+msgstr "pilves, hiljem paduvihmahood"
+
+msgid "a late-night shower in places"
+msgstr "hilisööl kohati hoovihm"
+
+msgid "partly cloudy and breezy"
+msgstr "vahelduv pilvisus ja tuulehood"
+
+msgid "a little rain late"
+msgstr "hiljem veidi vihma"
+
+msgid "heavy t-storms early"
+msgstr "algul tugevad äikesehood"
+
+msgid "mild with considerable clouds"
+msgstr "pehme ilm, rohkelt pilvi"
+
+msgid "colder with a stray shower"
+msgstr "külmem, üksikutes kohtades hoovihm"
+
+msgid "rain and drizzle this evening"
+msgstr "täna õhtul vihma ja uduvihma"
+
+msgid "a thundershower on the prowl"
+msgstr "ümbruskonnas võimalik äikesevihm"
+
+msgid "a drenching t-storm early"
+msgstr "algul äike koos paduvihmaga"
+
+msgid "colder with occasional rain"
+msgstr "külmem, aeg-ajalt vihma"
+
+msgid "increasing clouds and chilly"
+msgstr "pilvisus tiheneb, ilm on kõle"
+
+msgid "brief showers in the evening"
+msgstr "õhtul lühikesi hoovihmu"
+
+msgid "chilly with rain and drizzle"
+msgstr "kõle, vihm ja uduvihm"
+
+msgid "cloudy and chilly"
+msgstr "pilves ja kõle"
+
+msgid "mainly cloudy and colder"
+msgstr "enamasti pilves ja külmem"
+
+msgid "colder with increasing clouds"
+msgstr "külmem, pilvisus tiheneb"
+
+msgid "cold with increasing clouds"
+msgstr "külm, pilvisus tiheneb"
+
+msgid "rain and a thunderstorm early"
+msgstr "algul vihma ja äikest"
+
+msgid "strong late-night t-storms"
+msgstr "hilisööl tugevad äikesehood"
+
+msgid "cloudy with heavy rain late"
+msgstr "pilves, hiljem tugev vihm"
+
+msgid "a passing shower late"
+msgstr "hiljem mööduv hoovihm"
+
+msgid "breezy with increasing clouds"
+msgstr "tuulehood, pilvisus tiheneb"
+
+msgid "becoming cloudy and warmer"
+msgstr "ilm läheb pilviseks ja soojemaks"
+
+msgid "some brightening and warmer"
+msgstr "taevas läheb veidi heledamaks ja ilm soojeneb"
+
+msgid "hotter with partial sunshine"
+msgstr "palavam, kohati päikest"
+
+msgid "chance of a little p.m. rain"
+msgstr "pärastlõunal võib veidi vihma sadada"
+
+msgid "warmer with a bit of rain"
+msgstr "soojem, veidi vihma"
+
+msgid "clouds breaking for sun"
+msgstr "pilvisus hõreneb, päike tuleb välja"
+
+msgid "humid with sunny intervals"
+msgstr "õhk on niiske, kohati päikest"
+
+msgid "clouds with downpours late"
+msgstr "pilvi, hiljem paduvihmahood"
+
+msgid "humid with rain at times"
+msgstr "õhk on niiske, aeg-ajalt vihma"
+
+msgid "cloudy and very humid"
+msgstr "pilves, õhk on väga niiske"
+
+msgid "mostly clear and humid"
+msgstr "enamasti selge, õhk on niiske"
+
+msgid "sunshine with a stray t-storm"
+msgstr "päikesepaisteline, üksikutes kohtades äike"
+
+msgid "nice with variable clouds"
+msgstr "meeldiv ilm ja vahelduv pilvisus"
+
+msgid "mild with plenty of clouds"
+msgstr "pehme ilm, rohkelt pilvi"
+
+msgid "showers in the evening"
+msgstr "õhtul hoovihma"
+
+msgid "a couple of evening t-showers"
+msgstr "õhtul paar äikesevihmahoogu"
+
+msgid "a little rain early"
+msgstr "algul veidi vihma"
+
+msgid "an evening shower or two"
+msgstr "õhtul üks või kaks hoovihma"
+
+msgid "mostly clear and cold"
+msgstr "enamasti selge ja külm"
+
+msgid "a drenching shower late"
+msgstr "hiljem tugev hoovihm"
+
+msgid "mostly clear and very warm"
+msgstr "enamasti selge ja väga soe"
+
+msgid "cooler with plenty of sun"
+msgstr "jahedam, rohkelt päikest"
+
+msgid "cool with rain and a t-storm"
+msgstr "jahe, vihm ja äike"
+
+msgid "very hot with sunshine"
+msgstr "väga palav ja päikesepaisteline"
+
+msgid "rather cloudy and not as warm"
+msgstr "üsna pilves ja vähem soe"
+
+msgid "clouds and warm with a shower"
+msgstr "pilvi, soe, võimalik hoovihm"
+
+msgid "cold with patchy clouds"
+msgstr "külm, kohati pilvi"
+
+msgid "showers early in the morning"
+msgstr "varahommikul hoovihma"
+
+msgid "rather cloudy and cool"
+msgstr "üsna pilves ja jahe"
+
+msgid "clearing and nice"
+msgstr "ilm selgineb ja muutub meeldivaks"
+
+msgid "nice with clouds"
+msgstr "meeldiv ilm, pilvi"
+
+msgid "some sun with a gusty breeze"
+msgstr "veidi päikest ja puhanguline tuul"
+
+msgid "cooler with a t-storm or two"
+msgstr "jahedam, üks või kaks äikesehoogu"
+
+msgid "clear and seasonably warm"
+msgstr "selge ja aastaajale omaselt soe"
+
+msgid "mostly cloudy and seasonable"
+msgstr "enamasti pilves, aastaajale omane ilm"
+
+msgid "a t-storm early"
+msgstr "algul äikest"
+
+msgid "strong evening thunderstorms"
+msgstr "õhtul tugevad äikesehood"
+
+msgid "colder with a few showers"
+msgstr "külmem, mõni hoovihm"
+
+msgid "occasional evening rain"
+msgstr "õhtul aeg-ajalt vihma"
+
+msgid "patchy clouds and mild"
+msgstr "kohati pilvi, pehme ilm"
+
+msgid "mild with patchy clouds"
+msgstr "pehme ilm, kohati pilvi"
+
+msgid "mostly cloudy with rain late"
+msgstr "enamasti pilves, hiljem vihma"
+
+msgid "early downpours"
+msgstr "algul paduvihmahood"
+
+msgid "some sun with a cool breeze"
+msgstr "veidi päikest, jahe tuul"
+
+msgid "sunny and remaining cool"
+msgstr "päikesepaisteline, ilm püsib jahe"
+
+msgid "clouds rolling in and humid"
+msgstr "pilved kogunevad, õhk on niiske"
+
+msgid "partly cloudy and cooler"
+msgstr "vahelduv pilvisus ja jahedam ilm"
+
+msgid "warmer with showers around"
+msgstr "soojem, ümbruskonnas hoovihma"
+
+msgid "cool with sun and some clouds"
+msgstr "jahe, päikest ja veidi pilvi"
+
+msgid "a few showers this evening"
+msgstr "täna õhtul mõni hoovihm"
+
+msgid "occasional late-night rain"
+msgstr "hilisööl aeg-ajalt vihma"
+
+msgid "a bit of rain this evening"
+msgstr "täna õhtul veidi vihma"
+
+msgid "clear and breezy"
+msgstr "selge, tuulehood"
+
+msgid "rainy times in the morning"
+msgstr "hommikul vahetevahel vihma"
+
+msgid "cloudy with a bit of ice late"
+msgstr "pilves, hiljem kohati jäide"
+
+msgid "a few showers in the evening"
+msgstr "õhtul mõni hoovihm"
+
+msgid "not as warm with clearing"
+msgstr "vähem soe, pilvisus hõreneb"
+
+msgid "variably cloudy and pleasant"
+msgstr "vahelduv pilvisus ja meeldiv ilm"
+
+msgid "overcast and cooler"
+msgstr "lausaliselt pilves ja jahedam"
+
+msgid "clear and seasonably cool"
+msgstr "selge ja aastaajale omaselt jahe"
+
+msgid "breezy with periods of rain"
+msgstr "tuulehood ja vahetevahel vihma"
+
+msgid "clear and not as warm"
+msgstr "selge ja vähem soe"
+
+msgid "mostly cloudy and less humid"
+msgstr "enamasti pilves, õhk on vähem niiske"
+
+msgid "cloudy and seasonably warm"
+msgstr "pilves ja aastaajale omaselt soe"
+
+msgid "warm with clearing"
+msgstr "soe, pilvisus hõreneb"
+
+msgid "a brief t-storm early"
+msgstr "algul lühike äikesehoog"
+
+msgid "an afternoon shower possible"
+msgstr "pärastlõunal võimalik hoovihm"
+
+msgid "showers early this morning"
+msgstr "täna varahommikul hoovihma"
+
+msgid "rain late in the afternoon"
+msgstr "hilisel pärastlõunal vihma"
+
+msgid "cool with areas of low clouds"
+msgstr "jahe, piirkonniti madalad pilved"
+
+msgid "rainy times late"
+msgstr "hiljem vahetevahel vihma"
+
+msgid "a thunderstorm early"
+msgstr "algul äikest"
+
+msgid "mainly clear and much colder"
+msgstr "enamasti selge ja tuntavalt külmem"
+
+msgid "variably cloudy and warmer"
+msgstr "vahelduv pilvisus ja soojem ilm"
+
+msgid "some sun with occasional rain"
+msgstr "veidi päikest, aeg-ajalt vihma"
+
+msgid "evening showers"
+msgstr "õhtul hoovihmad"
+
+msgid "cool with sunny intervals"
+msgstr "jahe, vahetevahel päikest"
+
+msgid "heavy afternoon rain"
+msgstr "pärastlõunal tugev vihm"
+
+msgid "some sun returning"
+msgstr "päike tuleb taas veidi välja"
+
+msgid "heavy morning showers"
+msgstr "hommikul tugevad hoovihmad"
+
+msgid "mainly cloudy and cold"
+msgstr "enamasti pilves ja külm"
+
+msgid "very warm with clouds"
+msgstr "väga soe, pilvi"
+
+msgid "a few showers late"
+msgstr "hiljem mõni hoovihm"
+
+msgid "low clouds with a flurry late"
+msgstr "madalad pilved, hiljem lühike lumehoog"
+
+msgid "pleasant with lots of sun"
+msgstr "meeldiv ilm ja rohkelt päikest"
+
+msgid "a rain or snow shower early"
+msgstr "algul hoovihm või lumehoog"
+
+msgid "becoming clear and very warm"
+msgstr "ilm selgineb ja läheb väga soojaks"
+
+msgid "fog to sun"
+msgstr "udu hajub ja päike tuleb välja"
+
+msgid "a shower toward dawn"
+msgstr "koidu paiku hoovihm"
+
+msgid "windy with increasing clouds"
+msgstr "tuuline, pilvisus tiheneb"
+
+msgid "overcast with a shower late"
+msgstr "lausaliselt pilves, hiljem hoovihm"
+
+msgid "overcast with heavy showers"
+msgstr "lausaliselt pilves, tugevad hoovihmad"
+
+msgid "warm with rain and drizzle"
+msgstr "soe, vihm ja uduvihm"
+
+msgid "mainly clear and breezy"
+msgstr "enamasti selge, tuulehood"
+
+msgid "fog in the morning"
+msgstr "hommikul udu"
+
+msgid "cool with plenty of sunshine"
+msgstr "jahe ja rohkelt päikest"
+
+msgid "breezy and cool with some sun"
+msgstr "jahe, tuulehood ja veidi päikest"
+
+msgid "clearing and chilly"
+msgstr "ilm selgineb, püsib kõle"
+
+msgid "cloudy with afternoon showers"
+msgstr "pilves, pärastlõunal hoovihmad"
+
+msgid "turning cloudy with a t-storm"
+msgstr "pilvisus tiheneb, äikest"
+
+msgid "cloudy with a t-storm around"
+msgstr "pilves, ümbruskonnas äikest"
+
+msgid "a bit of rain in the evening"
+msgstr "õhtul veidi vihma"
+
+msgid "heavy morning thunderstorms"
+msgstr "hommikul tugevad äikesehood"
+
+msgid "becoming clear and warm"
+msgstr "ilm selgineb ja läheb soojaks"
+
+msgid "breezy with patchy clouds"
+msgstr "tuulehood, kohati pilvi"
+
+msgid "partly cloudy and much colder"
+msgstr "vahelduv pilvisus ja tuntavalt külmem ilm"
+
+msgid "a bit of rain late"
+msgstr "hiljem veidi vihma"
+
+msgid "a thunderstorm late"
+msgstr "hiljem äikest"
+
+msgid "low clouds and mild"
+msgstr "madalad pilved, pehme ilm"
+
+msgid "clouding up with a shower"
+msgstr "pilvisus tiheneb, võimalik hoovihm"
+
+msgid "a couple of downpours late"
+msgstr "hiljem paar paduvihmahoogu"
+
+msgid "overcast and chilly"
+msgstr "lausaliselt pilves ja kõle"
+
+msgid "rather cloudy and warm"
+msgstr "üsna pilves ja soe"
+
+msgid "warmer with variable clouds"
+msgstr "soojem, vahelduv pilvisus"
+
+msgid "warm with clouds breaking"
+msgstr "soe, pilvisus hõreneb"
+
+msgid "low clouds and remaining cool"
+msgstr "madalad pilved, püsib jahe"
+
+msgid "a stray shower late"
+msgstr "hiljem üksikutes kohtades hoovihm"
+
+msgid "damp early"
+msgstr "algul niiske"
+
+msgid "cool with sun and clouds"
+msgstr "jahe, päikest ja pilvi"
+
+msgid "evening thunderstorms"
+msgstr "õhtul äikesehood"
+
+msgid "a t-storm late this evening"
+msgstr "täna õhtu lõpus äikest"
+
+msgid "a stray thunderstorm early"
+msgstr "algul üksikutes kohtades äikest"
+
+msgid "warmer with a few showers"
+msgstr "soojem, mõni hoovihm"
+
+msgid "sunlit and warmer"
+msgstr "päikesepaisteline ja soojem"
+
+msgid "a heavy afternoon shower"
+msgstr "pärastlõunal tugev hoovihm"
+
+msgid "showers this evening"
+msgstr "täna õhtul hoovihmad"
+
+msgid "chance for a thunderstorm"
+msgstr "äikesevõimalus"
+
+msgid "variably cloudy and cooler"
+msgstr "vahelduv pilvisus ja jahedam ilm"
+
+msgid "becoming clear with a shower"
+msgstr "ilm selgineb, võimalik hoovihm"
+
+msgid "sunny and humid"
+msgstr "päikesepaisteline, õhk on niiske"
+
+msgid "chilly with increasing clouds"
+msgstr "kõle, pilvisus tiheneb"
+
+msgid "overcast with late-night rain"
+msgstr "lausaliselt pilves, hilisööl vihma"
+
+msgid "colder with rain"
+msgstr "külmem, vihm"
+
+msgid "early t-showers"
+msgstr "algul äikesevihmad"
+
+msgid "pleasant with variable clouds"
+msgstr "meeldiv ilm, vahelduv pilvisus"
+
+msgid "sunshine and warm"
+msgstr "päikesepaisteline ja soe"
+
+msgid "considerable clouds and warm"
+msgstr "rohkelt pilvi, soe"
+
+msgid "sunshine and breezy"
+msgstr "päikesepaisteline, tuulehood"
+
+msgid "low clouds with rain late"
+msgstr "madalad pilved, hiljem vihma"
+
+msgid "overcast with a touch of rain"
+msgstr "lausaliselt pilves, veidi vihma"
+
+msgid "turning clear and very warm"
+msgstr "ilm selgineb ja läheb väga soojaks"
+
+msgid "clouds and showers"
+msgstr "pilvi ja hoovihma"
+
+msgid "remaining cool with some sun"
+msgstr "püsib jahe, veidi päikest"
+
+msgid "chilly with clearing"
+msgstr "kõle, pilvisus hõreneb"
+
+msgid "an evening shower"
+msgstr "õhtul hoovihm"
+
+msgid "clearing and mild"
+msgstr "ilm selgineb, pehme ilm"
+
+msgid "t-storms in the afternoon"
+msgstr "pärastlõunal äikesehood"
+
+msgid "a shower in places late"
+msgstr "hiljem kohati hoovihm"
+
+msgid "heavy rain in the afternoon"
+msgstr "pärastlõunal tugev vihm"
+
+msgid "a stray late-night t-storm"
+msgstr "hilisööl üksikutes kohtades äikest"
+
+msgid "blazing sunshine and hot"
+msgstr "lõõskav päike ja palav ilm"
+
+msgid "turning sunny and very warm"
+msgstr "ilm läheb päikeseliseks ja väga soojaks"
+
+msgid "clouds and very warm"
+msgstr "pilvi, väga soe"
+
+msgid "mainly clear and colder"
+msgstr "enamasti selge ja külmem"
+
+msgid "turning out clear and cold"
+msgstr "ilm selgineb ja läheb külmaks"
+
+msgid "heavy showers this evening"
+msgstr "täna õhtul tugevad hoovihmad"
+
+msgid "decreasing clouds and cool"
+msgstr "pilvisus hõreneb, ilm on jahe"
+
+msgid "a couple of evening downpours"
+msgstr "õhtul paar paduvihmahoogu"
+
+msgid "overcast with rain late"
+msgstr "lausaliselt pilves, hiljem vihma"
+
+msgid "variably cloudy and nice"
+msgstr "vahelduv pilvisus, meeldiv ilm"
+
+msgid "a few t-storms"
+msgstr "mõni äikesehoog"
+
+msgid "cooler with increasing clouds"
+msgstr "jahedam, pilvisus tiheneb"
+
+msgid "rain in the evening"
+msgstr "õhtul vihma"
+
+msgid "becoming cloudy and chilly"
+msgstr "ilm läheb pilviseks ja kõledaks"
+
+msgid "remaining warm with sunshine"
+msgstr "püsib soe, päikesepaisteline"
+
+msgid "a thick cloud cover and hot"
+msgstr "tihe pilvisus ja palav ilm"
+
+msgid "warm with partial sunshine"
+msgstr "soe, kohati päikest"
+
+msgid "sunlit and unseasonably hot"
+msgstr "päikesepaisteline ja aastaaja kohta palav"
+
+msgid "clouds and warm"
+msgstr "pilvi, soe"
+
+msgid "heavy t-storms"
+msgstr "tugevad äikesehood"
+
+msgid "a flurry early"
+msgstr "algul lühike lumehoog"
+
+msgid "rather cloudy and breezy"
+msgstr "üsna pilves, tuulehood"
+
+msgid "rather cloudy and humid"
+msgstr "üsna pilves, õhk on niiske"
+
+msgid "a couple of thundershowers"
+msgstr "paar äikesevihmahoogu"
+
+msgid "breezy with lots of sun"
+msgstr "tuulehood ja rohkelt päikest"
+
+msgid "hazy sun and hot"
+msgstr "päike vines, palav"
+
+msgid "hazy and very warm"
+msgstr "vine ja väga soe ilm"
+
+msgid "cloudy with blowing dust"
+msgstr "pilves, tuul keerutab tolmu"
+
+msgid "warm with high clouds"
+msgstr "soe, kõrged pilved"
+
+msgid "very hot with a shower"
+msgstr "väga palav, võimalik hoovihm"
+
+msgid "a few a.m. showers"
+msgstr "hommikul mõni hoovihm"
+
+msgid "heavy rain and a t-storm late"
+msgstr "hiljem tugev vihm ja äike"
+
+msgid "a shower in spots late"
+msgstr "hiljem kohati hoovihm"
+
+msgid "sunlit and delightful"
+msgstr "päikesepaisteline ja väga meeldiv ilm"
+
+msgid "cold"
+msgstr "külm"
+
+msgid "mostly cloudy and misty late"
+msgstr "enamasti pilves, hiljem uduvine"
+
+msgid "a late-night shower in spots"
+msgstr "hilisööl kohati hoovihm"
+
+msgid "early thunderstorms"
+msgstr "algul äikesehood"
+
+msgid "turning cloudy and chilly"
+msgstr "ilm läheb pilviseks ja kõledaks"
+
+msgid "clearing and a few showers"
+msgstr "pilvisus hõreneb, mõni hoovihm"
+
+msgid "spotty drizzle in the morning"
+msgstr "hommikul kohati uduvihma"
+
+msgid "rain and snow showers"
+msgstr "vihma- ja lumehood"
+
+msgid "mostly clear and chilly"
+msgstr "enamasti selge ja kõle"
+
+msgid "evening downpours"
+msgstr "õhtul paduvihmahood"
+
+msgid "overcast with a stray shower"
+msgstr "lausaliselt pilves, üksikutes kohtades hoovihm"
+
+msgid "a thunderstorm or two early"
+msgstr "algul üks või kaks äikesehoogu"
+
+msgid "becoming cloudy and humid"
+msgstr "ilm läheb pilviseks ja niiskeks"
+
+msgid "sunny with a gusty breeze"
+msgstr "päikesepaisteline, puhanguline tuul"
+
+msgid "turning sunny and humid"
+msgstr "ilm läheb päikeseliseks, õhk on niiske"
+
+msgid "brilliant sunshine and hotter"
+msgstr "ere päikesepaiste, ilm läheb palavamaks"
+
+msgid "rain at times in the evening"
+msgstr "õhtul aeg-ajalt vihma"
+
+msgid "a brief shower in the morning"
+msgstr "hommikul lühike hoovihm"
+
+msgid "hot with hazy sun"
+msgstr "palav, päike vines"
+
+msgid "mostly clear and cool"
+msgstr "enamasti selge ja jahe"
+
+msgid "downpours in the evening"
+msgstr "õhtul paduvihmahood"
+
+msgid "not as warm in the afternoon"
+msgstr "pärastlõunal vähem soe"
+
+msgid "humid with some brightening"
+msgstr "õhk on niiske, taevas läheb veidi heledamaks"
+
+msgid "a severe afternoon t-storm"
+msgstr "pärastlõunal väga tugev äike"
+
+msgid "chance for a strong t-storm"
+msgstr "võimalik tugev äike"
+
+msgid "overcast with downpours"
+msgstr "lausaliselt pilves, paduvihmahood"
+
+msgid "some clouds with a t-storm"
+msgstr "veidi pilvi, äikesevõimalus"
+
+msgid "brilliant sunshine and breezy"
+msgstr "ere päikesepaiste ja tuulehood"
+
+msgid "a rain or snow shower late"
+msgstr "hiljem hoovihm või lumehoog"
+
+msgid "rain and snow shower"
+msgstr "vihma- ja lumehoog"
+
+msgid "humid with thickening clouds"
+msgstr "õhk on niiske, pilvisus tiheneb"
+
+msgid "warm with sunshine"
+msgstr "soe ja päikesepaisteline"
+
+msgid "rain this morning"
+msgstr "täna hommikul vihma"
+
+msgid "clearing and cold"
+msgstr "pilvisus hõreneb, külm"
+
+msgid "cloudy with a heavy t-storm"
+msgstr "pilves, tugev äike"
+
+msgid "turning sunny and cooler"
+msgstr "ilm läheb päikeseliseks ja jahedamaks"
+
+msgid "heavy afternoon thunderstorms"
+msgstr "pärastlõunal tugevad äikesehood"
+
+msgid "clearing and colder"
+msgstr "pilvisus hõreneb, ilm läheb külmemaks"
+
+msgid "partly cloudy and seasonable"
+msgstr "vahelduv pilvisus, aastaajale omane ilm"
+
+msgid "continued cloudy"
+msgstr "püsib pilves"
+
+msgid "hazy and humid"
+msgstr "vine, õhk on niiske"
+
+msgid "hazy and seasonably warm"
+msgstr "vine ja aastaajale omaselt soe ilm"
+
+msgid "very windy this evening"
+msgstr "täna õhtul väga tuuline"
+
+msgid "a drenching thunderstorm late"
+msgstr "hiljem äike koos paduvihmaga"
+
+msgid "humid with plenty of clouds"
+msgstr "õhk on niiske, rohkelt pilvi"
+
+msgid "humid with clouds"
+msgstr "õhk on niiske, pilvi"
+
+msgid "summerlike with a t-storm"
+msgstr "suvine ilm, äikesevõimalus"
+
+msgid "breezy with periods of sun"
+msgstr "tuulehood, vahetevahel päikest"
+
+msgid "a late-night thunderstorm"
+msgstr "hilisööl äikest"
+
+msgid "thunderstorms in the evening"
+msgstr "õhtul äikesehood"
+
+msgid "mostly cloudy and very humid"
+msgstr "enamasti pilves, õhk on väga niiske"
+
+msgid "becoming clear and cool"
+msgstr "ilm selgineb ja läheb jahedamaks"
+
+msgid "a p.m. shower"
+msgstr "pärastlõunal hoovihm"
+
+msgid "cloudy with pouring rain late"
+msgstr "pilves, hiljem paduvihm"
+
+msgid "overcast with heavy rain late"
+msgstr "lausaliselt pilves, hiljem tugev vihm"
+
+msgid "continued cloudy with showers"
+msgstr "püsib pilves, hoovihmad"
+
+msgid "evening thundershowers"
+msgstr "õhtul äikesevihmad"
+
+msgid "rain tapering to showers"
+msgstr "vihm nõrgeneb hoovihmadeks"
+
+msgid "patchy clouds and cool"
+msgstr "kohati pilvi, jahe"
+
+msgid "hazy and warm"
+msgstr "vine ja soe ilm"
+
+msgid "downpours in the p.m."
+msgstr "pärastlõunal paduvihmahood"
+
+msgid "a bit of snow and rain late"
+msgstr "hiljem veidi lund ja vihma"
+
+msgid "evening rain"
+msgstr "õhtul vihm"
+
+msgid "cloudy with t-storms"
+msgstr "pilves, äikesehood"
+
+msgid "hazy and unseasonably hot"
+msgstr "vine ja aastaaja kohta palav ilm"
+
+msgid "hazy sun and unseasonably hot"
+msgstr "päike vines, aastaaja kohta palav"
+
+msgid "hot with blazing sunshine"
+msgstr "palav, lõõskav päikesepaiste"
+
+msgid "overcast with a quick shower"
+msgstr "lausaliselt pilves, lühike hoovihm"
+
+msgid "clouds and becoming rainy"
+msgstr "pilvi, hakkab vihma sadama"
+
+msgid "heavy a.m. rain"
+msgstr "hommikul tugev vihm"
+
+msgid "windy with some sun"
+msgstr "tuuline, veidi päikest"
+
+msgid "morning thunderstorms"
+msgstr "hommikul äikesehood"
+
+msgid "breezy and hot with sunshine"
+msgstr "palav ja päikesepaisteline, tuulehood"
+
+msgid "a late-night t-storm or two"
+msgstr "hilisööl üks või kaks äikesehoogu"
+
+msgid "sunny with a warm breeze"
+msgstr "päikesepaisteline, soe tuul"
+
+msgid "cloudy and mild with a shower"
+msgstr "pilves ja pehme ilm, võimalik hoovihm"
+
+msgid "windy with a shower in spots"
+msgstr "tuuline, kohati hoovihm"
+
+msgid "turning sunny and not as warm"
+msgstr "ilm läheb päikeseliseks, vähem soe"
+
+msgid "brief evening showers"
+msgstr "õhtul lühikesi hoovihmu"
+
+msgid "a t-shower in the afternoon"
+msgstr "pärastlõunal äikesevihm"
+
+msgid "overcast with a thundershower"
+msgstr "lausaliselt pilves, äikesevihm"
+
+msgid "not as warm but pleasant"
+msgstr "vähem soe, kuid meeldiv ilm"
+
+msgid "a rain and sleet shower late"
+msgstr "hiljem vihma- ja lörtsihoog"
+
+msgid "lots of sun with a shower"
+msgstr "rohkelt päikest, võimalik hoovihm"
+
+msgid "overcast with a t-storm late"
+msgstr "lausaliselt pilves, hiljem äikest"
+
+msgid "cloudy and remaining warm"
+msgstr "pilves, püsib soe"
+
+msgid "becoming clear and cooler"
+msgstr "ilm selgineb ja läheb jahedamaks"
+
+msgid "becoming clear and cold"
+msgstr "ilm selgineb ja läheb külmaks"
+
+msgid "mostly cloudy with mist late"
+msgstr "enamasti pilves, hiljem uduvine"
+
+msgid "cooler with plenty of clouds"
+msgstr "jahedam, rohkelt pilvi"
+
+msgid "humid with high clouds"
+msgstr "õhk on niiske, kõrged pilved"
+
+msgid "becoming clear and mild"
+msgstr "ilm selgineb ja läheb pehmemaks"
+
+msgid "turning out clear and mild"
+msgstr "ilm selgineb ja läheb pehmemaks"
+
+msgid "a shower this morning"
+msgstr "täna hommikul hoovihm"
+
+msgid "overcast with rain developing"
+msgstr "lausaliselt pilves, hakkab vihma sadama"
+
+msgid "rain becoming heavier"
+msgstr "vihmasadu tugevneb"
+
+msgid "windy and cooler with showers"
+msgstr "tuuline ja jahedam, hoovihmad"
+
+msgid "a shower in the evening"
+msgstr "õhtul hoovihm"
+
+msgid "mainly cloudy and warmer"
+msgstr "enamasti pilves ja soojem"
+
+msgid "cloudy with rain developing"
+msgstr "pilves, hakkab vihma sadama"
+
+msgid "warm with some sun returning"
+msgstr "soe, päike tuleb taas veidi välja"
+
+msgid "strong thunderstorms late"
+msgstr "hiljem tugevad äikesehood"
+
+msgid "some clouds with rain late"
+msgstr "veidi pilvi, hiljem vihma"
+
+msgid "nice with variable cloudiness"
+msgstr "meeldiv ilm, vahelduv pilvisus"
+
+msgid "cloudy with a little snow"
+msgstr "pilves, veidi lund"
+
+msgid "a little snow"
+msgstr "veidi lund"
+
+msgid "mainly later"
+msgstr "peamiselt hiljem"
+
+msgid "a bit of snow in the morning"
+msgstr "hommikul veidi lund"
+
+msgid "a bit of snow early"
+msgstr "algul veidi lund"
+
+msgid "a snow shower"
+msgstr "lumehoog"
+
+msgid "a little late-night snow"
+msgstr "hilisööl veidi lund"
+
+msgid "clear and frigid"
+msgstr "selge ja pakaseline"
+
+msgid "cloudy with a few flurries"
+msgstr "pilves, üksikuid lumehooge"
+
+msgid "cloudy with rain and ice late"
+msgstr "pilves, hiljem vihm ja jäide"
+
+msgid "then clouds"
+msgstr "seejärel pilved"
+
+msgid "bitterly cold with low clouds"
+msgstr "käre pakane, madalad pilved"
+
+msgid "not as cold with low clouds"
+msgstr "vähem külm, madalad pilved"
+
+msgid "cold with low clouds"
+msgstr "külm, madalad pilved"
+
+msgid "colder with low clouds"
+msgstr "külmem, madalad pilved"
+
+msgid "bitterly cold in the evening"
+msgstr "õhtul käre pakane"
+
+msgid "cloudy and turning colder"
+msgstr "pilves, ilm läheb külmemaks"
+
+msgid "low clouds and bitterly cold"
+msgstr "madalad pilved ja käre pakane"
+
+msgid "rising temperatures"
+msgstr "temperatuur tõuseb"
+
+msgid "heavy showers this afternoon"
+msgstr "täna pärastlõunal tugevad hoovihmad"
+
+msgid "a touch of rain late"
+msgstr "hiljem veidi vihma"
+
+msgid "a morning rain or snow shower"
+msgstr "hommikul hoovihm või lumehoog"
+
+msgid "heavy rain tapering off"
+msgstr "tugev vihmasadu nõrgeneb"
+
+msgid "some brightening and hot"
+msgstr "taevas läheb veidi heledamaks, palav"
+
+msgid "turning sunny and very hot"
+msgstr "ilm läheb päikeseliseks ja väga palavaks"
+
+msgid "turning cloudy and breezy"
+msgstr "ilm läheb pilviseks, tuulehood"
+
+msgid "colder with a shower or two"
+msgstr "külmem, üks või kaks hoovihma"
+
+msgid "turning cloudy and pleasant"
+msgstr "ilm läheb pilviseks, püsib meeldiv"
+
+msgid "summerlike with high clouds"
+msgstr "suvine ilm, kõrged pilved"
+
+msgid "clearing and unseasonably hot"
+msgstr "pilvisus hõreneb, aastaaja kohta palav"
+
+msgid "cooler with rain beginning"
+msgstr "jahedam, algab vihmasadu"
+
+msgid "overcast and not as warm"
+msgstr "lausaliselt pilves ja vähem soe"
+
+msgid "summerlike with lots of sun"
+msgstr "suvine ilm ja rohkelt päikest"
+
+msgid "areas of low clouds and fog"
+msgstr "kohati madalad pilved ja udu"
+
+msgid "snow and rain this morning"
+msgstr "täna hommikul lund ja vihma"
+
+msgid "a brief shower or two late"
+msgstr "hiljem üks või kaks lühikest hoovihma"
+
+msgid "mostly cloudy and misty"
+msgstr "enamasti pilves ja udune"
+
+msgid "warmer with decreasing clouds"
+msgstr "soojem, pilvisus hõreneb"
+
+msgid "low clouds and spotty showers"
+msgstr "madalad pilved, kohati hoovihma"
+
+msgid "cool with variable cloudiness"
+msgstr "jahe, vahelduv pilvisus"
+
+msgid "showers late in the afternoon"
+msgstr "hilisel pärastlõunal hoovihmad"
+
+msgid "sunlit and beautiful"
+msgstr "päikesepaisteline ja ilus ilm"
+
+msgid "a rain or snow shower"
+msgstr "hoovihm või lumehoog"
+
+msgid "summerlike with hazy sun"
+msgstr "suvine ilm, päike vines"
+
+msgid "patchy clouds and breezy"
+msgstr "kohati pilvi, tuulehood"
+
+msgid "windy with a shower in places"
+msgstr "tuuline, kohati hoovihm"
+
+msgid "becoming cloudy and breezy"
+msgstr "ilm läheb pilviseks, tuulehood"
+
+msgid "thickening clouds and hot"
+msgstr "pilvisus tiheneb, palav"
+
+msgid "milder with periods of rain"
+msgstr "pehmem ilm, vahetevahel vihma"
+
+msgid "turning out clear and breezy"
+msgstr "ilm selgineb, tuulehood"
+
+msgid "increasing clouds and cool"
+msgstr "pilvisus tiheneb, jahe"
+
+msgid "hazy sun and summerlike"
+msgstr "päike vines, suvine ilm"
+
+msgid "chance of a little a.m. rain"
+msgstr "hommikul võib veidi vihma sadada"
+
+msgid "a drenching morning shower"
+msgstr "hommikul väga tugev hoovihm"
+
+msgid "spotty drizzle this morning"
+msgstr "täna hommikul kohati uduvihma"
+
+msgid "ground fog"
+msgstr "maapinnaudu"
+
+msgid "hazy with a t-storm in spots"
+msgstr "vine, kohati äikest"
+
+msgid "mostly clear and cooler"
+msgstr "enamasti selge ja jahedam"
+
+msgid "cloudy and remaining cool"
+msgstr "pilves, püsib jahe"
+
+msgid "high clouds and warm"
+msgstr "kõrged pilved ja soe ilm"
+
+msgid "heavy t-storms in the evening"
+msgstr "õhtul tugevad äikesehood"
+
+msgid "a brief evening shower or two"
+msgstr "õhtul üks või kaks lühikest hoovihma"
+
+msgid "cloudy and hot with a t-storm"
+msgstr "pilves ja palav, äikesevõimalus"
+
+msgid "spotty showers this morning"
+msgstr "täna hommikul kohati hoovihma"
+
+msgid "a strong t-storm this evening"
+msgstr "täna õhtul tugev äike"
+
+msgid "rain at times late"
+msgstr "hiljem aeg-ajalt vihma"
+
+msgid "downpours this evening"
+msgstr "täna õhtul paduvihmahood"
+
+msgid "cool with a thick cloud cover"
+msgstr "jahe, tihe pilvisus"
+
+msgid "brief showers this afternoon"
+msgstr "täna pärastlõunal lühikesi hoovihmu"
+
+msgid "a shower or heavy t-storm"
+msgstr "hoovihm või tugev äike"
+
+msgid "overcast with downpours late"
+msgstr "lausaliselt pilves, hiljem paduvihmahood"
+
+msgid "cold with plenty of clouds"
+msgstr "külm, rohkelt pilvi"
+
+msgid "sun giving way to clouds"
+msgstr "päike kaob pilvede taha"
+
+msgid "considerable clouds and mild"
+msgstr "rohkelt pilvi, pehme ilm"
+
+msgid "becoming cloudy and cold"
+msgstr "ilm läheb pilviseks ja külmaks"
+
+msgid "mostly cloudy with t-showers"
+msgstr "enamasti pilves, äikesevihmad"
+
+msgid "low clouds and fog"
+msgstr "madalad pilved ja udu"
+
+msgid "cool with thickening clouds"
+msgstr "jahe, pilvisus tiheneb"
+
+msgid "cooler with morning showers"
+msgstr "jahedam, hommikul hoovihmad"
+
+msgid "patchy clouds and cold"
+msgstr "kohati pilvi, külm"
+
+msgid "clearing and cool"
+msgstr "pilvisus hõreneb, jahe"
+
+msgid "overcast with thunderstorms"
+msgstr "lausaliselt pilves, äikesehood"
+
+msgid "mostly clear and mild"
+msgstr "enamasti selge ja pehme ilm"
+
+msgid "mainly cloudy and cool"
+msgstr "enamasti pilves ja jahe"
+
+msgid "hazy and remaining very warm"
+msgstr "vine, püsib väga soe"
+
+msgid "spotty showers in the evening"
+msgstr "õhtul kohati hoovihma"
+
+msgid "breezy and cooler with clouds"
+msgstr "jahedam, pilvi ja tuulehooge"
+
+msgid "showers of rain and snow late"
+msgstr "hiljem vihma- ja lumehood"
+
+msgid "evening showers and t-storms"
+msgstr "õhtul hoovihmad ja äikesehood"
+
+msgid "heavy late-night rain"
+msgstr "hilisööl tugev vihm"
+
+msgid "a bit of rain and snow"
+msgstr "veidi vihma ja lund"
+
+msgid "clearing with a shower late"
+msgstr "pilvisus hõreneb, hiljem hoovihm"
+
+msgid "low clouds and frigid"
+msgstr "madalad pilved ja pakane"
+
+msgid "partly cloudy and frigid"
+msgstr "vahelduv pilvisus ja pakane"
+
+msgid "very hot with hazy sun"
+msgstr "väga palav, päike vines"
+
+msgid "nice with some sunshine"
+msgstr "meeldiv ilm, veidi päikest"
+
+msgid "turning cloudy with rain late"
+msgstr "ilm läheb pilviseks, hiljem vihma"
+
+msgid "mild with plenty of sun"
+msgstr "pehme ilm, rohkelt päikest"
+
+msgid "a bit of afternoon snow"
+msgstr "pärastlõunal veidi lund"
+
+msgid "a bit of morning snow"
+msgstr "hommikul veidi lund"
+
+msgid "cloudy with a bit of snow"
+msgstr "pilves, veidi lund"
+
+msgid "snow showers late"
+msgstr "hiljem lumehood"
+
+msgid "a little evening snow"
+msgstr "õhtul veidi lund"
+
+msgid "frigid in the evening"
+msgstr "õhtul pakane"
+
+msgid "cloudy and seasonably cold"
+msgstr "pilves ja aastaajale omaselt külm"
+
+msgid "much colder with low clouds"
+msgstr "tuntavalt külmem, madalad pilved"
+
+msgid "frigid with low clouds"
+msgstr "pakane, madalad pilved"
+
+msgid "colder in the morning"
+msgstr "hommikul külmem"
+
+msgid "cool with variable clouds"
+msgstr "jahe, vahelduv pilvisus"
+
+msgid "not as warm with a t-shower"
+msgstr "vähem soe, võimalik äikesevihm"
+
+msgid "clear with a gusty breeze"
+msgstr "selge, puhanguline tuul"
+
+msgid "mostly sunny with a t-shower"
+msgstr "enamasti päikesepaisteline, võimalik äikesevihm"
+
+msgid "mainly clear with a t-storm"
+msgstr "enamasti selge, võimalik äike"
+
+msgid "warmer with periods of rain"
+msgstr "soojem, vahetevahel vihma"
+
+msgid "a t-storm in the area late"
+msgstr "hiljem ümbruskonnas äikest"
+
+msgid "showers possible"
+msgstr "võimalikud hoovihmad"
+
+msgid "morning t-showers"
+msgstr "hommikul äikesevihmad"
+
+msgid "very windy in the a.m."
+msgstr "hommikul väga tuuline"
+
+msgid "overcast and seasonably warm"
+msgstr "lausaliselt pilves ja aastaajale omaselt soe"
+
+msgid "cloudy with brief showers"
+msgstr "pilves, lühikesed hoovihmad"
+
+msgid "cool"
+msgstr "jahe"
+
+msgid "then a shower"
+msgstr "seejärel hoovihm"
+
+msgid "strong late"
+msgstr "hiljem tugev"
+
+msgid "humid with plenty of sun"
+msgstr "õhk on niiske, rohkelt päikest"
+
+msgid "partly sunny and very humid"
+msgstr "kohati päikest, õhk on väga niiske"
+
+msgid "warm and humid"
+msgstr "soe, õhk on niiske"
+
+msgid "showers and heavy t-storms"
+msgstr "hoovihmad ja tugevad äikesehood"
+
+msgid "breezy and humid"
+msgstr "tuulehood, õhk on niiske"
+
+msgid "some sun with a heavy t-storm"
+msgstr "veidi päikest, võimalik tugev äike"
+
+msgid "a heavy t-storm"
+msgstr "tugev äike"
+
+msgid "some sun and pleasant"
+msgstr "veidi päikest, meeldiv ilm"
+
+msgid "sunny and very humid"
+msgstr "päikesepaisteline, õhk on väga niiske"
+
+msgid "mostly sunny and very humid"
+msgstr "enamasti päikesepaisteline, õhk on väga niiske"
+
+msgid "chilly with periods of sun"
+msgstr "kõle, vahetevahel päikest"
+
+msgid "chilly"
+msgstr "kõle"
+
+msgid "still cloudy with a shower"
+msgstr "püsib pilves, võimalik hoovihm"
+
+msgid "chilly with occasional rain"
+msgstr "kõle, aeg-ajalt vihma"
+
+msgid "cold with areas of low clouds"
+msgstr "külm, piirkonniti madalad pilved"
+
+msgid "a bit of snow"
+msgstr "veidi lund"
+
+msgid "a bit of rain and sleet"
+msgstr "veidi vihma ja lörtsi"
+
+msgid "cold with sun"
+msgstr "külm ja päikesepaisteline"
+
+msgid "high clouds and chilly"
+msgstr "kõrged pilved, kõle ilm"
+
+msgid "morning flurries"
+msgstr "hommikul lühikesed lumehood"
+
+msgid "cloudy with rain"
+msgstr "pilves, vihm"
+
+msgid "rain to ice"
+msgstr "vihm läheb üle jäiteks"
+
+msgid "mostly cloudy with rain"
+msgstr "enamasti pilves, vihm"
+
+msgid "a rain and sleet shower"
+msgstr "vihma- ja lörtsihoog"
+
+msgid "early flurries"
+msgstr "algul lühikesed lumehood"
+
+msgid "cold with snow and rain"
+msgstr "külm, lund ja vihma"
+
+msgid "chilly with snow and rain"
+msgstr "kõle, lund ja vihma"
+
+msgid "partly sunny and cold"
+msgstr "kohati päikest, külm"
+
+msgid "colder with snow"
+msgstr "külmem, sajab lund"
+
+msgid "a.m. flurries"
+msgstr "hommikul lühikesed lumehood"
+
+msgid "partly sunny and colder"
+msgstr "kohati päikest, külmem"
+
+msgid "light snow"
+msgstr "nõrk lumesadu"
+
+msgid "up to 1in"
+msgstr "kuni 1 toll"
+
+msgid "cold with clouds breaking"
+msgstr "külm, pilvisus hõreneb"
+
+msgid "clear and very cold"
+msgstr "selge ja väga külm"
+
+msgid "mainly early"
+msgstr "peamiselt algul"
+
+msgid "a bit of ice early"
+msgstr "algul kohati jäide"
+
+msgid "chilly with sun and clouds"
+msgstr "kõle, päikest ja pilvi"
+
+msgid "a bit of snow late"
+msgstr "hiljem veidi lund"
+
+msgid "mainly clear and frigid"
+msgstr "enamasti selge ja pakaseline"
+
+msgid "rain and snow showers late"
+msgstr "hiljem vihma- ja lumehood"
+
+msgid "heavy rain and ice late"
+msgstr "hiljem tugev vihm ja jäide"
+
+msgid "cloudy and not as cold"
+msgstr "pilves ja vähem külm"
+
+msgid "a bit of rain and ice late"
+msgstr "hiljem veidi vihma ja kohati jäide"
+
+msgid "morning snow"
+msgstr "hommikul lund"
+
+msgid "mild with sunshine"
+msgstr "pehme ilm ja päikesepaiste"
+
+msgid "colder with some sun"
+msgstr "külmem, veidi päikest"
+
+msgid "colder with partial sunshine"
+msgstr "külmem, kohati päikest"
+
+msgid "mostly cloudy with snow late"
+msgstr "enamasti pilves, hiljem lund"
+
+msgid "intermittent snow"
+msgstr "vahelduv lumesadu"
+
+msgid "colder with snow showers"
+msgstr "külmem, lumehood"
+
+msgid "late flurries"
+msgstr "hiljem lühikesed lumehood"
+
+msgid "snow showers"
+msgstr "lumehood"
+
+msgid "partly cloudy with flurries"
+msgstr "vahelduv pilvisus, lühikesed lumehood"
+
+msgid "mostly cloudy with flurries"
+msgstr "enamasti pilves, lühikesed lumehood"
+
+msgid "a bit of late-night snow"
+msgstr "hilisööl veidi lund"
+
+msgid "periods of snow"
+msgstr "vahetevahel lund"
+
+msgid "low clouds and fog and cooler"
+msgstr "madalad pilved ja udu, jahedam"
+
+msgid "patchy low clouds and fog"
+msgstr "kohati madalad pilved ja udu"
+
+msgid "cloudy with a few snowflakes"
+msgstr "pilves, sajab üksikuid lumehelbeid"
+
+msgid "cloudy with flurries"
+msgstr "pilves, lühikesed lumehood"
+
+msgid "a snow shower in the p.m."
+msgstr "pärastlõunal lumehoog"
+
+msgid "rising temperatures early"
+msgstr "algul temperatuur tõuseb"
+
+msgid "early snow showers"
+msgstr "algul lumehood"
+
+msgid "a couple of snow showers late"
+msgstr "hiljem paar lumehoogu"
+
+msgid "sunshine with a snow shower"
+msgstr "päikesepaisteline, võimalik lumehoog"
+
+msgid "milder with a shower in spots"
+msgstr "pehmem ilm, kohati hoovihm"
+
+msgid "a bit of ice"
+msgstr "kohati jäide"
+
+msgid "mostly sunny and colder"
+msgstr "enamasti päikesepaisteline ja külmem"
+
+msgid "windy with a bit of ice"
+msgstr "tuuline, kohati jäide"
+
+msgid "a snow shower around late"
+msgstr "hiljem ümbruskonnas lumehoog"
+
+msgid "a bit of ice late"
+msgstr "hiljem kohati jäide"
+
+msgid "cloudy with a snow shower"
+msgstr "pilves, võimalik lumehoog"
+
+msgid "mostly sunny and not as cold"
+msgstr "enamasti päikesepaisteline ja vähem külm"
+
+msgid "a couple of snow showers"
+msgstr "paar lumehoogu"
+
+msgid "areas of low clouds and cold"
+msgstr "piirkonniti madalad pilved, külm"
+
+msgid "becoming clear and colder"
+msgstr "ilm selgineb ja läheb külmemaks"
+
+msgid "increasing clouds and cold"
+msgstr "pilvisus tiheneb, külm"
+
+msgid "a little snow at times"
+msgstr "vahetevahel veidi lund"
+
+msgid "patchy freezing fog"
+msgstr "kohati jäätuv udu"
+
+msgid "cloudy with a flurry or two"
+msgstr "pilves, üks või kaks lühikest lumehoogu"
+
+msgid "Enhanced Weather"
+msgstr "Laiendatud ilmateade"
+
+msgid "areas of fog"
+msgstr "piirkonniti udu"
+
+msgid "freezing early"
+msgstr "algul külmub"
+
+msgid "a morning snow shower around"
+msgstr "hommikul ümbruskonnas lumehoog"
+
+msgid "overcast with a little snow"
+msgstr "lausaliselt pilves, veidi lund"
+
+msgid "low clouds and freezing fog"
+msgstr "madalad pilved ja jäätuv udu"
+
+msgid "freezing fog"
+msgstr "jäätuv udu"
+
+msgid "a little snow and sleet early"
+msgstr "algul veidi lund ja lörtsi"
+
+msgid "colder with a few snowflakes"
+msgstr "külmem, sajab üksikuid lumehelbeid"
+
+msgid "patchy fog"
+msgstr "kohati udu"
+
+msgid "a couple of flurries"
+msgstr "paar lühikest lumehoogu"
+
+msgid "a bit of ice in the afternoon"
+msgstr "pärastlõunal kohati jäide"
+
+msgid "a flurry late"
+msgstr "hiljem lühike lumehoog"
+
+msgid "cold with plenty of sunshine"
+msgstr "külm ja rohkelt päikest"
+
+msgid "cloudy with a flurry late"
+msgstr "pilves, hiljem lühike lumehoog"
+
+msgid "sunshine and seasonably cold"
+msgstr "päikesepaisteline ja aastaajale omaselt külm"
+
+msgid "sunny and seasonably cold"
+msgstr "päikesepaisteline ja aastaajale omaselt külm"
+
+msgid "remaining cloudy and cold"
+msgstr "püsib pilves ja külm"
+
+msgid "cloudy with snow and ice"
+msgstr "pilves, lund ja jäidet"
+
+msgid "cloudy with flurries late"
+msgstr "pilves, hiljem lühikesed lumehood"
+
+msgid "cloudy with snow at times"
+msgstr "pilves, vahetevahel lund"
+
+msgid "mostly cloudy with an icy mix"
+msgstr "enamasti pilves, jäätuvad segasademed"
+
+msgid "colder with snow at times"
+msgstr "külmem, vahetevahel lund"
+
+msgid "partly sunny and not as cold"
+msgstr "kohati päikest, vähem külm"
+
+msgid "rather cloudy and cold"
+msgstr "üsna pilves ja külm"
+
+msgid "a little snow at times late"
+msgstr "hiljem vahetevahel veidi lund"
+
+msgid "not as cold with flurries"
+msgstr "vähem külm, lühikesed lumehood"
+
+msgid "frigid"
+msgstr "pakane"
+
+msgid "a snow shower with low clouds"
+msgstr "madalad pilved, lumehoog"
+
+msgid "overcast with snow showers"
+msgstr "lausaliselt pilves, lumehood"
+
+msgid "occasional snow and flurries"
+msgstr "aeg-ajalt lund ja lühikesed lumehood"
+
+msgid "a wintry mix"
+msgstr "talvised segasademed"
+
+msgid "not as cold with snow showers"
+msgstr "vähem külm, lumehood"
+
+msgid "frigid with clouds and sun"
+msgstr "pakane, pilvi ja päikest"
+
+msgid "sunny and cold"
+msgstr "päikesepaisteline ja külm"
+
+msgid "snow showers in the afternoon"
+msgstr "pärastlõunal lumehood"
+
+msgid "very cold with a few flurries"
+msgstr "väga külm, mõni lühike lumehoog"
+
+msgid "mostly sunny and frigid"
+msgstr "enamasti päikesepaisteline, pakane"
+
+msgid "sunshine and bitterly cold"
+msgstr "päikesepaisteline, käre pakane"
+
+msgid "cloudy with a bit of ice"
+msgstr "pilves, kohati jäide"
+
+msgid "clear and bitterly cold"
+msgstr "selge ja käre pakane"
+
+msgid "a little snow early"
+msgstr "algul veidi lund"
+
+msgid "mostly sunny and cold"
+msgstr "enamasti päikesepaisteline ja külm"
+
+msgid "patchy clouds and frigid"
+msgstr "kohati pilvi, pakane"
+
+msgid "chilly with periods of snow"
+msgstr "kõle, vahetevahel lund"
+
+msgid "bitterly cold"
+msgstr "käre pakane"
+
+msgid "cold with considerable clouds"
+msgstr "külm, rohkelt pilvi"
+
+msgid "overcast with flurries"
+msgstr "lausaliselt pilves, lühikesed lumehood"
+
+msgid "sunshine and cold"
+msgstr "päikesepaisteline ja külm"
+
+msgid "a little snow late"
+msgstr "hiljem veidi lund"
+
+msgid "cold with clouds and sunshine"
+msgstr "külm, pilvi ja päikesepaistet"
+
+msgid "cold with variable clouds"
+msgstr "külm, vahelduv pilvisus"
+
+msgid "a snow shower in the morning"
+msgstr "hommikul lumehoog"
+
+msgid "turning cloudy and cold"
+msgstr "ilm läheb pilviseks ja külmaks"
+
+msgid "a snow shower around"
+msgstr "ümbruskonnas lumehoog"
+
+msgid "cold with some sun"
+msgstr "külm, veidi päikest"
+
+msgid "flurries"
+msgstr "lühikesed lumehood"
+
+msgid "cold with partial sunshine"
+msgstr "külm, kohati päikest"
+
+msgid "overcast and cold"
+msgstr "lausaliselt pilves ja külm"
+
+msgid "but chilly"
+msgstr "kuid kõle"
+
+msgid "fog forming"
+msgstr "tekib udu"
+
+msgid "freezing late"
+msgstr "hiljem külmub"
+
+msgid "sunny and not as cold"
+msgstr "päikesepaisteline ja vähem külm"
+
+msgid "cloudy with a stray flurry"
+msgstr "pilves, üksikutes kohtades lühike lumehoog"
+
+msgid "a little snow and sleet late"
+msgstr "hiljem veidi lund ja lörtsi"
+
+msgid "rain and snow showers early"
+msgstr "algul vihma- ja lumehood"
+
+msgid "clouds and fog"
+msgstr "pilvi ja udu"
+
+msgid "mostly cloudy and not as cold"
+msgstr "enamasti pilves ja vähem külm"
+
+msgid "watch for ice early"
+msgstr "algul jäiteoht"
+
+msgid "low clouds and cold"
+msgstr "madalad pilved ja külm ilm"
+
+msgid "colder with a little snow"
+msgstr "külmem, veidi lund"
+
+msgid "not as cold with some sun"
+msgstr "vähem külm, veidi päikest"
+
+msgid "not as cold"
+msgstr "vähem külm"
+
+msgid "snow late this afternoon"
+msgstr "täna hilisel pärastlõunal lund"
+
+msgid "ice and rain at times"
+msgstr "aeg-ajalt jäide ja vihm"
+
+msgid "a snow shower this evening"
+msgstr "täna õhtul lumehoog"
+
+msgid "colder with a snow squall"
+msgstr "külmem, järsk tugev lumehoog"
+
+msgid "colder with a bit of snow"
+msgstr "külmem, veidi lund"
+
+msgid "Error"
+msgstr "Viga"
+
+msgid "Select country"
+msgstr "Vali riik"

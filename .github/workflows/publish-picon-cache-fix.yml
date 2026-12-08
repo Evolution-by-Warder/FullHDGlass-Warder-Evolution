@@ -1,0 +1,63 @@
+name: Package picon runtime cache fix 1.0.10
+on:
+  push:
+    branches: [release/picon-cache-1.0.10]
+    paths: ['source/**', 'tools/*release*', 'tools/test-picon-native-sync.py', 'update*.json', '.github/workflows/publish-picon-cache-fix.yml']
+  workflow_dispatch:
+    inputs:
+      warder_software_approval:
+        description: Owner approval of exact base, head and installed software SHA-256
+        required: false
+        type: string
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.ref == 'refs/heads/release/picon-cache-1.0.10'
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /source/
+            /tools/
+            /update.json
+            /update-test.json
+      - name: Reproduce stale bytecode and verify upgrade cleanup
+        run: python3 tools/test-release-bytecode.py
+      - name: Exercise real black 23.5E download and selective installation
+        run: python3 tools/test-picon-native-sync.py
+      - name: Verify the owner-approved installed software scope
+        if: github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != ''
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          policy="$RUNNER_TEMP/warder-ipk-policy"
+          mkdir -p "$policy"
+          git show "$GITHUB_SHA:tools/warder_ipk_policy.py" > "$policy/warder_ipk_policy.py"
+          python3 "$policy/warder_ipk_policy.py" --product FullHDGlass
+          printf 'PYTHONPATH=%s\n' "$policy${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+      - name: Build and verify the full release
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        run: |
+          python3 tools/build-release-ipk.py
+          python3 tools/verify-radio-release.py
+      - name: Store verified IPK on the staging branch
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f packages/enigma2-skin-fullhdglass17-warder-evolution_1.0.10_all.ipk packages/enigma2-skin-fullhdglass17-warder-evolution_1.0.10_all.ipk.sha256
+          git commit -m 'Store verified picon runtime cache fix 1.0.10 IPK'
+          git push origin HEAD:refs/heads/release/picon-cache-1.0.10
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        with:
+          name: picon-runtime-cache-fix-1.0.10
+          path: |
+            packages/enigma2-skin-fullhdglass17-warder-evolution_1.0.10_all.ipk
+            packages/enigma2-skin-fullhdglass17-warder-evolution_1.0.10_all.ipk.sha256

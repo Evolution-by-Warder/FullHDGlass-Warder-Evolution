@@ -1,0 +1,1897 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fhd glass17\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-01-15 17:02+0100\n"
+"PO-Revision-Date: 2022-01-15 17:02+0100\n"
+"Last-Translator: \n"
+"Language-Team: kikirim\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 2.1.1\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
+"X-Poedit-Basepath: C:/temp/to_locale\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "No tuner data"
+msgstr "Tuner veri yok"
+
+msgid " failed"
+msgstr " başarısız"
+
+msgid "AutoColors"
+msgstr "Otomatik Renkler"
+
+msgid "White"
+msgstr "Beyaz"
+
+msgid "Green"
+msgstr "yeşil"
+
+msgid "Orange"
+msgstr "turuncu"
+
+msgid "Red"
+msgstr "kırmızı"
+
+msgid "Purple"
+msgstr "Mor"
+
+msgid "Gray"
+msgstr "gri"
+
+msgid "Blue"
+msgstr "mavi"
+
+msgid "Yellow"
+msgstr "sarı"
+
+msgid "Auto"
+msgstr "Otomatik"
+
+msgid "Type"
+msgstr "Tür"
+
+msgid "from image"
+msgstr "Sistem imajından"
+
+msgid "G17 (Ch. Name)"
+msgstr "G17 (kanal adı)"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "only Picon"
+msgstr "Yalnızca pikon"
+
+msgid "only Time"
+msgstr "Yalnızca saat"
+
+msgid "VU+ (Ch. Name)"
+msgstr "VU+ (Kanal adı)"
+
+msgid "VU+ (Act. event)"
+msgstr "VU+ (Şimdiki program)"
+
+msgid "VU+ (Ch. Name + Act. event)"
+msgstr "VU+ (Kanal adı + Şimdiki program)"
+
+msgid "G17 (Act. event)"
+msgstr "G17 (yayındaki program)"
+
+msgid "G17 (Ch. Name + Act. event)"
+msgstr "G17 (kanal adı + yayındaki program)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Act. event)"
+msgstr "G17 (üstte: kanal adı, altta: yayındaki program)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Snr and Agc)"
+msgstr "G17 (üstte: kanal adı, altta: SNR ve AGC)"
+
+msgid "VU+ Ultimo"
+msgstr "VU+ Ultimo"
+
+msgid "Picon and Time"
+msgstr "Pikon ve saat"
+
+msgid "Default 2"
+msgstr "Varsayılan 2"
+
+msgid "VU+ Duo2 Snr,Agc"
+msgstr "VU+ Duo2 Snr,Agc"
+
+msgid "VU+ Duo2 Snr,Agc,RPM,Temp."
+msgstr "VU+ Duo2 Snr,Agc,RPM,Temp."
+
+msgid "VU+ 4k Snr,Agc"
+msgstr "VU+ 4k Snr,Agc"
+
+msgid "Duo2 Snr,Agc,RPM,Temp. 2"
+msgstr "Duo2 Snr,Agc,RPM,Temp. 2"
+
+msgid "Classical"
+msgstr "Klasik"
+
+msgid "with ZZPicon"
+msgstr "ZZPicon ile"
+
+msgid "with Picon 400x240"
+msgstr "400 × 240 picon ile"
+
+msgid "Glass17"
+msgstr "Glass17"
+
+msgid "Glass17(+next event)"
+msgstr "Glass17 (+ sonraki program)"
+
+msgid "with PIG(+next event)"
+msgstr "PIG ile (+ Sonraki program)"
+
+msgid "Glass17(+next, date)"
+msgstr "Glass17 (+ sonraki program, tarih)"
+
+msgid "New style"
+msgstr "Yeni stil"
+
+msgid "New style with PIG"
+msgstr "PIG ile yeni stil"
+
+msgid "PIG(+next event,left)"
+msgstr "PIG (+ Sonraki program, solda)"
+
+msgid "PIG(+act,next,left)"
+msgstr "PIG (+ Şimdiki program, Sonraki program, solda)"
+
+msgid "The Core 88"
+msgstr "The Core 88"
+
+msgid "PIG(+several event)"
+msgstr "PIG (+ Birden çok program)"
+
+msgid "G17(+several event)"
+msgstr "G17 (+ birden fazla program)"
+
+msgid "New style(+several event)"
+msgstr "Yeni stil (+ Birden çok program)"
+
+msgid "PIG(+act,several,left)"
+msgstr "PIG (+ Şimdiki program, Birden çok program, solda)"
+
+msgid "with PIG"
+msgstr "PIG ile"
+
+msgid "G17 events"
+msgstr "G17 programları"
+
+msgid "Big Icons"
+msgstr "Büyük simgeler"
+
+msgid "Poster"
+msgstr "Afiş"
+
+msgid "PIG + PIP"
+msgstr "PIG + PIP"
+
+msgid "PIP"
+msgstr "PIP"
+
+msgid "yes"
+msgstr "Evet"
+
+msgid "no"
+msgstr "Hayır"
+
+msgid "Icons"
+msgstr "Simgeler"
+
+msgid "Icons Right"
+msgstr "Simgeler sağda"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "List and Icon"
+msgstr "Liste ve simge"
+
+msgid "Icons Bar"
+msgstr "Simge çubuğu"
+
+msgid "simply PIG"
+msgstr "Yalnızca PIG"
+
+msgid "Sat and Prov"
+msgstr "Uydu ve sağlayıcı"
+
+msgid "only Sat"
+msgstr "Yalnızca uydu"
+
+msgid "only Prov"
+msgstr "Yalnızca sağlayıcı"
+
+msgid "only Weather"
+msgstr "Yalnızca hava durumu"
+
+msgid "Sat and Weather"
+msgstr "Uydu ve hava durumu"
+
+msgid "Prov and Weather"
+msgstr "Sağlayıcı ve hava durumu"
+
+msgid "Sat, Prov and Weather"
+msgstr "Uydu, sağlayıcı ve hava durumu"
+
+msgid "InfoECM by Duri"
+msgstr "Duri tarafından InfoECM"
+
+msgid "None"
+msgstr "hiçbiri"
+
+msgid "Weather"
+msgstr "hava durumu"
+
+msgid "Standard"
+msgstr "Standart"
+
+msgid "Simple"
+msgstr "Basit"
+
+msgid "Ecminfo only"
+msgstr "Yalnızca ECM bilgileri"
+
+msgid "Ecminfo and CAID"
+msgstr "ECM bilgileri ve CAID"
+
+msgid "CAID and SID"
+msgstr "CAID ve SID"
+
+msgid "SID only"
+msgstr "Yalnızca SID"
+
+msgid "CAID, SID, VPID"
+msgstr "CAID, SID, VPID"
+
+msgid "Percentage"
+msgstr "Yüzde"
+
+msgid "Colored gauge"
+msgstr "Renkli gösterge"
+
+msgid "System info"
+msgstr "Sistem bilgileri"
+
+msgid "Event - extended description"
+msgstr "Program – ayrıntılı açıklama"
+
+msgid "Side infobar"
+msgstr "Yan bilgi çubuğu"
+
+msgid "Event and side infobar"
+msgstr "Program ve yan bilgi çubuğu"
+
+msgid "Event - now and next"
+msgstr "Şimdiki program / Sonraki program"
+
+msgid "Event now/next and side infobar"
+msgstr "Şimdiki program / Sonraki program + Yan bilgi çubuğu"
+
+msgid "Black"
+msgstr "Siyah"
+
+msgid "with PIG(+ch.name,number)"
+msgstr "PIG ile (+ Kanal adı, Numara)"
+
+msgid "no time"
+msgstr "Saat yok"
+
+msgid "with internet check"
+msgstr "İnternet denetimiyle"
+
+msgid "with frame"
+msgstr "Çerçeveli"
+
+msgid "big"
+msgstr "Büyük"
+
+msgid "Autostop"
+msgstr "Otomatik durdurma"
+
+msgid "Roll back"
+msgstr "Geri kaydır"
+
+msgid "Enhanced Weather"
+msgstr "geliştirilmiş Hava"
+
+msgid "Satellite"
+msgstr "uydu"
+
+msgid "Name"
+msgstr "isim"
+
+msgid "Number"
+msgstr "numara"
+
+msgid "disabled"
+msgstr "Devre dışı"
+
+msgid "User defined path"
+msgstr "Kullanıcı tanımlı yol"
+
+msgid "Static"
+msgstr "Sabit"
+
+msgid "Dynamic"
+msgstr "Dinamik"
+
+msgid "Animation"
+msgstr "Animasyon"
+
+msgid "Transponder data"
+msgstr "Transponder verileri"
+
+msgid "Real tuner data"
+msgstr "Gerçek alıcı verileri"
+
+msgid "All available"
+msgstr "Tüm kullanılabilirler"
+
+msgid "Selected in Netatmo plugin"
+msgstr "Netatmo eklentisinde seçili"
+
+msgid "IMDb"
+msgstr "IMDb"
+
+msgid "TMDb"
+msgstr "TMDb"
+
+msgid "Transparent"
+msgstr "Şeffaf"
+
+msgid "Full HD GLass17 spinner"
+msgstr "FullHDGlass17 yükleme göstergesi"
+
+msgid "Full HD Glass17 Setup"
+msgstr "FullHDGlass17 ayarları"
+
+msgid ""
+"Sorry, \"ftp\" is unavailable yet, check your internet connection or "
+"firewall settings !!!"
+msgstr ""
+"Maalesef, ftp henüz kullanılamıyor, internet bağlantınızı veya güvenlik "
+"duvarı ayarlarınızı kontrol edin!!"
+
+msgid "OLED type"
+msgstr "OLED türü"
+
+msgid "Set OLED off in Standby"
+msgstr "Bekleme modunda OLED ayarı"
+
+msgid "Listbox font size"
+msgstr "Liste yazı tipi boyutu"
+
+msgid "Mute picture transparency"
+msgstr "Sessiz simgesi saydamlığı"
+
+msgid "Set binaries"
+msgstr "binary ayarı"
+
+msgid "Style:"
+msgstr "Biçim:"
+
+msgid "Title color:"
+msgstr "Başlık rengi:"
+
+msgid "Picon default, marker, next ..."
+msgstr "Picon default, işaretleyici, sonraki ..."
+
+msgid "Icons type"
+msgstr "Simgeler türü"
+
+msgid "Menu type"
+msgstr "Menü türü"
+
+msgid "Permanent Extra Infobar"
+msgstr "Kalıcı ek bilgi çubuğu"
+
+msgid "Standard Infobar type"
+msgstr "Standart bilgi çubuğu türü"
+
+msgid "Volume type"
+msgstr "Ses türü"
+
+msgid "Set Volume and Mute positions"
+msgstr "Ses ve ses kapalı konum ayarı"
+
+msgid "Channel selection type"
+msgstr "Kanal seçim türü"
+
+msgid "Movie selection type"
+msgstr "Film seçim türü"
+
+msgid "EPG selection type"
+msgstr "EPG türünü seç"
+
+msgid "EventView type"
+msgstr "Program görünümü türü"
+
+msgid "PIG type"
+msgstr "PIG türü"
+
+msgid "Extendend description font size"
+msgstr "Ayrıntılı açıklama yazı tipi boyutu"
+
+msgid "color"
+msgstr "renk"
+
+msgid "Channel selection font size"
+msgstr "Kanal listesi yazı tipi boyutu"
+
+msgid "EPG list font size"
+msgstr "EPG listesi yazı tipi boyutu"
+
+msgid "Dish screen"
+msgstr "Anten ekranı"
+
+msgid "AudioSelection"
+msgstr "Ses seçimi"
+
+msgid "Set PluginBrowser - OE 2.0"
+msgstr "Eklenti gözat - OE 2.0 ayarı"
+
+msgid "Set user encoding.conf"
+msgstr "Kullanıcı encoding.conf ayarı:"
+
+msgid "ChannelSelection 2xOK"
+msgstr "Kanal seçimi (2×OK)"
+
+msgid "Enable windowstylescrollbar"
+msgstr "windowstylescrollbar etkinleştir"
+
+msgid "On/Off icons"
+msgstr "Açık/kapalı simgeleri"
+
+msgid "Service scan long list"
+msgstr "Uzun kanal tarama listesi"
+
+msgid "Extended Number ZAP Picon Size"
+msgstr "Numarayla kanal seçiminde picon boyutu"
+
+msgid "GUI will now be restarted to activate restored options:"
+msgstr "Geri yüklenen seçeneklerin etkinleşmesi için arayüz şimdi yeniden başlatılacak:"
+"GUI şimdi geri yükleme seçenekleri etkinleştirmek için yeniden başlatılacak:"
+
+msgid "GUI will now be restarted, updated files founded !!!"
+msgstr "GUI şimdi yeniden başlatılacak, güncelleştirilmiş dosyalar kuruldu !!!"
+
+msgid "ECM and TP Status"
+msgstr "ECM ve transponder durumu"
+
+msgid "No data"
+msgstr "Veri yok"
+
+msgid "No info from Cam"
+msgstr "Cam hiçbir bilgi yok"
+
+msgid "Bitrate Stopped"
+msgstr "Bitrate Durduruldu"
+
+msgid "No info about Caids"
+msgstr "Caids hakkında bilgi yok"
+
+msgid "Free To Air"
+msgstr "Şifresiz yayın"
+
+msgid "Starting Bitrate"
+msgstr "Bitrate başlangıcı"
+
+msgid "Bitrate"
+msgstr "Bit hızı"
+
+msgid "Btr: too high - stopped"
+msgstr "Btr: çok yüksek - durduruldu"
+
+msgid "Bitrate stopped"
+msgstr "Bitrate durduruldu"
+
+msgid "Preparing Bitrate"
+msgstr "Bitrate hazırlanması"
+
+msgid "Error reading CaIds !!!"
+msgstr "CaIds okuma hatası !!!"
+
+msgid "Unsuported CA found, no correct ECM info !!!"
+msgstr "Desteklenmeyen CA bulundu, ECM bilgi doğru değil !!!"
+
+msgid "Available:"
+msgstr "Mevcut:"
+
+msgid "Used:"
+msgstr "Kullanım:"
+
+msgid "Remaining:"
+msgstr "Kalan:"
+
+msgid "Radio"
+msgstr "Radyo"
+
+msgid "Streaming service"
+msgstr "Akış hizmeti"
+
+msgid "IP stream"
+msgstr "IP akışı"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Download menu"
+msgstr "Menü indir"
+
+msgid "Changelog"
+msgstr "Günlük"
+
+msgid "Update"
+msgstr "Güncelle"
+
+msgid "Restore config"
+msgstr "Yapılandırmayı geri yüklemek"
+
+msgid "Reset all settings of FHDG 17"
+msgstr "FHDG 17 ayarlarının tümünü sıfırla"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "EXTRA INFOBAR"
+msgstr "EK BİLGİ ÇUBUĞU"
+
+msgid "INFOBAR"
+msgstr "Bilgi çubuğu"
+
+msgid "POSTER"
+msgstr "AFİŞ"
+
+msgid "HDD/SSD"
+msgstr "HDD/SSD"
+
+msgid "NETWORK"
+msgstr "AĞ"
+
+msgid "MENU"
+msgstr "Menü"
+
+msgid "CHANNEL SELECTION"
+msgstr "KANAL SEÇİMİ"
+
+msgid "EPG SELECTION"
+msgstr "EPG SEÇİMİ"
+
+msgid "EVENT VIEW"
+msgstr "PROGRAM AYRINTILARI"
+
+msgid "SPECIAL INFO"
+msgstr "ÖZEL BİLGİ"
+
+msgid "USER INFO"
+msgstr "KULLANICI BİLGİSİ"
+
+msgid "NETATMO"
+msgstr "NETATMO"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "TUNER"
+msgstr "Alıcı birimi"
+
+msgid "ENHANCED WEATHER"
+msgstr "Gelişmiş hava durumu"
+
+msgid "WEATHER"
+msgstr "HAVA"
+
+msgid "PATHS"
+msgstr "Skin yapılandırma dosyalarının yolları"
+
+msgid "VOLUME"
+msgstr "SES DÜZEYİ"
+
+msgid "LISTBOX FONT SIZE"
+msgstr "LİSTE YAZI TİPİ BOYUTU"
+
+msgid "ANIMATIONS"
+msgstr "ANİMASYONLAR"
+
+msgid "OTHER"
+msgstr "DİĞER"
+
+msgid "Color(s)"
+msgstr "Renk(ler)"
+
+msgid "ECM line type"
+msgstr "ECM line türü"
+
+msgid "ECM refresh time"
+msgstr "ECM yenileme zamanı"
+
+msgid "Enable show address in ECM info"
+msgstr "ECM bilgi gösteren adresi etkinleştir"
+
+msgid "ECM info from current displayed channel only"
+msgstr "ECM bilgilerini yalnızca görüntülenen kanaldan al"
+
+msgid "Display CW0/1 in Side bar"
+msgstr "Yan çubukta CW0/1 göster"
+
+msgid "Show PID in ECM line"
+msgstr "ECM satırında PID göster"
+
+msgid "Show CHID in ECM line"
+msgstr "ECM satırında CHID göster"
+
+msgid "ECM line"
+msgstr "ECM satırı"
+
+msgid "ECM Labels"
+msgstr "ECM etiketleri"
+
+msgid "ECM Values"
+msgstr "ECM değerleri"
+
+msgid "Enable Enhanced Infobar"
+msgstr "Geliştirilmiş bilgiçubuğunu etkinleştir"
+
+msgid "Vertical Offset"
+msgstr "Dikey kaydırma"
+
+msgid "Date format"
+msgstr "Tarih biçimi"
+
+msgid "Second picon type"
+msgstr "İkinci picon türü"
+
+msgid "Animated Weather Icons"
+msgstr "Hareketli hava durumu simgeleri"
+
+msgid "Animation speed (ms)"
+msgstr "Animasyon hızı (ms)"
+
+msgid "Enable icon"
+msgstr "Simgeyi etkinleştir"
+
+msgid "Enable icon of Unknown CAID"
+msgstr "Bilinmeyen CAID simgesini etkinleştir"
+
+msgid "Audio type of current track"
+msgstr "Geçerli ses parçasının biçimi"
+
+msgid "Progressive/Interlace detection"
+msgstr "Aşamalı veya geçmeli taramayı algıla"
+
+msgid "Tuner info"
+msgstr "Tuner bilgileri"
+
+msgid "Hide SNR/AGC (Q/S) if value is 0"
+msgstr "Değer 0 ise SNR/AGC (Q/S) gizle"
+
+msgid "CI info"
+msgstr "CI bilgileri"
+
+msgid "Enable full bitrate info"
+msgstr "Tam bitrate bilgisi etkinleştir"
+
+msgid "Bitrate auto stop limit"
+msgstr "Bitrate oto durdurma sınırı"
+
+msgid "Enable eBitrateCalculator"
+msgstr "eBitrateCalculator'ı etkinleştir"
+
+msgid "Show Satellite position in TP info"
+msgstr "TP bilgisi ve Uydu konumunu göster"
+
+msgid "Provider"
+msgstr "Sağlayıcı"
+
+msgid "Temp/RPM"
+msgstr "Temp/RPM"
+
+msgid "CPU/Mem"
+msgstr "CPU/Mem"
+
+msgid "Temp. HDD/SSD"
+msgstr "Temp. HDD/SSD"
+
+msgid "Progress bar pixmap"
+msgstr "İlerleme çubuğu görseli"
+
+msgid "Progress bar background pixmap"
+msgstr "İlerleme çubuğu arka plan görseli"
+
+msgid "CPU/Mem, RPM/Temp, Provider"
+msgstr "CPU/Mem, RPM/Temp, Sağlayıcı"
+
+msgid "TP type"
+msgstr "Transponder türü"
+
+msgid "TP info"
+msgstr "Transponder bilgileri"
+
+msgid "Video resolution"
+msgstr "Video çözünürlüğü"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Time"
+msgstr "Saat"
+
+msgid "Seconds"
+msgstr "Saniye"
+
+msgid "Channel name"
+msgstr "Kanal adı"
+
+msgid "Event now"
+msgstr "Şimdiki program"
+
+msgid "Event next"
+msgstr "Sonraki program"
+
+msgid "Progress bar foreground"
+msgstr "İlerleme çubuğunun ön planı"
+
+msgid "Progress bar background"
+msgstr "İlerleme çubuğunun arka planı"
+
+msgid "Enable typewriting"
+msgstr "Daktilo yazımı etkinleştir"
+
+msgid "Ignore infobar timeout"
+msgstr "Bilgi çubuğu zaman aşımını yok say"
+
+msgid "Enable fade"
+msgstr "Fade etkinleştir"
+
+msgid "Speed of fade"
+msgstr "Hızlı fade"
+
+msgid "Enable fade in"
+msgstr "Fade içeriye etkinleştir"
+
+msgid "Show recording icon"
+msgstr "Kayıt simgesini göster"
+
+msgid "Channel name type"
+msgstr "Kanal Adı tipi"
+
+msgid "Set Position"
+msgstr "Konum ayarı"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Search delay (s)"
+msgstr "Arama gecikmesi (sn)"
+
+msgid "Erase poster cache"
+msgstr "Afiş önbelleğini temizle"
+
+msgid "Removing current Poster"
+msgstr "Geçerli afiş kaldırılıyor"
+
+msgid "Movieplayer infobar HDD/SSD state"
+msgstr "Video oynatıcı bilgi çubuğunda HDD/SSD durumu"
+
+msgid "Enable HDD/SSD power state check"
+msgstr "HDD/SSD güç durum kontrolü etkinleştir"
+
+msgid "Wake up HDD/SSD if needed"
+msgstr "Gerekirse HDD/SSD uyanın"
+
+msgid "Enable control of network status"
+msgstr "Ağ durum kontrolü etkinleştir"
+
+msgid "IP Address"
+msgstr "IP adresi"
+
+msgid "Network speed"
+msgstr "Ağ hızı"
+
+msgid "Menu Icons"
+msgstr "Menü simgeleri"
+
+msgid "Enable empty icons in Menu type - Icons"
+msgstr "Simgeler - Menü türü boş simgeleri etkinleştir"
+
+msgid "Enable Animation (Menu: Icons/Icons Bar)"
+msgstr "Animasyon Etkinleştir (Menu: Icons/Icons Bar)"
+
+msgid "Display remaining time in extra EPG"
+msgstr "Ek EPG'de kalan süreyi göster"
+
+msgid "Text rolling type"
+msgstr "Metin haddeleme tipi"
+
+msgid "Text rolling start delay"
+msgstr "Metin haddeleme başlangıç gecikmesi"
+
+msgid "Service name font size"
+msgstr "Kanal adı yazı tipi boyutu"
+
+msgid "Service info font size"
+msgstr "Kanal bilgisi yazı tipi boyutu"
+
+msgid "Line height"
+msgstr "Satır yüksekliği"
+
+msgid "EPG Description"
+msgstr "EPG açıklaması"
+
+msgid "EPG Description - selected"
+msgstr "EPG açıklaması (seçili)"
+
+msgid "Channel name - selected"
+msgstr "Kanal adı (seçili)"
+
+msgid "Enable Special info timeout"
+msgstr "Özel bilgi zaman aşımı etkinleştirin"
+
+msgid "extensions"
+msgstr "uzantıları"
+
+msgid "Special info in main menu"
+msgstr "Ana menüde özel bilgiler"
+
+msgid "Enable Permanent User info"
+msgstr "Kalıcı kullanıcı bilgisi etkinleştir"
+
+msgid "User info act./next switching"
+msgstr "Hareketli kullanıcı bilgisi/sonraki anahtarlama"
+
+msgid "Station"
+msgstr "İstasyon"
+
+msgid "Stations switch time"
+msgstr "İstasyon değiştirme aralığı"
+
+msgid "Enable OLED off in standby"
+msgstr "Bekleme modunda OLED kapalı etkinleştir"
+
+msgid "Number of tuners"
+msgstr "tuner sayısı"
+
+msgid "Hide tuner in standby or missing tuner"
+msgstr "Bekleme durumunda veya tuner yoksa tuneri gizle"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Active in the background"
+msgstr "arka planda etkin"
+
+msgid "Standby mode"
+msgstr "bekleme modu"
+
+msgid "Missing"
+msgstr "Eksik"
+
+msgid "Recording"
+msgstr "Kayıt"
+
+msgid "Recording and live"
+msgstr "Kayıt ve canlı yayın"
+
+msgid "Show Astronomical Information"
+msgstr "Astronomi bilgilerini göster"
+
+msgid "Temperature unit"
+msgstr "Sıcaklık birimi"
+
+msgid "UV index"
+msgstr "UV indeksi"
+
+msgid "Wind speed"
+msgstr "Rüzgâr hızı"
+
+msgid "Weather Title"
+msgstr "Hava durumu başlığı"
+
+msgid "Weather location"
+msgstr "Şehir için hava"
+
+msgid "Error"
+msgstr "Hata"
+
+msgid "Reconnect time"
+msgstr "zaman yeniden bağlayın"
+
+msgid "Display nighttime icons"
+msgstr "Gece simgelerini göster"
+
+msgid "Enable next city in Weather"
+msgstr "Hava sonraki şehir etkinleştirin"
+
+msgid "API-Key OpenWeatherMap"
+msgstr "OpenWeatherMap API anahtarı"
+
+msgid "Forecast for more days"
+msgstr "Daha fazla gün için hava tahmini"
+
+msgid "More days switch time"
+msgstr "Ek günler arasında geçiş aralığı"
+
+msgid "Show yesterday"
+msgstr "dün gösterir"
+
+msgid "Find a city"
+msgstr "Bir şehir bulun"
+
+msgid "Weather Icons"
+msgstr "hava durumu simgeleri"
+
+msgid "State"
+msgstr "Durum"
+
+msgid "Warm"
+msgstr "Sıcak"
+
+msgid "Cold"
+msgstr "Soğuk"
+
+msgid "Fair"
+msgstr "adil"
+
+msgid "temperature"
+msgstr "sıcaklık"
+
+msgid "Picons/Icons path"
+msgstr "Piconlar/Simgeler dizini"
+
+msgid "FHDG Configuration file"
+msgstr "FHDG yapılandırma dosyası"
+
+msgid "Path to satellites.xml"
+msgstr "satellites.xml dosyasının yolu"
+
+msgid "Bigger"
+msgstr "Daha büyük"
+
+msgid "Big"
+msgstr "Büyük"
+
+msgid "Medium"
+msgstr "Orta"
+
+msgid "Small"
+msgstr "Küçük"
+
+msgid "Smaller"
+msgstr "Daha küçük"
+
+msgid "Enable Animations"
+msgstr "Animasyonları etkinleştir"
+
+msgid "(Infobar) Picon"
+msgstr "(Bilgi çubuğu) Picon"
+
+msgid "(Infobar) Second Picon"
+msgstr "(Bilgi çubuğu) İkinci picon"
+
+msgid "(Infobar) Poster"
+msgstr "(Bilgi çubuğu) Afiş"
+
+msgid "(Infobar) ECM line"
+msgstr "(Bilgi çubuğu) ECM satırı"
+
+msgid "(Infobar) TP info/type"
+msgstr "(Bilgi çubuğu) Transponder bilgisi/türü"
+
+msgid "(Menu) Big Icons/Icons"
+msgstr "(Menü) Büyük simgeler/simgeler"
+
+msgid "(Channel selection) picon/Prov/Sat"
+msgstr "(Kanal listesi) picon/sağlayıcı/uydu"
+
+msgid "VTi SplitScreen"
+msgstr "VTi bölünmüş ekran"
+
+msgid "Reference separating char"
+msgstr "Referans ayırıcı karakteri"
+
+msgid "Ignore leading 0 in time"
+msgstr "Saatte baştaki 0'ı yok say"
+
+msgid "Ignore leading 0 in date"
+msgstr "Tarihte baştaki 0'ı yok say"
+
+msgid "Calculation of channel numbers"
+msgstr "Kanal numaralarının hesaplanması"
+
+msgid "Enable CAID PIDs"
+msgstr "CAID PIDs etkinleştir"
+
+msgid "Neutrino keymap"
+msgstr "Neutrino tuş düzeni"
+
+msgid "Full HD Glass17 spinner"
+msgstr "FullHDGlass17 yükleme göstergesi"
+
+msgid "Localization of the skin"
+msgstr "Skin yer belirleme"
+
+msgid "Enable Clear memory"
+msgstr "Bellek temizleme etkinleştir"
+
+msgid "Enable user encoding.conf"
+msgstr "Kullanıcı encoding.conf etkinleştir"
+
+msgid "RadioScreenSaver"
+msgstr "Radyo ekran koruyucusu"
+
+msgid "IPTV Radio Detection"
+msgstr "IPTV radyo algılama"
+
+msgid "Exit"
+msgstr "Çıkış"
+
+msgid "now?"
+msgstr "Şimdi?"
+
+msgid "Erase finished successfully!"
+msgstr "Silme işlemi başarıyla tamamlandı!"
+
+msgid "Color Sample"
+msgstr "Renk örneği"
+
+msgid "Version:"
+msgstr "Sürüm:"
+
+msgid "Extra Screen"
+msgstr "İlave Ekran"
+
+msgid ""
+"Website: www.hdglass16.eu, Donation: PayPal account \"hd_glass@pobox.sk\""
+msgstr "Web sitesi: www.hdglass16.eu. Bağış için PayPal hesabı: hd_glass@pobox.sk"
+
+msgid "None files detected!"
+msgstr "Hiçbir dosya tespit edilemedi!"
+
+msgid "Error reading version info!"
+msgstr "Sürüm bilgisi okumada hata!"
+
+msgid "New version:"
+msgstr "Yeni sürüm:"
+
+msgid "detected"
+msgstr "Tespit"
+
+msgid "You have actual version installed, no update needed."
+msgstr "Güncel sürüm yüklü, güncelleme gerekmez."
+
+msgid "Installing package:"
+msgstr "Paket kurulumu:"
+
+msgid "Error while downloading file!"
+msgstr "Dosya indirmede Hata!"
+
+msgid "Update finished successfully!"
+msgstr "Güncelleme başarıyla tamamlandı!"
+
+msgid "Do you want restart GUI to activate version"
+msgstr "Sürümü etkinleştirmek için GUI yeniden başlatmak istiyormusunuz ?"
+
+msgid "Restart GUI now?"
+msgstr "Şimdi GUI yeniden başlasınmı?"
+
+msgid "Error while updating to new version!!!"
+msgstr "Yeni sürüme güncellemede Hata!!!"
+
+msgid "The file satellites.xml do not exists in selected dir"
+msgstr "Seçilen klasörde satellites.xml dosyası bulunmuyor"
+
+msgid "GUI will now be restarted to activate changes in:"
+msgstr "GUI şimdi değişiklikleri etkinleştirmek için yeniden başlatılacak:"
+
+msgid "Sorry, cannot create dir on path:"
+msgstr "Maalesef, yol üzerinde dizin oluşturamazsınız:"
+
+msgid "Fade cannot be used, alhpa file missing!!!"
+msgstr "Fade kullanılamaz, alpha dosyası eksik!!!"
+
+msgid "HDD/SSD power state check is not available for SH4"
+msgstr "HDD/SSD güç durum kontrolü SH4 için geçerli değildir"
+
+msgid "Set Clear memory"
+msgstr "Belleği temizleme ayarı"
+
+msgid "Set original encoding.conf"
+msgstr "Original encoding.conf ayarı:"
+
+msgid "is incorrect, please, select existing/correct screen !!!"
+msgstr "Yanlış, lütfen, mevcut olan / Doğru ekranı seçin !!!"
+
+msgid "is incorrect, please, select correct icons !!!"
+msgstr "Yanlış, lütfen doğru simgeleri seçin !!!"
+
+msgid "is incorrect, style will not be changed!!!"
+msgstr "Yanlış, biçim değiştirilemez!!!"
+
+msgid "Save again to apply all setup changes without style change"
+msgstr "Stili değiştirmeden tüm ayarları uygulamak için yeniden kaydedin"
+"Biçim değişikliği olmadan tüm kurulum değişiklikleri uygulamak için tekrar "
+"kaydet"
+
+msgid "Special Info type"
+msgstr "Özel Bilgi türü"
+
+msgid "User info type"
+msgstr "Kullanıcı bilgi türü:"
+
+msgid "HDD/SSD state"
+msgstr "HDD/SSD durum"
+
+msgid "10 days forecast"
+msgstr "10 günlük hava tahmini"
+
+msgid "Do you want restart GUI to activate the screen:"
+msgstr "Ekranı etkinleştirmek için GUI yeniden başlatmak istiyormusunuz ?:"
+
+msgid "Config loaded successfully!"
+msgstr "Yapılandırma başarıyla yüklendi"
+
+msgid "Welcome in setup"
+msgstr "Kuruluma Hoşgeldiniz"
+
+msgid "Wait for the file downloads to complete"
+msgstr "Dosyaların indirilmesinin tamamlanmasını bekleyin"
+
+msgid "Select"
+msgstr "Seç"
+
+msgid "Cleaning Picons"
+msgstr "Picons Temizlik"
+
+msgid "Start Download"
+msgstr "İndirmeyi başlat"
+
+msgid "picon white"
+msgstr "Beyaz piconlar"
+
+msgid "picon black"
+msgstr "Siyah piconlar"
+
+msgid "picon 400x240"
+msgstr "400 × 240 piconlar"
+
+msgid "picon 220x132"
+msgstr "220 × 132 piconlar"
+
+msgid "piconProv 220x132"
+msgstr "220 × 132 sağlayıcı piconları"
+
+msgid "piconSat 220x132"
+msgstr "220 × 132 uydu piconları"
+
+msgid "piconProv black"
+msgstr "Siyah sağlayıcı piconları"
+
+msgid "piconSat black"
+msgstr "Siyah uydu piconları"
+
+msgid "piconCam black"
+msgstr "Siyah CAM piconları"
+
+msgid "piconWeather black"
+msgstr "Siyah hava durumu piconları"
+
+msgid "piconProv white"
+msgstr "Beyaz sağlayıcı piconları"
+
+msgid "piconSat white"
+msgstr "Beyaz uydu piconları"
+
+msgid "piconCam white"
+msgstr "Beyaz CAM piconları"
+
+msgid "piconWeather white"
+msgstr "Beyaz hava durumu piconları"
+
+msgid "picon OLED"
+msgstr "OLED piconları"
+
+msgid "ZZPicon"
+msgstr "ZZPicon"
+
+msgid "Help"
+msgstr "Yardım"
+
+msgid "Set of icons and prewievs"
+msgstr "Simge ve önizleme paketi"
+
+msgid "ExtraScreens graphics"
+msgstr "Ek ekran grafikleri"
+
+msgid "Menu icons"
+msgstr "Menü simgeleri"
+
+msgid "Weather icons"
+msgstr "Hava durumu simgeleri"
+
+msgid "Channelselection icons"
+msgstr "Kanal listesi simgeleri"
+
+msgid "Result"
+msgstr "Sonuç"
+
+msgid "ERROR"
+msgstr "HATA"
+
+msgid "Tool 7zip is missing, you can download it from DOWNLOAD MENU"
+msgstr "7zip aracı eksik; İNDİRME MENÜSÜ'nden indirebilirsiniz"
+
+msgid "SUCCESSFUL"
+msgstr "BAŞARILI"
+
+msgid "Total:"
+msgstr "Toplam:"
+
+msgid "Deleted:"
+msgstr "silinen:"
+
+msgid "Sorry, too low free space"
+msgstr "Üzgünüm, çok düşük ücretsiz alan"
+
+msgid "Required"
+msgstr "gereken"
+
+msgid "Free"
+msgstr "ücretsiz"
+
+msgid "failed"
+msgstr "Başarısız"
+
+msgid "file(s) downloaded/updated."
+msgstr "dosya(lar) indirildi/güncellendi."
+
+msgid "file(s) from"
+msgstr "dosya(lar) dan"
+
+msgid "Loading URL tools failed"
+msgstr "URL araçları yüklenemedi"
+
+msgid "Internet connection failed"
+msgstr "İnternet bağlantısı başarısız oldu"
+
+msgid "Unknown error detected, try again!!!"
+msgstr "Bilinmeyen bir hata algılandı, tekrar deneyin!!!"
+
+msgid "Previews downloaded successfully!"
+msgstr "Önizleme başarıyla indirildi!"
+
+msgid "Previews:"
+msgstr "Önizleme:"
+
+msgid "Delete"
+msgstr "silmek"
+
+msgid "Edit color"
+msgstr "Renk düzeni"
+
+msgid "Style menu"
+msgstr "Menü biçimi"
+
+msgid "Sorry, you have entered a wrong color:"
+msgstr "Maalesef, yanlış renk girdiniz:"
+
+msgid "Sorry, writing color:"
+msgstr "Maalesef, renk yazılamadı:"
+
+msgid "failed !!!"
+msgstr "Başarısız !!!"
+
+msgid "Color:"
+msgstr "Renk:"
+
+msgid "writed successfully !!!"
+msgstr "Başarıyla yazıldı !!!"
+
+msgid "Sorry, write to g17Screens.cfg failed !!!"
+msgstr "g17Screens.cfg dosyasına yazılamadı!"
+
+msgid "Changes writed successfully !!!"
+msgstr "Değişiklikler başarıyla yazıldı !!!"
+
+msgid "Edit"
+msgstr "Düzen"
+
+msgid "Picon path"
+msgstr "Picon yolu"
+
+msgid "Choose Icons"
+msgstr "Simgeleri seç"
+
+msgid "No Changelog info !!!"
+msgstr "Günlük bilgisi yok !!!"
+
+msgid "Edit line"
+msgstr "Düzenleme hattı"
+
+msgid "Delete line"
+msgstr "satırı silin"
+
+msgid "Add line"
+msgstr "satırı ekleyin"
+
+msgid "up"
+msgstr "yukarı"
+
+msgid "down"
+msgstr "aşağı"
+
+msgid "Please enter a city name"
+msgstr "Bir şehir adı girin"
+
+msgid "Website data reading timeout"
+msgstr "Web sitesi verileri okunurken zaman aşımı"
+
+msgid "None city detected"
+msgstr "Yok Şehir algılandı"
+
+#: Warder TEST194
+msgid "Choose satellite positions for channel picon downloads and updates."
+msgstr "Kanal logolarının indirileceği ve güncelleneceği uydu konumlarını seçin."
+
+#: Warder TEST194
+msgid "Choose picon resolution for channel lists and skin screens."
+msgstr "Kanal listeleri ve skin ekranları için logo çözünürlüğünü seçin."
+
+#: Warder TEST194
+msgid "Choose transparent, black or white channel picon artwork."
+msgstr "Şeffaf, siyah veya beyaz kanal logolarını seçin."
+
+#: Warder TEST194
+msgid "Choose where channel picons are downloaded and updated."
+msgstr "Kanal logolarının indirileceği ve güncelleneceği konumu seçin."
+
+#: Warder TEST194
+msgid "Choose whether to sync picons from TV lists or download full selected packages."
+msgstr "TV listeleriyle eşitlemeyi veya seçili tam paketleri indirmeyi seçin."
+
+#: Warder TEST194
+msgid "No position selected"
+msgstr "Hiçbir konum seçilmedi"
+
+#: Warder TEST194
+msgid "Select at least one satellite position."
+msgstr "En az bir uydu konumu seçin."
+
+#: Warder TEST194
+msgid "Updated:"
+msgstr "Güncellendi:"
+
+#: Warder TEST194
+msgid "Selected upstream picons were not installed:"
+msgstr "Seçilen upstream kanal logoları yüklenemedi:"
+
+#: Warder TEST194
+msgid "selected receiver service(s) have no matching picon in the selected packages."
+msgstr "seçilen alıcı servislerinin, seçili paketlerde eşleşen logosu yok."
+
+msgid "Choose an available channel picon size and the large channel selection icon package."
+msgstr "Kullanılabilir kanal piconu boyutunu ve büyük kanal seçim simgeleri paketini seçin."
+
+msgid "Choose a channel picon colour supported at the selected size."
+msgstr "Seçilen boyutta kullanılabilen kanal piconu rengini seçin."
+
+msgid "Choose the available provider picon variant."
+msgstr "Kullanılabilir sağlayıcı piconu varyantını seçin."
+
+msgid "Choose the available satellite picon variant."
+msgstr "Kullanılabilir uydu piconu varyantını seçin."
+
+msgid "Choose black or white CAM picons."
+msgstr "Siyah veya beyaz CAM piconlarını seçin."
+
+msgid "Choose black or white weather information picons."
+msgstr "Siyah veya beyaz hava durumu piconlarını seçin."
+
+msgid "Provider picons"
+msgstr "Sağlayıcı piconları"
+
+msgid "Satellite picons"
+msgstr "Uydu piconları"
+
+msgid "CAM picons"
+msgstr "CAM piconları"
+
+msgid "Weather picons"
+msgstr "Hava durumu piconları"
+
+msgid "Large for selected channel selection types"
+msgstr "Seçili kanal seçim türleri için büyük simgeler"
+
+msgid "No legacy picon archive is available for the selected positions and variant."
+msgstr "Seçilen konum ve varyant için eski picon arşivi bulunamadı."
+
+msgid "Invalid picon destination"
+msgstr "Geçersiz picon konumu"
+
+msgid "Large channel selection icons (710 x 682)"
+msgstr "Seçili kanal seçim türleri için büyük simgeler (710 x 682)"
+
+# TEST196 Warder picon settings
+msgid "Satellite positions"
+msgstr "Uydu konumları"
+
+# TEST196 Warder picon settings
+msgid "Picon resolution"
+msgstr "Picon çözünürlüğü"
+
+# TEST196 Warder picon settings
+msgid "Picon colour"
+msgstr "Picon rengi"
+
+# TEST196 Warder picon settings
+msgid "Picon location"
+msgstr "Picon konumu"
+
+# TEST196 Warder picon settings
+msgid "Update method"
+msgstr "Güncelleme yöntemi"
+
+# TEST196 Warder picon settings
+msgid "No resolution selected"
+msgstr "Çözünürlük seçilmedi"
+
+# TEST196 Warder picon settings
+msgid "No colour selected"
+msgstr "Renk seçilmedi"
+
+# TEST196 Warder picon settings
+msgid "No update method selected"
+msgstr "Güncelleme yöntemi seçilmedi"
+
+# TEST196 Warder picon settings
+msgid "Receiver memory"
+msgstr "Alıcı belleği"
+
+# TEST196 Warder picon settings
+msgid "Hard disk"
+msgstr "Sabit disk"
+
+# TEST196 Warder picon settings
+msgid "USB storage"
+msgstr "USB depolama"
+
+# TEST196 Warder picon settings
+msgid "SD card"
+msgstr "SD kart"
+
+# TEST196 Warder picon settings
+msgid "MMC storage"
+msgstr "MMC depolama"
+
+# TEST196 Warder picon settings
+msgid "Root picon directory"
+msgstr "Picon ana dizini"
+
+# TEST196 Warder picon settings
+msgid "User defined"
+msgstr "Kullanıcı tanımlı"
+
+# TEST196 Warder picon settings
+msgid "User defined..."
+msgstr "Kullanıcı tanımlı..."
+
+# TEST196 Warder picon settings
+msgid "50 x 30 - Mini picons"
+msgstr "50 × 30 – Mini piconlar"
+
+# TEST196 Warder picon settings
+msgid "220 x 132 - Picons"
+msgstr "220 × 132 – Piconlar"
+
+# TEST196 Warder picon settings
+msgid "400 x 240 - Large picons"
+msgstr "400 × 240 – Büyük piconlar"
+
+# TEST196 Warder picon settings
+msgid "710 x 682 - Large icons for selected channel list types"
+msgstr "710 × 682 – Seçili kanal listesi türleri için büyük simgeler"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV lists"
+msgstr "TV listeleriyle eşitle"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV and radio lists"
+msgstr "TV ve radyo listeleriyle eşitle"
+
+# TEST196 Warder picon settings
+msgid "Copy all; replace current selected-position picons"
+msgstr "Tümünü kopyala; seçili konumların mevcut piconlarını değiştir"
+
+# TEST196 Warder picon settings
+msgid "Copy all; incremental update"
+msgstr "Tümünü kopyala; artımlı güncelle"
+
+# TEST196 Warder picon settings
+msgid "Download destination:"
+msgstr "İndirme hedefi:"
+
+# TEST196 Warder picon settings
+msgid "Choose 50 x 30, 220 x 132, 400 x 240 or 710 x 682 channel selection icons."
+msgstr "50 × 30, 220 × 132, 400 × 240 veya 710 × 682 kanal listesi simgelerini seçin."
+
+# TEST196 Warder picon settings
+msgid "Choose how channel picons are synchronized or copied for selected positions."
+msgstr "Seçilen konumlarda kanal piconlarının nasıl eşitleneceğini veya kopyalanacağını belirleyin."
+
+# TEST196 Warder picon settings
+msgid "Choose a resolution, colour, location and update method before downloading."
+msgstr "İndirmeden önce çözünürlük, renk, konum ve güncelleme yöntemini seçin."
+
+# TEST196 Warder picon settings
+msgid "Create picon directory?"
+msgstr "Picon dizini oluşturulsun mu?"
+
+# TEST196 Warder picon settings
+msgid "Cannot create picon destination"
+msgstr "Picon hedef dizini oluşturulamadı"
+
+# TEST196 Warder picon settings
+msgid "Picon destination is not writable"
+msgstr "Picon hedef dizinine yazılamıyor"
+
+# TEST196 Warder picon settings
+msgid "Select an existing directory."
+msgstr "Mevcut bir dizin seçin."
+
+# TEST196 Warder picon settings
+msgid "Cannot read picon destination"
+msgstr "Picon hedef dizini okunamadı"
+
+# TEST196 Warder picon settings
+msgid "Could not remove stale selected-position picon"
+msgstr "Seçili konumdaki eski picon silinemedi"
+
+# TEST196 Warder picon settings
+msgid "Could not replace selected-position picons safely."
+msgstr "Seçili konumların piconları güvenli biçimde değiştirilemedi."
+
+# TEST196 Warder picon settings
+msgid "selected receiver services have no matching picon in the selected packages."
+msgstr "Alıcıda seçili servislerin, seçilen paketlerde eşleşen piconu yok."
+
+# TEST196 Warder picon settings
+msgid "%d picon successfully updated"
+msgstr "%d picon başarıyla güncellendi"
+
+# TEST196 Warder picon settings
+msgid "%d picons successfully updated"
+msgstr "%d picon başarıyla güncellendi"
+
+# TEST196 Warder picon settings
+msgid "%d service selected"
+msgstr "%d servis seçildi"
+
+# TEST196 Warder picon settings
+msgid "%d services selected"
+msgstr "%d servis seçildi"
+
+# TEST196 localized download results
+msgid "No picons were downloaded."
+msgstr "Hiç picon indirilmedi."
+
+# TEST196 localized download results
+msgid "%d of %d picons failed to install"
+msgstr "%d piconun %d tanesi yüklenemedi"
+# TEST196 storage safety
+msgid "Selected storage is not mounted"
+msgstr "Seçili depolama alanı bağlı değil"
+
+msgid "Provider logos"
+msgstr "Sağlayıcı logoları"
+
+msgid "TV platform and service provider logos."
+msgstr "TV platformlarının ve servis sağlayıcıların logoları."
+
+msgid "Satellite logos"
+msgstr "Uydu logoları"
+
+msgid "Satellite logos and graphical identifiers."
+msgstr "Uydu logoları ve grafik tanımlayıcılar."
+
+msgid "%s / %s: %d picons updated; %d failures"
+msgstr "%s / %s: %d picon güncellendi; %d hata"
+
+msgid "Total: %d picons updated"
+msgstr "Toplam: %d picon güncellendi"
+
+msgid "Failures: %d"
+msgstr "Hatalar: %d"
+
+msgid "PARTIAL SUCCESS"
+msgstr "KISMİ BAŞARI"
+
+
+# Completed operation result dialog button.
+msgid "Close"
+msgstr "Kapat"
+
+# TEST202 auxiliary composite result counts.
+msgid "Fallback %d/%d; safe overlay %d/%d; errors %d"
+msgstr "Yedek %d/%d; güvenli katman %d/%d; hata %d"
+
+# Warder selector summary
+msgid "FastScan tables selected"
+msgstr "FastScan tabloları seçildi"
+
+msgid "Archive extraction failed"
+msgstr "Arşiv çıkarılamadı"
+
+msgid "Catalog"
+msgstr "Katalog"
+
+msgid "Channel manifest verified"
+msgstr "Kanal bildirim dosyası doğrulandı"
+
+msgid "Channel picons"
+msgstr "Kanal logoları"
+
+msgid "Choose a resolution, colour and update method before downloading."
+msgstr "İndirmeden önce çözünürlüğü, rengi ve güncelleme yöntemini seçin."
+
+msgid "Completed steps"
+msgstr "Tamamlanan adımlar"
+
+msgid "Confirm selection"
+msgstr "Seçimi onayla"
+
+msgid "Download catalog verified"
+msgstr "İndirme kataloğu doğrulandı"
+
+msgid "Download completed"
+msgstr "İndirme tamamlandı"
+
+msgid "Download completed with errors"
+msgstr "İndirme hatalarla tamamlandı"
+
+msgid "Download is not available yet."
+msgstr "Dosya henüz indirilemiyor."
+
+msgid "Download progress"
+msgstr "İndirme ilerlemesi"
+
+msgid "Downloaded package checksum does not match!"
+msgstr "İndirilen paketin sağlama toplamı eşleşmiyor!"
+
+msgid "Downloading"
+msgstr "İndiriliyor"
+
+msgid "Extracting"
+msgstr "Çıkarılıyor"
+
+msgid "Invalid Warder download catalog entry."
+msgstr "Warder indirme kataloğunda geçersiz kayıt."
+
+msgid "Invalid extraction path"
+msgstr "Geçersiz çıkarma yolu"
+
+msgid "Invalid update metadata."
+msgstr "Güncelleme üst verileri geçersiz."
+
+msgid "Preparing channel packages"
+msgstr "Kanal paketleri hazırlanıyor"
+
+msgid "Preparing downloads"
+msgstr "İndirmeler hazırlanıyor"
+
+msgid "Preserved legacy archive is not available in Warder migration catalogue"
+msgstr "Saklanan eski arşiv Warder geçiş kataloğunda bulunmuyor"
+
+msgid "Prime Time clock"
+msgstr "En çok izlenen kuşağın başlangıç saati"
+
+msgid "Select country"
+msgstr "Ülke seç"
+
+msgid "Show Prime Time for selected channel"
+msgstr "Seçili kanalın en çok izlenen yayın kuşağını göster"
+
+msgid "Sorry, download server is unavailable, check your internet connection !!!"
+msgstr "İndirme sunucusuna ulaşılamıyor. İnternet bağlantınızı kontrol edin."
+
+msgid "System spinner restore failed"
+msgstr "Sistemin bekleme animasyonu geri yüklenemedi"
+
+msgid "System spinner restored"
+msgstr "Sistemin bekleme animasyonu geri yüklendi"
+
+msgid "This download is not available in Warder repository yet."
+msgstr "Bu dosya henüz Warder deposunda bulunmuyor."
+
+msgid "Unsafe Warder download catalog entry."
+msgstr "Warder indirme kataloğunda güvenli olmayan kayıt."
+
+msgid "Verifying"
+msgstr "Doğrulanıyor"
+
+msgid "Verifying and installing"
+msgstr "Doğrulanıyor ve kuruluyor"
+
+msgid "Warder channel picon publication is currently unavailable."
+msgstr "Warder tarafından yayımlanan kanal logolarına şu anda erişilemiyor."
+
+msgid "Warder channel picons"
+msgstr "Warder kanal logoları"
+
+msgid "Warder picons were skipped; other selected downloads will continue."
+msgstr "Warder kanal logoları atlandı. Seçilen diğer indirmeler devam edecek."
+
+msgid "picons"
+msgstr "kanal logoları"
+
+msgid "7zip is not available for this receiver architecture."
+msgstr "Bu alıcının mimarisi için 7zip kullanılamıyor."
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "Channel-list picon source"
+msgstr "Kanal listesi pikon kaynağı"
+
+msgid "Choose the waiting animation. Save to apply it after a GUI restart."
+msgstr "Bekleme animasyonunu seçin. Kaydettikten sonra arayüz yeniden başlatıldığında uygulanır."
+
+msgid "Choose where to save the backup configuration file hdg17.conf. Default: /usr/share/enigma2/hd_glass17/. Press OK to choose another folder, then SAVE to save the backup."
+msgstr "Yedek yapılandırma dosyası hdg17.conf için klasör seçin. Varsayılan: /usr/share/enigma2/hd_glass17/. Başka klasör için OK, yedeği kaydetmek için SAVE tuşuna basın."
+
+msgid "Choose with OK"
+msgstr "OK ile seç"
+
+msgid "Configure the FullHDGlass skin"
+msgstr "FullHDGlass temasını yapılandır"
+
+msgid "Confirm"
+msgstr "Onayla"
+
+msgid "DAB+ information"
+msgstr "DAB+ bilgileri"
+
+msgid "Default spinner of image"
+msgstr "İmajın varsayılan bekleme animasyonu"
+
+msgid "Dove"
+msgstr "Güvercin"
+
+msgid "Downloading selected spinner..."
+msgstr "Seçilen animasyon indiriliyor…"
+
+msgid "Enable this option to display your own channel picons from a selected folder. Downloads still use Warder storage; your folder is never modified."
+msgstr "Seçtiğiniz klasördeki kendi kanal pikonlarınızı göstermek için etkinleştirin. İndirmeler Warder depolama alanını kullanmaya devam eder ve klasörünüz değiştirilmez."
+
+msgid "FullHDGlass configuration"
+msgstr "FullHDGlass Warder Evolution"
+
+msgid "Install 7zip from the Download menu, then retry the selected download."
+msgstr "İndirme menüsünden 7zip'i yükleyin, ardından seçili indirmeyi yeniden deneyin."
+
+msgid "Loading spinner list..."
+msgstr "Animasyon listesi yükleniyor…"
+
+msgid "Online list unavailable. Installed spinners are available."
+msgstr "Çevrimiçi liste kullanılamıyor. Yüklü animasyonlar kullanılabilir."
+
+msgid "Prefer 50x30"
+msgstr "50×30 tercih et"
+
+msgid "Press OK to choose a folder containing your channel picons. The skin only reads PNG files here for InfoBars and channel lists; it never downloads, changes or deletes them."
+msgstr "Kanal pikonlarınızın klasörünü seçmek için OK tuşuna basın. Tema, bilgi çubukları ve kanal listeleri için buradaki PNG dosyalarını yalnızca okur. Bu klasöre dosya indirmez ve dosyaları değiştirmez veya silmez."
+
+msgid "Radio mode"
+msgstr "Radyo modu"
+
+msgid "Selected settings"
+msgstr "Seçili ayarlar"
+
+msgid "Spinner download failed. Try again."
+msgstr "İndirme başarısız. Yeniden deneyin."
+
+msgid "Storage for downloaded graphics sets, picons and other skin data. Saving a changed path creates hdg17_files here."
+msgstr "İndirilen grafik setleri, piconlar ve diğer tema verileri için depolama. Yol değişikliği kaydedilince burada hdg17_files oluşturulur."
+
+msgid "Storage for graphics sets, picons and data"
+msgstr "Grafik setleri, piconlar ve veri depolama"
+
+msgid "System setting"
+msgstr "Sistem ayarı"
+
+msgid "System setting keeps the image's original picon lookup. Prefer 50x30 uses picon_50x30, then picon for each missing logo. Save and restart the GUI."
+msgstr "Sistem ayarı imajın özgün pikon aramasını korur. 50×30 tercih edildiğinde önce picon_50x30, bulunamayan her logo için de picon klasörü aranır. Kaydedip grafik arayüzü yeniden başlatın."
+
+msgid "The spinner could not be changed. Your existing files were preserved."
+msgstr "Animasyon değiştirilemedi. Mevcut dosyalarınız korundu."
+
+msgid "Unable to restore bundled default icons. Please reinstall the skin."
+msgstr "Varsayılan simgeler geri yüklenemedi. Temayı yeniden yükleyin."
+
+msgid "Add Timer"
+msgstr "Zamanlayıcı ekle"
+
+msgid "Available space"
+msgstr "Boş alan"
+
+msgid "Broadcast:"
+msgstr "Yayın:"
+
+msgid "Choose another location"
+msgstr "Başka bir konum seç"
+
+msgid "Continue anyway"
+msgstr "Yine de devam et"
+
+msgid "Country:"
+msgstr "Ülke:"
+
+msgid "Custom picon location"
+msgstr "Özel picon konumu"
+
+msgid "Duration:"
+msgstr "Süre:"
+
+msgid "EPG Search"
+msgstr "EPG'de ara"
+
+msgid "EPG Search is not installed."
+msgstr "EPG Search eklentisi yüklü değil."
+
+msgid "FullHDGlass skin storage"
+msgstr "FullHDGlass tema depolama alanı"
+
+msgid "Genre:"
+msgstr "Tür:"
+
+msgid "Goto Date/Time"
+msgstr "Tarih/saate git"
+
+msgid "Internal storage download warning"
+msgstr "Uyarı! Dahili depolamaya indirme"
+
+msgid "Large downloads can fill receiver memory."
+msgstr "Büyük indirmeler alıcının hafızasını doldurabilir."
+
+msgid "Own picon folder"
+msgstr "Özel picon klasörü"
+
+msgid "PROGRAM INFO"
+msgstr "Program bilgileri"
+
+msgid "Paths for Skin Data, Picons and Settings"
+msgstr "Skin verileri, piconlar ve ayar yolları"
+
+msgid "Rating:"
+msgstr "Puan:"
+
+msgid "Selected picon folder does not exist."
+msgstr "Seçilen picon klasörü mevcut değil."
+
+msgid "Spinner"
+msgstr "Bekleme simgesi"
+
+msgid "Station name:"
+msgstr "İstasyon adı:"
+
+msgid "Station:"
+msgstr "İstasyon:"
+
+msgid "Use own channel picons"
+msgstr "Özel kanal piconları"
+
+msgid "Year:"
+msgstr "Yıl:"

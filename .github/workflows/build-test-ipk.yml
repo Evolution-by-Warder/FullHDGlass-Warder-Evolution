@@ -1,0 +1,212 @@
+name: Build Warder TEST IPK
+
+on:
+  workflow_dispatch:
+    inputs:
+      warder_software_approval:
+        description: Owner approval of exact base, head and installed software SHA-256
+        required: false
+        type: string
+  push:
+    branches:
+      - warder-modernization-work
+    paths:
+      - .github/TEST-BUILD-REQUEST
+
+permissions:
+  contents: write
+
+jobs:
+  build-test-ipk:
+    if: github.ref == 'refs/heads/warder-modernization-work'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact branch commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+
+      - name: Install gettext compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gettext ffmpeg python3-pil
+
+      - name: Verify the owner-approved installed software scope
+        if: github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != ''
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          policy="$RUNNER_TEMP/warder-ipk-policy"
+          mkdir -p "$policy"
+          git show "$GITHUB_SHA:tools/warder_ipk_policy.py" > "$policy/warder_ipk_policy.py"
+          python3 "$policy/warder_ipk_policy.py" --product FullHDGlass
+          printf 'PYTHONPATH=%s\n' "$policy${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+      - name: Static package preflight
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          test "$(sed -n 's/^Package:[[:space:]]*//p' source/control/control | head -n1)" = "enigma2-skin-fullhdglass17"
+          grep -Eq '^Version: [0-9]+[.][0-9]+[.][0-9]+-test[0-9]+-[0-9]+$' source/control/control
+          grep -Eq -- '-test' source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version
+          RADIO_MASTER="source/package-root/usr/share/enigma2/hd_glass17/warder-radio-background.jpg"
+          test -f "$RADIO_MASTER"
+          echo "2d758e0cb7a989ea78f8fb7ec85459d307a2f73e7af202a5b5f85005dea19d23  $RADIO_MASTER" | sha256sum -c -
+          test "$(cat update.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])')" = "1.0.4"
+          mapfile -d '' POFILES < <(find source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/locale -path '*/LC_MESSAGES/setupGlass17.po' -print0 | sort -z)
+          test "${#POFILES[@]}" -eq 19
+          for po in "${POFILES[@]}"; do msgfmt --check -o /dev/null "$po"; done
+          ! find source/package-root -type d -name __pycache__ -print -quit | grep -q .
+          ! find source/package-root -type f \( -name '*.pyc' -o -name '*.pyo' \) -print -quit | grep -q .
+          python3 -m compileall -q -f source/package-root/usr/lib/enigma2/python
+          find source/package-root -type d -name __pycache__ -prune -exec rm -rf {} +
+          find source/package-root -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          for p in Path("source/package-root").rglob("*.xml"):
+              if p.name == "hdg17Screens.xml":
+                  # Intentional Enigma2 fragment with multiple top-level screen nodes.
+                  ET.fromstring("<skin>\\n" + p.read_text(encoding="utf-8") + "\\n</skin>")
+              else:
+                  ET.parse(p)
+          print("XML parse gate: PASS")
+          PY
+          bash -n source/control/preinst source/control/postinst source/control/postrm tools/build-test-ipk.sh tools/test-package-lifecycle.sh
+          chmod +x tools/test-package-lifecycle.sh tools/test-runtime-safety.py
+          ./tools/test-package-lifecycle.sh
+          python3 tools/test-runtime-safety.py
+          python3 tools/test-version-order.py
+          python3 tools/test-r12-regressions.py
+          python3 tools/test-warder-picon-sync.py
+          python3 tools/test-auxiliary-hybrid-runtime.py
+          python3 tools/test-warder-test196.py
+          python3 tools/test-warder-test198.py
+          python3 tools/test-warder-test198.py --candidate-network
+          python3 tools/validate-legacy-ftp-migration.py
+          python3 tools/audit-runtime-network-dependencies.py
+          python3 tools/validate-channel-picon-cutover.py
+          python3 tools/validate-channel-picon-publication-plan.py
+          python3 tools/validate-channel-picon-two-phase-cutover.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          b=json.loads(Path("assets/warder/channel-picon-build.json").read_text())
+          assert b["state"]=="PUBLISHED"
+          assert b["runtime_cutover"] is True
+          assert b["publication"]["state"]=="PUBLISHED"
+          assert b["publication"]["persistent"] is True
+          base="https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/assets/warder/downloads/picons/channels"
+          assert b["publication"]["manifest_url"]==base+"/manifest.json"
+          assert b["publication"]["base_url"]==base
+          assert b["publication"]["required_packages"]==114
+          print("Channel-picon published runtime evidence: PASS")
+          PY
+          git diff --exit-code -- assets/warder/runtime-network-dependencies.json
+          python3 tools/generate-picon-package-plan.py --output /tmp/picon-package-plan.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          plan = json.loads(Path("/tmp/picon-package-plan.json").read_text(encoding="utf-8"))
+          selectors = plan["selectors"]
+          assert len(selectors) == 57, len(selectors)
+          ready = [x for x in selectors if x["state"] == "READY"]
+          missing = [x for x in selectors if x["state"] == "MISSING_SOURCE"]
+          blocked = [x for x in selectors if x["state"] == "BLOCKED"]
+          assert len(ready) == 40, len(ready)
+          assert len(missing) == 17, len(missing)
+          assert {x["selector_id"] for x in blocked} == set()
+          assert all(set(x["eligible_families"]) == {"channel-transparent", "channel-black", "channel-white"} for x in ready)
+          assert all(not x["eligible_families"] for x in blocked)
+          assert sum(len(x["eligible_families"]) for x in ready) == 120
+          by_id={x["selector_id"]:x for x in ready}
+          assert by_id["160E"]["orbital_position"] == "16.0e"
+          assert by_id["08W"]["orbital_position"] == "0.8w"
+          assert all(len(by_id["160E"]["ambiguous_exclusions"][f]) == 2 for f in ("channel-transparent","channel-black","channel-white"))
+          assert all(len(by_id["08W"]["ambiguous_exclusions"][f]) == 3 for f in ("channel-transparent","channel-black","channel-white"))
+          print("Picon migration plan gate: PASS (40 ready / 120 packages; 16.0E excludes 2 refs, 0.8W excludes 3)")
+          PY
+          python3 tools/test-picon-materializer.py
+
+      - name: Build TEST IPK
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x tools/build-test-ipk.sh
+          ./tools/build-test-ipk.sh
+
+      - name: Inspect built package
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        id: inspect-package
+        shell: bash
+        run: |
+          set -euo pipefail
+          PACKAGE_VERSION="$(sed -n 's/^Version:[[:space:]]*//p' source/control/control | head -n1)"
+          RUNTIME_VERSION="$(tr -d '\r\n' < source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version)"
+          IPK="packages/test/enigma2-skin-fullhdglass-warder-evolution_${RUNTIME_VERSION}_all.ipk"
+          test -f "$IPK"
+          echo "ipk=$IPK" >> "$GITHUB_OUTPUT"
+          echo "sha=$IPK.sha256" >> "$GITHUB_OUTPUT"
+          echo "version=$RUNTIME_VERSION" >> "$GITHUB_OUTPUT"
+          chmod +x tools/verify-test-ipk.sh
+          ./tools/verify-test-ipk.sh "$IPK" "$RUNTIME_VERSION" "$PACKAGE_VERSION"
+          TMP="$(mktemp -d)"
+          trap 'rm -rf "$TMP"' EXIT
+          (cd "$TMP" && ar x "$GITHUB_WORKSPACE/$IPK")
+          tar -tzf "$TMP/data.tar.gz" > packages/test/PAYLOAD-LIST.txt
+
+      - name: Publish TEST package for receiver updater
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' && (success()) }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PACKAGE_VERSION="$(sed -n 's/^Version:[[:space:]]*//p' source/control/control | head -n1)"
+          VERSION="$(tr -d '\r\n' < source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version)"
+          test "$PACKAGE_VERSION" = "$VERSION-1"
+          IPK="packages/test/enigma2-skin-fullhdglass-warder-evolution_${VERSION}_all.ipk"
+          test -f "$IPK"
+          SHA="$(sha256sum "$IPK" | awk '{print $1}')"
+          NAME="$(basename "$IPK")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p packages/test
+          printf '%s  %s\n' "$SHA" "$NAME" > "packages/test/$NAME.sha256"
+          python3 - "$VERSION" "$NAME" "$SHA" <<'PY'
+          import json, sys
+          version, name, sha = sys.argv[1:]
+          data = {
+              "version": version,
+              "package_url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/warder-modernization-work/packages/test/" + name,
+              "sha256": sha,
+              "changelog": "FullHDGlass17 - Warder Evolution TEST: current verified development build."
+          }
+          with open("update-test.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+              f.write("\n")
+          PY
+          git add -f "packages/test/$NAME" "packages/test/$NAME.sha256"
+          git add update-test.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified TEST package $VERSION [skip ci]"
+            git push origin HEAD:warder-modernization-work
+          fi
+
+      - name: Upload TEST artifact
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: fullhdglass-warder-evolution-${{ steps.inspect-package.outputs.version }}
+          path: |
+            ${{ steps.inspect-package.outputs.ipk }}
+            ${{ steps.inspect-package.outputs.sha }}
+            packages/test/PAYLOAD-LIST.txt
+          if-no-files-found: error
+          retention-days: 14

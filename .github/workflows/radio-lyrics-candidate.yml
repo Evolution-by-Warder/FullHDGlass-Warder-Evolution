@@ -1,0 +1,98 @@
+name: Build radio lyrics candidate
+on:
+  push:
+    branches: [feature/radio-lyrics-layout]
+    paths: ['source/**', 'tools/**', 'design/radio-lyrics/**', 'design/live-update.json', '.github/workflows/radio-lyrics-candidate.yml']
+  workflow_dispatch:
+    inputs:
+      warder_software_approval:
+        description: Owner approval of exact base, head and installed software SHA-256
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: radio-lyrics-candidate
+  cancel-in-progress: true
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/feature/radio-lyrics-layout'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            source
+            tools
+            docs
+            design
+            .github
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install --quiet Pillow
+      - name: Install video-frame verification dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - name: Verify the physical-TV background matches the current JPEG
+        run: python tools/test-radio-background.py -v
+      - name: Verify native lyrics, existing radio metadata and isolated layout
+        run: |
+          python tools/test-radio-lyrics.py -v
+          python tools/test-radio-stream-metadata.py -q
+          python tools/test-radio-picon.py -q
+          python tools/test-radio-weekly-update.py -q
+          python tools/test-startup-update.py -q
+          python tools/test-runtime-safety.py
+          python tools/test-setup-style.py -q
+          python tools/verify-radio-release.py
+      - name: Verify live exact-song lookup without publishing lyrics
+        run: |
+          python tools/check-radio-lyrics-provider.py
+          python tools/check-radio-lyrics-provider.py --regional
+          python tools/check-radio-lyrics-provider.py --combined
+          python tools/check-radio-lyrics-provider.py --pisnicky --allow-unavailable
+          python tools/check-radio-lyrics-provider.py --official
+          python tools/check-radio-lyrics-provider.py --tekstowo
+          python tools/check-radio-lyrics-provider.py --karaoke --allow-unavailable
+          python tools/check-radio-lyrics-provider.py --kytary --allow-unavailable
+          python tools/check-radio-lyrics-provider.py --supermusic
+      - name: Verify the owner-approved installed software scope
+        if: github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != ''
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          policy="$RUNNER_TEMP/warder-ipk-policy"
+          mkdir -p "$policy"
+          git show "$GITHUB_SHA:tools/warder_ipk_policy.py" > "$policy/warder_ipk_policy.py"
+          python3 "$policy/warder_ipk_policy.py" --product FullHDGlass
+          printf 'PYTHONPATH=%s\n' "$policy${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
+      - name: Build candidate and verify every installed byte
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        run: |
+          python tools/build-setup-style-test.py
+          python tools/verify-setup-style-ipk.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        with:
+          name: FullHDGlass-radio-lyrics-candidate
+          path: packages/test/*
+          retention-days: 30
+      - name: Publish isolated prerelease without changing any update feed
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.sender.id == 44697180 && github.event.inputs.warder_software_approval != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(cat source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version)
+          case "$VERSION" in *-test*) ;; *) echo 'Refusing production publication'; exit 1 ;; esac
+          PACKAGE="packages/test/enigma2-plugin-skins-fullhdglass_${VERSION}_all.ipk"
+          gh release create "radio-lyrics-${VERSION}" "$PACKAGE" "$PACKAGE.sha256" \
+            --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "FullHDGlass radio candidate ${VERSION}" --notes-file docs/CURRENT-RELEASE.md

@@ -1,0 +1,20 @@
+name: Check owner LyricFind song links
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/radio-lyrics-layout]
+    paths:
+      - diagnostics/check-lyricfind-access.py
+      - .github/workflows/lyricfind-access-check.yml
+permissions:
+  contents: read
+jobs:
+  public-access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch only the diagnostic at this exact commit
+        env:
+          DIAGNOSTIC_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/diagnostics/check-lyricfind-access.py
+        run: curl --fail --location --max-time 20 --output /tmp/check-lyricfind-access.py "$DIAGNOSTIC_URL"
+      - run: python3 /tmp/check-lyricfind-access.py

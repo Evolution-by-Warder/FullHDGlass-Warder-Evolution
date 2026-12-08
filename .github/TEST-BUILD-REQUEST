@@ -1,0 +1,108 @@
+TEST198 BUILD
+Implement the post-TEST197 fixes: service-scoped generic orbital package collision handling with exact 16.0E and 0.8W exclusions; explicit canonical orbital position/package binding without label or satellite icon identity; per-package runtime result counts and partial success; retain task choices on cancel/error and reset after success; distinct FullHDGlass color and sync icons; provider/satellite GUI terminology; 19 gettext catalogs compiled with msgfmt. Add TEST198 regressions and build the next package. TEST197 receiver test is complete and must not be repeated. Keep main unchanged.
+TEST198 BUILD 2
+Fix removed ZZPicon menu numbering; run all regression and msgfmt gates again.
+TEST198 BUILD 3
+Update the channel sync regression to assert the dedicated Warder sync icon; rerun preflight and package build.
+TEST198 BUILD 4
+Keep receiver-wide unmatched-service diagnostics in the sync layer only; validate per-package user result without receiver-wide missing counts.
+TEST198 BUILD 5
+Remove stale user-facing receiver-wide failure-string expectations; verify package result summary remains the only normal result surface.
+TEST198 BUILD 6
+Retarget regression coverage from removed receiver-wide missing_files aggregation to package_result_summary and partial-success state.
+TEST198 BUILD 7
+Make selector values explicit IDs with canonical orbital bindings; remove all runtime identity dependence on selected GUI labels.
+TEST198 BUILD 8
+Reject orbital-position extraction from free-form GUI labels; only canonical position tokens and explicit selector IDs reach package planning.
+TEST198 BUILD 9
+Move legacy channel archive selection to stable selector IDs and canonical positions; rerun the complete static package gate.
+TEST198 BUILD 10
+Use the final provider/satellite GUI labels and exact descriptive msgids; run msgfmt for 19 catalogs and build the next TEST IPK.
+
+TEST199 BUILD 1
+Keep canonical orbital positions as task identity and separate technical package selectors; run TEST199 regression and IPK build.
+
+TEST200 BUILD 1
+Fix the TEST199 runtime-manifest failure: point TEST runtime only at the persisted work-branch test-candidate manifest, trust only that exact candidate path alongside the unchanged production-main path, and keep canonical orbital position separate from technical package selector through planning and result reporting.
+Candidate backend verified: 120 generic packages / 132 persistent parts. Regression coverage includes 160E at canonical 16.0e with exactly 2 ambiguous refs excluded, 08W at 0.8w with exactly 3 excluded, candidate manifest/package URL binding, decimal positions, and no provider fallback. Preserve production main unchanged. Do not repeat receiver tests TEST197, TEST198, or TEST199. Run existing CI/regression gates and build TEST200 only.
+
+TEST200 BUILD 2
+Fix the candidate URL fixture variable reported by the first static preflight; rerun all gates before packaging.
+
+TEST200 BUILD 3
+Align the 0.8W regression with the planner API: canonical identity is asserted on the runtime queue, while the selected manifest package retains its explicit orbital_position. Rerun the complete gate.
+
+
+TEST201 BUILD 1
+Fix TEST200 manifest-to-downloader publication-root mismatch using exact source descriptors. Keep candidate and production package/part URLs and redirects bound to their own manifest source; verify with the receiver URL validation path, actual candidate network size/SHA/reassembly/ZIP checks for 130E/160E/192E/235E black packages, all existing regressions, Python compile, 19 msgfmt catalogs, lifecycle error state preservation, Picons label correction, and updated color variant icon. Do not change main or production source. Build TEST201 only; BUILD PASS is not receiver validation.
+
+TEST201 BUILD 2
+Update existing picon sync regression fixtures to use the exact candidate manifest descriptor; rerun all TEST201 gates and candidate network integrity validation.
+
+TEST201 BUILD 3
+Fix existing channel sync tests to bind candidate multipart fixtures to the candidate root while separately validating an explicit production-root fixture. Rerun TEST201.
+
+TEST201 BUILD 4
+Align the historical TEST196 synthetic channel package URLs with the active candidate manifest source so its runtime-planning regression remains source-bound. Rerun TEST201.
+
+TEST201 BUILD 5
+Correct lifecycle regression scope: error restoration occurs in dwnLoop, while snapshot capture is in _warderRunChannelQueue. Assert both against their actual function source and rerun TEST201.
+
+TEST201 BUILD 6
+Replace the previously truncated color icon blob with the complete valid 189x123 PNG, keep active-descriptor defaults for internal planning helpers, and run all existing gates plus candidate HTTP/SHA/reassembly/ZIP preflight before packaging TEST201.
+
+TEST201 BUILD 7
+Update the two-phase cutover preflight to validate the new publication descriptor as the source of manifest/package-root truth; rerun all TEST201 regressions, candidate network integrity checks, compile/msgfmt, and package build.
+
+TEST201 BUILD 8
+Refresh the committed runtime network dependency inventory for the publication descriptor URL centralization; rerun all existing regressions, receiver URL validation-path publication-root regression, candidate HTTP/SHA/reassembly/ZIP integrity checks, Python compile, msgfmt for 19 locales, then build and publish TEST201 only. Do not change main or production source; BUILD PASS is not receiver validation.
+TEST202 BUILD 1
+Run the existing TEST IPK workflow for version 1.0.5-test202 from this version-only source; upload the TEST artifact. Do not publish a release or modify main.
+TEST202 BUILD 2
+Rerun the existing TEST IPK workflow for unchanged version 1.0.5-test202 after correcting the stale runtime-safety descriptor assertions. Run the normal static preflight and package the TEST artifact only. Do not publish a release or modify main.
+TEST202 BUILD 3
+Fix the stale legacy FTP migration validator for the pinned PiconHub TEST202 auxiliary archive set; run the normal static preflight and package the TEST artifact only. Do not publish a release or modify main.
+TEST202 BUILD 4
+Build TEST202 from the refreshed runtime network dependency ledger and the accepted validator fix. Run the standard static preflight and package TEST artifact only. Do not publish a release or modify main.
+TEST203 BUILD
+Fix the TEST202 auxiliary candidate manifest pin mismatch. Validate the exact PiconHub candidate-downloads.json archive locator ref separately while keeping runtime package downloads pinned to the approved db5eec9f1cdb7a4d587cb1bcdeebc6b3f0d51819 publication. Run the full static preflight and build TEST203 only. Do not publish a Release or modify main.
+TEST204 BUILD
+Build TEST204 1.0.5-test204 from version-only source checkpoint 24039a430fc0d5fbdd9302538d16ae0cbe6c413c; retain TEST203 auxiliary receiver pass and EPG fresh-install-only default. Run the standard complete static/regression preflight and produce TEST IPK only. No GitHub Release, merge, or main changes.
+
+TEST205 BUILD
+Build TEST205 from source after Setup/FastScanStatus/TimerEntry compatibility fixes. Preserve stable channel, verify CI gates and publish only if all checks pass.
+
+TEST208 BUILD
+Use the 121 owner-approved 810x810 RGBA menu PNGs; change only the exact uniform background from RGBA (0,0,0,128) to the skin XML background #31000000 (RGBA alpha 49), preserving RGB and all artwork pixels. Add the separately owner-approved PluginBrowser image with its uniform background alpha 145 changed to 49. Publish refreshed menuIcons.zip and menuIconsBig.zip; validate both archives and build/publish TEST208. Keep main and stable 1.0.4 unchanged.
+
+TEST208 preflight correction: pin the updated menu archive SHAs and allow only the exact TEST branch URL root for the two TEST menu archives.
+
+TEST208 audit ledger update: record the verified 14 test-source references in warderPiconSync.py.
+
+TEST208 BG49 correction
+Use skin.xml color name="background" #31000000 (alpha 49), not widget transpBlack #80000000. Validate all 121 approved menu PNGs, the owner-supplied PluginBrowser image, both refreshed ZIPs and manifest; run the standard TEST208 build and publish the verified TEST IPK on warder-modernization-work only. Do not touch main or stable 1.0.4.
+
+TEST208 rerun after menu archive ledger correction
+The menuicons and menuiconsbig migration-ledger current_sha256 values now match the validated alpha-49 ZIPs in downloads.json. Rerun the full TEST208 preflight and publish the IPK only if every gate passes.
+
+TEST208 final owner-source restoration
+Use the exact 121 image entries from WARDER_121_ORIGINALY_JEDNOTNE_POZADIE_BEZ_DEGRADACIE.zip. Apply only connected exact-black background alpha replacements to 49. Preserve the two existing ZIP aliases. Use owner-supplied six-pack sources for manage_plugins, extended weather, deep standby, GUI restart, and shutdown. Confirm all image source hashes in the manifest, both package ZIPs, and migration ledger before final TEST208 build.
+
+
+2026-10-18 menu image alpha correction: restore background alpha 128 on all 121 graphics so Enigma2 alphatest=on displays the semi-transparent black background.
+
+
+TEST209 BUILD 1
+Fix menu icon rendering: disable alpha test on the generic Menu preview so dark RGBA canvas remains blended; publish refreshed 810x810 menu icon archives with corrected legacy alias alpha and timer_edit runtime alias copied from approved timermenu artwork. Do not modify main or stable 1.0.4.
+
+TEST209 BUILD 2
+Update the assets ledger to match the published menu icon archive SHA-256 and sizes; rerun all TEST209 package preflight and build gates.
+
+TEST209 BUILD 3
+Synchronize the migration ledger current_sha256 entries for the TEST209 menu icon archives and rerun all package gates.
+
+TEST210 BUILD 1
+Correct all packaged menu icon backgrounds from alpha 128 to the skin-matched 206-opacity black with a 56 px feather; add standby.png runtime alias to deep_standby art. Build and publish TEST210 only on warder-modernization-work. Keep main and stable 1.0.4 unchanged.
+
+TEST210 BUILD 2
+Corrected ZIP part transport after remote hash validation identified base64 output truncation; use 750 KB chunks and verify the reassembled remote archives before publication.

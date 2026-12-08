@@ -1,0 +1,1896 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fhd glass17\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-01-15 16:59+0100\n"
+"PO-Revision-Date: 2022-01-15 16:59+0100\n"
+"Last-Translator: \n"
+"Language-Team: shamann@pobox.sk\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
+"X-Poedit-Basepath: C:/temp/to_locale\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Generator: Poedit 2.1.1\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "No tuner data"
+msgstr "Pas d'infos tuner"
+
+msgid " failed"
+msgstr " manqué"
+
+msgid "AutoColors"
+msgstr "Couleur auto"
+
+msgid "White"
+msgstr "Blanches"
+
+msgid "Green"
+msgstr "Vert"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Red"
+msgstr "Rouge"
+
+msgid "Purple"
+msgstr "Violet"
+
+msgid "Gray"
+msgstr "Gris"
+
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Yellow"
+msgstr "Jaune"
+
+msgid "Auto"
+msgstr "Automatique"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "from image"
+msgstr "de l'image"
+
+msgid "G17 (Ch. Name)"
+msgstr "G17 (Nom ch.)"
+
+msgid "Default"
+msgstr "Défaut"
+
+msgid "only Picon"
+msgstr "picon seul"
+
+msgid "only Time"
+msgstr "heure seul"
+
+msgid "VU+ (Ch. Name)"
+msgstr "VU+ (Nom Ch.)"
+
+msgid "VU+ (Act. event)"
+msgstr "VU+ (Evenmt act.))"
+
+msgid "VU+ (Ch. Name + Act. event)"
+msgstr "VU+ (Nom Ch. + évènmt act.)"
+
+msgid "G17 (Act. event)"
+msgstr "G17 (Evenmt act.)"
+
+msgid "G17 (Ch. Name + Act. event)"
+msgstr "G17 (Nom Ch. + évènmt act.)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Act. event)"
+msgstr "G17 (Haut: Nom Ch., Bas:évènmt act.)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Snr and Agc)"
+msgstr "G17 (Haut:Nom Ch.,Bas:Snr et Agc)"
+
+msgid "VU+ Ultimo"
+msgstr "VU+ Ultimo"
+
+msgid "Picon and Time"
+msgstr "Picon et heure"
+
+msgid "Default 2"
+msgstr "Défaut 2"
+
+msgid "VU+ Duo2 Snr,Agc"
+msgstr "VU+ Duo2 SNR,AGC"
+
+msgid "VU+ Duo2 Snr,Agc,RPM,Temp."
+msgstr "VU+ Duo2 SNR,AGC,RPM,Temp."
+
+msgid "VU+ 4k Snr,Agc"
+msgstr "VU+ 4k SNR,AGC"
+
+msgid "Duo2 Snr,Agc,RPM,Temp. 2"
+msgstr "Duo2 SNR,AGC,RPM,Temp. 2"
+
+msgid "Classical"
+msgstr "Classique"
+
+msgid "with ZZPicon"
+msgstr "avec ZZPicon"
+
+msgid "with Picon 400x240"
+msgstr "avec Picon 400x240"
+
+msgid "Glass17"
+msgstr "Glass17"
+
+msgid "Glass17(+next event)"
+msgstr "Glass17(+évènmt suivant)"
+
+msgid "with PIG(+next event)"
+msgstr "avec image(+évènmt suivant)"
+
+msgid "Glass17(+next, date)"
+msgstr "Glass17(+suivant, date)"
+
+msgid "New style"
+msgstr "Nouveau style"
+
+msgid "New style with PIG"
+msgstr "Nouveau style avec image"
+
+msgid "PIG(+next event,left)"
+msgstr "Image(+évènmt suivant,gauche)"
+
+msgid "PIG(+act,next,left)"
+msgstr "Image(+act.,suivant,gauche)"
+
+msgid "The Core 88"
+msgstr "The Core 88"
+
+msgid "PIG(+several event)"
+msgstr "Image(+évènmt divers)"
+
+msgid "G17(+several event)"
+msgstr "G17 (Evenmt divers)"
+
+msgid "New style(+several event)"
+msgstr "Nouveau style(+divers évènmt)"
+
+msgid "PIG(+act,several,left)"
+msgstr "PIG(+act,divers.,gauche)"
+
+msgid "with PIG"
+msgstr "avec image"
+
+msgid "G17 events"
+msgstr "Émissions G17"
+
+msgid "Big Icons"
+msgstr "Grandes icônes"
+
+msgid "Poster"
+msgstr "Affiche"
+
+msgid "PIG + PIP"
+msgstr "Image + PIP"
+
+msgid "PIP"
+msgstr "PIP"
+
+msgid "yes"
+msgstr "oui"
+
+msgid "no"
+msgstr "non"
+
+msgid "Icons"
+msgstr "Icones"
+
+msgid "Icons Right"
+msgstr "Icones droit"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "List and Icon"
+msgstr "Liste et icone"
+
+msgid "Icons Bar"
+msgstr "Icones barre"
+
+msgid "simply PIG"
+msgstr "simple image"
+
+msgid "Sat and Prov"
+msgstr "Sat et Prov"
+
+msgid "only Sat"
+msgstr "seul Sat"
+
+msgid "only Prov"
+msgstr "seul Prov"
+
+msgid "only Weather"
+msgstr "Météo uniquement"
+
+msgid "Sat and Weather"
+msgstr "Satellite et météo"
+
+msgid "Prov and Weather"
+msgstr "Fournisseur et météo"
+
+msgid "Sat, Prov and Weather"
+msgstr "Satellite, fournisseur et météo"
+
+msgid "InfoECM by Duri"
+msgstr "InfoECM par Duri"
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "Weather"
+msgstr "Météo"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Simple"
+msgstr "Simple"
+
+msgid "Ecminfo only"
+msgstr "ECMinfo seul"
+
+msgid "Ecminfo and CAID"
+msgstr "ECMinfo et CAID"
+
+msgid "CAID and SID"
+msgstr "CAID en SID"
+
+msgid "SID only"
+msgstr "SID seul"
+
+msgid "CAID, SID, VPID"
+msgstr "CAID, SID, VPID"
+
+msgid "Percentage"
+msgstr "Pourcentage"
+
+msgid "Colored gauge"
+msgstr "Gauge de couleur"
+
+msgid "System info"
+msgstr "Système info"
+
+msgid "Event - extended description"
+msgstr "Evènmt - desc.étendue"
+
+msgid "Side infobar"
+msgstr "Info sur le côté"
+
+msgid "Event and side infobar"
+msgstr "Evènmt et Info sur le côté"
+
+msgid "Event - now and next"
+msgstr "Evènmt - maintenant et suivant"
+
+msgid "Event now/next and side infobar"
+msgstr "Evènmt - maintenant/suivant et info barre sur le côté"
+
+msgid "Black"
+msgstr "Noires"
+
+msgid "with PIG(+ch.name,number)"
+msgstr "avecImage(+Nom ch., numéro))"
+
+msgid "no time"
+msgstr "pas d'heure"
+
+msgid "with internet check"
+msgstr "avec test internet"
+
+msgid "with frame"
+msgstr "avec cadre"
+
+msgid "big"
+msgstr "grand"
+
+msgid "Autostop"
+msgstr "Arrêt automatique"
+
+msgid "Roll back"
+msgstr "Retour"
+
+msgid "Enhanced Weather"
+msgstr "Météo étendue"
+
+msgid "Satellite"
+msgstr "Satellite"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Number"
+msgstr "Numéro"
+
+msgid "disabled"
+msgstr "déactivé"
+
+msgid "User defined path"
+msgstr "Path défini par l'utilisateur"
+
+msgid "Static"
+msgstr "Statique"
+
+msgid "Dynamic"
+msgstr "Dynamique"
+
+msgid "Animation"
+msgstr "Animation"
+
+msgid "Transponder data"
+msgstr "Données du transpondeur"
+
+msgid "Real tuner data"
+msgstr "Données réelles du tuner"
+
+msgid "All available"
+msgstr "Tous disponibles"
+
+msgid "Selected in Netatmo plugin"
+msgstr "Sélectionné dans le plugin Netatmo"
+
+msgid "IMDb"
+msgstr "IMDb"
+
+msgid "TMDb"
+msgstr "TMDb"
+
+msgid "Transparent"
+msgstr "Transparentes"
+
+msgid "Full HD GLass17 spinner"
+msgstr "Animation de chargement Full HD Glass17"
+
+msgid "Full HD Glass17 Setup"
+msgstr "Paramètres FullHDGlass17"
+
+msgid ""
+"Sorry, \"ftp\" is unavailable yet, check your internet connection or "
+"firewall settings !!!"
+msgstr ""
+"Désolé, FTP pas disponible, controler votre connection internet ou votre "
+"firewall !!!"
+
+msgid "OLED type"
+msgstr "Type d'OLED"
+
+msgid "Set OLED off in Standby"
+msgstr "OLED éteint en mode veille"
+
+msgid "Listbox font size"
+msgstr "Taille de police de la liste"
+
+msgid "Mute picture transparency"
+msgstr "Transparence de l'image muette"
+
+msgid "Set binaries"
+msgstr "Définir binaire"
+
+msgid "Style:"
+msgstr "Style:"
+
+msgid "Title color:"
+msgstr "Couleur du titre:"
+
+msgid "Picon default, marker, next ..."
+msgstr "Picon par défaut, marqueur, suivant ..."
+
+msgid "Icons type"
+msgstr "Type d'icones"
+
+msgid "Menu type"
+msgstr "Type de menu"
+
+msgid "Permanent Extra Infobar"
+msgstr "Infobar suppl. permanent"
+
+msgid "Standard Infobar type"
+msgstr "Type de barre d'info standard"
+
+msgid "Volume type"
+msgstr "Type de Volume"
+
+msgid "Set Volume and Mute positions"
+msgstr "Position du Volume et Mute"
+
+msgid "Channel selection type"
+msgstr "Type de sélection de chaine"
+
+msgid "Movie selection type"
+msgstr "Type de sélection des films"
+
+msgid "EPG selection type"
+msgstr "Type de sélection d'EPG"
+
+msgid "EventView type"
+msgstr "Type d'affichage de l'émission"
+
+msgid "PIG type"
+msgstr "Image type"
+
+msgid "Extendend description font size"
+msgstr "Taille police de description étendue"
+
+msgid "color"
+msgstr "couleur"
+
+msgid "Channel selection font size"
+msgstr "Sélection grandeur caractère"
+
+msgid "EPG list font size"
+msgstr "Grandeur caractère de la liste EPG"
+
+msgid "Dish screen"
+msgstr "Ecran parabole"
+
+msgid "AudioSelection"
+msgstr "Choix Audio"
+
+msgid "Set PluginBrowser - OE 2.0"
+msgstr "Mettre PluginBrowser - OE 2.0"
+
+msgid "Set user encoding.conf"
+msgstr "Définir user encoding.conf"
+
+msgid "ChannelSelection 2xOK"
+msgstr "Sélection chaine via 2xOK"
+
+msgid "Enable windowstylescrollbar"
+msgstr "Activer scrollbar type windows"
+
+msgid "On/Off icons"
+msgstr "Icônes activé/désactivé"
+
+msgid "Service scan long list"
+msgstr "Liste longue lors de la recherche des chaînes"
+
+msgid "Extended Number ZAP Picon Size"
+msgstr "Taille du picon pour le zapping numérique"
+
+msgid "GUI will now be restarted to activate restored options:"
+msgstr "E2/GUI doit être redémarré pour activer les options:"
+
+msgid "GUI will now be restarted, updated files founded !!!"
+msgstr "E2/GUI doit être redémarré, nouveaux fichiers trouvés !!!"
+
+msgid "ECM and TP Status"
+msgstr "ECM et TP status"
+
+msgid "No data"
+msgstr "Pas de data"
+
+msgid "No info from Cam"
+msgstr "Pas de CAM info"
+
+msgid "Bitrate Stopped"
+msgstr "Bitrate stoppé"
+
+msgid "No info about Caids"
+msgstr "Pas d'info sur CAIDs"
+
+msgid "Free To Air"
+msgstr "En clair"
+
+msgid "Starting Bitrate"
+msgstr "Bitrate démarré"
+
+msgid "Bitrate"
+msgstr "Débit binaire"
+
+msgid "Btr: too high - stopped"
+msgstr "BTR: trop grand - arrêté"
+
+msgid "Bitrate stopped"
+msgstr "Bitrate arrêté"
+
+msgid "Preparing Bitrate"
+msgstr "Préparation Bitrates"
+
+msgid "Error reading CaIds !!!"
+msgstr "Erreur de leture CAIDs !!!"
+
+msgid "Unsuported CA found, no correct ECM info !!!"
+msgstr "CA trouvé non supporté, ECM-info pas correct!!!"
+
+msgid "Available:"
+msgstr "Disponible:"
+
+msgid "Used:"
+msgstr "Utilisé:"
+
+msgid "Remaining:"
+msgstr "Reste:"
+
+msgid "Radio"
+msgstr "Radio"
+
+msgid "Streaming service"
+msgstr "Service streaming"
+
+msgid "IP stream"
+msgstr "Flux IP"
+
+msgid "Save"
+msgstr "Sauver"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Download menu"
+msgstr "Télécharger menu"
+
+msgid "Changelog"
+msgstr "Historique des modifications"
+
+msgid "Update"
+msgstr "Mettre à jour"
+
+msgid "Restore config"
+msgstr "Restore Configuration"
+
+msgid "Reset all settings of FHDG 17"
+msgstr "Réinitialiser tous les paramètres de FHDG 17"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "EXTRA INFOBAR"
+msgstr "EXTRA INFO BARRE"
+
+msgid "INFOBAR"
+msgstr "INFO BARRE"
+
+msgid "POSTER"
+msgstr "AFFICHE"
+
+msgid "HDD/SSD"
+msgstr "HDD/SSD"
+
+msgid "NETWORK"
+msgstr "RESEAU"
+
+msgid "MENU"
+msgstr "MENU"
+
+msgid "CHANNEL SELECTION"
+msgstr "Sélection chaine"
+
+msgid "EPG SELECTION"
+msgstr "SÉLECTION EPG"
+
+msgid "EVENT VIEW"
+msgstr "DÉTAILS DE L'ÉMISSION"
+
+msgid "SPECIAL INFO"
+msgstr "SPECIALE INFO"
+
+msgid "USER INFO"
+msgstr "Info utilisateur"
+
+msgid "NETATMO"
+msgstr "NETATMO"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "TUNER"
+msgstr "TUNER"
+
+msgid "ENHANCED WEATHER"
+msgstr "Météo étendue"
+
+msgid "WEATHER"
+msgstr "Météo"
+
+msgid "PATHS"
+msgstr "Chemins des fichiers de configuration du skin"
+
+msgid "VOLUME"
+msgstr "VOLUME"
+
+msgid "LISTBOX FONT SIZE"
+msgstr "TAILLE DE POLICE DES LISTES"
+
+msgid "ANIMATIONS"
+msgstr "ANIMATIONS"
+
+msgid "OTHER"
+msgstr "AUTRES"
+
+msgid "Color(s)"
+msgstr "Couleur(s)"
+
+msgid "ECM line type"
+msgstr "ECM type de ligne"
+
+msgid "ECM refresh time"
+msgstr "Temps de rafraîchissement ECM"
+
+msgid "Enable show address in ECM info"
+msgstr "Montrer l'adresse ECM-info"
+
+msgid "ECM info from current displayed channel only"
+msgstr "Informations ECM uniquement pour la chaîne affichée"
+
+msgid "Display CW0/1 in Side bar"
+msgstr "Afficher CW0/1 dans la barre latérale"
+
+msgid "Show PID in ECM line"
+msgstr "Afficher le PID sur la ligne ECM"
+
+msgid "Show CHID in ECM line"
+msgstr "Afficher le CHID sur la ligne ECM"
+
+msgid "ECM line"
+msgstr "ECM ligne"
+
+msgid "ECM Labels"
+msgstr "ECM etiquettes"
+
+msgid "ECM Values"
+msgstr "ECM valeurs"
+
+msgid "Enable Enhanced Infobar"
+msgstr "Activer info barre étendu"
+
+msgid "Vertical Offset"
+msgstr "Décalage vertical"
+
+msgid "Date format"
+msgstr "Format date"
+
+msgid "Second picon type"
+msgstr "Deuxième type picon"
+
+msgid "Animated Weather Icons"
+msgstr "Icônes météo animées"
+
+msgid "Animation speed (ms)"
+msgstr "Vitesse de l'animation (ms)"
+
+msgid "Enable icon"
+msgstr "Activer l'icône"
+
+msgid "Enable icon of Unknown CAID"
+msgstr "Activer l'icône pour les CAID inconnus"
+
+msgid "Audio type of current track"
+msgstr "Type audio ou piste en cours"
+
+msgid "Progressive/Interlace detection"
+msgstr "Progressive/Interlace détection"
+
+msgid "Tuner info"
+msgstr "Informations du tuner"
+
+msgid "Hide SNR/AGC (Q/S) if value is 0"
+msgstr "Masquer SNR/AGC (Q/S) si la valeur est 0"
+
+msgid "CI info"
+msgstr "Informations CI"
+
+msgid "Enable full bitrate info"
+msgstr "Montrer info bitrate complet"
+
+msgid "Bitrate auto stop limit"
+msgstr "Bitrate auto stop limite"
+
+msgid "Enable eBitrateCalculator"
+msgstr "Activer eBitrateCalculator"
+
+msgid "Show Satellite position in TP info"
+msgstr "Montrer position Sat dans TP info"
+
+msgid "Provider"
+msgstr "Opérateur"
+
+msgid "Temp/RPM"
+msgstr "Temp/RPM"
+
+msgid "CPU/Mem"
+msgstr "CPU/Mem"
+
+msgid "Temp. HDD/SSD"
+msgstr "Temp. HDD/SSD"
+
+msgid "Progress bar pixmap"
+msgstr "Image de la barre de progression"
+
+msgid "Progress bar background pixmap"
+msgstr "Image d'arrière-plan de la barre de progression"
+
+msgid "CPU/Mem, RPM/Temp, Provider"
+msgstr "CPU/mémoire, régime/température, opérateur"
+
+msgid "TP type"
+msgstr "Type de transpondeur"
+
+msgid "TP info"
+msgstr "Infos transpondeur"
+
+msgid "Video resolution"
+msgstr "Video résolution"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Time"
+msgstr "Heure"
+
+msgid "Seconds"
+msgstr "Secondes"
+
+msgid "Channel name"
+msgstr "Nom chaine"
+
+msgid "Event now"
+msgstr "Evènmt actuel"
+
+msgid "Event next"
+msgstr "Evènmt suivant"
+
+msgid "Progress bar foreground"
+msgstr "Premier plan de la barre de progression"
+
+msgid "Progress bar background"
+msgstr "Arrière-plan de la barre de progression"
+
+msgid "Enable typewriting"
+msgstr "Activer style machine à écrire"
+
+msgid "Ignore infobar timeout"
+msgstr "Ignorer timeout de info barre"
+
+msgid "Enable fade"
+msgstr "Activer le fondu"
+
+msgid "Speed of fade"
+msgstr "Vitesse du fondu"
+
+msgid "Enable fade in"
+msgstr "Activer le fondu d'entrée"
+
+msgid "Show recording icon"
+msgstr "Montrer l'icone d'enregistrement"
+
+msgid "Channel name type"
+msgstr "Type nom de chaine"
+
+msgid "Set Position"
+msgstr "Mettre position"
+
+msgid "Size"
+msgstr "Taille"
+
+msgid "Search delay (s)"
+msgstr "Délai de recherche (s)"
+
+msgid "Erase poster cache"
+msgstr "Vider le cache des affiches"
+
+msgid "Removing current Poster"
+msgstr "Suppression de l'affiche actuelle"
+
+msgid "Movieplayer infobar HDD/SSD state"
+msgstr "État du HDD/SSD dans l'infobar du lecteur vidéo"
+
+msgid "Enable HDD/SSD power state check"
+msgstr "Activer contrôle du HD"
+
+msgid "Wake up HDD/SSD if needed"
+msgstr "Réveillez le HD si nécessaire"
+
+msgid "Enable control of network status"
+msgstr "Activer le controle du réseau"
+
+msgid "IP Address"
+msgstr "IP adresse"
+
+msgid "Network speed"
+msgstr "Débit réseau"
+
+msgid "Menu Icons"
+msgstr "MenuMenu icones"
+
+msgid "Enable empty icons in Menu type - Icons"
+msgstr "Activer les icônes vides dans le menu - Icones"
+
+msgid "Enable Animation (Menu: Icons/Icons Bar)"
+msgstr "Activer animation (Menu: Icones/Icones barre)"
+
+msgid "Display remaining time in extra EPG"
+msgstr "Montrer le temps restant dans l'extra EPG"
+
+msgid "Text rolling type"
+msgstr "Type de défillement texte"
+
+msgid "Text rolling start delay"
+msgstr "Délai de démarrage du défilement texte"
+
+msgid "Service name font size"
+msgstr "Grandeur du caractère du Nom de service"
+
+msgid "Service info font size"
+msgstr "Grandeur du caractère du Service info"
+
+msgid "Line height"
+msgstr "Hauteur de ligne"
+
+msgid "EPG Description"
+msgstr "Description EPG"
+
+msgid "EPG Description - selected"
+msgstr "EPG description - sélection"
+
+msgid "Channel name - selected"
+msgstr "Nom chaine - sélection"
+
+msgid "Enable Special info timeout"
+msgstr "Activer speciale Info timeout"
+
+msgid "extensions"
+msgstr "extensions"
+
+msgid "Special info in main menu"
+msgstr "Spéciale info dans le menu"
+
+msgid "Enable Permanent User info"
+msgstr "Activer l'option Info permanent utilisateur"
+
+msgid "User info act./next switching"
+msgstr "Info utilisateur act./suivant"
+
+msgid "Station"
+msgstr "Station"
+
+msgid "Stations switch time"
+msgstr "Intervalle de changement de station"
+
+msgid "Enable OLED off in standby"
+msgstr "OLED éteind en standby"
+
+msgid "Number of tuners"
+msgstr "Nombre de tuners"
+
+msgid "Hide tuner in standby or missing tuner"
+msgstr "Masquer info attente tuner ou tuner manquant"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Active in the background"
+msgstr "Actif en arrière plan"
+
+msgid "Standby mode"
+msgstr "Mode veille"
+
+msgid "Missing"
+msgstr "Manquant"
+
+msgid "Recording"
+msgstr "Enregistre"
+
+msgid "Recording and live"
+msgstr "Enregistre et en direct"
+
+msgid "Show Astronomical Information"
+msgstr "Montrer info astronomique"
+
+msgid "Temperature unit"
+msgstr "Unité température"
+
+msgid "UV index"
+msgstr "Indice UV"
+
+msgid "Wind speed"
+msgstr "Vitesse du vent"
+
+msgid "Weather Title"
+msgstr "Titre de la météo"
+
+msgid "Weather location"
+msgstr "Emplacement météo"
+
+msgid "Error"
+msgstr "Erreur"
+
+msgid "Reconnect time"
+msgstr "Temps de reconnection"
+
+msgid "Display nighttime icons"
+msgstr "Afficher les icônes nocturnes"
+
+msgid "Enable next city in Weather"
+msgstr "Activer la ville suivante pour la météo"
+
+msgid "API-Key OpenWeatherMap"
+msgstr "Clé API OpenWeatherMap"
+
+msgid "Forecast for more days"
+msgstr "Prévisions pour davantage de jours"
+
+msgid "More days switch time"
+msgstr "Intervalle d'affichage des jours supplémentaires"
+
+msgid "Show yesterday"
+msgstr "Afficher hier"
+
+msgid "Find a city"
+msgstr "Trouver une ville"
+
+msgid "Weather Icons"
+msgstr "Icones Météo"
+
+msgid "State"
+msgstr "État"
+
+msgid "Warm"
+msgstr "Chaud"
+
+msgid "Cold"
+msgstr "Froid"
+
+msgid "Fair"
+msgstr "Beau"
+
+msgid "temperature"
+msgstr "Température"
+
+msgid "Picons/Icons path"
+msgstr "Picons/Icones Path"
+
+msgid "FHDG Configuration file"
+msgstr "Fichier de configuration FHDG"
+
+msgid "Path to satellites.xml"
+msgstr "Path pour satellites.xml"
+
+msgid "Bigger"
+msgstr "Plus grand"
+
+msgid "Big"
+msgstr "Grand"
+
+msgid "Medium"
+msgstr "Moyen"
+
+msgid "Small"
+msgstr "Petit"
+
+msgid "Smaller"
+msgstr "Plus petit"
+
+msgid "Enable Animations"
+msgstr "Activer les animations"
+
+msgid "(Infobar) Picon"
+msgstr "Picon dans la barre d’information"
+
+msgid "(Infobar) Second Picon"
+msgstr "(Infobar) Deuxième picon"
+
+msgid "(Infobar) Poster"
+msgstr "(Infobar) Affiche"
+
+msgid "(Infobar) ECM line"
+msgstr "(Infobar) Ligne ECM"
+
+msgid "(Infobar) TP info/type"
+msgstr "(Infobar) Informations/type de TP"
+
+msgid "(Menu) Big Icons/Icons"
+msgstr "(Menu) Grandes icônes / icônes"
+
+msgid "(Channel selection) picon/Prov/Sat"
+msgstr "(Liste des chaînes) Picon/opérateur/satellite"
+
+msgid "VTi SplitScreen"
+msgstr "Écran partagé VTi"
+
+msgid "Reference separating char"
+msgstr "Caractère de séparation des références"
+
+msgid "Ignore leading 0 in time"
+msgstr "Ignorer le 0 dans le début de l'heure"
+
+msgid "Ignore leading 0 in date"
+msgstr "Ignorer le zéro initial dans la date"
+
+msgid "Calculation of channel numbers"
+msgstr "Recalculer le numéro de chaine"
+
+msgid "Enable CAID PIDs"
+msgstr "Montrer CAID PIDs"
+
+msgid "Neutrino keymap"
+msgstr "Disposition des touches Neutrino"
+
+msgid "Full HD Glass17 spinner"
+msgstr "Animation de chargement Full HD Glass17"
+
+msgid "Localization of the skin"
+msgstr "Langue du skin"
+
+msgid "Enable Clear memory"
+msgstr "Activer effacement mémoire"
+
+msgid "Enable user encoding.conf"
+msgstr "Activer user encoding.conf"
+
+msgid "RadioScreenSaver"
+msgstr "Économiseur d’écran radio"
+
+msgid "IPTV Radio Detection"
+msgstr "Détection des radios IPTV"
+
+msgid "Exit"
+msgstr "Sortir"
+
+msgid "now?"
+msgstr "maintenant?"
+
+msgid "Erase finished successfully!"
+msgstr "Suppression terminée avec succès !"
+
+msgid "Color Sample"
+msgstr "Exemple de couleur"
+
+msgid "Version:"
+msgstr "Version:"
+
+msgid "Extra Screen"
+msgstr "Ecran Extra"
+
+msgid ""
+"Website: www.hdglass16.eu, Donation: PayPal account \"hd_glass@pobox.sk\""
+msgstr ""
+"Website: www.hdglass16.eu, Donatie: PayPal account \"hd_glass@pobox.sk\""
+
+msgid "None files detected!"
+msgstr "Pas de fichier détectés!"
+
+msgid "Error reading version info!"
+msgstr "Erreur de lecture de l'info de version!"
+
+msgid "New version:"
+msgstr "Nouvelle version:"
+
+msgid "detected"
+msgstr "détecté"
+
+msgid "You have actual version installed, no update needed."
+msgstr "Vous avez la dernière version."
+
+msgid "Installing package:"
+msgstr "Installation des paquets:"
+
+msgid "Error while downloading file!"
+msgstr "Erreur lors du téléchargement!"
+
+msgid "Update finished successfully!"
+msgstr "Update réussi!"
+
+msgid "Do you want restart GUI to activate version"
+msgstr "Voulez vous redémarrer pour activer la nouvelle version"
+
+msgid "Restart GUI now?"
+msgstr "Redémarrer maintenant?"
+
+msgid "Error while updating to new version!!!"
+msgstr "Erreur lors de l'update!!!"
+
+msgid "The file satellites.xml do not exists in selected dir"
+msgstr "Le fichier satellites.xml n'existe pas dans le dir sélectionné"
+
+msgid "GUI will now be restarted to activate changes in:"
+msgstr "E2/GUI doit redémarrer pour activer les changements:"
+
+msgid "Sorry, cannot create dir on path:"
+msgstr "Désolé, pas moyen de créer le dir dans ce path:"
+
+msgid "Fade cannot be used, alhpa file missing!!!"
+msgstr "Fade ne peut être utilisé, fichier manquant!!!"
+
+msgid "HDD/SSD power state check is not available for SH4"
+msgstr "Controle du status du HD pas disponible pour SH4"
+
+msgid "Set Clear memory"
+msgstr "Configurer le nettoyage de la mémoire"
+
+msgid "Set original encoding.conf"
+msgstr "Mettre encoding.conf original"
+
+msgid "is incorrect, please, select existing/correct screen !!!"
+msgstr "est incorrect, choisir un écran existant ou correct SVP!!!"
+
+msgid "is incorrect, please, select correct icons !!!"
+msgstr "est incorrect, choisir bonnes icones SVP!!!"
+
+msgid "is incorrect, style will not be changed!!!"
+msgstr "est incorrect, le style ne peut être changé!!!"
+
+msgid "Save again to apply all setup changes without style change"
+msgstr "Enregistrer à nouveau pour appliquer les réglages sans changer le style"
+"Ré-Enregistrer pour appliquer les modifications de configuration sans "
+"changement de couleur"
+
+msgid "Special Info type"
+msgstr "Type speciale info"
+
+msgid "User info type"
+msgstr "Type info utilisateur"
+
+msgid "HDD/SSD state"
+msgstr "HD status"
+
+msgid "10 days forecast"
+msgstr "Prévisions sur 10 jours"
+
+msgid "Do you want restart GUI to activate the screen:"
+msgstr "Voulez vous redémarrer pour activer l'écran:"
+
+msgid "Config loaded successfully!"
+msgstr "Configuration réussie!"
+
+msgid "Welcome in setup"
+msgstr "Bienvenue dans le setup"
+
+msgid "Wait for the file downloads to complete"
+msgstr "Attendez la fin du téléchargement des fichiers"
+
+msgid "Select"
+msgstr "Sélection"
+
+msgid "Cleaning Picons"
+msgstr "Nettoyage Picons"
+
+msgid "Start Download"
+msgstr "Démarrer le téléchargement"
+
+msgid "picon white"
+msgstr "Picons blancs"
+
+msgid "picon black"
+msgstr "Picons noirs"
+
+msgid "picon 400x240"
+msgstr "Picons 400 × 240"
+
+msgid "picon 220x132"
+msgstr "Picons 220 × 132"
+
+msgid "piconProv 220x132"
+msgstr "Picons d'opérateur 220 × 132"
+
+msgid "piconSat 220x132"
+msgstr "Picons de satellite 220 × 132"
+
+msgid "piconProv black"
+msgstr "Picons d'opérateur noirs"
+
+msgid "piconSat black"
+msgstr "Picons de satellite noirs"
+
+msgid "piconCam black"
+msgstr "Picons CAM noirs"
+
+msgid "piconWeather black"
+msgstr "Picons météo noirs"
+
+msgid "piconProv white"
+msgstr "Picons d'opérateur blancs"
+
+msgid "piconSat white"
+msgstr "Picons de satellite blancs"
+
+msgid "piconCam white"
+msgstr "Picons CAM blancs"
+
+msgid "piconWeather white"
+msgstr "Picons météo blancs"
+
+msgid "picon OLED"
+msgstr "Picons OLED"
+
+msgid "ZZPicon"
+msgstr "ZZPicon"
+
+msgid "Help"
+msgstr "Aide"
+
+msgid "Set of icons and prewievs"
+msgstr "Ensemble d'icônes et d'aperçus"
+
+msgid "ExtraScreens graphics"
+msgstr "Graphismes des écrans supplémentaires"
+
+msgid "Menu icons"
+msgstr "Icônes des menus"
+
+msgid "Weather icons"
+msgstr "Icones Météo"
+
+msgid "Channelselection icons"
+msgstr "Icônes de la liste des chaînes"
+
+msgid "Result"
+msgstr "Résultat"
+
+msgid "ERROR"
+msgstr "ERREUR"
+
+msgid "Tool 7zip is missing, you can download it from DOWNLOAD MENU"
+msgstr "L'outil 7zip est absent ; téléchargez-le depuis le MENU TÉLÉCHARGEMENT"
+
+msgid "SUCCESSFUL"
+msgstr "RÉUSSI"
+
+msgid "Total:"
+msgstr "Total:"
+
+msgid "Deleted:"
+msgstr "Effacer:"
+
+msgid "Sorry, too low free space"
+msgstr "Désolé, pas assez d'espace"
+
+msgid "Required"
+msgstr "Obligatoire"
+
+msgid "Free"
+msgstr "Libre"
+
+msgid "failed"
+msgstr "manqué"
+
+msgid "file(s) downloaded/updated."
+msgstr "fichier(s) téléchargé(s) / mise à jour."
+
+msgid "file(s) from"
+msgstr "fichier(s) de"
+
+msgid "Loading URL tools failed"
+msgstr "Échec du chargement des outils URL"
+
+msgid "Internet connection failed"
+msgstr "Échec de la connexion Internet"
+
+msgid "Unknown error detected, try again!!!"
+msgstr "Erreur inconnue, réessayer SVP!!!"
+
+msgid "Previews downloaded successfully!"
+msgstr "Exemples téléchargés!"
+
+msgid "Previews:"
+msgstr "Aperçus :"
+
+msgid "Delete"
+msgstr "Effacé"
+
+msgid "Edit color"
+msgstr "Editer couleur"
+
+msgid "Style menu"
+msgstr "Style de menu"
+
+msgid "Sorry, you have entered a wrong color:"
+msgstr "Désolé, vous avez entré une mauvaise couleur:"
+
+msgid "Sorry, writing color:"
+msgstr "Malheureusement, la couleur est pas enregistré:"
+
+msgid "failed !!!"
+msgstr "manqué!!!"
+
+msgid "Color:"
+msgstr "Couleur:"
+
+msgid "writed successfully !!!"
+msgstr "écriture réussie!!!"
+
+msgid "Sorry, write to g17Screens.cfg failed !!!"
+msgstr "Désolé, écriture vers g17Screens.cfg manqué!!!"
+
+msgid "Changes writed successfully !!!"
+msgstr "Changement réussi !!!"
+
+msgid "Edit"
+msgstr "Editer"
+
+msgid "Picon path"
+msgstr "Chemin des picons"
+
+msgid "Choose Icons"
+msgstr "Choisir icones"
+
+msgid "No Changelog info !!!"
+msgstr "Pas de changelog info !!!"
+
+msgid "Edit line"
+msgstr "Editer ligne"
+
+msgid "Delete line"
+msgstr "Effacer ligne"
+
+msgid "Add line"
+msgstr "Ajouter ligne"
+
+msgid "up"
+msgstr "haut"
+
+msgid "down"
+msgstr "bas"
+
+msgid "Please enter a city name"
+msgstr "Entrée un nom de ville"
+
+msgid "Website data reading timeout"
+msgstr "Délai de lecture des données du site dépassé"
+
+msgid "None city detected"
+msgstr "Pas de ville trouvée"
+
+#: Warder TEST194
+msgid "Choose satellite positions for channel picon downloads and updates."
+msgstr "Choisissez les positions satellite dont les logos de chaînes seront téléchargés et mis à jour."
+
+#: Warder TEST194
+msgid "Choose picon resolution for channel lists and skin screens."
+msgstr "Choisissez la résolution des logos pour les listes de chaînes et les écrans du skin."
+
+#: Warder TEST194
+msgid "Choose transparent, black or white channel picon artwork."
+msgstr "Choisissez des logos de chaîne transparents, noirs ou blancs."
+
+#: Warder TEST194
+msgid "Choose where channel picons are downloaded and updated."
+msgstr "Choisissez l’emplacement de téléchargement et de mise à jour des logos."
+
+#: Warder TEST194
+msgid "Choose whether to sync picons from TV lists or download full selected packages."
+msgstr "Choisissez la synchronisation avec les listes TV ou le téléchargement des paquets complets sélectionnés."
+
+#: Warder TEST194
+msgid "No position selected"
+msgstr "Aucune position sélectionnée"
+
+#: Warder TEST194
+msgid "Select at least one satellite position."
+msgstr "Choisissez au moins une position satellite."
+
+#: Warder TEST194
+msgid "Updated:"
+msgstr "Mis à jour :"
+
+#: Warder TEST194
+msgid "Selected upstream picons were not installed:"
+msgstr "Les logos upstream sélectionnés n’ont pas été installés :"
+
+#: Warder TEST194
+msgid "selected receiver service(s) have no matching picon in the selected packages."
+msgstr "services du récepteur sélectionnés n’ont pas de logo correspondant dans les paquets choisis."
+
+msgid "Choose an available channel picon size and the large channel selection icon package."
+msgstr "Choisissez une taille de picons de chaînes disponible et le paquet de grandes icônes de sélection des chaînes."
+
+msgid "Choose a channel picon colour supported at the selected size."
+msgstr "Choisissez une couleur de picons disponible pour la taille sélectionnée."
+
+msgid "Choose the available provider picon variant."
+msgstr "Choisissez la variante de picons fournisseur disponible."
+
+msgid "Choose the available satellite picon variant."
+msgstr "Choisissez la variante de picons satellite disponible."
+
+msgid "Choose black or white CAM picons."
+msgstr "Choisissez des picons CAM noirs ou blancs."
+
+msgid "Choose black or white weather information picons."
+msgstr "Choisissez des picons météo noirs ou blancs."
+
+msgid "Provider picons"
+msgstr "Picons fournisseurs"
+
+msgid "Satellite picons"
+msgstr "Picons satellites"
+
+msgid "CAM picons"
+msgstr "Picons CAM"
+
+msgid "Weather picons"
+msgstr "Picons météo"
+
+msgid "Large for selected channel selection types"
+msgstr "Grandes icônes pour les types de sélection de chaînes choisis"
+
+msgid "No legacy picon archive is available for the selected positions and variant."
+msgstr "Aucune archive historique de picons n’est disponible pour les positions et la variante sélectionnées."
+
+msgid "Invalid picon destination"
+msgstr "Emplacement des picons invalide"
+
+msgid "Large channel selection icons (710 x 682)"
+msgstr "Grandes icônes pour les types de sélection de chaînes choisis (710 x 682)"
+
+# TEST196 Warder picon settings
+msgid "Satellite positions"
+msgstr "Positions satellites"
+
+# TEST196 Warder picon settings
+msgid "Picon resolution"
+msgstr "Résolution des picons"
+
+# TEST196 Warder picon settings
+msgid "Picon colour"
+msgstr "Couleur des picons"
+
+# TEST196 Warder picon settings
+msgid "Picon location"
+msgstr "Emplacement des picons"
+
+# TEST196 Warder picon settings
+msgid "Update method"
+msgstr "Méthode de mise à jour"
+
+# TEST196 Warder picon settings
+msgid "No resolution selected"
+msgstr "Aucune résolution sélectionnée"
+
+# TEST196 Warder picon settings
+msgid "No colour selected"
+msgstr "Aucune couleur sélectionnée"
+
+# TEST196 Warder picon settings
+msgid "No update method selected"
+msgstr "Aucune méthode de mise à jour sélectionnée"
+
+# TEST196 Warder picon settings
+msgid "Receiver memory"
+msgstr "Mémoire du récepteur"
+
+# TEST196 Warder picon settings
+msgid "Hard disk"
+msgstr "Disque dur"
+
+# TEST196 Warder picon settings
+msgid "USB storage"
+msgstr "Stockage USB"
+
+# TEST196 Warder picon settings
+msgid "SD card"
+msgstr "Carte SD"
+
+# TEST196 Warder picon settings
+msgid "MMC storage"
+msgstr "Stockage MMC"
+
+# TEST196 Warder picon settings
+msgid "Root picon directory"
+msgstr "Répertoire racine des picons"
+
+# TEST196 Warder picon settings
+msgid "User defined"
+msgstr "Défini par l'utilisateur"
+
+# TEST196 Warder picon settings
+msgid "User defined..."
+msgstr "Défini par l'utilisateur..."
+
+# TEST196 Warder picon settings
+msgid "50 x 30 - Mini picons"
+msgstr "50 × 30 – Mini-picons"
+
+# TEST196 Warder picon settings
+msgid "220 x 132 - Picons"
+msgstr "220 × 132 – Picons"
+
+# TEST196 Warder picon settings
+msgid "400 x 240 - Large picons"
+msgstr "400 × 240 – Grands picons"
+
+# TEST196 Warder picon settings
+msgid "710 x 682 - Large icons for selected channel list types"
+msgstr "710 × 682 – Grandes icônes pour certains types de listes de chaînes"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV lists"
+msgstr "Synchroniser avec les listes TV"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV and radio lists"
+msgstr "Synchroniser avec les listes TV et radio"
+
+# TEST196 Warder picon settings
+msgid "Copy all; replace current selected-position picons"
+msgstr "Tout copier ; remplacer les picons des positions sélectionnées"
+
+# TEST196 Warder picon settings
+msgid "Copy all; incremental update"
+msgstr "Tout copier ; mise à jour incrémentielle"
+
+# TEST196 Warder picon settings
+msgid "Download destination:"
+msgstr "Destination du téléchargement :"
+
+# TEST196 Warder picon settings
+msgid "Choose 50 x 30, 220 x 132, 400 x 240 or 710 x 682 channel selection icons."
+msgstr "Choisissez des icônes de liste des chaînes de 50 × 30, 220 × 132, 400 × 240 ou 710 × 682."
+
+# TEST196 Warder picon settings
+msgid "Choose how channel picons are synchronized or copied for selected positions."
+msgstr "Choisissez le mode de synchronisation ou de copie des picons pour les positions sélectionnées."
+
+# TEST196 Warder picon settings
+msgid "Choose a resolution, colour, location and update method before downloading."
+msgstr "Choisissez une résolution, une couleur, un emplacement et une méthode de mise à jour avant le téléchargement."
+
+# TEST196 Warder picon settings
+msgid "Create picon directory?"
+msgstr "Créer le répertoire des picons ?"
+
+# TEST196 Warder picon settings
+msgid "Cannot create picon destination"
+msgstr "Impossible de créer le répertoire de destination des picons"
+
+# TEST196 Warder picon settings
+msgid "Picon destination is not writable"
+msgstr "Le répertoire de destination des picons n'est pas accessible en écriture"
+
+# TEST196 Warder picon settings
+msgid "Select an existing directory."
+msgstr "Sélectionnez un répertoire existant."
+
+# TEST196 Warder picon settings
+msgid "Cannot read picon destination"
+msgstr "Impossible de lire le répertoire de destination des picons"
+
+# TEST196 Warder picon settings
+msgid "Could not remove stale selected-position picon"
+msgstr "Impossible de supprimer le picon obsolète de la position sélectionnée"
+
+# TEST196 Warder picon settings
+msgid "Could not replace selected-position picons safely."
+msgstr "Impossible de remplacer les picons des positions sélectionnées en toute sécurité."
+
+# TEST196 Warder picon settings
+msgid "selected receiver services have no matching picon in the selected packages."
+msgstr "services sélectionnés du récepteur n'ont pas de picon correspondant dans les paquets choisis."
+
+# TEST196 Warder picon settings
+msgid "%d picon successfully updated"
+msgstr "%d picon mis à jour avec succès"
+
+# TEST196 Warder picon settings
+msgid "%d picons successfully updated"
+msgstr "%d picons mis à jour avec succès"
+
+# TEST196 Warder picon settings
+msgid "%d service selected"
+msgstr "%d service sélectionné"
+
+# TEST196 Warder picon settings
+msgid "%d services selected"
+msgstr "%d services sélectionnés"
+
+# TEST196 localized download results
+msgid "No picons were downloaded."
+msgstr "Aucun picon n'a été téléchargé."
+
+# TEST196 localized download results
+msgid "%d of %d picons failed to install"
+msgstr "Échec de l'installation de %d picons sur %d"
+# TEST196 storage safety
+msgid "Selected storage is not mounted"
+msgstr "Le stockage sélectionné n'est pas monté"
+
+msgid "Provider logos"
+msgstr "Logos des fournisseurs"
+
+msgid "TV platform and service provider logos."
+msgstr "Logos des plateformes TV et des fournisseurs de services."
+
+msgid "Satellite logos"
+msgstr "Logos des satellites"
+
+msgid "Satellite logos and graphical identifiers."
+msgstr "Logos de satellites et identifiants graphiques."
+
+msgid "%s / %s: %d picons updated; %d failures"
+msgstr "%s / %s : %d picons mis à jour ; %d échecs"
+
+msgid "Total: %d picons updated"
+msgstr "Total : %d picons mis à jour"
+
+msgid "Failures: %d"
+msgstr "Échecs : %d"
+
+msgid "PARTIAL SUCCESS"
+msgstr "RÉUSSITE PARTIELLE"
+
+
+# Completed operation result dialog button.
+msgid "Close"
+msgstr "Fermer"
+
+# TEST202 auxiliary composite result counts.
+msgid "Fallback %d/%d; safe overlay %d/%d; errors %d"
+msgstr "Secours %d/%d ; couche sûre %d/%d ; erreurs %d"
+
+# Warder selector summary
+msgid "FastScan tables selected"
+msgstr "Tables FastScan sélectionnées"
+
+msgid "Archive extraction failed"
+msgstr "Échec de l’extraction de l’archive"
+
+msgid "Catalog"
+msgstr "Catalogue"
+
+msgid "Channel manifest verified"
+msgstr "Manifeste des chaînes vérifié"
+
+msgid "Channel picons"
+msgstr "Picons des chaînes"
+
+msgid "Choose a resolution, colour and update method before downloading."
+msgstr "Avant le téléchargement, choisissez la résolution, la couleur et le mode de mise à jour."
+
+msgid "Completed steps"
+msgstr "Étapes terminées"
+
+msgid "Confirm selection"
+msgstr "Confirmer la sélection"
+
+msgid "Download catalog verified"
+msgstr "Catalogue de téléchargement vérifié"
+
+msgid "Download completed"
+msgstr "Téléchargement terminé"
+
+msgid "Download completed with errors"
+msgstr "Téléchargement terminé avec des erreurs"
+
+msgid "Download is not available yet."
+msgstr "Le fichier n’est pas encore disponible au téléchargement."
+
+msgid "Download progress"
+msgstr "Progression du téléchargement"
+
+msgid "Downloaded package checksum does not match!"
+msgstr "La somme de contrôle du paquet téléchargé ne correspond pas !"
+
+msgid "Downloading"
+msgstr "Téléchargement en cours"
+
+msgid "Extracting"
+msgstr "Extraction en cours"
+
+msgid "Invalid Warder download catalog entry."
+msgstr "Entrée non valide dans le catalogue de téléchargement Warder."
+
+msgid "Invalid extraction path"
+msgstr "Chemin d’extraction non valide"
+
+msgid "Invalid update metadata."
+msgstr "Métadonnées de mise à jour non valides."
+
+msgid "Preparing channel packages"
+msgstr "Préparation des paquets de chaînes"
+
+msgid "Preparing downloads"
+msgstr "Préparation des téléchargements"
+
+msgid "Preserved legacy archive is not available in Warder migration catalogue"
+msgstr "L’ancienne archive conservée ne figure pas dans le catalogue de migration Warder"
+
+msgid "Prime Time clock"
+msgstr "Heure de grande écoute"
+
+msgid "Select country"
+msgstr "Choisir un pays"
+
+msgid "Show Prime Time for selected channel"
+msgstr "Afficher l’horaire de grande écoute de la chaîne sélectionnée"
+
+msgid "Sorry, download server is unavailable, check your internet connection !!!"
+msgstr "Le serveur de téléchargement est inaccessible. Vérifiez votre connexion Internet."
+
+msgid "System spinner restore failed"
+msgstr "Échec de la restauration de l’animation d’attente du système"
+
+msgid "System spinner restored"
+msgstr "Animation d’attente du système restaurée"
+
+msgid "This download is not available in Warder repository yet."
+msgstr "Ce fichier n’est pas encore disponible dans le dépôt Warder."
+
+msgid "Unsafe Warder download catalog entry."
+msgstr "Entrée à risque dans le catalogue de téléchargement Warder."
+
+msgid "Verifying"
+msgstr "Vérification en cours"
+
+msgid "Verifying and installing"
+msgstr "Vérification et installation en cours"
+
+msgid "Warder channel picon publication is currently unavailable."
+msgstr "Les picons de chaînes publiés par Warder sont actuellement indisponibles."
+
+msgid "Warder channel picons"
+msgstr "Picons de chaînes Warder"
+
+msgid "Warder picons were skipped; other selected downloads will continue."
+msgstr "Les picons Warder ont été ignorés. Les autres téléchargements sélectionnés vont se poursuivre."
+
+msgid "picons"
+msgstr "logos de chaînes (picons)"
+
+msgid "7zip is not available for this receiver architecture."
+msgstr "7zip n’est pas disponible pour l’architecture de ce récepteur."
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Channel-list picon source"
+msgstr "Source des picons de la liste"
+
+msgid "Choose the waiting animation. Save to apply it after a GUI restart."
+msgstr "Choisissez l’animation d’attente. Enregistrez pour l’appliquer au redémarrage de l’interface."
+
+msgid "Choose where to save the backup configuration file hdg17.conf. Default: /usr/share/enigma2/hd_glass17/. Press OK to choose another folder, then SAVE to save the backup."
+msgstr "Choisissez le dossier de sauvegarde du fichier de configuration hdg17.conf. Par défaut : /usr/share/enigma2/hd_glass17/. Appuyez sur OK pour choisir un autre dossier, puis sur SAVE pour sauvegarder."
+
+msgid "Choose with OK"
+msgstr "Choisir avec OK"
+
+msgid "Configure the FullHDGlass skin"
+msgstr "Configurer le thème FullHDGlass"
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "DAB+ information"
+msgstr "Informations DAB+"
+
+msgid "Default spinner of image"
+msgstr "Animation d’attente par défaut de l’image"
+
+msgid "Dove"
+msgstr "Colombe"
+
+msgid "Downloading selected spinner..."
+msgstr "Téléchargement de l’animation choisie…"
+
+msgid "Enable this option to display your own channel picons from a selected folder. Downloads still use Warder storage; your folder is never modified."
+msgstr "Activez les picons de chaînes de votre dossier. Les téléchargements restent dans le stockage Warder et vos fichiers ne sont jamais modifiés."
+
+msgid "FullHDGlass configuration"
+msgstr "FullHDGlass Warder Evolution"
+
+msgid "Install 7zip from the Download menu, then retry the selected download."
+msgstr "Installez 7zip depuis le menu des téléchargements, puis relancez le téléchargement choisi."
+
+msgid "Loading spinner list..."
+msgstr "Chargement des animations…"
+
+msgid "Online list unavailable. Installed spinners are available."
+msgstr "Liste en ligne indisponible. Les animations installées restent disponibles."
+
+msgid "Prefer 50x30"
+msgstr "Préférer 50×30"
+
+msgid "Press OK to choose a folder containing your channel picons. The skin only reads PNG files here for InfoBars and channel lists; it never downloads, changes or deletes them."
+msgstr "Appuyez sur OK pour choisir le dossier des picons. Le skin lit seulement les PNG pour les InfoBars et listes de chaînes, sans les modifier ni les supprimer."
+
+msgid "Radio mode"
+msgstr "Mode radio"
+
+msgid "Selected settings"
+msgstr "Sélection actuelle"
+
+msgid "Spinner download failed. Try again."
+msgstr "Échec du téléchargement. Réessayez."
+
+msgid "Storage for downloaded graphics sets, picons and other skin data. Saving a changed path creates hdg17_files here."
+msgstr "Emplacement des packs graphiques, picons et autres données téléchargées du skin. L'enregistrement d'un nouveau chemin crée ici hdg17_files."
+
+msgid "Storage for graphics sets, picons and data"
+msgstr "Stockage des packs graphiques, picons et données"
+
+msgid "System setting"
+msgstr "Réglage système"
+
+msgid "System setting keeps the image's original picon lookup. Prefer 50x30 uses picon_50x30, then picon for each missing logo. Save and restart the GUI."
+msgstr "Le réglage système conserve la recherche de picons de l’image. Préférer 50×30 utilise picon_50x30, puis picon pour chaque logo absent. Enregistrez et redémarrez l’interface."
+
+msgid "The spinner could not be changed. Your existing files were preserved."
+msgstr "L’animation n’a pas pu être modifiée. Vos fichiers existants ont été conservés."
+
+msgid "Unable to restore bundled default icons. Please reinstall the skin."
+msgstr "Impossible de restaurer les icônes d'origine. Réinstallez le skin."
+
+msgid "Add Timer"
+msgstr "Ajouter une programmation"
+
+msgid "Available space"
+msgstr "Espace disponible"
+
+msgid "Broadcast:"
+msgstr "Diffusion :"
+
+msgid "Choose another location"
+msgstr "Choisir un autre emplacement"
+
+msgid "Continue anyway"
+msgstr "Continuer quand même"
+
+msgid "Country:"
+msgstr "Pays :"
+
+msgid "Custom picon location"
+msgstr "Emplacement personnalisé des picons"
+
+msgid "Duration:"
+msgstr "Durée :"
+
+msgid "EPG Search"
+msgstr "Recherche dans l’EPG"
+
+msgid "EPG Search is not installed."
+msgstr "L’extension EPG Search n’est pas installée."
+
+msgid "FullHDGlass skin storage"
+msgstr "Stockage du skin FullHDGlass"
+
+msgid "Genre:"
+msgstr "Genre :"
+
+msgid "Goto Date/Time"
+msgstr "Aller à une date/heure"
+
+msgid "Internal storage download warning"
+msgstr "Attention ! Téléchargement dans la mémoire interne"
+
+msgid "Large downloads can fill receiver memory."
+msgstr "Les gros téléchargements peuvent saturer la mémoire du récepteur."
+
+msgid "Own picon folder"
+msgstr "Dossier des picons perso"
+
+msgid "PROGRAM INFO"
+msgstr "Informations sur le programme"
+
+msgid "Paths for Skin Data, Picons and Settings"
+msgstr "Chemins des données, picons et réglages"
+
+msgid "Rating:"
+msgstr "Note :"
+
+msgid "Selected picon folder does not exist."
+msgstr "Le dossier de picons sélectionné est introuvable."
+
+msgid "Spinner"
+msgstr "Animation d’attente"
+
+msgid "Station name:"
+msgstr "Nom de la station :"
+
+msgid "Station:"
+msgstr "Station :"
+
+msgid "Use own channel picons"
+msgstr "Picons de chaînes perso"
+
+msgid "Year:"
+msgstr "Année :"

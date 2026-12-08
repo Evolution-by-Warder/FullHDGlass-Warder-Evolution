@@ -1,0 +1,1894 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fhd glass17\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-01-15 16:59+0100\n"
+"PO-Revision-Date: 2022-01-15 16:59+0100\n"
+"Last-Translator: \n"
+"Language-Team: <shamann@pobox.sk>\n"
+"Language: hu_HU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
+"X-Poedit-Basepath: C:/temp/to_locale\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Generator: Poedit 2.1.1\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "No tuner data"
+msgstr "Tuner adatok hiányoznak"
+
+msgid " failed"
+msgstr "sikertelen"
+
+msgid "AutoColors"
+msgstr "Auto színek"
+
+msgid "White"
+msgstr "Fehér"
+
+msgid "Green"
+msgstr "Zöld"
+
+msgid "Orange"
+msgstr "Narancs"
+
+msgid "Red"
+msgstr "Piros"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Gray"
+msgstr "Szürke"
+
+msgid "Blue"
+msgstr "Kék"
+
+msgid "Yellow"
+msgstr "Sárga"
+
+msgid "Auto"
+msgstr "Automatikus"
+
+msgid "Type"
+msgstr "Típus"
+
+msgid "from image"
+msgstr "A rendszerképből"
+
+msgid "G17 (Ch. Name)"
+msgstr "G17 (csatornanév)"
+
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "only Picon"
+msgstr "Csak pikon"
+
+msgid "only Time"
+msgstr "Csak idő"
+
+msgid "VU+ (Ch. Name)"
+msgstr "VU+ (Csatornanév)"
+
+msgid "VU+ (Act. event)"
+msgstr "VU+ (Aktuális műsor)"
+
+msgid "VU+ (Ch. Name + Act. event)"
+msgstr "VU+ (Csatornanév + Aktuális műsor)"
+
+msgid "G17 (Act. event)"
+msgstr "G17 (aktuális műsor)"
+
+msgid "G17 (Ch. Name + Act. event)"
+msgstr "G17 (csatornanév + aktuális műsor)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Act. event)"
+msgstr "G17 (felül: csatornanév, alul: aktuális műsor)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Snr and Agc)"
+msgstr "G17 (felül: csatornanév, alul: SNR és AGC)"
+
+msgid "VU+ Ultimo"
+msgstr "VU+ Ultimo"
+
+msgid "Picon and Time"
+msgstr "Pikon és idő"
+
+msgid "Default 2"
+msgstr "Alapértelmezett 2"
+
+msgid "VU+ Duo2 Snr,Agc"
+msgstr "VU+ Duo2 Snr,Agc"
+
+msgid "VU+ Duo2 Snr,Agc,RPM,Temp."
+msgstr "VU+ Duo2 Snr,Agc,RPM,Temp."
+
+msgid "VU+ 4k Snr,Agc"
+msgstr "VU+ 4k Snr,Agc"
+
+msgid "Duo2 Snr,Agc,RPM,Temp. 2"
+msgstr "Duo2 Snr,Agc,RPM,Temp. 2"
+
+msgid "Classical"
+msgstr "Klasszikus"
+
+msgid "with ZZPicon"
+msgstr "ZZPiconnal"
+
+msgid "with Picon 400x240"
+msgstr "400 × 240-es piconnal"
+
+msgid "Glass17"
+msgstr "Glass17"
+
+msgid "Glass17(+next event)"
+msgstr "Glass17 (+ következő műsor)"
+
+msgid "with PIG(+next event)"
+msgstr "PIG-gel (+ Következő műsor)"
+
+msgid "Glass17(+next, date)"
+msgstr "Glass17 (+ következő műsor, dátum)"
+
+msgid "New style"
+msgstr "Új stílus"
+
+msgid "New style with PIG"
+msgstr "Új stílus PIG-gel"
+
+msgid "PIG(+next event,left)"
+msgstr "PIG (+ Következő műsor, bal oldalon)"
+
+msgid "PIG(+act,next,left)"
+msgstr "PIG (+ Aktuális műsor, Következő műsor, bal oldalon)"
+
+msgid "The Core 88"
+msgstr "The Core 88"
+
+msgid "PIG(+several event)"
+msgstr "PIG (+ Több műsor)"
+
+msgid "G17(+several event)"
+msgstr "G17 (+ több műsor)"
+
+msgid "New style(+several event)"
+msgstr "Új stílus (+ Több műsor)"
+
+msgid "PIG(+act,several,left)"
+msgstr "PIG (+ Aktuális műsor, Több műsor, bal oldalon)"
+
+msgid "with PIG"
+msgstr "PIG-gel"
+
+msgid "G17 events"
+msgstr "G17 műsorok"
+
+msgid "Big Icons"
+msgstr "Nagy ikonok"
+
+msgid "Poster"
+msgstr "Plakát"
+
+msgid "PIG + PIP"
+msgstr "PIG + PIP"
+
+msgid "PIP"
+msgstr "PIP"
+
+msgid "yes"
+msgstr "Igen"
+
+msgid "no"
+msgstr "Nem"
+
+msgid "Icons"
+msgstr "Ikonok"
+
+msgid "Icons Right"
+msgstr "Ikonok a jobb oldalon"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "List and Icon"
+msgstr "Lista és ikon"
+
+msgid "Icons Bar"
+msgstr "Ikonsáv"
+
+msgid "simply PIG"
+msgstr "Csak PIG"
+
+msgid "Sat and Prov"
+msgstr "Műhold és szolgáltató"
+
+msgid "only Sat"
+msgstr "Csak műhold"
+
+msgid "only Prov"
+msgstr "Csak szolgáltató"
+
+msgid "only Weather"
+msgstr "Csak időjárás"
+
+msgid "Sat and Weather"
+msgstr "Műhold és időjárás"
+
+msgid "Prov and Weather"
+msgstr "Szolgáltató és időjárás"
+
+msgid "Sat, Prov and Weather"
+msgstr "Műhold, szolgáltató és időjárás"
+
+msgid "InfoECM by Duri"
+msgstr "InfoECM által Duri"
+
+msgid "None"
+msgstr "egyik sem"
+
+msgid "Weather"
+msgstr "Időjárás"
+
+msgid "Standard"
+msgstr "Normál"
+
+msgid "Simple"
+msgstr "Egyszerű"
+
+msgid "Ecminfo only"
+msgstr "Csak ECM-adatok"
+
+msgid "Ecminfo and CAID"
+msgstr "ECM-adatok és CAID"
+
+msgid "CAID and SID"
+msgstr "CAID és SID"
+
+msgid "SID only"
+msgstr "Csak SID"
+
+msgid "CAID, SID, VPID"
+msgstr "CAID, SID, VPID"
+
+msgid "Percentage"
+msgstr "Százalék"
+
+msgid "Colored gauge"
+msgstr "Színes mérő"
+
+msgid "System info"
+msgstr "Rendszerinformáció"
+
+msgid "Event - extended description"
+msgstr "Műsor – részletes leírás"
+
+msgid "Side infobar"
+msgstr "Oldalsó információs sáv"
+
+msgid "Event and side infobar"
+msgstr "Műsor és oldalsó információs sáv"
+
+msgid "Event - now and next"
+msgstr "Aktuális műsor / Következő műsor"
+
+msgid "Event now/next and side infobar"
+msgstr "Aktuális műsor / Következő műsor + Oldalsó információs sáv"
+
+msgid "Black"
+msgstr "Fekete"
+
+msgid "with PIG(+ch.name,number)"
+msgstr "PIG-gel (+ Csatornanév, Szám)"
+
+msgid "no time"
+msgstr "Óra nélkül"
+
+msgid "with internet check"
+msgstr "Internetkapcsolat-ellenőrzéssel"
+
+msgid "with frame"
+msgstr "Kerettel"
+
+msgid "big"
+msgstr "Nagy"
+
+msgid "Autostop"
+msgstr "Automatikus leállítás"
+
+msgid "Roll back"
+msgstr "Visszagörgetés"
+
+msgid "Enhanced Weather"
+msgstr "Fokozott időjárás"
+
+msgid "Satellite"
+msgstr "műhold"
+
+msgid "Name"
+msgstr "név"
+
+msgid "Number"
+msgstr "szám"
+
+msgid "disabled"
+msgstr "Kikapcsolva"
+
+msgid "User defined path"
+msgstr "Felhasználói elérési út"
+
+msgid "Static"
+msgstr "Statikus"
+
+msgid "Dynamic"
+msgstr "Dinamikus"
+
+msgid "Animation"
+msgstr "Animáció"
+
+msgid "Transponder data"
+msgstr "Transzponderadatok"
+
+msgid "Real tuner data"
+msgstr "Valós tuneradatok"
+
+msgid "All available"
+msgstr "Minden elérhető"
+
+msgid "Selected in Netatmo plugin"
+msgstr "Netatmo bővítményben kiválasztva"
+
+msgid "IMDb"
+msgstr "IMDb"
+
+msgid "TMDb"
+msgstr "TMDb"
+
+msgid "Transparent"
+msgstr "Átlátszó"
+
+msgid "Full HD GLass17 spinner"
+msgstr "FullHDGlass17 betöltésjelző"
+
+msgid "Full HD Glass17 Setup"
+msgstr "FullHDGlass17 beállításai"
+
+msgid ""
+"Sorry, \"ftp\" is unavailable yet, check your internet connection or "
+"firewall settings !!!"
+msgstr ""
+"Sajnálom, ftp nem elérhető még, ellenőrizze az internetkapcsolatot vagy a "
+"tűzfal beállításait!"
+
+msgid "OLED type"
+msgstr "OLED kijelző mutassa"
+
+msgid "Set OLED off in Standby"
+msgstr "OLED  készenléti beállítása"
+
+msgid "Listbox font size"
+msgstr "Lista betűmérete"
+
+msgid "Mute picture transparency"
+msgstr "Némítás képének átlátszósága"
+
+msgid "Set binaries"
+msgstr "bináris beállítása"
+
+msgid "Style:"
+msgstr "Stílus:"
+
+msgid "Title color:"
+msgstr "Szín címe:"
+
+msgid "Picon default, marker, next ..."
+msgstr "Picon alapértelmezett, marker következő ..."
+
+msgid "Icons type"
+msgstr "Ikonok típusa"
+
+msgid "Menu type"
+msgstr "Menü típusa"
+
+msgid "Permanent Extra Infobar"
+msgstr "Állandó kiegészítő információs sáv"
+
+msgid "Standard Infobar type"
+msgstr "A szabványos információs sáv típusa"
+
+msgid "Volume type"
+msgstr "Hangerő típus"
+
+msgid "Set Volume and Mute positions"
+msgstr "Válassz hangerő és gyorshalkítás pozíciót"
+
+msgid "Channel selection type"
+msgstr "Csatorna választás típus"
+
+msgid "Movie selection type"
+msgstr "Filmválasztás típusa"
+
+msgid "EPG selection type"
+msgstr "EPG kiválasztás típusa"
+
+msgid "EventView type"
+msgstr "Műsornézet típusa"
+
+msgid "PIG type"
+msgstr "PIG típus"
+
+msgid "Extendend description font size"
+msgstr "A bővített leírás betűmérete"
+
+msgid "color"
+msgstr "szín"
+
+msgid "Channel selection font size"
+msgstr "A csatornalista betűmérete"
+
+msgid "EPG list font size"
+msgstr "Az EPG-lista betűmérete"
+
+msgid "Dish screen"
+msgstr "Antenna képernyő"
+
+msgid "AudioSelection"
+msgstr "Hangsávválasztás"
+
+msgid "Set PluginBrowser - OE 2.0"
+msgstr "PluginBrowser - OE 2.0 beállítása"
+
+msgid "Set user encoding.conf"
+msgstr "Válassz felhasználó encoding.conf"
+
+msgid "ChannelSelection 2xOK"
+msgstr "Csatorna választás 2xOK"
+
+msgid "Enable windowstylescrollbar"
+msgstr "Windowstylescrollbar engedélyezése"
+
+msgid "On/Off icons"
+msgstr "Be/ki ikonok"
+
+msgid "Service scan long list"
+msgstr "Bővített szolgáltatáskeresési lista"
+
+msgid "Extended Number ZAP Picon Size"
+msgstr "A számbillentyűs csatornaváltás piconmérete"
+
+msgid "GUI will now be restarted to activate restored options:"
+msgstr "A GUI most újraindul, hogy aktiválja az opciókat :"
+
+msgid "GUI will now be restarted, updated files founded !!!"
+msgstr "GUI most újraindul, frissített fájlok meglelve!"
+
+msgid "ECM and TP Status"
+msgstr "ECM- és transzponderállapot"
+
+msgid "No data"
+msgstr "Nincs adat"
+
+msgid "No info from Cam"
+msgstr "Nincs információ  Cam"
+
+msgid "Bitrate Stopped"
+msgstr "Bitráta Leállt"
+
+msgid "No info about Caids"
+msgstr "Nincs információ Caids"
+
+msgid "Free To Air"
+msgstr "Szabadon fogható"
+
+msgid "Starting Bitrate"
+msgstr "Bitráta indítása"
+
+msgid "Bitrate"
+msgstr "Bitráta"
+
+msgid "Btr: too high - stopped"
+msgstr "Btr: túl magas - leállt"
+
+msgid "Bitrate stopped"
+msgstr "Bitráta leállt"
+
+msgid "Preparing Bitrate"
+msgstr "bitráta előkészítése "
+
+msgid "Error reading CaIds !!!"
+msgstr "CaIds olvasási hiba !"
+
+msgid "Unsuported CA found, no correct ECM info !!!"
+msgstr "Nem támogatott CA található, nincs pontos ECM info !!!"
+
+msgid "Available:"
+msgstr "Elérhető:"
+
+msgid "Used:"
+msgstr "Használt:"
+
+msgid "Remaining:"
+msgstr "Maradt:"
+
+msgid "Radio"
+msgstr "Rádió"
+
+msgid "Streaming service"
+msgstr "Streamszolgáltatás"
+
+msgid "IP stream"
+msgstr "IP-adatfolyam"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Download menu"
+msgstr "Letöltés menü"
+
+msgid "Changelog"
+msgstr "Változtatási napló"
+
+msgid "Update"
+msgstr "Frissítés"
+
+msgid "Restore config"
+msgstr "Konfig. visszaállítása"
+
+msgid "Reset all settings of FHDG 17"
+msgstr "A FHDG 17 összes beállításának visszaállítása"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "EXTRA INFOBAR"
+msgstr "KIEGÉSZÍTŐ INFORMÁCIÓS SÁV"
+
+msgid "INFOBAR"
+msgstr "Információs sáv"
+
+msgid "POSTER"
+msgstr "POSZTER"
+
+msgid "HDD/SSD"
+msgstr "HDD/SSD"
+
+msgid "NETWORK"
+msgstr "HÁLÓZAT"
+
+msgid "MENU"
+msgstr "Menü"
+
+msgid "CHANNEL SELECTION"
+msgstr "CSATORNAVÁLASZTÁS"
+
+msgid "EPG SELECTION"
+msgstr "EPG-VÁLASZTÁS"
+
+msgid "EVENT VIEW"
+msgstr "MŰSORADATOK"
+
+msgid "SPECIAL INFO"
+msgstr "KÜLÖNLEGES INFO"
+
+msgid "USER INFO"
+msgstr "Felhasználói információ"
+
+msgid "NETATMO"
+msgstr "NETATMO"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "TUNER"
+msgstr "TUNER"
+
+msgid "ENHANCED WEATHER"
+msgstr "Bővített időjárás"
+
+msgid "WEATHER"
+msgstr "IDŐJÁRÁS"
+
+msgid "PATHS"
+msgstr "A skin konfigurációs fájljainak útvonalai"
+
+msgid "VOLUME"
+msgstr "HANGERŐ"
+
+msgid "LISTBOX FONT SIZE"
+msgstr "LISTA BETŰMÉRETE"
+
+msgid "ANIMATIONS"
+msgstr "ANIMÁCIÓK"
+
+msgid "OTHER"
+msgstr "MÁS"
+
+msgid "Color(s)"
+msgstr "Szín(ek)"
+
+msgid "ECM line type"
+msgstr "ECM line típusa:"
+
+msgid "ECM refresh time"
+msgstr "ECM frissítési idő"
+
+msgid "Enable show address in ECM info"
+msgstr "Cím mutatása az  ECM infóban"
+
+msgid "ECM info from current displayed channel only"
+msgstr "ECM-adatok csak a jelenleg megjelenített csatornáról"
+
+msgid "Display CW0/1 in Side bar"
+msgstr "CW0/1 megjelenítése az oldalsávban"
+
+msgid "Show PID in ECM line"
+msgstr "PID megjelenítése az ECM-sorban"
+
+msgid "Show CHID in ECM line"
+msgstr "CHID megjelenítése az ECM-sorban"
+
+msgid "ECM line"
+msgstr "ECM-sor"
+
+msgid "ECM Labels"
+msgstr "ECM-címkék"
+
+msgid "ECM Values"
+msgstr "ECM-értékek"
+
+msgid "Enable Enhanced Infobar"
+msgstr "Mutassa a teljes infosávot"
+
+msgid "Vertical Offset"
+msgstr "Függőleges eltolás"
+
+msgid "Date format"
+msgstr "Dátumformátum"
+
+msgid "Second picon type"
+msgstr "Második Picon típusa"
+
+msgid "Animated Weather Icons"
+msgstr "Animált időjárási ikonok"
+
+msgid "Animation speed (ms)"
+msgstr "Animáció sebessége (ms)"
+
+msgid "Enable icon"
+msgstr "Ikon engedélyezése"
+
+msgid "Enable icon of Unknown CAID"
+msgstr "Ismeretlen CAID ikonjának engedélyezése"
+
+msgid "Audio type of current track"
+msgstr "Az aktuális hangsáv formátuma"
+
+msgid "Progressive/Interlace detection"
+msgstr "Progresszív vagy váltottsoros kép felismerése"
+
+msgid "Tuner info"
+msgstr "Tunerinformációk"
+
+msgid "Hide SNR/AGC (Q/S) if value is 0"
+msgstr "SNR/AGC (Q/S) elrejtése, ha az érték 0"
+
+msgid "CI info"
+msgstr "CI-információk"
+
+msgid "Enable full bitrate info"
+msgstr "Mutassa a teljes bitráta infót"
+
+msgid "Bitrate auto stop limit"
+msgstr "Bitráta automatikus leállítása határérték"
+
+msgid "Enable eBitrateCalculator"
+msgstr "eBitrateCalculator engedélyezése"
+
+msgid "Show Satellite position in TP info"
+msgstr "Mutasd műholdas pozíciót TP info"
+
+msgid "Provider"
+msgstr "Szolgáltató"
+
+msgid "Temp/RPM"
+msgstr "Temp/RPM"
+
+msgid "CPU/Mem"
+msgstr "CPU/Mem"
+
+msgid "Temp. HDD/SSD"
+msgstr "Temp. HDD/SSD"
+
+msgid "Progress bar pixmap"
+msgstr "Folyamatjelző sáv képe"
+
+msgid "Progress bar background pixmap"
+msgstr "Folyamatjelző sáv háttérképe"
+
+msgid "CPU/Mem, RPM/Temp, Provider"
+msgstr "CPU/Mem, RPM/Temp, Szolgáltató"
+
+msgid "TP type"
+msgstr "Transzpondertípus"
+
+msgid "TP info"
+msgstr "Transzponderadatok"
+
+msgid "Video resolution"
+msgstr "Videófelbontás"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Time"
+msgstr "Idő"
+
+msgid "Seconds"
+msgstr "Másodperc"
+
+msgid "Channel name"
+msgstr "Csatornanév"
+
+msgid "Event now"
+msgstr "Aktuális műsor"
+
+msgid "Event next"
+msgstr "Következő műsor"
+
+msgid "Progress bar foreground"
+msgstr "Folyamatjelző sáv előtere"
+
+msgid "Progress bar background"
+msgstr "Folyamatjelző sáv háttere"
+
+msgid "Enable typewriting"
+msgstr "Írógépes megjelenítés"
+
+msgid "Ignore infobar timeout"
+msgstr "Hagyja figyelmen kívül az információs sáv határidejét"
+
+msgid "Enable fade"
+msgstr "Elhalványulás és felfutás engedélyezése"
+
+msgid "Speed of fade"
+msgstr "Elhalványulás sebessége"
+
+msgid "Enable fade in"
+msgstr "Fokozatos felfutási hatás engedélyezése"
+
+msgid "Show recording icon"
+msgstr "Felvételikon megjelenítése"
+
+msgid "Channel name type"
+msgstr "Csatorna neve Típus"
+
+msgid "Set Position"
+msgstr "Pozíció választása"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Search delay (s)"
+msgstr "Keresési késleltetés (mp)"
+
+msgid "Erase poster cache"
+msgstr "Posztergyorsítótár törlése"
+
+msgid "Removing current Poster"
+msgstr "Aktuális poszter eltávolítása"
+
+msgid "Movieplayer infobar HDD/SSD state"
+msgstr "HDD/SSD állapota a videolejátszó információs sávjában"
+
+msgid "Enable HDD/SSD power state check"
+msgstr "Engedély a HDD/SSD teljesítmény állapot ellenőrzésére"
+
+msgid "Wake up HDD/SSD if needed"
+msgstr "Ébredjen HDD/SSD, ha szükséges"
+
+msgid "Enable control of network status"
+msgstr "Hálózat állapotának ellenőrzése"
+
+msgid "IP Address"
+msgstr "IP-cím"
+
+msgid "Network speed"
+msgstr "Hálózati sebesség"
+
+msgid "Menu Icons"
+msgstr "Menü ikonok"
+
+msgid "Enable empty icons in Menu type - Icons"
+msgstr "Nem használt ikonok enged. Menü típus - Ikon"
+
+msgid "Enable Animation (Menu: Icons/Icons Bar)"
+msgstr "Animació engedélyezése (Menu: Icons/Icons Bar)"
+
+msgid "Display remaining time in extra EPG"
+msgstr "Hátralévő idő megjelenítése a kiegészítő EPG-ben"
+
+msgid "Text rolling type"
+msgstr "Szöveg gördülési  típus"
+
+msgid "Text rolling start delay"
+msgstr "Szöveg gördülési indításkésleltetési"
+
+msgid "Service name font size"
+msgstr "Csatornanév betűmérete"
+
+msgid "Service info font size"
+msgstr "Csatornainformációk betűmérete"
+
+msgid "Line height"
+msgstr "Sormagasság"
+
+msgid "EPG Description"
+msgstr "EPG-leírás"
+
+msgid "EPG Description - selected"
+msgstr "EPG-leírás (kijelölve)"
+
+msgid "Channel name - selected"
+msgstr "Csatornanév (kijelölve)"
+
+msgid "Enable Special info timeout"
+msgstr "Engedélyezi a speciális info timeout"
+
+msgid "extensions"
+msgstr "kiterjesztések"
+
+msgid "Special info in main menu"
+msgstr "Különleges info főmenü"
+
+msgid "Enable Permanent User info"
+msgstr "Enged. az állandó felhasználó infót"
+
+msgid "User info act./next switching"
+msgstr "Felhasználó info act./next switching"
+
+msgid "Station"
+msgstr "Állomás"
+
+msgid "Stations switch time"
+msgstr "Állomások váltási időköze"
+
+msgid "Enable OLED off in standby"
+msgstr "OLED kikapcsolása készenléti állapotban"
+
+msgid "Number of tuners"
+msgstr "Száma tunerek"
+
+msgid "Hide tuner in standby or missing tuner"
+msgstr "Tuner elrejtése készenlétben vagy hiányzó tuner esetén"
+
+msgid "Active"
+msgstr "Aktív"
+
+msgid "Active in the background"
+msgstr "A háttérben futó"
+
+msgid "Standby mode"
+msgstr "Készenléti mód"
+
+msgid "Missing"
+msgstr "Hiányzó"
+
+msgid "Recording"
+msgstr "Felvétel"
+
+msgid "Recording and live"
+msgstr "Felvétel és élő adás"
+
+msgid "Show Astronomical Information"
+msgstr "Csillagászati adatok megjelenítése"
+
+msgid "Temperature unit"
+msgstr "Hőmérséklet mértékegysége"
+
+msgid "UV index"
+msgstr "UV-index"
+
+msgid "Wind speed"
+msgstr "Szélsebesség"
+
+msgid "Weather Title"
+msgstr "Időjárás címe"
+
+msgid "Weather location"
+msgstr "Időjárás városa"
+
+msgid "Error"
+msgstr "Hiba"
+
+msgid "Reconnect time"
+msgstr "Kösse vissza időben"
+
+msgid "Display nighttime icons"
+msgstr "Éjszakai ikonok megjelenítése"
+
+msgid "Enable next city in Weather"
+msgstr "Következő város időjárásának megj. "
+
+msgid "API-Key OpenWeatherMap"
+msgstr "OpenWeatherMap API-kulcs"
+
+msgid "Forecast for more days"
+msgstr "Időjárás-előrejelzés további napokra"
+
+msgid "More days switch time"
+msgstr "További napok váltási időköze"
+
+msgid "Show yesterday"
+msgstr "Tegnap megjelenítése"
+
+msgid "Find a city"
+msgstr "Keresse meg a város"
+
+msgid "Weather Icons"
+msgstr "Időjárás ikonok"
+
+msgid "State"
+msgstr "Állapot"
+
+msgid "Warm"
+msgstr "Meleg"
+
+msgid "Cold"
+msgstr "Hideg"
+
+msgid "Fair"
+msgstr "Becsületes"
+
+msgid "temperature"
+msgstr "hőmérséklet"
+
+msgid "Picons/Icons path"
+msgstr "Piconok útvonala"
+
+msgid "FHDG Configuration file"
+msgstr "FHDG konfigurációs fájl"
+
+msgid "Path to satellites.xml"
+msgstr "A satellites.xml elérési útja"
+
+msgid "Bigger"
+msgstr "Nagyobb"
+
+msgid "Big"
+msgstr "Nagy"
+
+msgid "Medium"
+msgstr "Közepes"
+
+msgid "Small"
+msgstr "Kicsi"
+
+msgid "Smaller"
+msgstr "Kisebb"
+
+msgid "Enable Animations"
+msgstr "Animációk engedélyezése"
+
+msgid "(Infobar) Picon"
+msgstr "(Információs sáv) Picon"
+
+msgid "(Infobar) Second Picon"
+msgstr "(Információs sáv) Második picon"
+
+msgid "(Infobar) Poster"
+msgstr "(Információs sáv) Poszter"
+
+msgid "(Infobar) ECM line"
+msgstr "(Információs sáv) ECM-sor"
+
+msgid "(Infobar) TP info/type"
+msgstr "(Információs sáv) Transzponderadatok/típus"
+
+msgid "(Menu) Big Icons/Icons"
+msgstr "(Menü) Nagy ikonok/ikonok"
+
+msgid "(Channel selection) picon/Prov/Sat"
+msgstr "(Csatornalista) picon/szolgáltató/műhold"
+
+msgid "VTi SplitScreen"
+msgstr "VTi osztott képernyő"
+
+msgid "Reference separating char"
+msgstr "Referencia-elválasztó karakter"
+
+msgid "Ignore leading 0 in time"
+msgstr "Kezdő nulla figyelmen kívül hagyása az időben"
+
+msgid "Ignore leading 0 in date"
+msgstr "Kezdő nulla figyelmen kívül hagyása a dátumban"
+
+msgid "Calculation of channel numbers"
+msgstr "Csatornaszámok kiszámítása"
+
+msgid "Enable CAID PIDs"
+msgstr "CAID PIDs engedélyezése"
+
+msgid "Neutrino keymap"
+msgstr "Neutrinó kiosztás"
+
+msgid "Full HD Glass17 spinner"
+msgstr "FullHDGlass17 betöltésjelző"
+
+msgid "Localization of the skin"
+msgstr "Skin lokalizálása"
+
+msgid "Enable Clear memory"
+msgstr "Engedélyezze a memória tisztítását"
+
+msgid "Enable user encoding.conf"
+msgstr "Engedélyezi a felhasználó encoding.conf"
+
+msgid "RadioScreenSaver"
+msgstr "Rádiós képernyőkímélő"
+
+msgid "IPTV Radio Detection"
+msgstr "IPTV-rádió felismerése"
+
+msgid "Exit"
+msgstr "Kilép"
+
+msgid "now?"
+msgstr "most?"
+
+msgid "Erase finished successfully!"
+msgstr "A törlés sikeresen befejeződött!"
+
+msgid "Color Sample"
+msgstr "Színminta"
+
+msgid "Version:"
+msgstr "Változat:"
+
+msgid "Extra Screen"
+msgstr "Kiegészítő képernyő"
+
+msgid ""
+"Website: www.hdglass16.eu, Donation: PayPal account \"hd_glass@pobox.sk\""
+msgstr "Webhely: www.hdglass16.eu. Adományok PayPalon: hd_glass@pobox.sk"
+
+msgid "None files detected!"
+msgstr "Nem találtam fájlokat!"
+
+msgid "Error reading version info!"
+msgstr "Olvasási hiba verzió info!"
+
+msgid "New version:"
+msgstr "Új verzió:"
+
+msgid "detected"
+msgstr "észlelve"
+
+msgid "You have actual version installed, no update needed."
+msgstr "Az aktuális verzió van telepítve, nem szükséges frissítés."
+
+msgid "Installing package:"
+msgstr "Csomag telepítése:"
+
+msgid "Error while downloading file!"
+msgstr "Hiba a fájl letöltésekor!"
+
+msgid "Update finished successfully!"
+msgstr "Frissítés sikeresen befejeződött!"
+
+msgid "Do you want restart GUI to activate version"
+msgstr "Szeretnéd újraindítani a GUI-t aktiválni a verziót"
+
+msgid "Restart GUI now?"
+msgstr "Gui újraindítása most?"
+
+msgid "Error while updating to new version!!!"
+msgstr "Hiba a frissítésnél az új verzióra!"
+
+msgid "The file satellites.xml do not exists in selected dir"
+msgstr "A satellites.xml fájl nem található a kiválasztott mappában"
+
+msgid "GUI will now be restarted to activate changes in:"
+msgstr "GUI-t újra kell indítania a változások érvényesítésére:"
+
+msgid "Sorry, cannot create dir on path:"
+msgstr "Sajnálom, nem lehet létrehozni mappát a megadott útvonalon:"
+
+msgid "Fade cannot be used, alhpa file missing!!!"
+msgstr "Halványulást nem lehet használni, alhpa fájl hiányzik!!!"
+
+msgid "HDD/SSD power state check is not available for SH4"
+msgstr "HDD/SSD tápegység ellenőrzése nem áll rendelkezésre SH4"
+
+msgid "Set Clear memory"
+msgstr "Memória törlése"
+
+msgid "Set original encoding.conf"
+msgstr "Válassz eredeti encoding.conf"
+
+msgid "is incorrect, please, select existing/correct screen !!!"
+msgstr "helytelen, kérjük, válassza ki jelenlegi / helyes képernyő!"
+
+msgid "is incorrect, please, select correct icons !!!"
+msgstr "helytelen, kérjük, válassza ki a megfelelő ikonokat!"
+
+msgid "is incorrect, style will not be changed!!!"
+msgstr "helytelen, a stílus nem változik!!!"
+
+msgid "Save again to apply all setup changes without style change"
+msgstr "Mentse újra a beállításokat, hogy stílusváltás nélkül minden módosítás érvénybe lépjen"
+"Mentse újra,alkalmazza az összes beállítási változásokat stílusváltás nélkül "
+
+msgid "Special Info type"
+msgstr "Speciális Info típusa"
+
+msgid "User info type"
+msgstr "Felhasználó info típus"
+
+msgid "HDD/SSD state"
+msgstr "HDD/SSD állapot"
+
+msgid "10 days forecast"
+msgstr "10 napos előrejelzés"
+
+msgid "Do you want restart GUI to activate the screen:"
+msgstr "Szeretnéd újraindítani a GUI-t aktiválni a képernyőn:"
+
+msgid "Config loaded successfully!"
+msgstr "Config betöltése sikeres!"
+
+msgid "Welcome in setup"
+msgstr "Üdvözöljük a beállításokban"
+
+msgid "Wait for the file downloads to complete"
+msgstr "Várja meg, amíg a fájlok letöltése befejeződik"
+
+msgid "Select"
+msgstr "Választás"
+
+msgid "Cleaning Picons"
+msgstr "Tisztítás Picons"
+
+msgid "Start Download"
+msgstr "Letöltés indítása"
+
+msgid "picon white"
+msgstr "Fehér piconok"
+
+msgid "picon black"
+msgstr "Fekete piconok"
+
+msgid "picon 400x240"
+msgstr "400 × 240-es piconok"
+
+msgid "picon 220x132"
+msgstr "220 × 132-es piconok"
+
+msgid "piconProv 220x132"
+msgstr "220 × 132-es szolgáltató-piconok"
+
+msgid "piconSat 220x132"
+msgstr "220 × 132-es műhold-piconok"
+
+msgid "piconProv black"
+msgstr "Fekete szolgáltató-piconok"
+
+msgid "piconSat black"
+msgstr "Fekete műhold-piconok"
+
+msgid "piconCam black"
+msgstr "Fekete CAM-piconok"
+
+msgid "piconWeather black"
+msgstr "Fekete időjárási piconok"
+
+msgid "piconProv white"
+msgstr "Fehér szolgáltató-piconok"
+
+msgid "piconSat white"
+msgstr "Fehér műhold-piconok"
+
+msgid "piconCam white"
+msgstr "Fehér CAM-piconok"
+
+msgid "piconWeather white"
+msgstr "Fehér időjárási piconok"
+
+msgid "picon OLED"
+msgstr "OLED-piconok"
+
+msgid "ZZPicon"
+msgstr "ZZPicon"
+
+msgid "Help"
+msgstr "Súgó"
+
+msgid "Set of icons and prewievs"
+msgstr "Ikonok és előnézetek gyűjteménye"
+
+msgid "ExtraScreens graphics"
+msgstr "Kiegészítő képernyők grafikái"
+
+msgid "Menu icons"
+msgstr "Menüikonok"
+
+msgid "Weather icons"
+msgstr "Időjárási ikonok"
+
+msgid "Channelselection icons"
+msgstr "Csatornalista-ikonok"
+
+msgid "Result"
+msgstr "Eredmény"
+
+msgid "ERROR"
+msgstr "HIBA"
+
+msgid "Tool 7zip is missing, you can download it from DOWNLOAD MENU"
+msgstr "Hiányzik a 7zip eszköz; a LETÖLTÉS MENÜBŐL letölthető"
+
+msgid "SUCCESSFUL"
+msgstr "SIKERES"
+
+msgid "Total:"
+msgstr "Összesen:"
+
+msgid "Deleted:"
+msgstr "Törölt:"
+
+msgid "Sorry, too low free space"
+msgstr "Bocs, túl alacsony szabad hely"
+
+msgid "Required"
+msgstr "kötelező"
+
+msgid "Free"
+msgstr "ingyenes"
+
+msgid "failed"
+msgstr "sikertelen"
+
+msgid "file(s) downloaded/updated."
+msgstr "fájl (ok) letöltve / frissítve."
+
+msgid "file(s) from"
+msgstr "fájl (ok) a"
+
+msgid "Loading URL tools failed"
+msgstr "Az URL-eszközök betöltése sikertelen"
+
+msgid "Internet connection failed"
+msgstr "Az internetkapcsolat sikertelen"
+
+msgid "Unknown error detected, try again!!!"
+msgstr "Ismeretlen hiba, próbáld újra!!!"
+
+msgid "Previews downloaded successfully!"
+msgstr "Bemutatók letöltése sikeres!"
+
+msgid "Previews:"
+msgstr "Bemutató:"
+
+msgid "Delete"
+msgstr "Töröl"
+
+msgid "Edit color"
+msgstr "Szín szerkesztése"
+
+msgid "Style menu"
+msgstr "Menü stílusa"
+
+msgid "Sorry, you have entered a wrong color:"
+msgstr "Sajnáljuk,nincs ilyen szín:"
+
+msgid "Sorry, writing color:"
+msgstr "Szín írása nem sikerült:"
+
+msgid "failed !!!"
+msgstr "sikertelen !!!"
+
+msgid "Color:"
+msgstr "szín:"
+
+msgid "writed successfully !!!"
+msgstr "írás sikerült!!!"
+
+msgid "Sorry, write to g17Screens.cfg failed !!!"
+msgstr "Nem sikerült írni a g17Screens.cfg fájlba!"
+
+msgid "Changes writed successfully !!!"
+msgstr "Változások érvénybe léptek!!!"
+
+msgid "Edit"
+msgstr "Szerkeszt"
+
+msgid "Picon path"
+msgstr "Piconok elérési útja"
+
+msgid "Choose Icons"
+msgstr "Ikonok választása"
+
+msgid "No Changelog info !!!"
+msgstr "Nincs Changelog info !!!"
+
+msgid "Edit line"
+msgstr "szerkesztővonalat"
+
+msgid "Delete line"
+msgstr "Törlés vonalon"
+
+msgid "Add line"
+msgstr "Add vonalon"
+
+msgid "up"
+msgstr "fel"
+
+msgid "down"
+msgstr "le"
+
+msgid "Please enter a city name"
+msgstr "Kérem adjon meg egy város nevét"
+
+msgid "Website data reading timeout"
+msgstr "Időtúllépés a weboldal adatainak olvasásakor"
+
+msgid "None city detected"
+msgstr "Semmi város észlelt"
+
+#: Warder TEST194
+msgid "Choose satellite positions for channel picon downloads and updates."
+msgstr "Válassza ki azokat a műholdpozíciókat, amelyekhez csatornapikonokat tölt le és frissít."
+
+#: Warder TEST194
+msgid "Choose picon resolution for channel lists and skin screens."
+msgstr "Válassza ki a csatornalistákhoz és a skin képernyőihez használt ikonok felbontását."
+
+#: Warder TEST194
+msgid "Choose transparent, black or white channel picon artwork."
+msgstr "Válasszon átlátszó, fekete vagy fehér csatornaikonokat."
+
+#: Warder TEST194
+msgid "Choose where channel picons are downloaded and updated."
+msgstr "Válassza ki a csatornaikonok letöltési és frissítési helyét."
+
+#: Warder TEST194
+msgid "Choose whether to sync picons from TV lists or download full selected packages."
+msgstr "Válasszon a TV-listák szinkronizálása és a teljes kijelölt csomagok letöltése között."
+
+#: Warder TEST194
+msgid "No position selected"
+msgstr "Nincs pozíció kiválasztva"
+
+#: Warder TEST194
+msgid "Select at least one satellite position."
+msgstr "Válasszon ki legalább egy műholdpozíciót."
+
+#: Warder TEST194
+msgid "Updated:"
+msgstr "Frissítve:"
+
+#: Warder TEST194
+msgid "Selected upstream picons were not installed:"
+msgstr "A kijelölt upstream ikonok telepítése nem sikerült:"
+
+#: Warder TEST194
+msgid "selected receiver service(s) have no matching picon in the selected packages."
+msgstr "kijelölt vevőszolgáltatáshoz nincs megfelelő ikon a kiválasztott csomagokban."
+
+msgid "Choose an available channel picon size and the large channel selection icon package."
+msgstr "Válasszon elérhető csatornapikon-méretet és nagy csatornaválasztó ikoncsomagot."
+
+msgid "Choose a channel picon colour supported at the selected size."
+msgstr "Válasszon a kijelölt mérethez elérhető csatornapikon-színt."
+
+msgid "Choose the available provider picon variant."
+msgstr "Válasszon elérhető szolgáltatói pikontípust."
+
+msgid "Choose the available satellite picon variant."
+msgstr "Válasszon elérhető műholdas pikontípust."
+
+msgid "Choose black or white CAM picons."
+msgstr "Válasszon fekete vagy fehér CAM-pikonokat."
+
+msgid "Choose black or white weather information picons."
+msgstr "Válasszon fekete vagy fehér időjárás-pikonokat."
+
+msgid "Provider picons"
+msgstr "Szolgáltatói pikonok"
+
+msgid "Satellite picons"
+msgstr "Műholdas pikonok"
+
+msgid "CAM picons"
+msgstr "CAM-pikonok"
+
+msgid "Weather picons"
+msgstr "Időjárás-pikonok"
+
+msgid "Large for selected channel selection types"
+msgstr "Nagy ikonok a kiválasztott csatornalista-típusokhoz"
+
+msgid "No legacy picon archive is available for the selected positions and variant."
+msgstr "A kiválasztott pozíciókhoz és változathoz nem érhető el régi pikonarchívum."
+
+msgid "Invalid picon destination"
+msgstr "Érvénytelen pikonhely"
+
+msgid "Large channel selection icons (710 x 682)"
+msgstr "Nagy ikonok a kiválasztott csatornalista-típusokhoz (710 x 682)"
+
+# TEST196 Warder picon settings
+msgid "Satellite positions"
+msgstr "Műholdpozíciók"
+
+# TEST196 Warder picon settings
+msgid "Picon resolution"
+msgstr "Pikonfelbontás"
+
+# TEST196 Warder picon settings
+msgid "Picon colour"
+msgstr "Pikonok színe"
+
+# TEST196 Warder picon settings
+msgid "Picon location"
+msgstr "Pikonok helye"
+
+# TEST196 Warder picon settings
+msgid "Update method"
+msgstr "Frissítési mód"
+
+# TEST196 Warder picon settings
+msgid "No resolution selected"
+msgstr "Nincs kiválasztva felbontás"
+
+# TEST196 Warder picon settings
+msgid "No colour selected"
+msgstr "Nincs kiválasztva szín"
+
+# TEST196 Warder picon settings
+msgid "No update method selected"
+msgstr "Nincs kiválasztva frissítési módszer"
+
+# TEST196 Warder picon settings
+msgid "Receiver memory"
+msgstr "Vevő memóriája"
+
+# TEST196 Warder picon settings
+msgid "Hard disk"
+msgstr "Merevlemez"
+
+# TEST196 Warder picon settings
+msgid "USB storage"
+msgstr "USB-tárhely"
+
+# TEST196 Warder picon settings
+msgid "SD card"
+msgstr "SD-kártya"
+
+# TEST196 Warder picon settings
+msgid "MMC storage"
+msgstr "MMC-tárhely"
+
+# TEST196 Warder picon settings
+msgid "Root picon directory"
+msgstr "Piconok gyökérkönyvtára"
+
+# TEST196 Warder picon settings
+msgid "User defined"
+msgstr "Felhasználó által megadott"
+
+# TEST196 Warder picon settings
+msgid "User defined..."
+msgstr "Felhasználó által megadott..."
+
+# TEST196 Warder picon settings
+msgid "50 x 30 - Mini picons"
+msgstr "50 × 30 – Mini piconok"
+
+# TEST196 Warder picon settings
+msgid "220 x 132 - Picons"
+msgstr "220 × 132 – Piconok"
+
+# TEST196 Warder picon settings
+msgid "400 x 240 - Large picons"
+msgstr "400 × 240 – Nagy piconok"
+
+# TEST196 Warder picon settings
+msgid "710 x 682 - Large icons for selected channel list types"
+msgstr "710 × 682 – Nagy ikonok a kiválasztott csatornalistatípusokhoz"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV lists"
+msgstr "Szinkronizálás a TV-listákkal"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV and radio lists"
+msgstr "Szinkronizálás a TV- és rádiólistákkal"
+
+# TEST196 Warder picon settings
+msgid "Copy all; replace current selected-position picons"
+msgstr "Összes másolása; a kiválasztott pozíciók piconjainak cseréje"
+
+# TEST196 Warder picon settings
+msgid "Copy all; incremental update"
+msgstr "Összes másolása; növekményes frissítés"
+
+# TEST196 Warder picon settings
+msgid "Download destination:"
+msgstr "Letöltés célhelye:"
+
+# TEST196 Warder picon settings
+msgid "Choose 50 x 30, 220 x 132, 400 x 240 or 710 x 682 channel selection icons."
+msgstr "Válasszon 50 × 30, 220 × 132, 400 × 240 vagy 710 × 682 méretű csatornalista-ikonokat."
+
+# TEST196 Warder picon settings
+msgid "Choose how channel picons are synchronized or copied for selected positions."
+msgstr "Válassza ki, hogyan szinkronizálja vagy másolja a kiválasztott pozíciók csatornapiconjait."
+
+# TEST196 Warder picon settings
+msgid "Choose a resolution, colour, location and update method before downloading."
+msgstr "Letöltés előtt válasszon felbontást, színt, helyet és frissítési módszert."
+
+# TEST196 Warder picon settings
+msgid "Create picon directory?"
+msgstr "Létrehozza a piconok mappáját?"
+
+# TEST196 Warder picon settings
+msgid "Cannot create picon destination"
+msgstr "Nem hozható létre a piconok célmappája"
+
+# TEST196 Warder picon settings
+msgid "Picon destination is not writable"
+msgstr "A piconok célmappája nem írható"
+
+# TEST196 Warder picon settings
+msgid "Select an existing directory."
+msgstr "Válasszon egy meglévő mappát."
+
+# TEST196 Warder picon settings
+msgid "Cannot read picon destination"
+msgstr "Nem olvasható a piconok célmappája"
+
+# TEST196 Warder picon settings
+msgid "Could not remove stale selected-position picon"
+msgstr "Nem törölhető a kiválasztott pozíció elavult piconja"
+
+# TEST196 Warder picon settings
+msgid "Could not replace selected-position picons safely."
+msgstr "Nem sikerült biztonságosan lecserélni a kiválasztott pozíciók piconjait."
+
+# TEST196 Warder picon settings
+msgid "selected receiver services have no matching picon in the selected packages."
+msgstr "A vevő kiválasztott szolgáltatásaihoz nincs megfelelő picon a kijelölt csomagokban."
+
+# TEST196 Warder picon settings
+msgid "%d picon successfully updated"
+msgstr "%d picon sikeresen frissítve"
+
+# TEST196 Warder picon settings
+msgid "%d picons successfully updated"
+msgstr "%d picon sikeresen frissítve"
+
+# TEST196 Warder picon settings
+msgid "%d service selected"
+msgstr "%d szolgáltatás kiválasztva"
+
+# TEST196 Warder picon settings
+msgid "%d services selected"
+msgstr "%d szolgáltatás kiválasztva"
+
+# TEST196 localized download results
+msgid "No picons were downloaded."
+msgstr "Nem történt piconletöltés."
+
+# TEST196 localized download results
+msgid "%d of %d picons failed to install"
+msgstr "%d picon telepítése sikertelen a(z) %d közül"
+# TEST196 storage safety
+msgid "Selected storage is not mounted"
+msgstr "A kiválasztott tároló nincs csatolva"
+
+msgid "Provider logos"
+msgstr "Szolgáltatói logók"
+
+msgid "TV platform and service provider logos."
+msgstr "TV-platformok és szolgáltatók logói."
+
+msgid "Satellite logos"
+msgstr "Műholdlogók"
+
+msgid "Satellite logos and graphical identifiers."
+msgstr "Műholdlogók és grafikus azonosítók."
+
+msgid "%s / %s: %d picons updated; %d failures"
+msgstr "%s / %s: %d picon frissítve; %d hiba"
+
+msgid "Total: %d picons updated"
+msgstr "Összesen %d picon frissítve"
+
+msgid "Failures: %d"
+msgstr "Hibák: %d"
+
+msgid "PARTIAL SUCCESS"
+msgstr "RÉSZLEGES SIKER"
+
+
+# Completed operation result dialog button.
+msgid "Close"
+msgstr "Bezárás"
+
+# TEST202 auxiliary composite result counts.
+msgid "Fallback %d/%d; safe overlay %d/%d; errors %d"
+msgstr "Tartalék %d/%d; biztonságos réteg %d/%d; hibák %d"
+
+# Warder selector summary
+msgid "FastScan tables selected"
+msgstr "FastScan-táblák kiválasztva"
+
+msgid "Archive extraction failed"
+msgstr "Nem sikerült kibontani az archívumot"
+
+msgid "Catalog"
+msgstr "Katalógus"
+
+msgid "Channel manifest verified"
+msgstr "A csatornajegyzék ellenőrzése sikerült"
+
+msgid "Channel picons"
+msgstr "Csatornapikonok"
+
+msgid "Choose a resolution, colour and update method before downloading."
+msgstr "Letöltés előtt válassza ki a felbontást, a színt és a frissítés módját."
+
+msgid "Completed steps"
+msgstr "Befejezett lépések"
+
+msgid "Confirm selection"
+msgstr "Kiválasztás megerősítése"
+
+msgid "Download catalog verified"
+msgstr "A letöltési katalógus ellenőrzése sikerült"
+
+msgid "Download completed"
+msgstr "A letöltés befejeződött"
+
+msgid "Download completed with errors"
+msgstr "A letöltés hibákkal fejeződött be"
+
+msgid "Download is not available yet."
+msgstr "A fájl még nem tölthető le."
+
+msgid "Download progress"
+msgstr "A letöltés állapota"
+
+msgid "Downloaded package checksum does not match!"
+msgstr "A letöltött csomag ellenőrzőösszege nem egyezik!"
+
+msgid "Downloading"
+msgstr "Letöltés"
+
+msgid "Extracting"
+msgstr "Kibontás"
+
+msgid "Invalid Warder download catalog entry."
+msgstr "Érvénytelen bejegyzés a Warder letöltési katalógusában."
+
+msgid "Invalid extraction path"
+msgstr "Érvénytelen kibontási útvonal"
+
+msgid "Invalid update metadata."
+msgstr "Érvénytelen frissítési metaadatok."
+
+msgid "Preparing channel packages"
+msgstr "Csatornacsomagok előkészítése"
+
+msgid "Preparing downloads"
+msgstr "Letöltések előkészítése"
+
+msgid "Preserved legacy archive is not available in Warder migration catalogue"
+msgstr "A megőrzött régi archívum nem érhető el a Warder áttelepítési katalógusában"
+
+msgid "Prime Time clock"
+msgstr "A főműsoridő kezdete"
+
+msgid "Select country"
+msgstr "Ország kiválasztása"
+
+msgid "Show Prime Time for selected channel"
+msgstr "A kiválasztott csatorna főműsoridejének megjelenítése"
+
+msgid "Sorry, download server is unavailable, check your internet connection !!!"
+msgstr "A letöltési kiszolgáló nem érhető el. Ellenőrizze az internetkapcsolatot."
+
+msgid "System spinner restore failed"
+msgstr "Nem sikerült visszaállítani a rendszer várakozási animációját"
+
+msgid "System spinner restored"
+msgstr "A rendszer várakozási animációja visszaállítva"
+
+msgid "This download is not available in Warder repository yet."
+msgstr "Ez a fájl még nem érhető el a Warder tárolójában."
+
+msgid "Unsafe Warder download catalog entry."
+msgstr "Nem biztonságos bejegyzés a Warder letöltési katalógusában."
+
+msgid "Verifying"
+msgstr "Ellenőrzés"
+
+msgid "Verifying and installing"
+msgstr "Ellenőrzés és telepítés"
+
+msgid "Warder channel picon publication is currently unavailable."
+msgstr "A Warder által közzétett csatornapikonok jelenleg nem érhetők el."
+
+msgid "Warder channel picons"
+msgstr "Warder csatornapikonok"
+
+msgid "Warder picons were skipped; other selected downloads will continue."
+msgstr "A Warder pikonjai kimaradtak. A többi kijelölt fájl letöltése folytatódik."
+
+msgid "picons"
+msgstr "pikonok"
+
+msgid "7zip is not available for this receiver architecture."
+msgstr "A 7zip nem érhető el ehhez a vevőarchitektúrához."
+
+msgid "Back"
+msgstr "Vissza"
+
+msgid "Channel-list picon source"
+msgstr "Csatornalista piconforrása"
+
+msgid "Choose the waiting animation. Save to apply it after a GUI restart."
+msgstr "Válassza ki a várakozási animációt. Mentés után a kezelőfelület újraindításakor lép életbe."
+
+msgid "Choose where to save the backup configuration file hdg17.conf. Default: /usr/share/enigma2/hd_glass17/. Press OK to choose another folder, then SAVE to save the backup."
+msgstr "Itt választható ki a hdg17.conf biztonsági konfigurációs fájl mappája. Alapértelmezett: /usr/share/enigma2/hd_glass17/. OK: másik mappa; SAVE: mentés."
+
+msgid "Choose with OK"
+msgstr "Kiválasztás az OK gombbal"
+
+msgid "Configure the FullHDGlass skin"
+msgstr "FullHDGlass felület beállítása"
+
+msgid "Confirm"
+msgstr "Megerősítés"
+
+msgid "DAB+ information"
+msgstr "DAB+ információk"
+
+msgid "Default spinner of image"
+msgstr "Az image alapértelmezett animációja"
+
+msgid "Dove"
+msgstr "Galamb"
+
+msgid "Downloading selected spinner..."
+msgstr "A kiválasztott animáció letöltése…"
+
+msgid "Enable this option to display your own channel picons from a selected folder. Downloads still use Warder storage; your folder is never modified."
+msgstr "Engedélyezze saját csatornapikonjait egy kiválasztott mappából. A letöltések a Warder tárhelyét használják; fájljai érintetlenek maradnak."
+
+msgid "FullHDGlass configuration"
+msgstr "FullHDGlass Warder Evolution"
+
+msgid "Install 7zip from the Download menu, then retry the selected download."
+msgstr "Telepítse a 7zip programot a Letöltés menüből, majd próbálja újra a kiválasztott letöltést."
+
+msgid "Loading spinner list..."
+msgstr "Animációlista betöltése…"
+
+msgid "Online list unavailable. Installed spinners are available."
+msgstr "Az online lista nem érhető el. A telepített animációk elérhetők."
+
+msgid "Prefer 50x30"
+msgstr "50×30 előnyben"
+
+msgid "Press OK to choose a folder containing your channel picons. The skin only reads PNG files here for InfoBars and channel lists; it never downloads, changes or deletes them."
+msgstr "Nyomjon OK-t a pikonmappa kiválasztásához. A felület csak olvassa az InfoBarok és csatornalisták PNG fájljait, nem módosít és nem töröl."
+
+msgid "Radio mode"
+msgstr "Rádió üzemmód"
+
+msgid "Selected settings"
+msgstr "Kiválasztva"
+
+msgid "Spinner download failed. Try again."
+msgstr "Az animáció letöltése sikertelen. Próbálja újra."
+
+msgid "Storage for downloaded graphics sets, picons and other skin data. Saving a changed path creates hdg17_files here."
+msgstr "Letöltött grafikai készletek, piconok és egyéb skinadatok helye. A módosított útvonal mentésekor itt jön létre a hdg17_files."
+
+msgid "Storage for graphics sets, picons and data"
+msgstr "Grafikai csomagok, piconok és adatok tárhelye"
+
+msgid "System setting"
+msgstr "Rendszerbeállítás"
+
+msgid "System setting keeps the image's original picon lookup. Prefer 50x30 uses picon_50x30, then picon for each missing logo. Save and restart the GUI."
+msgstr "A rendszerbeállítás megtartja az image eredeti piconkeresését. Az 50×30 mód a picon_50x30 mappát használja, hiányzó logónál a picon mappát. Ments és indítsd újra a GUI-t."
+
+msgid "The spinner could not be changed. Your existing files were preserved."
+msgstr "Az animáció nem módosítható. A meglévő fájlok megmaradtak."
+
+msgid "Unable to restore bundled default icons. Please reinstall the skin."
+msgstr "Az alapértelmezett ikonok visszaállítása sikertelen. Telepítse újra a skint."
+
+msgid "Add Timer"
+msgstr "Időzítő hozzáadása"
+
+msgid "Available space"
+msgstr "Szabad tárhely"
+
+msgid "Broadcast:"
+msgstr "Sugárzás:"
+
+msgid "Choose another location"
+msgstr "Másik hely kiválasztása"
+
+msgid "Continue anyway"
+msgstr "Folytatás mindenképpen"
+
+msgid "Country:"
+msgstr "Ország:"
+
+msgid "Custom picon location"
+msgstr "Egyéni piconhely"
+
+msgid "Duration:"
+msgstr "Időtartam:"
+
+msgid "EPG Search"
+msgstr "EPG-keresés"
+
+msgid "EPG Search is not installed."
+msgstr "Az EPG Search bővítmény nincs telepítve."
+
+msgid "FullHDGlass skin storage"
+msgstr "FullHDGlass skin tárhelye"
+
+msgid "Genre:"
+msgstr "Műfaj:"
+
+msgid "Goto Date/Time"
+msgstr "Ugrás dátumhoz/időponthoz"
+
+msgid "Internal storage download warning"
+msgstr "Figyelem! Letöltés a belső tárhelyre"
+
+msgid "Large downloads can fill receiver memory."
+msgstr "A nagy letöltések megtölthetik a vevőegység memóriáját."
+
+msgid "Own picon folder"
+msgstr "Saját pikonmappa"
+
+msgid "PROGRAM INFO"
+msgstr "Műsorinformáció"
+
+msgid "Paths for Skin Data, Picons and Settings"
+msgstr "Skinadatok, piconok és beállítások útvonalai"
+
+msgid "Rating:"
+msgstr "Értékelés:"
+
+msgid "Selected picon folder does not exist."
+msgstr "A kiválasztott pikonmappa nem létezik."
+
+msgid "Spinner"
+msgstr "Várakozásjelző"
+
+msgid "Station name:"
+msgstr "Állomás neve:"
+
+msgid "Station:"
+msgstr "Állomás:"
+
+msgid "Use own channel picons"
+msgstr "Saját csatornapikonok"
+
+msgid "Year:"
+msgstr "Év:"

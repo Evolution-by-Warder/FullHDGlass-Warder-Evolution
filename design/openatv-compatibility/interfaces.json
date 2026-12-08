@@ -1,0 +1,901 @@
+{
+  "schema": 1,
+  "project": "FullHDGlass",
+  "reviewed_upstream": "26544b4af938b462c251135810e229e897689bc2",
+  "baseline_upstream": "13e055d3e172679c4c3fb16da1b0462d0bd8b660",
+  "modules": {
+    "Components.ActionMap": [
+      "ActionMap",
+      "NumberActionMap"
+    ],
+    "Components.Console": [
+      "Console"
+    ],
+    "Components.Converter.Converter": [
+      "Converter"
+    ],
+    "Components.Converter.Poll": [
+      "Poll"
+    ],
+    "Components.Element": [
+      "ElementError",
+      "cached"
+    ],
+    "Components.FileList": [
+      "FileList"
+    ],
+    "Components.GUIComponent": [
+      "GUIComponent"
+    ],
+    "Components.HTMLComponent": [
+      "HTMLComponent"
+    ],
+    "Components.Harddisk": [
+      "harddiskmanager"
+    ],
+    "Components.Input": [
+      "Input"
+    ],
+    "Components.Label": [
+      "Label"
+    ],
+    "Components.Language": [
+      "language"
+    ],
+    "Components.MenuList": [
+      "MenuList"
+    ],
+    "Components.MultiContent": [
+      "MultiContentEntryPixmap",
+      "MultiContentEntryPixmapAlphaBlend",
+      "MultiContentEntryPixmapAlphaTest",
+      "MultiContentEntryText"
+    ],
+    "Components.NimManager": [
+      "nimmanager"
+    ],
+    "Components.Pixmap": [
+      "MovingPixmap",
+      "Pixmap"
+    ],
+    "Components.PluginComponent": [
+      "plugins"
+    ],
+    "Components.ProgressBar": [
+      "ProgressBar"
+    ],
+    "Components.Renderer.Canvas": [
+      "Canvas"
+    ],
+    "Components.Renderer.Picon": [
+      "getPiconName"
+    ],
+    "Components.Renderer.Pig": [
+      "Pig"
+    ],
+    "Components.Renderer.Renderer": [
+      "Renderer"
+    ],
+    "Components.ScrollLabel": [
+      "ScrollLabel"
+    ],
+    "Components.Sensors": [
+      "sensors"
+    ],
+    "Components.ServiceEventTracker": [
+      "ServiceEventTracker"
+    ],
+    "Components.Sources.CanvasSource": [
+      "CanvasSource"
+    ],
+    "Components.Sources.List": [
+      "List"
+    ],
+    "Components.Sources.StaticText": [
+      "StaticText"
+    ],
+    "Components.SystemInfo": [
+      "SystemInfo",
+      "VideoCodec"
+    ],
+    "Components.VariableText": [
+      "VariableText"
+    ],
+    "Components.VariableValue": [
+      "VariableValue"
+    ],
+    "Components.VolumeBar": [
+      "VolumeBar"
+    ],
+    "Components.config": [
+      "ConfigBoolean",
+      "ConfigElement",
+      "ConfigPassword",
+      "ConfigSubsection",
+      "ConfigText",
+      "ConfigYesNo",
+      "KEY_0",
+      "KEY_ASCII",
+      "KEY_BACKSPACE",
+      "KEY_DELETE",
+      "KEY_END",
+      "KEY_HOME",
+      "KEY_LEFT",
+      "KEY_NUMBERS",
+      "KEY_OK",
+      "KEY_RIGHT",
+      "KEY_TIMEOUT",
+      "KEY_TOGGLEOW",
+      "config",
+      "configfile"
+    ],
+    "Screens.ChannelSelection": [
+      "service_types_radio",
+      "service_types_tv"
+    ],
+    "Screens.EpgSelection": [
+      "EPGSelection",
+      "EPGSelectionBase",
+      "EPGSelectionGrid",
+      "EPGStandardButtons"
+    ],
+    "Screens.InfoBar": [
+      "InfoBar"
+    ],
+    "Screens.InfoBarGenerics": [
+      "InfoBarPlugins"
+    ],
+    "Screens.InputBox": [
+      "InputBox"
+    ],
+    "Screens.MessageBox": [
+      "MessageBox"
+    ],
+    "Screens.PictureInPicture": [
+      "PictureInPicture"
+    ],
+    "Screens.Screen": [
+      "Screen"
+    ],
+    "Screens.Setup": [
+      "Setup",
+      "getSetupTitle"
+    ],
+    "Screens.Standby": [
+      "TryQuitMainloop"
+    ],
+    "Screens.VirtualKeyBoard": [
+      "VirtualKeyBoard"
+    ],
+    "Tools.Directories": [
+      "SCOPE_CURRENT_SKIN",
+      "SCOPE_SKIN",
+      "fileExists",
+      "resolveFilename"
+    ],
+    "Tools.HardwareInfo": [
+      "HardwareInfo"
+    ],
+    "Tools.LoadPixmap": [
+      "LoadPixmap"
+    ],
+    "Tools.Transponder": [
+      "ConvertToHumanReadable"
+    ],
+    "Components.ConfigList": [
+      "ConfigList"
+    ]
+  },
+  "contracts": [
+    {
+      "module": "Components.ActionMap",
+      "class": "ActionMap",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, contexts=None, actions=None, prio=0, parentScreen=None"
+    },
+    {
+      "module": "Components.Console",
+      "class": "Console",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, binary=False"
+    },
+    {
+      "module": "Components.Converter.Converter",
+      "class": "Converter",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, tokens"
+    },
+    {
+      "module": "Components.Converter.Poll",
+      "class": "Poll",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.Element",
+      "class": "ElementError",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, message"
+    },
+    {
+      "module": "Components.FileList",
+      "class": "FileList",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, directory, showDirectories=True, showFiles=True, showMountpoints=True, matchingPattern=None, useServiceRef=False, inhibitDirs=False, inhibitMounts=False, isTop=False, additionalExtensions=None, sortDirs='0.0', sortFiles='0.0', firstDirs=True, showCurrentDirectory=False, enableWrapAround=False"
+    },
+    {
+      "module": "Components.GUIComponent",
+      "class": "GUIComponent",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.HTMLComponent",
+      "class": "HTMLComponent",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.Input",
+      "class": "Input",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, text='', maxSize=False, visible_width=False, type=TEXT, currPos=0, allMarked=True"
+    },
+    {
+      "module": "Components.Label",
+      "class": "Label",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, text=''"
+    },
+    {
+      "module": "Components.MenuList",
+      "class": "MenuList",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, menuList, enableWrapAround=None, content=eListboxPythonStringContent"
+    },
+    {
+      "module": "Components.Pixmap",
+      "class": "Pixmap",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.Pixmap",
+      "class": "MovingPixmap",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.ProgressBar",
+      "class": "ProgressBar",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.Renderer.Canvas",
+      "class": "Canvas",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.Renderer.Pig",
+      "class": "Pig",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.Renderer.Renderer",
+      "class": "Renderer",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.ScrollLabel",
+      "class": "ScrollLabel",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, text=''"
+    },
+    {
+      "module": "Components.ServiceEventTracker",
+      "class": "ServiceEventTracker",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, screen, eventmap"
+    },
+    {
+      "module": "Components.Sources.CanvasSource",
+      "class": "CanvasSource",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.Sources.List",
+      "class": "List",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, list=None, enableWrapAround=None, item_height=0, fonts=None, templateName=None, indexNames=None"
+    },
+    {
+      "module": "Components.Sources.StaticText",
+      "class": "StaticText",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, text='', filter=lambda x: x"
+    },
+    {
+      "module": "Components.VariableText",
+      "class": "VariableText",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.VariableValue",
+      "class": "VariableValue",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.VolumeBar",
+      "class": "VolumeBar",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigElement",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigBoolean",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, default=False, descriptions=None, graphic=True"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigYesNo",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, default=False, graphic=True"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigText",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, default='', fixed_size=True, visible_width=False"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigPassword",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, default='', fixed_size=False, visible_width=False, censor='•'"
+    },
+    {
+      "module": "Components.config",
+      "class": "ConfigSubsection",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGSelectionBase",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, epgConfig, startBouquet=None, startRef=None, bouquets=None"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGSelectionGrid",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, zapFunc=None, startBouquet=None, startRef=None, bouquets=None, graphic=False, epgType=EPG_TYPE_GRAPH"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGSelection",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, service=None, zapFunc=None, eventid=None, bouquetChangeCB=None, serviceChangeCB=None, EPGtype=None, StartBouquet=None, StartRef=None, bouquets=None"
+    },
+    {
+      "module": "Screens.InfoBar",
+      "class": "InfoBar",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session"
+    },
+    {
+      "module": "Screens.InfoBarGenerics",
+      "class": "InfoBarPlugins",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.InputBox",
+      "class": "InputBox",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, title='', windowTitle=_('Input'), useableChars=None, **kwargs"
+    },
+    {
+      "module": "Screens.MessageBox",
+      "class": "MessageBox",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, text, type=TYPE_YESNO, timeout=-1, list=None, default=True, closeOnAnyKey=False, enableInput=True, msgBoxID=None, typeIcon=None, timeoutDefault=None, windowTitle=None, skinName=None, close_on_any_key=False, enable_input=True, timeout_default=None, title=None, picon=None, skin_name=None, simple=None"
+    },
+    {
+      "module": "Screens.PictureInPicture",
+      "class": "PictureInPicture",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session"
+    },
+    {
+      "module": "Screens.Screen",
+      "class": "Screen",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, parent=None, mandatoryWidgets=None, enableHelp=False"
+    },
+    {
+      "module": "Screens.Setup",
+      "class": "Setup",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, setup, plugin=None, PluginLanguageDomain=None"
+    },
+    {
+      "module": "Screens.Standby",
+      "class": "TryQuitMainloop",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, retvalue=QUIT_SHUTDOWN, timeout=-1, default_yes=True"
+    },
+    {
+      "module": "Screens.VirtualKeyBoard",
+      "class": "VirtualKeyBoard",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self, session, title=_('Virtual Keyboard Text:'), text='', maxSize=False, visible_width=False, type=Input.TEXT, currPos=None, allMarked=False, style=VirtualKeyboard.VKB_ENTER_ICON, windowTitle=None"
+    },
+    {
+      "module": "Tools.HardwareInfo",
+      "class": "HardwareInfo",
+      "kind": "signature",
+      "method": "__init__",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.Screen",
+      "class": "Screen",
+      "kind": "signature",
+      "method": "setTitle",
+      "expected": "self, title, showPath=True"
+    },
+    {
+      "module": "Screens.Screen",
+      "class": "Screen",
+      "kind": "signature",
+      "method": "close",
+      "expected": "self, *retVal"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGSelectionBase",
+      "kind": "signature",
+      "method": "enterDateTime",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGSelectionBase",
+      "kind": "signature",
+      "method": "RecordTimerQuestion",
+      "expected": "self, manual=False"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGSelectionBase",
+      "kind": "signature",
+      "method": "openEPGSearch",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGSelectionBase",
+      "kind": "signature",
+      "method": "closeEventViewDialog",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGStandardButtons",
+      "kind": "signature",
+      "method": "_btn_red",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGStandardButtons",
+      "kind": "signature",
+      "method": "_btn_green",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGStandardButtons",
+      "kind": "signature",
+      "method": "_btn_yellow",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGStandardButtons",
+      "kind": "signature",
+      "method": "_btn_blue",
+      "expected": "self"
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGStandardButtons",
+      "kind": "signature",
+      "method": "_updateButtonText",
+      "expected": "self"
+    },
+    {
+      "module": "Components.SystemInfo",
+      "class": "VideoCodec",
+      "kind": "signature",
+      "method": "getName",
+      "expected": "videoType, default='N/A'"
+    },
+    {
+      "module": "Screens.Setup",
+      "class": "Setup",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "footnote": "Label",
+          "description": "Label"
+        },
+        "mandatory_widgets": [
+          "config",
+          "description",
+          "footnote"
+        ]
+      }
+    },
+    {
+      "module": "Screens.VirtualKeyBoard",
+      "class": "VirtualKeyboard",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "prompt": "Label",
+          "text": "Input",
+          "list": "VirtualKeyboardList",
+          "mode": "Label",
+          "locale": "Label",
+          "language": "Label",
+          "key_info": "StaticText",
+          "key_red": "StaticText",
+          "key_green": "StaticText",
+          "key_yellow": "StaticText",
+          "key_blue": "StaticText",
+          "key_text": "StaticText",
+          "key_help": "StaticText"
+        },
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Screens.PluginBrowser",
+      "class": "PackageAction",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "quickselect": "Label",
+          "description": "Label",
+          "key_red": "StaticText",
+          "key_green": "StaticText",
+          "key_yellow": "StaticText",
+          "key_blue": "StaticText",
+          "key_menu": "StaticText"
+        },
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Screens.ParentalControlSetup",
+      "class": "ParentalControlSetup",
+      "kind": "display",
+      "expected": {
+        "components": {},
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Screens.ParentalControlSetup",
+      "class": "ParentalControlChangePin",
+      "kind": "display",
+      "expected": {
+        "components": {},
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Screens.TextBox",
+      "class": "TextBox",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "key_red": "StaticText"
+        },
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Screens.SwapManager",
+      "class": "Swap",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "key_yellow": "StaticText",
+          "key_blue": "StaticText",
+          "swapname_summary": "StaticText",
+          "swapactive_summary": "StaticText"
+        },
+        "mandatory_widgets": []
+      },
+      "variant_review": "8.0 ed5ece12c32264fccd61f2bc65b4635954e7efd4 backports the Setup-based Swap controller already reviewed on 8.0-next/master. The legacy 8.0 c1b227e Screen/Label alternative no longer matches this moving branch; all current refs use the unchanged default component contract and native Setup layout."
+    },
+    {
+      "module": "Screens.Toast",
+      "class": "ToastScreen",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "background": "Label",
+          "glyph": "Label",
+          "text": "Label"
+        },
+        "mandatory_widgets": [
+          "background",
+          "glyph",
+          "text"
+        ]
+      }
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGSelectionBase",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "lab1": "Label",
+          "key_red": "StaticText",
+          "key_green": "StaticText",
+          "key_yellow": "StaticText",
+          "key_blue": "StaticText",
+          "key_menu": "StaticText",
+          "key_info": "StaticText",
+          "key_text": "StaticText",
+          "key_epg": "StaticText",
+          "key_play": "StaticText"
+        },
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Screens.EpgSelection",
+      "class": "EPGStandardButtons",
+      "kind": "display",
+      "expected": {
+        "components": {},
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Components.EpgConfig",
+      "kind": "epg-config",
+      "expected": {
+        "fields": {
+          "config.epgselection.grid": "ConfigSubsection",
+          "config.epgselection.grid.showbouquet": "ConfigYesNo",
+          "config.epgselection.grid.browse_mode": "ConfigSelection",
+          "config.epgselection.grid.preview_mode": "ConfigYesNo",
+          "config.epgselection.grid.type_mode": "ConfigSelection",
+          "config.epgselection.grid.roundto": "ConfigSelection",
+          "config.epgselection.grid.histminutes": "ConfigSelection",
+          "config.epgselection.grid.prevtime": "ConfigClock",
+          "config.epgselection.grid.prevtimeperiod": "ConfigSelection",
+          "config.epgselection.grid.primetime": "ConfigClock",
+          "config.epgselection.grid.startmode": "ConfigSelection",
+          "config.epgselection.grid.servicetitle_mode": "ConfigSelection",
+          "config.epgselection.grid.servicename_alignment": "ConfigSelection",
+          "config.epgselection.grid.event_alignment": "ConfigSelection",
+          "config.epgselection.grid.servfs": "ConfigSelectionNumber",
+          "config.epgselection.grid.eventfs": "ConfigSelectionNumber",
+          "config.epgselection.grid.timelinefs": "ConfigSelectionNumber",
+          "config.epgselection.grid.timeline24h": "ConfigYesNo",
+          "config.epgselection.grid.itemsperpage": "ConfigSelection",
+          "config.epgselection.grid.pig": "ConfigYesNo",
+          "config.epgselection.grid.heightswitch": "NoSave",
+          "config.epgselection.grid.servicewidth": "ConfigSelectionNumber",
+          "config.epgselection.grid.piconwidth": "ConfigSelectionNumber",
+          "config.epgselection.grid.infowidth": "ConfigSelectionNumber",
+          "config.epgselection.grid.rec_icon_height": "ConfigSelection",
+          "config.epgselection.grid.btn_ok": "ConfigSelection",
+          "config.epgselection.grid.btn_oklong": "ConfigSelection",
+          "config.epgselection.grid.btn_epg": "ConfigSelection",
+          "config.epgselection.grid.btn_epglong": "ConfigSelection",
+          "config.epgselection.grid.btn_info": "ConfigSelection",
+          "config.epgselection.grid.btn_infolong": "ConfigSelection",
+          "config.epgselection.grid.btn_rec": "ConfigSelection",
+          "config.epgselection.grid.btn_reclong": "ConfigSelection",
+          "config.epgselection.grid.btn_channelup": "ConfigSelection",
+          "config.epgselection.grid.btn_channeldown": "ConfigSelection",
+          "config.epgselection.grid.btn_red": "ConfigSelection",
+          "config.epgselection.grid.btn_redlong": "ConfigSelection",
+          "config.epgselection.grid.btn_green": "ConfigSelection",
+          "config.epgselection.grid.btn_greenlong": "ConfigSelection",
+          "config.epgselection.grid.btn_yellow": "ConfigSelection",
+          "config.epgselection.grid.btn_yellowlong": "ConfigSelection",
+          "config.epgselection.grid.btn_blue": "ConfigSelection",
+          "config.epgselection.grid.btn_bluelong": "ConfigSelection"
+        },
+        "actions": {
+          "epgActions": [
+            "",
+            "openIMDb",
+            "openTMDb",
+            "sortEPG",
+            "addEditTimer",
+            "addEditTimerMenu",
+            "openTimerList",
+            "openEPGSearch",
+            "addEditAutoTimer",
+            "openAutoTimerList",
+            "forward24Hours",
+            "back24Hours",
+            "prevPage",
+            "nextPage",
+            "prevBouquet",
+            "nextBouquet",
+            "toggleBouquetList",
+            "enterDateTime",
+            "openEventView",
+            "openSingleEPG",
+            "showMovies"
+          ],
+          "recActions": [
+            "addEditTimerMenu",
+            "addEditTimer",
+            "addEditZapTimerSilent",
+            "addEditAutoTimer"
+          ],
+          "infoActions": [
+            "",
+            "openEventView",
+            "openSingleEPG"
+          ]
+        }
+      }
+    },
+    {
+      "module": "Screens.Setup",
+      "class": "SetupSummary",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "entry": "StaticText",
+          "value": "StaticText",
+          "SetupTitle": "StaticText",
+          "SetupEntry": "StaticText",
+          "SetupValue": "StaticText"
+        },
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Screens.Screen",
+      "class": "ScreenSummary",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "Title": "StaticText"
+        },
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Screens.Dish",
+      "class": "Dishpip",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "Dishpixmap": "Boolean",
+          "turnTime": "Label",
+          "posFrom": "Label",
+          "posGoto": "Label",
+          "From": "Label",
+          "Goto": "Label",
+          "Tuner": "Label",
+          "tunerName": "Label",
+          "turnSpeed": "Label"
+        },
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Plugins.Extensions.PicturePlayer.ui",
+      "class": "picshow",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "key_red": "StaticText",
+          "key_green": "StaticText",
+          "key_yellow": "StaticText",
+          "label": "StaticText",
+          "thn": "Pixmap"
+        },
+        "mandatory_widgets": []
+      }
+    },
+    {
+      "module": "Plugins.SystemPlugins.PositionerSetup.plugin",
+      "class": "PositionerSetupLog",
+      "kind": "display",
+      "expected": {
+        "components": {
+          "key_red": "Button",
+          "key_green": "Button",
+          "key_yellow": "Button",
+          "key_blue": "Button",
+          "list": "ScrollLabel"
+        },
+        "mandatory_widgets": []
+      }
+    }
+  ],
+  "limitations": [
+    "Source contracts and mocked receiver APIs; not a hardware receiver test.",
+    "Guarded legacy ScreenAnimations and codec_data are optional; current VideoCodec is required by the FullHDGlass current-image guard.",
+    "Own bundled modules and native C++ APIs are covered by the recorded audit and runtime tests, not Python export discovery."
+  ],
+  "reviewed_additional_upstreams": {
+    "master": "f219f5754c748a68f6dc5e99b1ce742df3d4c383",
+    "8.0-next": "266beaa50c464f1a6983a3a64133f6047482aee8",
+    "8.0": "ed5ece12c32264fccd61f2bc65b4635954e7efd4"
+  }
+}

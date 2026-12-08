@@ -1,0 +1,1895 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fhd glass17\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-01-15 17:01+0100\n"
+"PO-Revision-Date: 2022-01-15 17:02+0100\n"
+"Last-Translator: \n"
+"Language-Team: <shamann@pobox.sk>\n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
+"X-Poedit-Basepath: C:/temp/to_locale\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Generator: Poedit 2.1.1\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "No tuner data"
+msgstr "Data z tunera nedostupné"
+
+msgid " failed"
+msgstr " neúspešné"
+
+msgid "AutoColors"
+msgstr "Automatická farba"
+
+msgid "White"
+msgstr "Biele"
+
+msgid "Green"
+msgstr "Zelená"
+
+msgid "Orange"
+msgstr "Oranžová"
+
+msgid "Red"
+msgstr "Červená"
+
+msgid "Purple"
+msgstr "Fialová"
+
+msgid "Gray"
+msgstr "Sivá"
+
+msgid "Blue"
+msgstr "Modrá"
+
+msgid "Yellow"
+msgstr "Žltá"
+
+msgid "Auto"
+msgstr "Automaticky"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "from image"
+msgstr "z image"
+
+msgid "G17 (Ch. Name)"
+msgstr "G17 (názov kanálu)"
+
+msgid "Default"
+msgstr "Predvolené"
+
+msgid "only Picon"
+msgstr "len picon"
+
+msgid "only Time"
+msgstr "len čas"
+
+msgid "VU+ (Ch. Name)"
+msgstr "VU+ (názov kanálu)"
+
+msgid "VU+ (Act. event)"
+msgstr "VU+ (aktuálny program)"
+
+msgid "VU+ (Ch. Name + Act. event)"
+msgstr "VU+ (názov kanálu a aktuálny program)"
+
+msgid "G17 (Act. event)"
+msgstr "G17 (aktuálny program)"
+
+msgid "G17 (Ch. Name + Act. event)"
+msgstr "G17 (názov kanálu a aktuálny program)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Act. event)"
+msgstr "G17 (Hore:názov kanálu, dole:akt. program)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Snr and Agc)"
+msgstr "G17 (Hore:názov kanálu, dole:Snr a Agc)"
+
+msgid "VU+ Ultimo"
+msgstr "VU+ Ultimo"
+
+msgid "Picon and Time"
+msgstr "picon a čas"
+
+msgid "Default 2"
+msgstr "Predvolený 2"
+
+msgid "VU+ Duo2 Snr,Agc"
+msgstr "VU+ Duo2 Snr,Agc"
+
+msgid "VU+ Duo2 Snr,Agc,RPM,Temp."
+msgstr "VU+ Duo2 Snr,Agc,otáčky,teplota"
+
+msgid "VU+ 4k Snr,Agc"
+msgstr "VU+ 4k Snr,Agc"
+
+msgid "Duo2 Snr,Agc,RPM,Temp. 2"
+msgstr "Duo2 Snr,Agc,otáčky,teplota 2"
+
+msgid "Classical"
+msgstr "Klasicky"
+
+msgid "with ZZPicon"
+msgstr "s ZZPicon"
+
+msgid "with Picon 400x240"
+msgstr "s picon 400x240"
+
+msgid "Glass17"
+msgstr "Glass17"
+
+msgid "Glass17(+next event)"
+msgstr "Glass17(+ďalší program)"
+
+msgid "with PIG(+next event)"
+msgstr "with PIG(+ďalší program)"
+
+msgid "Glass17(+next, date)"
+msgstr "Glass17(+ďalší program, dátum)"
+
+msgid "New style"
+msgstr "Nový štýl"
+
+msgid "New style with PIG"
+msgstr "Nový štýl s PIG"
+
+msgid "PIG(+next event,left)"
+msgstr "PIG(+ďalší program,vľavo)"
+
+msgid "PIG(+act,next,left)"
+msgstr "PIG(+aktuálny program,vľavo)"
+
+msgid "The Core 88"
+msgstr "Core 88"
+
+msgid "PIG(+several event)"
+msgstr "PIG(+viacero ďalších prog.)"
+
+msgid "G17(+several event)"
+msgstr "G17(+viacero ďalších prog.)"
+
+msgid "New style(+several event)"
+msgstr "Nový štýl(+viacero ďalších prog.)"
+
+msgid "PIG(+act,several,left)"
+msgstr "PIG(+akt.,viacero ďalších prog.,vľavo)"
+
+msgid "with PIG"
+msgstr "s PIG"
+
+msgid "G17 events"
+msgstr "G17 viacero prog."
+
+msgid "Big Icons"
+msgstr "Veľké ikony"
+
+msgid "Poster"
+msgstr "Plagát"
+
+msgid "PIG + PIP"
+msgstr "PIG + PIP"
+
+msgid "PIP"
+msgstr "PIP"
+
+msgid "yes"
+msgstr "áno"
+
+msgid "no"
+msgstr "nie"
+
+msgid "Icons"
+msgstr "Ikony"
+
+msgid "Icons Right"
+msgstr "Ikony vpravo"
+
+msgid "List"
+msgstr "Zoznam"
+
+msgid "List and Icon"
+msgstr "Zoznam a ikony"
+
+msgid "Icons Bar"
+msgstr "Pás Ikon"
+
+msgid "simply PIG"
+msgstr "jednoduchy a PIG"
+
+msgid "Sat and Prov"
+msgstr "satelit a provider"
+
+msgid "only Sat"
+msgstr "len satelit"
+
+msgid "only Prov"
+msgstr "len provider"
+
+msgid "only Weather"
+msgstr "len počasie"
+
+msgid "Sat and Weather"
+msgstr "Satelit a počasie"
+
+msgid "Prov and Weather"
+msgstr "Provider a počasie"
+
+msgid "Sat, Prov and Weather"
+msgstr "Satelit, provider a počasie"
+
+msgid "InfoECM by Duri"
+msgstr "InfoECM od Duriho"
+
+msgid "None"
+msgstr "Žiadna"
+
+msgid "Weather"
+msgstr "Počasie"
+
+msgid "Standard"
+msgstr "Štandardný"
+
+msgid "Simple"
+msgstr "Jednoduchý"
+
+msgid "Ecminfo only"
+msgstr "len ECM info"
+
+msgid "Ecminfo and CAID"
+msgstr "ECM info a CAID"
+
+msgid "CAID and SID"
+msgstr "CAID a SID"
+
+msgid "SID only"
+msgstr "len SID"
+
+msgid "CAID, SID, VPID"
+msgstr "CAID, SID, VPID"
+
+msgid "Percentage"
+msgstr "Percentá"
+
+msgid "Colored gauge"
+msgstr "Farebný posúvnik"
+
+msgid "System info"
+msgstr "Info o systéme"
+
+msgid "Event - extended description"
+msgstr "Program - rozšírený popis"
+
+msgid "Side infobar"
+msgstr "Bočná infolišta"
+
+msgid "Event and side infobar"
+msgstr "Program a bočná infolišta"
+
+msgid "Event - now and next"
+msgstr "Program - akt. a ďalší"
+
+msgid "Event now/next and side infobar"
+msgstr "Program teraz/ďalší a bočná infolišta"
+
+msgid "Black"
+msgstr "Čierne"
+
+msgid "with PIG(+ch.name,number)"
+msgstr "s PIG(+názov kanálu,číslo)"
+
+msgid "no time"
+msgstr "žiaden čas"
+
+msgid "with internet check"
+msgstr "s kontrolou dostupnosti internetu"
+
+msgid "with frame"
+msgstr "s rámčekom"
+
+msgid "big"
+msgstr "veľk(ý)é"
+
+msgid "Autostop"
+msgstr "Automatické zastavenie"
+
+msgid "Roll back"
+msgstr "Roluj späť"
+
+msgid "Enhanced Weather"
+msgstr "Rozšírené počasie"
+
+msgid "Satellite"
+msgstr "Satelit"
+
+msgid "Name"
+msgstr "Názov"
+
+msgid "Number"
+msgstr "Číslo"
+
+msgid "disabled"
+msgstr "zakázané"
+
+msgid "User defined path"
+msgstr "Používateľom zvolená cesta"
+
+msgid "Static"
+msgstr "Staticky"
+
+msgid "Dynamic"
+msgstr "Dynamicky"
+
+msgid "Animation"
+msgstr "Animácia"
+
+msgid "Transponder data"
+msgstr "Data z transpondéra"
+
+msgid "Real tuner data"
+msgstr "Skutočné data z tunera"
+
+msgid "All available"
+msgstr "Všetky dostupné"
+
+msgid "Selected in Netatmo plugin"
+msgstr "Zvolená v plugine Netatmo"
+
+msgid "IMDb"
+msgstr "IMDb"
+
+msgid "TMDb"
+msgstr "TMDb"
+
+msgid "Transparent"
+msgstr "Transparentné"
+
+msgid "Full HD GLass17 spinner"
+msgstr "Animácia čakania Full HD Glass17"
+
+msgid "Full HD Glass17 Setup"
+msgstr "Nastavenie Full HD Glass17"
+
+msgid ""
+"Sorry, \"ftp\" is unavailable yet, check your internet connection or "
+"firewall settings !!!"
+msgstr ""
+"Prepáčte, ftp je teraz nedostupné, skontrolujte internetové pripojenie alebo "
+"nastavenie firewall-u !!"
+
+msgid "OLED type"
+msgstr "Typ zobrazenia OLED"
+
+msgid "Set OLED off in Standby"
+msgstr "Vypni OLED v pohotovostnom režime"
+
+msgid "Listbox font size"
+msgstr "Veľkosť fontu pre Listbox"
+
+msgid "Mute picture transparency"
+msgstr "Priehľadnosť obrázka Mute"
+
+msgid "Set binaries"
+msgstr "Nastaviť binary"
+
+msgid "Style:"
+msgstr "Štýl:"
+
+msgid "Title color:"
+msgstr "Farba titulu okna:"
+
+msgid "Picon default, marker, next ..."
+msgstr "Predvolený picon, značka, nasledujúci…"
+
+msgid "Icons type"
+msgstr "Typ Ikon"
+
+msgid "Menu type"
+msgstr "Typ zobrazenia menu"
+
+msgid "Permanent Extra Infobar"
+msgstr "Trvalý Extra Infobar"
+
+msgid "Standard Infobar type"
+msgstr "Typ štandardného infobaru"
+
+msgid "Volume type"
+msgstr "Typ zobrazenia hlasitosti"
+
+msgid "Set Volume and Mute positions"
+msgstr "Nastaviť umiestnenie Volume a Mute"
+
+msgid "Channel selection type"
+msgstr "Typ zobrazenia výberu kanálov"
+
+msgid "Movie selection type"
+msgstr "Typ zobrazenia výberu filmov a nahrávok"
+
+msgid "EPG selection type"
+msgstr "Typ zobrazenia  pre Jeden EPG"
+
+msgid "EventView type"
+msgstr "Info o programe typ"
+
+msgid "PIG type"
+msgstr "Typ PIG"
+
+msgid "Extendend description font size"
+msgstr "Veľkosť fontu pre rozšírený popis"
+
+msgid "color"
+msgstr "farba"
+
+msgid "Channel selection font size"
+msgstr "Veľkosť fontu pre výber kanálov"
+
+msgid "EPG list font size"
+msgstr "Veľkosť fontu pre EPG list"
+
+msgid "Dish screen"
+msgstr "Symbol otáčania antény"
+
+msgid "AudioSelection"
+msgstr "Výber zvukovej stopy"
+
+msgid "Set PluginBrowser - OE 2.0"
+msgstr "Nastav PluginBrowser - OE 2.0"
+
+msgid "Set user encoding.conf"
+msgstr "Nastav user encoding.conf "
+
+msgid "ChannelSelection 2xOK"
+msgstr "Výber staníc 2xOK"
+
+msgid "Enable windowstylescrollbar"
+msgstr "Povoliť windowstylescrollbar"
+
+msgid "On/Off icons"
+msgstr "On/Off ikony"
+
+msgid "Service scan long list"
+msgstr "Hľadanie kanálov dlhý zoznam"
+
+msgid "Extended Number ZAP Picon Size"
+msgstr "Veľkosť Picon pre Extended Number ZAP"
+
+msgid "GUI will now be restarted to activate restored options:"
+msgstr "Enigma sa teraz reštartne, aby sa aktivovali pôvodné nastavenia:"
+
+msgid "GUI will now be restarted, updated files founded !!!"
+msgstr "Enigma sa teraz reštartne, zaktualizované súbory boli nájdené !!!"
+
+msgid "ECM and TP Status"
+msgstr "Stav ECM a TP info"
+
+msgid "No data"
+msgstr "Žiadne data"
+
+msgid "No info from Cam"
+msgstr "Žiadne info z Cam-u"
+
+msgid "Bitrate Stopped"
+msgstr "Bitrate zastavený"
+
+msgid "No info about Caids"
+msgstr "Žiadne info o CAID"
+
+msgid "Free To Air"
+msgstr "Nekódovaný kanál"
+
+msgid "Starting Bitrate"
+msgstr "Spúšťanie bitrate"
+
+msgid "Bitrate"
+msgstr "Dátový tok"
+
+msgid "Btr: too high - stopped"
+msgstr "Btr: vysoký - zastavený"
+
+msgid "Bitrate stopped"
+msgstr "Bitrate zastavený"
+
+msgid "Preparing Bitrate"
+msgstr "Príprava bitrate"
+
+msgid "Error reading CaIds !!!"
+msgstr "Chyba pri čítaní CAID !!!"
+
+msgid "Unsuported CA found, no correct ECM info !!!"
+msgstr "Nepodporované CA, nekorektné ECM info"
+
+msgid "Available:"
+msgstr "Dostupné:"
+
+msgid "Used:"
+msgstr "Použité:"
+
+msgid "Remaining:"
+msgstr "Zvyšné:"
+
+msgid "Radio"
+msgstr "Rádio"
+
+msgid "Streaming service"
+msgstr "Streamovacia služba"
+
+msgid "IP stream"
+msgstr "IP streamovanie"
+
+msgid "Save"
+msgstr "Uložiť"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Download menu"
+msgstr "Ponuka sťahovania"
+
+msgid "Changelog"
+msgstr "História"
+
+msgid "Update"
+msgstr "Aktualizácia"
+
+msgid "Restore config"
+msgstr "Obnova konfigurácie"
+
+msgid "Reset all settings of FHDG 17"
+msgstr "Reset všetkých nastavení FHDG 17"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "EXTRA INFOBAR"
+msgstr "Ďalšia informačná lišta"
+
+msgid "INFOBAR"
+msgstr "Informačná lišta"
+
+msgid "POSTER"
+msgstr "Plagát"
+
+msgid "HDD/SSD"
+msgstr "HDD/SSD"
+
+msgid "NETWORK"
+msgstr "SIEŤ"
+
+msgid "MENU"
+msgstr "Ponuka"
+
+msgid "CHANNEL SELECTION"
+msgstr "VÝBER KANÁLOV"
+
+msgid "EPG SELECTION"
+msgstr "VÝBER EPG"
+
+msgid "EVENT VIEW"
+msgstr "INFO O PROGRAME"
+
+msgid "SPECIAL INFO"
+msgstr "ŠPECIÁLNE INFO"
+
+msgid "USER INFO"
+msgstr "Informácie používateľa"
+
+msgid "NETATMO"
+msgstr "NETATMO"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "TUNER"
+msgstr "TUNER"
+
+msgid "ENHANCED WEATHER"
+msgstr "ROZŠÍRENÉ POČASIE"
+
+msgid "WEATHER"
+msgstr "POČASIE"
+
+msgid "PATHS"
+msgstr "CESTY KU KONFIGURAČNÝM SÚBOROM SKINU"
+
+msgid "VOLUME"
+msgstr "HLASITOSŤ"
+
+msgid "LISTBOX FONT SIZE"
+msgstr "VEĽKOSŤ FONTU PRE LISTBOX"
+
+msgid "ANIMATIONS"
+msgstr "ANIMÁCIE"
+
+msgid "OTHER"
+msgstr "OSTATNÉ"
+
+msgid "Color(s)"
+msgstr "Farba(y)"
+
+msgid "ECM line type"
+msgstr "Typ zobrazenia  pre ECM line"
+
+msgid "ECM refresh time"
+msgstr "Čas obnovy ECM"
+
+msgid "Enable show address in ECM info"
+msgstr "Povoliť zobrazenie adresy v ECM info"
+
+msgid "ECM info from current displayed channel only"
+msgstr "Informácie ECM iba z aktuálne zobrazeného kanála"
+
+msgid "Display CW0/1 in Side bar"
+msgstr "Zobraziť CW0/1 v Side bar-e"
+
+msgid "Show PID in ECM line"
+msgstr "Zobraziť PID v riadku s ECM"
+
+msgid "Show CHID in ECM line"
+msgstr "Zobraziť CHID v riadku s ECM"
+
+msgid "ECM line"
+msgstr "Riadok ECM"
+
+msgid "ECM Labels"
+msgstr "ECM názvy"
+
+msgid "ECM Values"
+msgstr "ECM hodnoty"
+
+msgid "Enable Enhanced Infobar"
+msgstr "Povoliť rozšírený Infobar"
+
+msgid "Vertical Offset"
+msgstr "Vertikálny posun"
+
+msgid "Date format"
+msgstr "Formát dátumu"
+
+msgid "Second picon type"
+msgstr "Typ druhého picon"
+
+msgid "Animated Weather Icons"
+msgstr "Animované ikony počasia"
+
+msgid "Animation speed (ms)"
+msgstr "Rýchlosť animácie (ms)"
+
+msgid "Enable icon"
+msgstr "Povoliť ikonu"
+
+msgid "Enable icon of Unknown CAID"
+msgstr "Povoliť ikonu pre neznámy CAID"
+
+msgid "Audio type of current track"
+msgstr "Typ audia aktuálnej stopy"
+
+msgid "Progressive/Interlace detection"
+msgstr "Detekcia Progressive/Interlace"
+
+msgid "Tuner info"
+msgstr "Informácie z tunera"
+
+msgid "Hide SNR/AGC (Q/S) if value is 0"
+msgstr "Ak je hodnota 0, skryť SNR/AGC (Q/S)"
+
+msgid "CI info"
+msgstr "CI informácie"
+
+msgid "Enable full bitrate info"
+msgstr "Povoliť plné bitrate info"
+
+msgid "Bitrate auto stop limit"
+msgstr "Hranica zastavenia bitrate"
+
+msgid "Enable eBitrateCalculator"
+msgstr "Povoliť eBitrateCalculator"
+
+msgid "Show Satellite position in TP info"
+msgstr "Zobraziť pozíciu sat v TP info"
+
+msgid "Provider"
+msgstr "Poskytovateľ"
+
+msgid "Temp/RPM"
+msgstr "Temp/RPM"
+
+msgid "CPU/Mem"
+msgstr "CPU/Mem"
+
+msgid "Temp. HDD/SSD"
+msgstr "Temp. HDD/SSD"
+
+msgid "Progress bar pixmap"
+msgstr "Ukazovateľ priebehu pixmapa"
+
+msgid "Progress bar background pixmap"
+msgstr "Ukazovateľ priebehu pixmapa pozadia"
+
+msgid "CPU/Mem, RPM/Temp, Provider"
+msgstr "CPU/pamäť, otáčky/teplota, poskytovateľ"
+
+msgid "TP type"
+msgstr "Typ TP"
+
+msgid "TP info"
+msgstr "Údaje transpondéra"
+
+msgid "Video resolution"
+msgstr "Rozlíšenie videa"
+
+msgid "Date"
+msgstr "Dátum"
+
+msgid "Time"
+msgstr "Čas"
+
+msgid "Seconds"
+msgstr "Sekundy"
+
+msgid "Channel name"
+msgstr "Názov kanálu"
+
+msgid "Event now"
+msgstr "Aktuálny program"
+
+msgid "Event next"
+msgstr "Nasledujúci program"
+
+msgid "Progress bar foreground"
+msgstr "Ukazovateľ priebehu popredie"
+
+msgid "Progress bar background"
+msgstr "Ukazovateľ priebehu pozadie"
+
+msgid "Enable typewriting"
+msgstr "Povoliť efekt písacieho stroja"
+
+msgid "Ignore infobar timeout"
+msgstr "Ignoruj časový limit infobaru"
+
+msgid "Enable fade"
+msgstr "Povoliť efekt postupného nábehu a strácania"
+
+msgid "Speed of fade"
+msgstr "Rýchlosť efektu miznutia a nábehu"
+
+msgid "Enable fade in"
+msgstr "Povoliť efekt postupného nábehu"
+
+msgid "Show recording icon"
+msgstr "Zobraz ikonu nahrávania "
+
+msgid "Channel name type"
+msgstr "Typ zobrazenia názvu kanálu"
+
+msgid "Set Position"
+msgstr "Nastaviť pozíciu"
+
+msgid "Size"
+msgstr "Veľkosť"
+
+msgid "Search delay (s)"
+msgstr "Oneskorenie vyhľadávania (s)"
+
+msgid "Erase poster cache"
+msgstr "Vymazať poster cache"
+
+msgid "Removing current Poster"
+msgstr "Odstránenie aktuálneho Postera"
+
+msgid "Movieplayer infobar HDD/SSD state"
+msgstr "Stav HDD/SSD v infobare Movieplayer-a"
+
+msgid "Enable HDD/SSD power state check"
+msgstr "Povoliť zobrazenie stavu HDD/SSD"
+
+msgid "Wake up HDD/SSD if needed"
+msgstr "Zobudiť HDD/SSD ak je to potrebné"
+
+msgid "Enable control of network status"
+msgstr "Povoliť kontrolu stavu siete"
+
+msgid "IP Address"
+msgstr "IP adresa"
+
+msgid "Network speed"
+msgstr "Rýchlosť siete"
+
+msgid "Menu Icons"
+msgstr "Menu ikony"
+
+msgid "Enable empty icons in Menu type - Icons"
+msgstr "Povoliť nepoužité ikony v zobrazení Menu - Icons"
+
+msgid "Enable Animation (Menu: Icons/Icons Bar)"
+msgstr "Povoliť animáciu (Menu: Icons/Icons Bar)"
+
+msgid "Display remaining time in extra EPG"
+msgstr "Zobraziť zostávajúci čas v extra EPG"
+
+msgid "Text rolling type"
+msgstr "Typ rolovania textu"
+
+msgid "Text rolling start delay"
+msgstr "Oneskorenie štartu rolovania textu"
+
+msgid "Service name font size"
+msgstr "Veľkosť fontu pre názov kanálu"
+
+msgid "Service info font size"
+msgstr "Veľkosť fontu pre EPG kanálu"
+
+msgid "Line height"
+msgstr "Výška riadku"
+
+msgid "EPG Description"
+msgstr "EPG popis"
+
+msgid "EPG Description - selected"
+msgstr "EPG popis - zvolené"
+
+msgid "Channel name - selected"
+msgstr "Názov kanálu - zvolené"
+
+msgid "Enable Special info timeout"
+msgstr "Povoliť timeout špeciálneho infa"
+
+msgid "extensions"
+msgstr "rozšírenia"
+
+msgid "Special info in main menu"
+msgstr "Špeciálne info v hlavnom menu"
+
+msgid "Enable Permanent User info"
+msgstr "Povoliť trvalé voliteľné info"
+
+msgid "User info act./next switching"
+msgstr "Voliteľné info akt./nasledujúci"
+
+msgid "Station"
+msgstr "Stanica"
+
+msgid "Stations switch time"
+msgstr "Čas prepnutia medzi stanicami"
+
+msgid "Enable OLED off in standby"
+msgstr "Povoliť vypnutie OLED v pohotovostnom režime"
+
+msgid "Number of tuners"
+msgstr "Počet tunerov"
+
+msgid "Hide tuner in standby or missing tuner"
+msgstr "Skryť tuner ak je v pohotovostnom stave alebo chýba"
+
+msgid "Active"
+msgstr "Aktívny"
+
+msgid "Active in the background"
+msgstr "Aktívny na pozadí"
+
+msgid "Standby mode"
+msgstr "V pohotovostnom režime"
+
+msgid "Missing"
+msgstr "Chýbajúci"
+
+msgid "Recording"
+msgstr "Záznam"
+
+msgid "Recording and live"
+msgstr "Záznam a aktívny"
+
+msgid "Show Astronomical Information"
+msgstr "Zobraz astronomické informácie"
+
+msgid "Temperature unit"
+msgstr "Jednotka teploty"
+
+msgid "UV index"
+msgstr "UV index"
+
+msgid "Wind speed"
+msgstr "Rýchlosť vetra"
+
+msgid "Weather Title"
+msgstr "Počasie záhlavie"
+
+msgid "Weather location"
+msgstr "Počasie pre mesto"
+
+msgid "Error"
+msgstr "Chyba"
+
+msgid "Reconnect time"
+msgstr "Čas znovupripojenia"
+
+msgid "Display nighttime icons"
+msgstr "Zobraziť nočné ikony"
+
+msgid "Enable next city in Weather"
+msgstr "Povoliť ďalšie mesto v Počasí"
+
+msgid "API-Key OpenWeatherMap"
+msgstr "Kľúč API pre OpenWeatherMap"
+
+msgid "Forecast for more days"
+msgstr "Predpoveď na viac dní"
+
+msgid "More days switch time"
+msgstr "Viac dní - čas prepnutia"
+
+msgid "Show yesterday"
+msgstr "Zobraz včerajšok"
+
+msgid "Find a city"
+msgstr "Nájdi mesto"
+
+msgid "Weather Icons"
+msgstr "Ikony počasia"
+
+msgid "State"
+msgstr "Stav"
+
+msgid "Warm"
+msgstr "Teplo"
+
+msgid "Cold"
+msgstr "Chladno"
+
+msgid "Fair"
+msgstr "Príjemne"
+
+msgid "temperature"
+msgstr "teplota"
+
+msgid "Picons/Icons path"
+msgstr "Picon adresár"
+
+msgid "FHDG Configuration file"
+msgstr "FHDG konfiguračný súbor"
+
+msgid "Path to satellites.xml"
+msgstr "Cesta k satellites.xml"
+
+msgid "Bigger"
+msgstr "Väčší"
+
+msgid "Big"
+msgstr "Veľký"
+
+msgid "Medium"
+msgstr "Stredný"
+
+msgid "Small"
+msgstr "Malý"
+
+msgid "Smaller"
+msgstr "Menší"
+
+msgid "Enable Animations"
+msgstr "Povoliť animácie"
+
+msgid "(Infobar) Picon"
+msgstr "Picon v informačnej lište"
+
+msgid "(Infobar) Second Picon"
+msgstr "(Infobar) Druhý picon"
+
+msgid "(Infobar) Poster"
+msgstr "Plagát v informačnej lište"
+
+msgid "(Infobar) ECM line"
+msgstr "Riadok ECM v informačnej lište"
+
+msgid "(Infobar) TP info/type"
+msgstr "(Infobar) TP info/typ"
+
+msgid "(Menu) Big Icons/Icons"
+msgstr "(Menu) Veľké ikony/ikony"
+
+msgid "(Channel selection) picon/Prov/Sat"
+msgstr "(Výber kanálov) picon/Prov/Sat"
+
+msgid "VTi SplitScreen"
+msgstr "VTi rozdelená obrazovka"
+
+msgid "Reference separating char"
+msgstr "Reference oddelovací znak"
+
+msgid "Ignore leading 0 in time"
+msgstr "Ignoruj 0 ak čas začína na 0"
+
+msgid "Ignore leading 0 in date"
+msgstr "Ignoruj vodiacu 0 v dátume"
+
+msgid "Calculation of channel numbers"
+msgstr "Výpočet čísel kanálov"
+
+msgid "Enable CAID PIDs"
+msgstr "Povoliť zobrazenie CAID pid-ov"
+
+msgid "Neutrino keymap"
+msgstr "Mapovanie tlačidiel Neutrino"
+
+msgid "Full HD Glass17 spinner"
+msgstr "Animácia čakania Full HD Glass17"
+
+msgid "Localization of the skin"
+msgstr "Lokalizácia skinu"
+
+msgid "Enable Clear memory"
+msgstr "Povoliť čistenie pamäte"
+
+msgid "Enable user encoding.conf"
+msgstr "Povoliť user encoding.conf"
+
+msgid "RadioScreenSaver"
+msgstr "Šetrič obrazovky rádia"
+
+msgid "IPTV Radio Detection"
+msgstr "Detekcia IPTV Radio"
+
+msgid "Exit"
+msgstr "Ukončiť"
+
+msgid "now?"
+msgstr "teraz?"
+
+msgid "Erase finished successfully!"
+msgstr "Vymazanie skončilo úspešne!"
+
+msgid "Color Sample"
+msgstr "Vzorka farby"
+
+msgid "Version:"
+msgstr "Verzia:"
+
+msgid "Extra Screen"
+msgstr "Infobar"
+
+msgid ""
+"Website: www.hdglass16.eu, Donation: PayPal account \"hd_glass@pobox.sk\""
+msgstr ""
+"Web stránka: www.hdglass16.eu, Fin. podpora: PayPal účet \"hd_glass@pobox.sk"
+"\""
+
+msgid "None files detected!"
+msgstr "Nenašli sa žiadne súbory!!!"
+
+msgid "Error reading version info!"
+msgstr "Chyba pri zisťovaní verzie!"
+
+msgid "New version:"
+msgstr "Nová verzia:"
+
+msgid "detected"
+msgstr "nájdená"
+
+msgid "You have actual version installed, no update needed."
+msgstr "Máš aktuálnu verziu, nie je potrebná aktualizácia."
+
+msgid "Installing package:"
+msgstr "Inštalácia balíčka:"
+
+msgid "Error while downloading file!"
+msgstr "Chyba pri sťahovaní súboru!"
+
+msgid "Update finished successfully!"
+msgstr "Aktualizácia úspešná!"
+
+msgid "Do you want restart GUI to activate version"
+msgstr "Chceš reštartovať enigmu, aby sa aktivovala nová verzia"
+
+msgid "Restart GUI now?"
+msgstr "Teraz reštartovať enigmu ?"
+
+msgid "Error while updating to new version!!!"
+msgstr "Chyba počas aktualizácie na novú verziu!!!"
+
+msgid "The file satellites.xml do not exists in selected dir"
+msgstr "Súbor satellites.xml neexistuje v zvolenom adresári"
+
+msgid "GUI will now be restarted to activate changes in:"
+msgstr "Enigma bude teraz reštartovaná, aby sa aktivovali zmeny v:"
+
+msgid "Sorry, cannot create dir on path:"
+msgstr "Nemôžem vytvoriť adresár na ceste:"
+
+msgid "Fade cannot be used, alhpa file missing!!!"
+msgstr "Efekt strácania sa nemôže byť použitý, alpha sa nenašla!!!"
+
+msgid "HDD/SSD power state check is not available for SH4"
+msgstr "Kontrola stavu HDD/SSD je nepoužiteľná pre SH4"
+
+msgid "Set Clear memory"
+msgstr "Nastavenie Čistenia pamäte"
+
+msgid "Set original encoding.conf"
+msgstr "Nastav original encoding.conf "
+
+msgid "is incorrect, please, select existing/correct screen !!!"
+msgstr "je poškodený, prosím, zvoľ jestvujúci/korektný infobar!!!"
+
+msgid "is incorrect, please, select correct icons !!!"
+msgstr "je poškodená, prosím, zvoľ korektnú sadu ikon!!!"
+
+msgid "is incorrect, style will not be changed!!!"
+msgstr "je poškodený, štýl nebude zmenený!!!"
+
+msgid "Save again to apply all setup changes without style change"
+msgstr "Ulož znova aby sa uložili zmeny v nastaveniach bez zmeny štýlu"
+
+msgid "Special Info type"
+msgstr "Typ špeciálneho infa"
+
+msgid "User info type"
+msgstr "Typ voliteľného info"
+
+msgid "HDD/SSD state"
+msgstr "stav HDD/SSD"
+
+msgid "10 days forecast"
+msgstr "Predpoveď na 10 dní"
+
+msgid "Do you want restart GUI to activate the screen:"
+msgstr "Chceš teraz reštartovať enigmu aby sa aktivoval infobar:"
+
+msgid "Config loaded successfully!"
+msgstr "Konfigurácia nahratá úspešné"
+
+msgid "Welcome in setup"
+msgstr "Vitajte v nastaveniach"
+
+msgid "Wait for the file downloads to complete"
+msgstr "Počkajte na dokončenie sťahovania súborov"
+
+msgid "Select"
+msgstr "Zvoliť"
+
+msgid "Cleaning Picons"
+msgstr "Čistenie Piconov"
+
+msgid "Start Download"
+msgstr "Spustiť sťahovanie"
+
+msgid "picon white"
+msgstr "biele picon"
+
+msgid "picon black"
+msgstr "čierne picon"
+
+msgid "picon 400x240"
+msgstr "picon 400x240"
+
+msgid "picon 220x132"
+msgstr "picon 220x132"
+
+msgid "piconProv 220x132"
+msgstr "piconProv 220x132"
+
+msgid "piconSat 220x132"
+msgstr "piconSat 220x132"
+
+msgid "piconProv black"
+msgstr "čierne piconProv"
+
+msgid "piconSat black"
+msgstr "čierne piconSat"
+
+msgid "piconCam black"
+msgstr "čierne piconCam"
+
+msgid "piconWeather black"
+msgstr "čierne piconWeather "
+
+msgid "piconProv white"
+msgstr "biele piconProv"
+
+msgid "piconSat white"
+msgstr "biele piconSat"
+
+msgid "piconCam white"
+msgstr "biele piconCam"
+
+msgid "piconWeather white"
+msgstr "biele piconWeather "
+
+msgid "picon OLED"
+msgstr "OLED picon"
+
+msgid "ZZPicon"
+msgstr "ZZPicon"
+
+msgid "Help"
+msgstr "Nápoveda"
+
+msgid "Set of icons and prewievs"
+msgstr "Sady ikon a ukážky"
+
+msgid "ExtraScreens graphics"
+msgstr "Extra Screens grafika"
+
+msgid "Menu icons"
+msgstr "Menu ikony"
+
+msgid "Weather icons"
+msgstr "Ikony počasia"
+
+msgid "Channelselection icons"
+msgstr "Ikony pre výber kanálov"
+
+msgid "Result"
+msgstr "Výsledok"
+
+msgid "ERROR"
+msgstr "CHYBA"
+
+msgid "Tool 7zip is missing, you can download it from DOWNLOAD MENU"
+msgstr "Nástroj 7zip chýba, môžeš si ho stiahnuť v Ponuke sťahovania"
+
+msgid "SUCCESSFUL"
+msgstr "ÚSPEŠNÉ"
+
+msgid "Total:"
+msgstr "Celkom:"
+
+msgid "Deleted:"
+msgstr "Odstránené:"
+
+msgid "Sorry, too low free space"
+msgstr "Príliš málo miesta"
+
+msgid "Required"
+msgstr "požadované"
+
+msgid "Free"
+msgstr "voľné"
+
+msgid "failed"
+msgstr "neúspešné"
+
+msgid "file(s) downloaded/updated."
+msgstr "súbor(y) stiahnuté/aktualizované."
+
+msgid "file(s) from"
+msgstr "súbor(y) z"
+
+msgid "Loading URL tools failed"
+msgstr "Načítanie nástrojov URL zlyhalo"
+
+msgid "Internet connection failed"
+msgstr "Internetové pripojenie zlyhalo"
+
+msgid "Unknown error detected, try again!!!"
+msgstr "Neznáma chyba, skús ešte raz!!!"
+
+msgid "Previews downloaded successfully!"
+msgstr "Ukážky stiahnuté úspešne!"
+
+msgid "Previews:"
+msgstr "Ukážky:"
+
+msgid "Delete"
+msgstr "Zmazať"
+
+msgid "Edit color"
+msgstr "Upraviť farbu"
+
+msgid "Style menu"
+msgstr "Voľba štýlu "
+
+msgid "Sorry, you have entered a wrong color:"
+msgstr "Nesprávne zadanie farby:"
+
+msgid "Sorry, writing color:"
+msgstr "Prepáčte, uloženie farby:"
+
+msgid "failed !!!"
+msgstr "neúspešné"
+
+msgid "Color:"
+msgstr "Farba:"
+
+msgid "writed successfully !!!"
+msgstr "úspešne uložené !!!"
+
+msgid "Sorry, write to g17Screens.cfg failed !!!"
+msgstr "Zápis do súboru g17Screens.cfg zlyhal!!!"
+
+msgid "Changes writed successfully !!!"
+msgstr "Zmeny úspešne uložené!!!"
+
+msgid "Edit"
+msgstr "Upraviť"
+
+msgid "Picon path"
+msgstr "Cesta k picon"
+
+msgid "Choose Icons"
+msgstr "Voľba ikon"
+
+msgid "No Changelog info !!!"
+msgstr "Hisória nebola nájdená !!!"
+
+msgid "Edit line"
+msgstr "Upraviť riadok"
+
+msgid "Delete line"
+msgstr "Zmazať riadok"
+
+msgid "Add line"
+msgstr "Pridať riadok"
+
+msgid "up"
+msgstr "hore"
+
+msgid "down"
+msgstr "dole"
+
+msgid "Please enter a city name"
+msgstr "Prosím, zadaj názov mesta"
+
+msgid "Website data reading timeout"
+msgstr "Vypršal časový limit čítania dát z webstránky"
+
+msgid "None city detected"
+msgstr "Nenašlo sa žiadne mesto"
+
+#: Warder TEST194
+msgid "Choose satellite positions for channel picon downloads and updates."
+msgstr "Vyberte satelitné pozície, pre ktoré sa budú sťahovať a aktualizovať picony kanálov."
+
+#: Warder TEST194
+msgid "Choose picon resolution for channel lists and skin screens."
+msgstr "Nastavte rozlíšenie piconov používaných v zozname kanálov a obrazovkách skinu."
+
+#: Warder TEST194
+msgid "Choose transparent, black or white channel picon artwork."
+msgstr "Vyberte variant piconov: priehľadný, čierny alebo biely."
+
+#: Warder TEST194
+msgid "Choose where channel picons are downloaded and updated."
+msgstr "Vyberte cieľ, kam sa budú sťahovať a ukladať picony kanálov."
+
+#: Warder TEST194
+msgid "Choose whether to sync picons from TV lists or download full selected packages."
+msgstr "Vyberte synchronizáciu podľa TV zoznamov alebo stiahnutie celých zvolených balíkov."
+
+#: Warder TEST194
+msgid "No position selected"
+msgstr "Nie je vybraná žiadna pozícia"
+
+#: Warder TEST194
+msgid "Select at least one satellite position."
+msgstr "Najskôr vyberte aspoň jednu satelitnú pozíciu."
+
+#: Warder TEST194
+msgid "Updated:"
+msgstr "Aktualizované:"
+
+#: Warder TEST194
+msgid "Selected upstream picons were not installed:"
+msgstr "Vybrané upstream picony sa nepodarilo nainštalovať:"
+
+#: Warder TEST194
+msgid "selected receiver service(s) have no matching picon in the selected packages."
+msgstr "vybrané služby prijímača nemajú zodpovedajúci picon vo vybraných balíkoch."
+
+msgid "Choose an available channel picon size and the large channel selection icon package."
+msgstr "Vyberte dostupnú veľkosť pikonov kanálov a balík veľkých ikon výberu kanálov."
+
+msgid "Choose a channel picon colour supported at the selected size."
+msgstr "Vyberte dostupnú farbu piconov pre zvolené rozlíšenie."
+
+msgid "Choose the available provider picon variant."
+msgstr "Vyberte dostupný variant pikonov poskytovateľa."
+
+msgid "Choose the available satellite picon variant."
+msgstr "Vyberte dostupný variant satelitných pikonov."
+
+msgid "Choose black or white CAM picons."
+msgstr "Vyberte čierne alebo biele picony CAM."
+
+msgid "Choose black or white weather information picons."
+msgstr "Vyberte čierne alebo biele picony informácií o počasí."
+
+msgid "Provider picons"
+msgstr "Picony poskytovateľov"
+
+msgid "Satellite picons"
+msgstr "Satelitné picony"
+
+msgid "CAM picons"
+msgstr "Picony CAM"
+
+msgid "Weather picons"
+msgstr "Picony počasia"
+
+msgid "Large for selected channel selection types"
+msgstr "Veľké ikony pre vybrané typy zoznamu kanálov"
+
+msgid "No legacy picon archive is available for the selected positions and variant."
+msgstr "Pre vybrané pozície a variant nie je dostupný starší archív piconov."
+
+msgid "Invalid picon destination"
+msgstr "Neplatné umiestnenie piconov"
+
+msgid "Large channel selection icons (710 x 682)"
+msgstr "Veľké ikony pre vybrané typy zoznamu kanálov (710 x 682)"
+
+# TEST196 Warder picon settings
+msgid "Satellite positions"
+msgstr "Satelitné pozície"
+
+# TEST196 Warder picon settings
+msgid "Picon resolution"
+msgstr "Rozlíšenie piconov"
+
+# TEST196 Warder picon settings
+msgid "Picon colour"
+msgstr "Farba piconov"
+
+# TEST196 Warder picon settings
+msgid "Picon location"
+msgstr "Umiestnenie piconov"
+
+# TEST196 Warder picon settings
+msgid "Update method"
+msgstr "Metóda aktualizácie"
+
+# TEST196 Warder picon settings
+msgid "No resolution selected"
+msgstr "Nie je vybrané žiadne rozlíšenie"
+
+# TEST196 Warder picon settings
+msgid "No colour selected"
+msgstr "Nie je vybraná žiadna farba"
+
+# TEST196 Warder picon settings
+msgid "No update method selected"
+msgstr "Nie je vybraná žiadna metóda aktualizácie"
+
+# TEST196 Warder picon settings
+msgid "Receiver memory"
+msgstr "Interná pamäť prijímača"
+
+# TEST196 Warder picon settings
+msgid "Hard disk"
+msgstr "Pevný disk"
+
+# TEST196 Warder picon settings
+msgid "USB storage"
+msgstr "Úložisko USB"
+
+# TEST196 Warder picon settings
+msgid "SD card"
+msgstr "Karta SD"
+
+# TEST196 Warder picon settings
+msgid "MMC storage"
+msgstr "Úložisko MMC"
+
+# TEST196 Warder picon settings
+msgid "Root picon directory"
+msgstr "Koreňový priečinok piconov"
+
+# TEST196 Warder picon settings
+msgid "User defined"
+msgstr "Vlastné umiestnenie"
+
+# TEST196 Warder picon settings
+msgid "User defined..."
+msgstr "Definované používateľom…"
+
+# TEST196 Warder picon settings
+msgid "50 x 30 - Mini picons"
+msgstr "50 × 30 – Mini picony"
+
+# TEST196 Warder picon settings
+msgid "220 x 132 - Picons"
+msgstr "220 × 132 – Picony"
+
+# TEST196 Warder picon settings
+msgid "400 x 240 - Large picons"
+msgstr "400 × 240 – Veľké picony"
+
+# TEST196 Warder picon settings
+msgid "710 x 682 - Large icons for selected channel list types"
+msgstr "710 × 682 – Veľké ikony pre vybrané typy zoznamu kanálov"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV lists"
+msgstr "Synchronizovať so zoznamami TV kanálov"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV and radio lists"
+msgstr "Synchronizovať so zoznamami TV + RADIO kanálov"
+
+# TEST196 Warder picon settings
+msgid "Copy all; replace current selected-position picons"
+msgstr "Skopírovať všetky – nahradiť existujúce picony vybraných pozícií"
+
+# TEST196 Warder picon settings
+msgid "Copy all; incremental update"
+msgstr "Skopírovať všetky – prírastková aktualizácia"
+
+# TEST196 Warder picon settings
+msgid "Download destination:"
+msgstr "Cieľové umiestnenie:"
+
+# TEST196 Warder picon settings
+msgid "Choose 50 x 30, 220 x 132, 400 x 240 or 710 x 682 channel selection icons."
+msgstr "Vyberte rozlíšenie piconov alebo veľké ikony výberu kanálov."
+
+# TEST196 Warder picon settings
+msgid "Choose how channel picons are synchronized or copied for selected positions."
+msgstr "Vyberte spôsob synchronizácie alebo kopírovania piconov pre zvolené pozície."
+
+# TEST196 Warder picon settings
+msgid "Choose a resolution, colour, location and update method before downloading."
+msgstr "Pred sťahovaním vyberte rozlíšenie, farbu, umiestnenie a metódu aktualizácie."
+
+# TEST196 Warder picon settings
+msgid "Create picon directory?"
+msgstr "Vytvoriť priečinok piconov?"
+
+# TEST196 Warder picon settings
+msgid "Cannot create picon destination"
+msgstr "Cieľový priečinok piconov sa nepodarilo vytvoriť"
+
+# TEST196 Warder picon settings
+msgid "Picon destination is not writable"
+msgstr "Do cieľového priečinka piconov sa nedá zapisovať"
+
+# TEST196 Warder picon settings
+msgid "Select an existing directory."
+msgstr "Vyberte existujúci priečinok."
+
+# TEST196 Warder picon settings
+msgid "Cannot read picon destination"
+msgstr "Cieľový priečinok piconov sa nedá prečítať"
+
+# TEST196 Warder picon settings
+msgid "Could not remove stale selected-position picon"
+msgstr "Zastaraný picon vybranej pozície sa nepodarilo odstrániť"
+
+# TEST196 Warder picon settings
+msgid "Could not replace selected-position picons safely."
+msgstr "Picony vybraných pozícií sa nepodarilo bezpečne nahradiť."
+
+# TEST196 Warder picon settings
+msgid "selected receiver services have no matching picon in the selected packages."
+msgstr "Pre vybrané služby prijímača sa v zvolených balíkoch nenašiel zodpovedajúci picon."
+
+# TEST196 Warder picon settings
+msgid "%d picon successfully updated"
+msgstr "Úspešne aktualizovaný počet piconov: %d"
+
+# TEST196 Warder picon settings
+msgid "%d picons successfully updated"
+msgstr "Úspešne aktualizovaných piconov: %d"
+
+# TEST196 Warder picon settings
+msgid "%d service selected"
+msgstr "Vybraný počet služieb: %d"
+
+# TEST196 Warder picon settings
+msgid "%d services selected"
+msgstr "Vybraných služieb: %d"
+
+# TEST196 localized download results
+msgid "No picons were downloaded."
+msgstr "Neboli stiahnuté žiadne picony."
+
+# TEST196 localized download results
+msgid "%d of %d picons failed to install"
+msgstr "Nepodarilo sa nainštalovať %d z %d piconov."
+# TEST196 storage safety
+msgid "Selected storage is not mounted"
+msgstr "Vybraté úložisko nie je pripojené"
+
+msgid "Provider logos"
+msgstr "Logá poskytovateľov"
+
+msgid "TV platform and service provider logos."
+msgstr "Logá TV platforiem a poskytovateľov služieb."
+
+msgid "Satellite logos"
+msgstr "Logá satelitov"
+
+msgid "Satellite logos and graphical identifiers."
+msgstr "Logá a grafické označenia satelitov."
+
+msgid "%s / %s: %d picons updated; %d failures"
+msgstr "%s / %s: aktualizovaných piconov %d; chyby %d"
+
+msgid "Total: %d picons updated"
+msgstr "Celkom: aktualizovaných piconov %d"
+
+msgid "Failures: %d"
+msgstr "Chyby: %d"
+
+msgid "PARTIAL SUCCESS"
+msgstr "ČIASTOČNÝ ÚSPECH"
+
+
+# Completed operation result dialog button.
+msgid "Close"
+msgstr "Zatvoriť"
+
+# TEST202 auxiliary composite result counts.
+msgid "Fallback %d/%d; safe overlay %d/%d; errors %d"
+msgstr "Záloha %d/%d; bezpečná vrstva %d/%d; chyby %d"
+
+# Warder selector summary
+msgid "FastScan tables selected"
+msgstr "vybraté FastScan tabuľky"
+
+msgid "Archive extraction failed"
+msgstr "Archív sa nepodarilo rozbaliť"
+
+msgid "Catalog"
+msgstr "Katalóg"
+
+msgid "Channel manifest verified"
+msgstr "Manifest staníc bol overený"
+
+msgid "Channel picons"
+msgstr "Picony staníc"
+
+msgid "Choose a resolution, colour and update method before downloading."
+msgstr "Pred stiahnutím vyberte rozlíšenie, farbu a spôsob aktualizácie."
+
+msgid "Completed steps"
+msgstr "Dokončené kroky"
+
+msgid "Confirm selection"
+msgstr "Potvrdiť výber"
+
+msgid "Download catalog verified"
+msgstr "Katalóg na sťahovanie bol overený"
+
+msgid "Download completed"
+msgstr "Sťahovanie dokončené"
+
+msgid "Download completed with errors"
+msgstr "Sťahovanie sa skončilo s chybami"
+
+msgid "Download is not available yet."
+msgstr "Súbor zatiaľ nie je dostupný na stiahnutie."
+
+msgid "Download progress"
+msgstr "Priebeh sťahovania"
+
+msgid "Downloaded package checksum does not match!"
+msgstr "Kontrolný súčet stiahnutého balíka nesúhlasí!"
+
+msgid "Downloading"
+msgstr "Sťahovanie"
+
+msgid "Extracting"
+msgstr "Rozbaľovanie"
+
+msgid "Invalid Warder download catalog entry."
+msgstr "Neplatná položka v katalógu sťahovania Warder."
+
+msgid "Invalid extraction path"
+msgstr "Neplatná cesta na rozbalenie"
+
+msgid "Invalid update metadata."
+msgstr "Neplatné údaje o aktualizácii."
+
+msgid "Preparing channel packages"
+msgstr "Príprava balíkov staníc"
+
+msgid "Preparing downloads"
+msgstr "Príprava sťahovania"
+
+msgid "Preserved legacy archive is not available in Warder migration catalogue"
+msgstr "Zachovaný pôvodný archív nie je dostupný v migračnom katalógu Warder"
+
+msgid "Prime Time clock"
+msgstr "Čas hlavného vysielania"
+
+msgid "Select country"
+msgstr "Vybrať krajinu"
+
+msgid "Show Prime Time for selected channel"
+msgstr "Zobraziť hlavný vysielací čas pre vybranú stanicu"
+
+msgid "Sorry, download server is unavailable, check your internet connection !!!"
+msgstr "Server na sťahovanie je nedostupný. Skontrolujte pripojenie na internet."
+
+msgid "System spinner restore failed"
+msgstr "Obnovenie systémového indikátora činnosti zlyhalo"
+
+msgid "System spinner restored"
+msgstr "Systémový indikátor činnosti bol obnovený"
+
+msgid "This download is not available in Warder repository yet."
+msgstr "Tento súbor zatiaľ nie je dostupný v repozitári Warder."
+
+msgid "Unsafe Warder download catalog entry."
+msgstr "Nebezpečná položka v katalógu sťahovania Warder."
+
+msgid "Verifying"
+msgstr "Overovanie"
+
+msgid "Verifying and installing"
+msgstr "Overovanie a inštalácia"
+
+msgid "Warder channel picon publication is currently unavailable."
+msgstr "Publikované picony staníc Warder sú momentálne nedostupné."
+
+msgid "Warder channel picons"
+msgstr "Picony staníc Warder"
+
+msgid "Warder picons were skipped; other selected downloads will continue."
+msgstr "Picony Warder sa preskočili. Sťahovanie ostatných vybraných súborov bude pokračovať."
+
+msgid "picons"
+msgstr "picony"
+
+msgid "7zip is not available for this receiver architecture."
+msgstr "7zip nie je dostupný pre architektúru tohto prijímača."
+
+msgid "Back"
+msgstr "Naspäť"
+
+msgid "Channel-list picon source"
+msgstr "Zdroj piconov v zozname staníc"
+
+msgid "Choose the waiting animation. Save to apply it after a GUI restart."
+msgstr "Vyberte animáciu čakania. Po uložení sa použije po reštarte GUI."
+
+msgid "Choose where to save the backup configuration file hdg17.conf. Default: /usr/share/enigma2/hd_glass17/. Press OK to choose another folder, then SAVE to save the backup."
+msgstr "Tu si zvolíte adresár, do ktorého sa bude ukladať záložný konfiguračný súbor hdg17.conf. Predvolené umiestnenie je /usr/share/enigma2/hd_glass17/. Stlačením OK môžete vybrať iný adresár a tlačidlom SAVE zálohu uložiť."
+
+msgid "Choose with OK"
+msgstr "Vybrať s OK"
+
+msgid "Configure the FullHDGlass skin"
+msgstr "Nastavenie skinu FullHDGlass"
+
+msgid "Confirm"
+msgstr "Potvrdiť"
+
+msgid "DAB+ information"
+msgstr "DAB+ informácie"
+
+msgid "Default spinner of image"
+msgstr "Predvolený spinner image"
+
+msgid "Dove"
+msgstr "Holubica"
+
+msgid "Downloading selected spinner..."
+msgstr "Sťahujem vybraný spinner…"
+
+msgid "Enable this option to display your own channel picons from a selected folder. Downloads still use Warder storage; your folder is never modified."
+msgstr "Zapnutím sa budú picony staníc zobrazovať z vášho priečinka. Sťahovanie naďalej používa úložisko Warder; vaše súbory zostanú nedotknuté."
+
+msgid "FullHDGlass configuration"
+msgstr "FullHDGlass Warder Evolution"
+
+msgid "Install 7zip from the Download menu, then retry the selected download."
+msgstr "Nainštalujte 7zip z Ponuky sťahovania a potom spustite vybrané sťahovanie znova."
+
+msgid "Loading spinner list..."
+msgstr "Načítavam zoznam spinnerov…"
+
+msgid "Online list unavailable. Installed spinners are available."
+msgstr "Online zoznam je nedostupný. Nainštalované spinnery sú k dispozícii."
+
+msgid "Prefer 50x30"
+msgstr "Preferovať 50×30"
+
+msgid "Press OK to choose a folder containing your channel picons. The skin only reads PNG files here for InfoBars and channel lists; it never downloads, changes or deletes them."
+msgstr "Stlačením OK vyberiete priečinok s vlastnými piconmi staníc. Skin odtiaľ iba číta PNG pre InfoBary a zoznam staníc. Nič nesťahuje, nemení ani nemaže."
+
+msgid "Radio mode"
+msgstr "Režim rádia"
+
+msgid "Selected settings"
+msgstr "Máš zvolené"
+
+msgid "Spinner download failed. Try again."
+msgstr "Spinner sa nepodarilo stiahnuť. Skúste znova."
+
+msgid "Storage for downloaded graphics sets, picons and other skin data. Saving a changed path creates hdg17_files here."
+msgstr "Úložisko stiahnutých grafických sád, piconov a ďalších dát skinu. Po uložení zmeny cesty sa tu vytvorí hdg17_files."
+
+msgid "Storage for graphics sets, picons and data"
+msgstr "Úložisko grafických sád, piconov a dát"
+
+msgid "System setting"
+msgstr "Systémové nastavenie"
+
+msgid "System setting keeps the image's original picon lookup. Prefer 50x30 uses picon_50x30, then picon for each missing logo. Save and restart the GUI."
+msgstr "Systémové nastavenie zachová pôvodné vyhľadávanie piconov podľa image. Preferovať 50×30 použije picon_50x30 a chýbajúce logo doplní z picon. Uložte a reštartujte GUI."
+
+msgid "The spinner could not be changed. Your existing files were preserved."
+msgstr "Animáciu sa nepodarilo zmeniť. Vaše pôvodné súbory zostali zachované."
+
+msgid "Unable to restore bundled default icons. Please reinstall the skin."
+msgstr "Nepodarilo sa obnoviť základné ikony. Preinštalujte skin."
+
+msgid "Add Timer"
+msgstr "Pridať časovač"
+
+msgid "Available space"
+msgstr "Voľné miesto"
+
+msgid "Broadcast:"
+msgstr "Vysielanie:"
+
+msgid "Choose another location"
+msgstr "Vybrať iné úložisko"
+
+msgid "Continue anyway"
+msgstr "Pokračovať napriek tomu"
+
+msgid "Country:"
+msgstr "Krajina:"
+
+msgid "Custom picon location"
+msgstr "Vlastné umiestnenie piconov"
+
+msgid "Duration:"
+msgstr "Dĺžka:"
+
+msgid "EPG Search"
+msgstr "Vyhľadať v EPG"
+
+msgid "EPG Search is not installed."
+msgstr "Vyhľadávanie EPG nie je nainštalované."
+
+msgid "FullHDGlass skin storage"
+msgstr "Úložisko skinu FullHDGlass"
+
+msgid "Genre:"
+msgstr "Žáner:"
+
+msgid "Goto Date/Time"
+msgstr "Prejsť na dátum/čas"
+
+msgid "Internal storage download warning"
+msgstr "Pozor! Sťahovanie do internej pamäte"
+
+msgid "Large downloads can fill receiver memory."
+msgstr "Veľké súbory môžu zaplniť pamäť prijímača."
+
+msgid "Own picon folder"
+msgstr "Priečinok vlastných piconov"
+
+msgid "PROGRAM INFO"
+msgstr "Info o programe"
+
+msgid "Paths for Skin Data, Picons and Settings"
+msgstr "Cesty k dátam skinu, piconom a nastaveniam"
+
+msgid "Rating:"
+msgstr "Hodnotenie:"
+
+msgid "Selected picon folder does not exist."
+msgstr "Vybraný priečinok piconov neexistuje."
+
+msgid "Spinner"
+msgstr "Animácia čakania"
+
+msgid "Station name:"
+msgstr "Názov stanice:"
+
+msgid "Station:"
+msgstr "Stanica:"
+
+msgid "Use own channel picons"
+msgstr "Vlastné picony staníc"
+
+msgid "Year:"
+msgstr "Rok:"

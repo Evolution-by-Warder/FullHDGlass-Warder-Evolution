@@ -1,0 +1,1893 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: fhd glass17\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-01-15 17:01+0100\n"
+"PO-Revision-Date: 2022-01-15 17:01+0100\n"
+"Last-Translator: \n"
+"Language-Team: <shamann@pobox.sk>\n"
+"Language: ro_RO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-KeywordsList: _;gettext;gettext_noop\n"
+"X-Poedit-Basepath: C:/temp/to_locale\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Generator: Poedit 2.1.1\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "No tuner data"
+msgstr "Nu exista date de la tuner"
+
+msgid " failed"
+msgstr " a eșuat"
+
+msgid "AutoColors"
+msgstr "Culori auto"
+
+msgid "White"
+msgstr "Albe"
+
+msgid "Green"
+msgstr "verde"
+
+msgid "Orange"
+msgstr "Portocale"
+
+msgid "Red"
+msgstr "roșu"
+
+msgid "Purple"
+msgstr "Violet"
+
+msgid "Gray"
+msgstr "gri"
+
+msgid "Blue"
+msgstr "albastru"
+
+msgid "Yellow"
+msgstr "galben"
+
+msgid "Auto"
+msgstr "Automat"
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "from image"
+msgstr "Din imaginea de sistem"
+
+msgid "G17 (Ch. Name)"
+msgstr "G17 (numele canalului)"
+
+msgid "Default"
+msgstr "Implicit"
+
+msgid "only Picon"
+msgstr "Doar piconul"
+
+msgid "only Time"
+msgstr "Doar ora"
+
+msgid "VU+ (Ch. Name)"
+msgstr "VU+ (Numele canalului)"
+
+msgid "VU+ (Act. event)"
+msgstr "VU+ (Emisiunea curentă)"
+
+msgid "VU+ (Ch. Name + Act. event)"
+msgstr "VU+ (Numele canalului + Emisiunea curentă)"
+
+msgid "G17 (Act. event)"
+msgstr "G17 (emisiunea curentă)"
+
+msgid "G17 (Ch. Name + Act. event)"
+msgstr "G17 (numele canalului + emisiunea curentă)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Act. event)"
+msgstr "G17 (sus: numele canalului, jos: emisiunea curentă)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Snr and Agc)"
+msgstr "G17 (sus: numele canalului, jos: SNR și AGC)"
+
+msgid "VU+ Ultimo"
+msgstr "VU+ Ultimo"
+
+msgid "Picon and Time"
+msgstr "Picon și oră"
+
+msgid "Default 2"
+msgstr "Implicit 2"
+
+msgid "VU+ Duo2 Snr,Agc"
+msgstr "VU+ Duo2 Snr,Agc"
+
+msgid "VU+ Duo2 Snr,Agc,RPM,Temp."
+msgstr "VU+ Duo2 Snr,Agc,RPM,Temp."
+
+msgid "VU+ 4k Snr,Agc"
+msgstr "VU+ 4k Snr,Agc"
+
+msgid "Duo2 Snr,Agc,RPM,Temp. 2"
+msgstr "Duo2 Snr,Agc,RPM,Temp. 2"
+
+msgid "Classical"
+msgstr "Clasic"
+
+msgid "with ZZPicon"
+msgstr "Cu ZZPicon"
+
+msgid "with Picon 400x240"
+msgstr "cu picon 400 × 240"
+
+msgid "Glass17"
+msgstr "Glass17"
+
+msgid "Glass17(+next event)"
+msgstr "Glass17 (+ emisiunea următoare)"
+
+msgid "with PIG(+next event)"
+msgstr "Cu PIG (+ Emisiunea următoare)"
+
+msgid "Glass17(+next, date)"
+msgstr "Glass17 (+ emisiunea următoare, data)"
+
+msgid "New style"
+msgstr "Stil nou"
+
+msgid "New style with PIG"
+msgstr "Stil nou cu PIG"
+
+msgid "PIG(+next event,left)"
+msgstr "PIG (+ Emisiunea următoare, în stânga)"
+
+msgid "PIG(+act,next,left)"
+msgstr "PIG (+ Emisiunea curentă, Emisiunea următoare, în stânga)"
+
+msgid "The Core 88"
+msgstr "The Core 88"
+
+msgid "PIG(+several event)"
+msgstr "PIG (+ Mai multe emisiuni)"
+
+msgid "G17(+several event)"
+msgstr "G17 (+ mai multe emisiuni)"
+
+msgid "New style(+several event)"
+msgstr "Stil nou (+ Mai multe emisiuni)"
+
+msgid "PIG(+act,several,left)"
+msgstr "PIG (+ Emisiunea curentă, Mai multe emisiuni, în stânga)"
+
+msgid "with PIG"
+msgstr "Cu PIG"
+
+msgid "G17 events"
+msgstr "Emisiuni G17"
+
+msgid "Big Icons"
+msgstr "Pictograme mari"
+
+msgid "Poster"
+msgstr "Afiș"
+
+msgid "PIG + PIP"
+msgstr "PIG + PIP"
+
+msgid "PIP"
+msgstr "PIP"
+
+msgid "yes"
+msgstr "Da"
+
+msgid "no"
+msgstr "Nu"
+
+msgid "Icons"
+msgstr "Icoane"
+
+msgid "Icons Right"
+msgstr "Pictograme în dreapta"
+
+msgid "List"
+msgstr "Listă"
+
+msgid "List and Icon"
+msgstr "Listă și pictogramă"
+
+msgid "Icons Bar"
+msgstr "Bară de pictograme"
+
+msgid "simply PIG"
+msgstr "Doar PIG"
+
+msgid "Sat and Prov"
+msgstr "Satelit și furnizor"
+
+msgid "only Sat"
+msgstr "Doar satelitul"
+
+msgid "only Prov"
+msgstr "Doar furnizorul"
+
+msgid "only Weather"
+msgstr "Doar vremea"
+
+msgid "Sat and Weather"
+msgstr "Satelit și vreme"
+
+msgid "Prov and Weather"
+msgstr "Furnizor și vreme"
+
+msgid "Sat, Prov and Weather"
+msgstr "Satelit, furnizor și vreme"
+
+msgid "InfoECM by Duri"
+msgstr "InfoECM de Duri"
+
+msgid "None"
+msgstr "nici unul"
+
+msgid "Weather"
+msgstr "Vreme"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Simple"
+msgstr "Simplu"
+
+msgid "Ecminfo only"
+msgstr "Doar informații ECM"
+
+msgid "Ecminfo and CAID"
+msgstr "Informații ECM și CAID"
+
+msgid "CAID and SID"
+msgstr "CAID și SID"
+
+msgid "SID only"
+msgstr "Doar SID"
+
+msgid "CAID, SID, VPID"
+msgstr "CAID, SID, VPID"
+
+msgid "Percentage"
+msgstr "Procentaj"
+
+msgid "Colored gauge"
+msgstr "Indicator colorat"
+
+msgid "System info"
+msgstr "Informații de sistem"
+
+msgid "Event - extended description"
+msgstr "Emisiune – descriere extinsă"
+
+msgid "Side infobar"
+msgstr "Bară laterală de informații"
+
+msgid "Event and side infobar"
+msgstr "Emisiune și bară laterală"
+
+msgid "Event - now and next"
+msgstr "Emisiunea curentă / Emisiunea următoare"
+
+msgid "Event now/next and side infobar"
+msgstr "Emisiunea curentă / Emisiunea următoare + Bară laterală de informații"
+
+msgid "Black"
+msgstr "Negre"
+
+msgid "with PIG(+ch.name,number)"
+msgstr "Cu PIG (+ Numele canalului, Număr)"
+
+msgid "no time"
+msgstr "Fără oră"
+
+msgid "with internet check"
+msgstr "Cu verificarea conexiunii"
+
+msgid "with frame"
+msgstr "Cu chenar"
+
+msgid "big"
+msgstr "Mare"
+
+msgid "Autostop"
+msgstr "Oprire automată"
+
+msgid "Roll back"
+msgstr "Derulare înapoi"
+
+msgid "Enhanced Weather"
+msgstr "Vremea îmbunătățită"
+
+msgid "Satellite"
+msgstr "satelit"
+
+msgid "Name"
+msgstr "nume"
+
+msgid "Number"
+msgstr "număr"
+
+msgid "disabled"
+msgstr "Dezactivat"
+
+msgid "User defined path"
+msgstr "Cale definită de utilizator"
+
+msgid "Static"
+msgstr "Static"
+
+msgid "Dynamic"
+msgstr "Dinamic"
+
+msgid "Animation"
+msgstr "Animație"
+
+msgid "Transponder data"
+msgstr "Date transponder"
+
+msgid "Real tuner data"
+msgstr "Date reale ale tunerului"
+
+msgid "All available"
+msgstr "Toate disponibile"
+
+msgid "Selected in Netatmo plugin"
+msgstr "Selectat în pluginul Netatmo"
+
+msgid "IMDb"
+msgstr "IMDb"
+
+msgid "TMDb"
+msgstr "TMDb"
+
+msgid "Transparent"
+msgstr "Transparente"
+
+msgid "Full HD GLass17 spinner"
+msgstr "Indicator de încărcare FullHDGlass17"
+
+msgid "Full HD Glass17 Setup"
+msgstr "Setări FullHDGlass17"
+
+msgid ""
+"Sorry, \"ftp\" is unavailable yet, check your internet connection or "
+"firewall settings !!!"
+msgstr ""
+"Nasol, ftp-ul nu e disponibil , verifica-ti conexiunea de internet sau "
+"setarile la firewall !!!"
+
+msgid "OLED type"
+msgstr "Tipul de OLED"
+
+msgid "Set OLED off in Standby"
+msgstr "Seteaza OLED off in Standby"
+
+msgid "Listbox font size"
+msgstr "Dimensiunea fontului listei"
+
+msgid "Mute picture transparency"
+msgstr "Transparența imaginii de mut"
+
+msgid "Set binaries"
+msgstr "Seteaza binarul"
+
+msgid "Style:"
+msgstr "Stil:"
+
+msgid "Title color:"
+msgstr "Culoarea titlului:"
+
+msgid "Picon default, marker, next ..."
+msgstr "Picon implicit, marcaj, următorul ..."
+
+msgid "Icons type"
+msgstr "Tip de pictograme"
+
+msgid "Menu type"
+msgstr "Tipul Meniului"
+
+msgid "Permanent Extra Infobar"
+msgstr "Infobar suplimentar permanent"
+
+msgid "Standard Infobar type"
+msgstr "Tipul infobarului standard"
+
+msgid "Volume type"
+msgstr "Tipul Volumului"
+
+msgid "Set Volume and Mute positions"
+msgstr "Seteaza pozitiile pentru Volume si Mute"
+
+msgid "Channel selection type"
+msgstr "Tipul de selectare canal"
+
+msgid "Movie selection type"
+msgstr "Tip selecție filme"
+
+msgid "EPG selection type"
+msgstr "Tipul de selectie EPG"
+
+msgid "EventView type"
+msgstr "Tip vizualizare eveniment"
+
+msgid "PIG type"
+msgstr "Tipul de PIG "
+
+msgid "Extendend description font size"
+msgstr "Dimensiunea fontului pentru descrierea extinsă"
+
+msgid "color"
+msgstr "culoare"
+
+msgid "Channel selection font size"
+msgstr "Dimensiunea fontului pentru lista de canale"
+
+msgid "EPG list font size"
+msgstr "Dimensiunea fontului pentru lista EPG"
+
+msgid "Dish screen"
+msgstr "Ecran antenă"
+
+msgid "AudioSelection"
+msgstr "Selectare audio"
+
+msgid "Set PluginBrowser - OE 2.0"
+msgstr "Seteaza Browserul de Plugin-urui - OE 2.0"
+
+msgid "Set user encoding.conf"
+msgstr "Seteaza  encoding.conf pt user"
+
+msgid "ChannelSelection 2xOK"
+msgstr "Selectare canal (2×OK)"
+
+msgid "Enable windowstylescrollbar"
+msgstr "Activeaza windowstylescrollbar"
+
+msgid "On/Off icons"
+msgstr "Pictograme pornit/oprit"
+
+msgid "Service scan long list"
+msgstr "Listă extinsă la scanarea serviciilor"
+
+msgid "Extended Number ZAP Picon Size"
+msgstr "Dimensiunea piconului la selectarea numerică a canalului"
+
+msgid "GUI will now be restarted to activate restored options:"
+msgstr "Restartam GUI pentru a activa optiunile restaurate:"
+
+msgid "GUI will now be restarted, updated files founded !!!"
+msgstr "GUI se restarteaza, am gasit fisiere de update !!!"
+
+msgid "ECM and TP Status"
+msgstr "Starea ECM și a transponderului"
+
+msgid "No data"
+msgstr "Nu exista date"
+
+msgid "No info from Cam"
+msgstr "Nu am informatii de la  Cam"
+
+msgid "Bitrate Stopped"
+msgstr "Bitrate Oprit"
+
+msgid "No info about Caids"
+msgstr "Nu am informatii despre Caids"
+
+msgid "Free To Air"
+msgstr "Program Necodat"
+
+msgid "Starting Bitrate"
+msgstr "Porneste Bitrate"
+
+msgid "Bitrate"
+msgstr "Rată de biți"
+
+msgid "Btr: too high - stopped"
+msgstr "Btr: prea mare - oprit"
+
+msgid "Bitrate stopped"
+msgstr "Bitrate oprit"
+
+msgid "Preparing Bitrate"
+msgstr "Pregatesc Bitrate"
+
+msgid "Error reading CaIds !!!"
+msgstr "Eroare citire CaIds !!!"
+
+msgid "Unsuported CA found, no correct ECM info !!!"
+msgstr "Unsuported CA gasit,  ECM info incorect !!!"
+
+msgid "Available:"
+msgstr "Disponibil:"
+
+msgid "Used:"
+msgstr "Folosit:"
+
+msgid "Remaining:"
+msgstr "Nefolosit:"
+
+msgid "Radio"
+msgstr "Radio"
+
+msgid "Streaming service"
+msgstr "serviciu de streaming"
+
+msgid "IP stream"
+msgstr "Flux IP"
+
+msgid "Save"
+msgstr "Salveaza"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Download menu"
+msgstr "Meniul de Download"
+
+msgid "Changelog"
+msgstr "Modificari release"
+
+msgid "Update"
+msgstr "Actualizare"
+
+msgid "Restore config"
+msgstr "Restaurare configurație"
+
+msgid "Reset all settings of FHDG 17"
+msgstr "Resetează toate setările FHDG 17"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "EXTRA INFOBAR"
+msgstr "INFOBAR SUPLIMENTAR"
+
+msgid "INFOBAR"
+msgstr "Bară de informații"
+
+msgid "POSTER"
+msgstr "AFIȘ"
+
+msgid "HDD/SSD"
+msgstr "HDD/SSD"
+
+msgid "NETWORK"
+msgstr "REŢEA"
+
+msgid "MENU"
+msgstr "Meniu"
+
+msgid "CHANNEL SELECTION"
+msgstr "SELECTAREA CANALULUI"
+
+msgid "EPG SELECTION"
+msgstr "SELECTARE EPG"
+
+msgid "EVENT VIEW"
+msgstr "DETALIILE EMISIUNII"
+
+msgid "SPECIAL INFO"
+msgstr "INFO SPECIAL"
+
+msgid "USER INFO"
+msgstr "Informații utilizator"
+
+msgid "NETATMO"
+msgstr "NETATMO"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "TUNER"
+msgstr "TUNER"
+
+msgid "ENHANCED WEATHER"
+msgstr "Meteo extinsă"
+
+msgid "WEATHER"
+msgstr "VREME"
+
+msgid "PATHS"
+msgstr "Căi către fișierele de configurare ale skinului"
+
+msgid "VOLUME"
+msgstr "VOLUM"
+
+msgid "LISTBOX FONT SIZE"
+msgstr "DIMENSIUNEA FONTULUI LISTEI"
+
+msgid "ANIMATIONS"
+msgstr "ANIMAȚII"
+
+msgid "OTHER"
+msgstr "ALTE"
+
+msgid "Color(s)"
+msgstr "Culoare (culori)"
+
+msgid "ECM line type"
+msgstr "Tipul de ECM line"
+
+msgid "ECM refresh time"
+msgstr "ECM timp de reîmprospătare"
+
+msgid "Enable show address in ECM info"
+msgstr "Activeaza sa arate adresa  in ECM info"
+
+msgid "ECM info from current displayed channel only"
+msgstr "Informații ECM doar pentru canalul afișat în prezent"
+
+msgid "Display CW0/1 in Side bar"
+msgstr "Afișează CW0/1 în bara laterală"
+
+msgid "Show PID in ECM line"
+msgstr "Afișează PID în linia ECM"
+
+msgid "Show CHID in ECM line"
+msgstr "Afișează CHID în linia ECM"
+
+msgid "ECM line"
+msgstr "Linie ECM"
+
+msgid "ECM Labels"
+msgstr "Etichete ECM"
+
+msgid "ECM Values"
+msgstr "Valori ECM"
+
+msgid "Enable Enhanced Infobar"
+msgstr "Activeaza Infobar avansat"
+
+msgid "Vertical Offset"
+msgstr "Decalaj vertical"
+
+msgid "Date format"
+msgstr "Formatul datei"
+
+msgid "Second picon type"
+msgstr "Al 2-lea tip de picon"
+
+msgid "Animated Weather Icons"
+msgstr "Pictograme meteo animate"
+
+msgid "Animation speed (ms)"
+msgstr "Viteza animației (ms)"
+
+msgid "Enable icon"
+msgstr "Activează pictograma"
+
+msgid "Enable icon of Unknown CAID"
+msgstr "Activează pictograma pentru CAID necunoscut"
+
+msgid "Audio type of current track"
+msgstr "Formatul pistei audio curente"
+
+msgid "Progressive/Interlace detection"
+msgstr "Detectarea scanării progresive sau întrețesute"
+
+msgid "Tuner info"
+msgstr "Informații despre tuner"
+
+msgid "Hide SNR/AGC (Q/S) if value is 0"
+msgstr "Ascunde SNR/AGC (Q/S) dacă valoarea este 0"
+
+msgid "CI info"
+msgstr "Informații CI"
+
+msgid "Enable full bitrate info"
+msgstr "Activeaza full bitrate info"
+
+msgid "Bitrate auto stop limit"
+msgstr "Limita autostop pt Bitrate"
+
+msgid "Enable eBitrateCalculator"
+msgstr "Activează eBitrateCalculator"
+
+msgid "Show Satellite position in TP info"
+msgstr "Afișează poziția satelitului în informațiile transponderului"
+
+msgid "Provider"
+msgstr "Furnizor"
+
+msgid "Temp/RPM"
+msgstr "Temp/RPM"
+
+msgid "CPU/Mem"
+msgstr "CPU/Mem"
+
+msgid "Temp. HDD/SSD"
+msgstr "Temp. HDD/SSD"
+
+msgid "Progress bar pixmap"
+msgstr "Imaginea barei de progres"
+
+msgid "Progress bar background pixmap"
+msgstr "Imaginea de fundal a barei de progres"
+
+msgid "CPU/Mem, RPM/Temp, Provider"
+msgstr "CPU/Mem, RPM/Temp, Furnizor"
+
+msgid "TP type"
+msgstr "Tip de transponder"
+
+msgid "TP info"
+msgstr "Informații transponder"
+
+msgid "Video resolution"
+msgstr "Rezoluție video"
+
+msgid "Date"
+msgstr "Dată"
+
+msgid "Time"
+msgstr "Ora"
+
+msgid "Seconds"
+msgstr "Secunde"
+
+msgid "Channel name"
+msgstr "Numele canalului"
+
+msgid "Event now"
+msgstr "Emisiunea curentă"
+
+msgid "Event next"
+msgstr "Emisiunea următoare"
+
+msgid "Progress bar foreground"
+msgstr "Prim-planul barei de progres"
+
+msgid "Progress bar background"
+msgstr "Fundalul barei de progres"
+
+msgid "Enable typewriting"
+msgstr "Activeaza typewriting"
+
+msgid "Ignore infobar timeout"
+msgstr "Ignora infobar-ul timeout"
+
+msgid "Enable fade"
+msgstr "Activeaza fade"
+
+msgid "Speed of fade"
+msgstr "Viteza de  fade"
+
+msgid "Enable fade in"
+msgstr "Activeaza fade in"
+
+msgid "Show recording icon"
+msgstr "Afișează pictograma de înregistrare"
+
+msgid "Channel name type"
+msgstr "Tip Nume canal"
+
+msgid "Set Position"
+msgstr "Seteaza Pozitia"
+
+msgid "Size"
+msgstr "Dimensiune"
+
+msgid "Search delay (s)"
+msgstr "Întârzierea căutării (s)"
+
+msgid "Erase poster cache"
+msgstr "Șterge memoria cache a afișelor"
+
+msgid "Removing current Poster"
+msgstr "Se elimină afișul curent"
+
+msgid "Movieplayer infobar HDD/SSD state"
+msgstr "Starea HDD/SSD în infobarul playerului video"
+
+msgid "Enable HDD/SSD power state check"
+msgstr "Activeaza verificare stare  HDD/SSD"
+
+msgid "Wake up HDD/SSD if needed"
+msgstr "Treziți-vă HDD/SSD, dacă este necesar"
+
+msgid "Enable control of network status"
+msgstr "Activeaza control of network status"
+
+msgid "IP Address"
+msgstr "adresa IP"
+
+msgid "Network speed"
+msgstr "Viteza rețelei"
+
+msgid "Menu Icons"
+msgstr "Meniu Icoane"
+
+msgid "Enable empty icons in Menu type - Icons"
+msgstr "Activeaza icoane goale in  Meniul - Icons"
+
+msgid "Enable Animation (Menu: Icons/Icons Bar)"
+msgstr "Activeaza Animation (Menu: Icons/Icons Bar)"
+
+msgid "Display remaining time in extra EPG"
+msgstr "Afișează timpul rămas în EPG-ul suplimentar"
+
+msgid "Text rolling type"
+msgstr "Tip de text rulare"
+
+msgid "Text rolling start delay"
+msgstr "Textul întârziere de pornire de rulare"
+
+msgid "Service name font size"
+msgstr "Dimensiunea fontului pentru numele canalului"
+
+msgid "Service info font size"
+msgstr "Dimensiunea fontului pentru informațiile canalului"
+
+msgid "Line height"
+msgstr "Înălțimea rândului"
+
+msgid "EPG Description"
+msgstr "Descriere EPG"
+
+msgid "EPG Description - selected"
+msgstr "Descriere EPG (selectat)"
+
+msgid "Channel name - selected"
+msgstr "Numele canalului (selectat)"
+
+msgid "Enable Special info timeout"
+msgstr "Activați info Special timeout"
+
+msgid "extensions"
+msgstr "extensii"
+
+msgid "Special info in main menu"
+msgstr "Info special în meniul principal"
+
+msgid "Enable Permanent User info"
+msgstr "Cativeaza Permanent User info"
+
+msgid "User info act./next switching"
+msgstr "Comutare între emisiunea curentă și următoarea în informațiile utilizatorului"
+
+msgid "Station"
+msgstr "Stație"
+
+msgid "Stations switch time"
+msgstr "Intervalul de comutare între posturi"
+
+msgid "Enable OLED off in standby"
+msgstr "Activeaza OLED off in standby"
+
+msgid "Number of tuners"
+msgstr "Număr de tunere"
+
+msgid "Hide tuner in standby or missing tuner"
+msgstr "Ascunde tunerul în standby sau când lipsește"
+
+msgid "Active"
+msgstr "Activ"
+
+msgid "Active in the background"
+msgstr "activă în fundal"
+
+msgid "Standby mode"
+msgstr "Mod de asteptare"
+
+msgid "Missing"
+msgstr "Dispărut"
+
+msgid "Recording"
+msgstr "Înregistrare"
+
+msgid "Recording and live"
+msgstr "Înregistrare și transmisie în direct"
+
+msgid "Show Astronomical Information"
+msgstr "Afișează informații astronomice"
+
+msgid "Temperature unit"
+msgstr "Unitate de temperatură"
+
+msgid "UV index"
+msgstr "Indice UV"
+
+msgid "Wind speed"
+msgstr "Viteza vântului"
+
+msgid "Weather Title"
+msgstr "Titlu vreme"
+
+msgid "Weather location"
+msgstr "Locatia pt Vreme"
+
+msgid "Error"
+msgstr "Eroare"
+
+msgid "Reconnect time"
+msgstr "Reconectați timp"
+
+msgid "Display nighttime icons"
+msgstr "Afișează pictogramele pentru noapte"
+
+msgid "Enable next city in Weather"
+msgstr "Activeaza urmatorul Oras in Vreme"
+
+msgid "API-Key OpenWeatherMap"
+msgstr "Cheia API OpenWeatherMap"
+
+msgid "Forecast for more days"
+msgstr "Prognoză pentru mai multe zile"
+
+msgid "More days switch time"
+msgstr "Intervalul de comutare a zilelor suplimentare"
+
+msgid "Show yesterday"
+msgstr "arată ieri"
+
+msgid "Find a city"
+msgstr "Găsiți un oraș"
+
+msgid "Weather Icons"
+msgstr "Icoane meteo"
+
+msgid "State"
+msgstr "Stare"
+
+msgid "Warm"
+msgstr "Cald"
+
+msgid "Cold"
+msgstr "Rece"
+
+msgid "Fair"
+msgstr "echitabil"
+
+msgid "temperature"
+msgstr "temperatura"
+
+msgid "Picons/Icons path"
+msgstr "Locatia pentru Picons/Icoane"
+
+msgid "FHDG Configuration file"
+msgstr "Fișier de configurare FHDG"
+
+msgid "Path to satellites.xml"
+msgstr "Calea către satellites.xml"
+
+msgid "Bigger"
+msgstr "Mai mare"
+
+msgid "Big"
+msgstr "Mare"
+
+msgid "Medium"
+msgstr "Mediu"
+
+msgid "Small"
+msgstr "Mic"
+
+msgid "Smaller"
+msgstr "Mai mic"
+
+msgid "Enable Animations"
+msgstr "Activează animațiile"
+
+msgid "(Infobar) Picon"
+msgstr "Picon în bara de informații"
+
+msgid "(Infobar) Second Picon"
+msgstr "(Infobar) Al doilea picon"
+
+msgid "(Infobar) Poster"
+msgstr "(Infobar) Afiș"
+
+msgid "(Infobar) ECM line"
+msgstr "(Infobar) Linia ECM"
+
+msgid "(Infobar) TP info/type"
+msgstr "(Infobar) Informații/tip transponder"
+
+msgid "(Menu) Big Icons/Icons"
+msgstr "(Meniu) Pictograme mari/pictograme"
+
+msgid "(Channel selection) picon/Prov/Sat"
+msgstr "(Lista de canale) picon/furnizor/satelit"
+
+msgid "VTi SplitScreen"
+msgstr "Ecran divizat VTi"
+
+msgid "Reference separating char"
+msgstr "Caracter separator pentru referințe"
+
+msgid "Ignore leading 0 in time"
+msgstr "Ignoră cifra 0 de la începutul orei"
+
+msgid "Ignore leading 0 in date"
+msgstr "Ignoră cifra 0 de la începutul datei"
+
+msgid "Calculation of channel numbers"
+msgstr "Calcularea numerelor canalelor"
+
+msgid "Enable CAID PIDs"
+msgstr "Activeaza CAID PIDs"
+
+msgid "Neutrino keymap"
+msgstr "Configurația tastelor Neutrino"
+
+msgid "Full HD Glass17 spinner"
+msgstr "Indicator de încărcare FullHDGlass17"
+
+msgid "Localization of the skin"
+msgstr "Localizarea temei"
+
+msgid "Enable Clear memory"
+msgstr "Activeaza Curatare/Golire memorie"
+
+msgid "Enable user encoding.conf"
+msgstr "Activeaza user encoding.conf"
+
+msgid "RadioScreenSaver"
+msgstr "Economizor de ecran radio"
+
+msgid "IPTV Radio Detection"
+msgstr "Detectarea radioului IPTV"
+
+msgid "Exit"
+msgstr "Ieșire"
+
+msgid "now?"
+msgstr "acum?"
+
+msgid "Erase finished successfully!"
+msgstr "Ștergerea s-a încheiat cu succes!"
+
+msgid "Color Sample"
+msgstr "Mostră de culoare"
+
+msgid "Version:"
+msgstr "Versiune:"
+
+msgid "Extra Screen"
+msgstr "Ecran suplimentar"
+
+msgid ""
+"Website: www.hdglass16.eu, Donation: PayPal account \"hd_glass@pobox.sk\""
+msgstr "Site: www.hdglass16.eu. Donații în contul PayPal hd_glass@pobox.sk"
+
+msgid "None files detected!"
+msgstr "Nici-un fisier detectat!"
+
+msgid "Error reading version info!"
+msgstr "Eroare citire info despre versiune!"
+
+msgid "New version:"
+msgstr "Versiune nouă:"
+
+msgid "detected"
+msgstr "detectat"
+
+msgid "You have actual version installed, no update needed."
+msgstr "Versiunea instalată este la zi."
+
+msgid "Installing package:"
+msgstr "Instalare pachet:"
+
+msgid "Error while downloading file!"
+msgstr "Eroare download fisier!"
+
+msgid "Update finished successfully!"
+msgstr "Update finalizat OK!"
+
+msgid "Do you want restart GUI to activate version"
+msgstr "Vrei sa restartezi GUI sa activezi noua versiune"
+
+msgid "Restart GUI now?"
+msgstr "Restartez GUI acum?"
+
+msgid "Error while updating to new version!!!"
+msgstr "Error update la versiunea noua!!!"
+
+msgid "The file satellites.xml do not exists in selected dir"
+msgstr "Fișierul satellites.xml nu există în directorul selectat"
+
+msgid "GUI will now be restarted to activate changes in:"
+msgstr "Interfața grafică va reporni pentru a aplica modificările în:"
+
+msgid "Sorry, cannot create dir on path:"
+msgstr "Nu s-a putut crea dosarul la calea:"
+
+msgid "Fade cannot be used, alhpa file missing!!!"
+msgstr "Tranziția graduală nu poate fi folosită deoarece lipsește fișierul alfa."
+
+msgid "HDD/SSD power state check is not available for SH4"
+msgstr "Verificarea stării de alimentare a HDD/SSD nu este disponibilă pe SH4"
+
+msgid "Set Clear memory"
+msgstr "Configurează curățarea memoriei"
+
+msgid "Set original encoding.conf"
+msgstr "Folosește fișierul encoding.conf original"
+
+msgid "is incorrect, please, select existing/correct screen !!!"
+msgstr " este incorect. Selectați un ecran valid."
+
+msgid "is incorrect, please, select correct icons !!!"
+msgstr " este incorect. Selectați pictograme valide."
+
+msgid "is incorrect, style will not be changed!!!"
+msgstr " este incorect. Stilul nu se va modifica."
+
+msgid "Save again to apply all setup changes without style change"
+msgstr "Salvați din nou pentru a aplica toate setările fără a schimba stilul"
+
+msgid "Special Info type"
+msgstr "Tip de informații speciale"
+
+msgid "User info type"
+msgstr "Tip de informații utilizator"
+
+msgid "HDD/SSD state"
+msgstr "Starea HDD/SSD"
+
+msgid "10 days forecast"
+msgstr "Prognoză pe 10 zile"
+
+msgid "Do you want restart GUI to activate the screen:"
+msgstr "Doriți să reporniți interfața grafică pentru a activa ecranul:"
+
+msgid "Config loaded successfully!"
+msgstr "Configurare încărcat cu succes"
+
+msgid "Welcome in setup"
+msgstr "Bun venit în configurare"
+
+msgid "Wait for the file downloads to complete"
+msgstr "Așteptați finalizarea descărcării fișierelor"
+
+msgid "Select"
+msgstr "Selectați"
+
+msgid "Cleaning Picons"
+msgstr "Curățenie Picons"
+
+msgid "Start Download"
+msgstr "Începe descărcarea"
+
+msgid "picon white"
+msgstr "Piconuri albe"
+
+msgid "picon black"
+msgstr "Piconuri negre"
+
+msgid "picon 400x240"
+msgstr "Piconuri 400 × 240"
+
+msgid "picon 220x132"
+msgstr "Piconuri 220 × 132"
+
+msgid "piconProv 220x132"
+msgstr "Piconuri furnizor 220 × 132"
+
+msgid "piconSat 220x132"
+msgstr "Piconuri satelit 220 × 132"
+
+msgid "piconProv black"
+msgstr "Piconuri furnizor negre"
+
+msgid "piconSat black"
+msgstr "Piconuri satelit negre"
+
+msgid "piconCam black"
+msgstr "Piconuri CAM negre"
+
+msgid "piconWeather black"
+msgstr "Piconuri meteo negre"
+
+msgid "piconProv white"
+msgstr "Piconuri furnizor albe"
+
+msgid "piconSat white"
+msgstr "Piconuri satelit albe"
+
+msgid "piconCam white"
+msgstr "Piconuri CAM albe"
+
+msgid "piconWeather white"
+msgstr "Piconuri meteo albe"
+
+msgid "picon OLED"
+msgstr "Piconuri OLED"
+
+msgid "ZZPicon"
+msgstr "ZZPicon"
+
+msgid "Help"
+msgstr "Ajutor"
+
+msgid "Set of icons and prewievs"
+msgstr "Set de pictograme și previzualizări"
+
+msgid "ExtraScreens graphics"
+msgstr "Grafică pentru ecranele suplimentare"
+
+msgid "Menu icons"
+msgstr "Pictogramele meniului"
+
+msgid "Weather icons"
+msgstr "Icoane meteo"
+
+msgid "Channelselection icons"
+msgstr "Pictogramele listei de canale"
+
+msgid "Result"
+msgstr "Rezultat"
+
+msgid "ERROR"
+msgstr "EROARE"
+
+msgid "Tool 7zip is missing, you can download it from DOWNLOAD MENU"
+msgstr "Instrumentul 7zip lipsește; îl puteți descărca din MENIUL DE DESCĂRCĂRI"
+
+msgid "SUCCESSFUL"
+msgstr "SUCCES"
+
+msgid "Total:"
+msgstr "Total:"
+
+msgid "Deleted:"
+msgstr "Eliminat:"
+
+msgid "Sorry, too low free space"
+msgstr "Ne pare rău, spațiu liber prea mic"
+
+msgid "Required"
+msgstr "necesar"
+
+msgid "Free"
+msgstr "liber"
+
+msgid "failed"
+msgstr "a eșuat"
+
+msgid "file(s) downloaded/updated."
+msgstr "fișiere descărcate sau actualizate."
+
+msgid "file(s) from"
+msgstr "fișiere din"
+
+msgid "Loading URL tools failed"
+msgstr "Nu s-au putut încărca instrumentele URL"
+
+msgid "Internet connection failed"
+msgstr "Conexiunea la internet a eșuat"
+
+msgid "Unknown error detected, try again!!!"
+msgstr "A apărut o eroare necunoscută. Încercați din nou."
+
+msgid "Previews downloaded successfully!"
+msgstr "Previzualizările au fost descărcate cu succes!"
+
+msgid "Previews:"
+msgstr "Previzualizări:"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "Edit color"
+msgstr "Editează culoarea"
+
+msgid "Style menu"
+msgstr "Meniul de stiluri"
+
+msgid "Sorry, you have entered a wrong color:"
+msgstr "Culoarea introdusă nu este validă:"
+
+msgid "Sorry, writing color:"
+msgstr "Eroare la scrierea culorii:"
+
+msgid "failed !!!"
+msgstr "a eșuat!"
+
+msgid "Color:"
+msgstr "Culoare:"
+
+msgid "writed successfully !!!"
+msgstr "scris cu succes!"
+
+msgid "Sorry, write to g17Screens.cfg failed !!!"
+msgstr "Nu s-a putut scrie în g17Screens.cfg!"
+
+msgid "Changes writed successfully !!!"
+msgstr "Modificările au fost salvate cu succes!"
+
+msgid "Edit"
+msgstr "Editează"
+
+msgid "Picon path"
+msgstr "Calea către piconuri"
+
+msgid "Choose Icons"
+msgstr "Alege pictograme"
+
+msgid "No Changelog info !!!"
+msgstr "Nu există un istoric al modificărilor."
+
+msgid "Edit line"
+msgstr "Editează linia"
+
+msgid "Delete line"
+msgstr "Ștergeți line"
+
+msgid "Add line"
+msgstr "Adaugă line"
+
+msgid "up"
+msgstr "sus"
+
+msgid "down"
+msgstr "jos"
+
+msgid "Please enter a city name"
+msgstr "Vă rugăm să introduceți un nume de oraș"
+
+msgid "Website data reading timeout"
+msgstr "Timpul de așteptare pentru citirea datelor site-ului a expirat"
+
+msgid "None city detected"
+msgstr "Nici unul oras detectat"
+
+#: Warder TEST194
+msgid "Choose satellite positions for channel picon downloads and updates."
+msgstr "Alegeți pozițiile satelit pentru care se descarcă și se actualizează piconurile canalelor."
+
+#: Warder TEST194
+msgid "Choose picon resolution for channel lists and skin screens."
+msgstr "Alegeți rezoluția piconurilor pentru listele de canale și ecranele skinului."
+
+#: Warder TEST194
+msgid "Choose transparent, black or white channel picon artwork."
+msgstr "Alegeți piconuri de canal transparente, negre sau albe."
+
+#: Warder TEST194
+msgid "Choose where channel picons are downloaded and updated."
+msgstr "Alegeți destinația pentru descărcarea și actualizarea piconurilor."
+
+#: Warder TEST194
+msgid "Choose whether to sync picons from TV lists or download full selected packages."
+msgstr "Alegeți sincronizarea cu listele TV sau descărcarea pachetelor complete selectate."
+
+#: Warder TEST194
+msgid "No position selected"
+msgstr "Nicio poziție selectată"
+
+#: Warder TEST194
+msgid "Select at least one satellite position."
+msgstr "Selectați cel puțin o poziție de satelit."
+
+#: Warder TEST194
+msgid "Updated:"
+msgstr "Actualizat:"
+
+#: Warder TEST194
+msgid "Selected upstream picons were not installed:"
+msgstr "Piconurile upstream selectate nu au fost instalate:"
+
+#: Warder TEST194
+msgid "selected receiver service(s) have no matching picon in the selected packages."
+msgstr "servicii selectate ale receptorului nu au piconul corespunzător în pachetele alese."
+
+msgid "Choose an available channel picon size and the large channel selection icon package."
+msgstr "Alegeți o dimensiune disponibilă pentru piconurile canalelor și pachetul de pictograme mari pentru selectarea canalelor."
+
+msgid "Choose a channel picon colour supported at the selected size."
+msgstr "Alegeți o culoare de picon disponibilă pentru dimensiunea selectată."
+
+msgid "Choose the available provider picon variant."
+msgstr "Alegeți varianta disponibilă de piconuri pentru furnizor."
+
+msgid "Choose the available satellite picon variant."
+msgstr "Alegeți varianta disponibilă de piconuri pentru satelit."
+
+msgid "Choose black or white CAM picons."
+msgstr "Alegeți piconuri CAM negre sau albe."
+
+msgid "Choose black or white weather information picons."
+msgstr "Alegeți piconuri negre sau albe pentru informațiile meteo."
+
+msgid "Provider picons"
+msgstr "Piconuri furnizor"
+
+msgid "Satellite picons"
+msgstr "Piconuri satelit"
+
+msgid "CAM picons"
+msgstr "Piconuri CAM"
+
+msgid "Weather picons"
+msgstr "Piconuri meteo"
+
+msgid "Large for selected channel selection types"
+msgstr "Pictograme mari pentru tipurile selectate de listă de canale"
+
+msgid "No legacy picon archive is available for the selected positions and variant."
+msgstr "Nu există arhivă veche de piconuri pentru pozițiile și varianta selectate."
+
+msgid "Invalid picon destination"
+msgstr "Destinație invalidă pentru piconuri"
+
+msgid "Large channel selection icons (710 x 682)"
+msgstr "Pictograme mari pentru tipurile selectate de listă de canale (710 x 682)"
+
+# TEST196 Warder picon settings
+msgid "Satellite positions"
+msgstr "Poziții satelit"
+
+# TEST196 Warder picon settings
+msgid "Picon resolution"
+msgstr "Rezoluție piconuri"
+
+# TEST196 Warder picon settings
+msgid "Picon colour"
+msgstr "Culoare piconuri"
+
+# TEST196 Warder picon settings
+msgid "Picon location"
+msgstr "Locație piconuri"
+
+# TEST196 Warder picon settings
+msgid "Update method"
+msgstr "Metodă actualizare"
+
+# TEST196 Warder picon settings
+msgid "No resolution selected"
+msgstr "Nu a fost selectată rezoluția"
+
+# TEST196 Warder picon settings
+msgid "No colour selected"
+msgstr "Nu a fost selectată culoarea"
+
+# TEST196 Warder picon settings
+msgid "No update method selected"
+msgstr "Nu a fost selectată metoda de actualizare"
+
+# TEST196 Warder picon settings
+msgid "Receiver memory"
+msgstr "Memoria receptorului"
+
+# TEST196 Warder picon settings
+msgid "Hard disk"
+msgstr "Disc dur"
+
+# TEST196 Warder picon settings
+msgid "USB storage"
+msgstr "Stocare USB"
+
+# TEST196 Warder picon settings
+msgid "SD card"
+msgstr "Card SD"
+
+# TEST196 Warder picon settings
+msgid "MMC storage"
+msgstr "Stocare MMC"
+
+# TEST196 Warder picon settings
+msgid "Root picon directory"
+msgstr "Directorul rădăcină pentru piconuri"
+
+# TEST196 Warder picon settings
+msgid "User defined"
+msgstr "Definit de utilizator"
+
+# TEST196 Warder picon settings
+msgid "User defined..."
+msgstr "Definit de utilizator..."
+
+# TEST196 Warder picon settings
+msgid "50 x 30 - Mini picons"
+msgstr "50 × 30 – Piconuri mini"
+
+# TEST196 Warder picon settings
+msgid "220 x 132 - Picons"
+msgstr "220 × 132 – Piconuri"
+
+# TEST196 Warder picon settings
+msgid "400 x 240 - Large picons"
+msgstr "400 × 240 – Piconuri mari"
+
+# TEST196 Warder picon settings
+msgid "710 x 682 - Large icons for selected channel list types"
+msgstr "710 × 682 – Pictograme mari pentru tipurile de listă de canale selectate"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV lists"
+msgstr "Sincronizează cu listele TV"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV and radio lists"
+msgstr "Sincronizează cu listele TV și radio"
+
+# TEST196 Warder picon settings
+msgid "Copy all; replace current selected-position picons"
+msgstr "Copiază toate; înlocuiește piconurile existente pentru pozițiile selectate"
+
+# TEST196 Warder picon settings
+msgid "Copy all; incremental update"
+msgstr "Copiază toate; actualizare incrementală"
+
+# TEST196 Warder picon settings
+msgid "Download destination:"
+msgstr "Destinația descărcării:"
+
+# TEST196 Warder picon settings
+msgid "Choose 50 x 30, 220 x 132, 400 x 240 or 710 x 682 channel selection icons."
+msgstr "Alegeți pictograme pentru lista de canale de 50 × 30, 220 × 132, 400 × 240 sau 710 × 682."
+
+# TEST196 Warder picon settings
+msgid "Choose how channel picons are synchronized or copied for selected positions."
+msgstr "Alegeți cum sunt sincronizate sau copiate piconurile canalelor pentru pozițiile selectate."
+
+# TEST196 Warder picon settings
+msgid "Choose a resolution, colour, location and update method before downloading."
+msgstr "Înainte de descărcare, selectați rezoluția, culoarea, locația și metoda de actualizare."
+
+# TEST196 Warder picon settings
+msgid "Create picon directory?"
+msgstr "Creați directorul pentru piconuri?"
+
+# TEST196 Warder picon settings
+msgid "Cannot create picon destination"
+msgstr "Nu se poate crea destinația piconurilor"
+
+# TEST196 Warder picon settings
+msgid "Picon destination is not writable"
+msgstr "Nu se poate scrie în destinația piconurilor"
+
+# TEST196 Warder picon settings
+msgid "Select an existing directory."
+msgstr "Selectați un director existent."
+
+# TEST196 Warder picon settings
+msgid "Cannot read picon destination"
+msgstr "Nu se poate citi destinația piconurilor"
+
+# TEST196 Warder picon settings
+msgid "Could not remove stale selected-position picon"
+msgstr "Piconul vechi pentru poziția selectată nu a putut fi șters"
+
+# TEST196 Warder picon settings
+msgid "Could not replace selected-position picons safely."
+msgstr "Piconurile pozițiilor selectate nu au putut fi înlocuite în siguranță."
+
+# TEST196 Warder picon settings
+msgid "selected receiver services have no matching picon in the selected packages."
+msgstr "Serviciile selectate pe receptor nu au piconuri corespunzătoare în pachetele alese."
+
+# TEST196 Warder picon settings
+msgid "%d picon successfully updated"
+msgstr "%d picon actualizat cu succes"
+
+# TEST196 Warder picon settings
+msgid "%d picons successfully updated"
+msgstr "%d piconuri actualizate cu succes"
+
+# TEST196 Warder picon settings
+msgid "%d service selected"
+msgstr "%d serviciu selectat"
+
+# TEST196 Warder picon settings
+msgid "%d services selected"
+msgstr "%d servicii selectate"
+
+# TEST196 localized download results
+msgid "No picons were downloaded."
+msgstr "Nu s-au descărcat piconuri."
+
+# TEST196 localized download results
+msgid "%d of %d picons failed to install"
+msgstr "Instalarea a eșuat pentru %d din %d piconuri"
+# TEST196 storage safety
+msgid "Selected storage is not mounted"
+msgstr "Spațiul de stocare selectat nu este montat"
+
+msgid "Provider logos"
+msgstr "Sigle ale furnizorilor"
+
+msgid "TV platform and service provider logos."
+msgstr "Sigle ale platformelor TV și furnizorilor de servicii."
+
+msgid "Satellite logos"
+msgstr "Sigle ale sateliților"
+
+msgid "Satellite logos and graphical identifiers."
+msgstr "Sigle de sateliți și identificatori grafici."
+
+msgid "%s / %s: %d picons updated; %d failures"
+msgstr "%s / %s: %d piconuri actualizate; %d eșecuri"
+
+msgid "Total: %d picons updated"
+msgstr "Total: %d piconuri actualizate"
+
+msgid "Failures: %d"
+msgstr "Eșecuri: %d"
+
+msgid "PARTIAL SUCCESS"
+msgstr "SUCCES PARȚIAL"
+
+
+# Completed operation result dialog button.
+msgid "Close"
+msgstr "Închide"
+
+# TEST202 auxiliary composite result counts.
+msgid "Fallback %d/%d; safe overlay %d/%d; errors %d"
+msgstr "Rezervă %d/%d; strat sigur %d/%d; erori %d"
+
+# Warder selector summary
+msgid "FastScan tables selected"
+msgstr "Tabele FastScan selectate"
+
+msgid "Archive extraction failed"
+msgstr "Extragerea arhivei a eșuat"
+
+msgid "Catalog"
+msgstr "Catalog"
+
+msgid "Channel manifest verified"
+msgstr "Manifestul canalelor a fost verificat"
+
+msgid "Channel picons"
+msgstr "Sigle de canale"
+
+msgid "Choose a resolution, colour and update method before downloading."
+msgstr "Înainte de descărcare, alegeți rezoluția, culoarea și metoda de actualizare."
+
+msgid "Completed steps"
+msgstr "Pași finalizați"
+
+msgid "Confirm selection"
+msgstr "Confirmați selecția"
+
+msgid "Download catalog verified"
+msgstr "Catalogul de descărcări a fost verificat"
+
+msgid "Download completed"
+msgstr "Descărcare finalizată"
+
+msgid "Download completed with errors"
+msgstr "Descărcare finalizată cu erori"
+
+msgid "Download is not available yet."
+msgstr "Fișierul nu este încă disponibil pentru descărcare."
+
+msgid "Download progress"
+msgstr "Progresul descărcării"
+
+msgid "Downloaded package checksum does not match!"
+msgstr "Suma de control a pachetului descărcat nu corespunde!"
+
+msgid "Downloading"
+msgstr "Se descarcă"
+
+msgid "Extracting"
+msgstr "Se extrage"
+
+msgid "Invalid Warder download catalog entry."
+msgstr "Intrare nevalidă în catalogul de descărcări Warder."
+
+msgid "Invalid extraction path"
+msgstr "Cale de extragere nevalidă"
+
+msgid "Invalid update metadata."
+msgstr "Metadate de actualizare nevalide."
+
+msgid "Preparing channel packages"
+msgstr "Se pregătesc pachetele de canale"
+
+msgid "Preparing downloads"
+msgstr "Se pregătesc descărcările"
+
+msgid "Preserved legacy archive is not available in Warder migration catalogue"
+msgstr "Arhiva veche păstrată nu este disponibilă în catalogul de migrare Warder"
+
+msgid "Prime Time clock"
+msgstr "Ora de începere a intervalului de maximă audiență"
+
+msgid "Select country"
+msgstr "Selectați țara"
+
+msgid "Show Prime Time for selected channel"
+msgstr "Afișează intervalul de maximă audiență pentru canalul selectat"
+
+msgid "Sorry, download server is unavailable, check your internet connection !!!"
+msgstr "Serverul de descărcare nu este disponibil. Verificați conexiunea la internet."
+
+msgid "System spinner restore failed"
+msgstr "Restabilirea animației de așteptare a sistemului a eșuat"
+
+msgid "System spinner restored"
+msgstr "Animația de așteptare a sistemului a fost restabilită"
+
+msgid "This download is not available in Warder repository yet."
+msgstr "Fișierul nu este încă disponibil în depozitul Warder."
+
+msgid "Unsafe Warder download catalog entry."
+msgstr "Intrare nesigură în catalogul de descărcări Warder."
+
+msgid "Verifying"
+msgstr "Se verifică"
+
+msgid "Verifying and installing"
+msgstr "Se verifică și se instalează"
+
+msgid "Warder channel picon publication is currently unavailable."
+msgstr "Siglele de canale publicate de Warder nu sunt disponibile momentan."
+
+msgid "Warder channel picons"
+msgstr "Sigle de canale Warder"
+
+msgid "Warder picons were skipped; other selected downloads will continue."
+msgstr "Siglele Warder au fost omise. Celelalte descărcări selectate vor continua."
+
+msgid "picons"
+msgstr "sigle de canale"
+
+msgid "7zip is not available for this receiver architecture."
+msgstr "7zip nu este disponibil pentru arhitectura acestui receptor."
+
+msgid "Back"
+msgstr "Înapoi"
+
+msgid "Channel-list picon source"
+msgstr "Sursa piconurilor din lista de canale"
+
+msgid "Choose the waiting animation. Save to apply it after a GUI restart."
+msgstr "Alegeți animația de așteptare. Salvați pentru a o aplica după repornirea interfeței."
+
+msgid "Choose where to save the backup configuration file hdg17.conf. Default: /usr/share/enigma2/hd_glass17/. Press OK to choose another folder, then SAVE to save the backup."
+msgstr "Alegeți dosarul pentru copia de rezervă a fișierului de configurare hdg17.conf. Implicit: /usr/share/enigma2/hd_glass17/. Apăsați OK pentru alt dosar și SAVE pentru a salva copia."
+
+msgid "Choose with OK"
+msgstr "Selectează cu OK"
+
+msgid "Configure the FullHDGlass skin"
+msgstr "Configurează tema FullHDGlass"
+
+msgid "Confirm"
+msgstr "Confirmă"
+
+msgid "DAB+ information"
+msgstr "Informații DAB+"
+
+msgid "Default spinner of image"
+msgstr "Animația implicită a imaginii"
+
+msgid "Dove"
+msgstr "Porumbel"
+
+msgid "Downloading selected spinner..."
+msgstr "Se descarcă animația aleasă…"
+
+msgid "Enable this option to display your own channel picons from a selected folder. Downloads still use Warder storage; your folder is never modified."
+msgstr "Activați pentru a afișa piconurile proprii din dosarul ales. Descărcările folosesc în continuare spațiul Warder, iar dosarul dumneavoastră rămâne intact."
+
+msgid "FullHDGlass configuration"
+msgstr "FullHDGlass Warder Evolution"
+
+msgid "Install 7zip from the Download menu, then retry the selected download."
+msgstr "Instalați 7zip din meniul de descărcări, apoi reîncercați descărcarea aleasă."
+
+msgid "Loading spinner list..."
+msgstr "Se încarcă animațiile…"
+
+msgid "Online list unavailable. Installed spinners are available."
+msgstr "Lista online nu este disponibilă. Animațiile instalate sunt disponibile."
+
+msgid "Prefer 50x30"
+msgstr "Preferă 50×30"
+
+msgid "Press OK to choose a folder containing your channel picons. The skin only reads PNG files here for InfoBars and channel lists; it never downloads, changes or deletes them."
+msgstr "Apăsați OK pentru a alege dosarul cu piconurile proprii. Tema doar citește fișierele PNG pentru barele de informații și listele de canale. Nu descarcă, nu modifică și nu șterge fișiere în acest dosar."
+
+msgid "Radio mode"
+msgstr "Mod radio"
+
+msgid "Selected settings"
+msgstr "Setări selectate"
+
+msgid "Spinner download failed. Try again."
+msgstr "Descărcarea a eșuat. Încercați din nou."
+
+msgid "Storage for downloaded graphics sets, picons and other skin data. Saving a changed path creates hdg17_files here."
+msgstr "Loc pentru seturi grafice, piconuri și alte date descărcate ale skinului. Salvarea căii modificate creează aici hdg17_files."
+
+msgid "Storage for graphics sets, picons and data"
+msgstr "Stocare seturi grafice, piconuri și date"
+
+msgid "System setting"
+msgstr "Setarea sistemului"
+
+msgid "System setting keeps the image's original picon lookup. Prefer 50x30 uses picon_50x30, then picon for each missing logo. Save and restart the GUI."
+msgstr "Setarea sistemului păstrează căutarea piconurilor din imaginea instalată. Opțiunea 50×30 caută mai întâi în picon_50x30, apoi în picon pentru fiecare siglă lipsă. Salvați și reporniți interfața grafică."
+
+msgid "The spinner could not be changed. Your existing files were preserved."
+msgstr "Animația nu a putut fi schimbată. Fișierele existente au fost păstrate."
+
+msgid "Unable to restore bundled default icons. Please reinstall the skin."
+msgstr "Pictogramele implicite nu au putut fi restaurate. Reinstalați skinul."
+
+msgid "Add Timer"
+msgstr "Adaugă temporizator"
+
+msgid "Available space"
+msgstr "Spațiu disponibil"
+
+msgid "Broadcast:"
+msgstr "Difuzare:"
+
+msgid "Choose another location"
+msgstr "Alege altă locație"
+
+msgid "Continue anyway"
+msgstr "Continuă oricum"
+
+msgid "Country:"
+msgstr "Țară:"
+
+msgid "Custom picon location"
+msgstr "Locație personalizată pentru piconuri"
+
+msgid "Duration:"
+msgstr "Durată:"
+
+msgid "EPG Search"
+msgstr "Caută în EPG"
+
+msgid "EPG Search is not installed."
+msgstr "Extensia EPG Search nu este instalată."
+
+msgid "FullHDGlass skin storage"
+msgstr "Spațiul de stocare al temei FullHDGlass"
+
+msgid "Genre:"
+msgstr "Gen:"
+
+msgid "Goto Date/Time"
+msgstr "Mergi la dată/oră"
+
+msgid "Internal storage download warning"
+msgstr "Atenție! Descărcare în memoria internă"
+
+msgid "Large downloads can fill receiver memory."
+msgstr "Descărcările mari pot umple memoria receptorului."
+
+msgid "Own picon folder"
+msgstr "Folder piconuri proprii"
+
+msgid "PROGRAM INFO"
+msgstr "Informații despre emisiune"
+
+msgid "Paths for Skin Data, Picons and Settings"
+msgstr "Căi pentru datele skinului, piconuri și setări"
+
+msgid "Rating:"
+msgstr "Evaluare:"
+
+msgid "Selected picon folder does not exist."
+msgstr "Folderul de piconuri selectat nu există."
+
+msgid "Spinner"
+msgstr "Animație de așteptare"
+
+msgid "Station name:"
+msgstr "Numele postului:"
+
+msgid "Station:"
+msgstr "Post:"
+
+msgid "Use own channel picons"
+msgstr "Piconuri proprii canale"
+
+msgid "Year:"
+msgstr "An:"

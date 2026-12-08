@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "approved_on": "2026-10-29",
+  "authorization": "Owner accepted the final 3px columns / 1px gaps / transparent-background animated preview and explicitly requested replacing the existing skin spectrum. Owner then requested a full runtime logging and temporary-file audit of FullHDGlass, PiconHub and GSU.",
+  "widget_size": [
+    350,
+    126
+  ],
+  "screen_position": [
+    1470,
+    876
+  ],
+  "columns": 84,
+  "column_width": 3,
+  "gap": 1,
+  "occupied_width": 335,
+  "segment_height": 2,
+  "segment_pitch": 3,
+  "background": "fully transparent PNG alpha 0; native ePixmap alphatest 1",
+  "palette": "360 baked HSL colours; blue/cyan/green/yellow/orange/red with drift; no neon",
+  "render_interval_ms": 100,
+  "independent_target_interval_ms": 110,
+  "receiver_validated": false,
+  "candidate_version": "1.0.40-test2",
+  "previous_production": "1.0.39",
+  "backend": "pre-rendered PNG frames; one ePixmap update per tick",
+  "frames": 48,
+  "decoded_rgba_bytes_max": 8467200,
+  "receiver_report_test1": "severe GUI unresponsiveness after switching to radio",
+  "production_version": "1.0.41",
+  "production_authorization": "vsetky verzie uved do ostrej prevadzky a zapis vsetko kam treba",
+  "colour_decision": "Owner kept original TEST2 colours and rejected both brighter previews; all source frames restored unchanged."
+}

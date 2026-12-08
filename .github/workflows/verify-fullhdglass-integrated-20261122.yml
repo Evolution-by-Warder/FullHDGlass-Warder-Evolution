@@ -1,0 +1,210 @@
+name: Verify complete FullHDGlass integration 2026-11-22
+on:
+  push:
+    branches:
+      - integration/fullhdglass-all-approved-radio-20261122
+  pull_request:
+    paths:
+      - '.github/workflows/verify-fullhdglass-integrated-20261122.yml'
+      - 'source/**'
+      - 'tools/test*'
+      - 'assets/warder/downloads/picons/channels/manifest.json'
+      - 'assets/warder/downloads/picons/channels/SHA256SUMS'
+permissions:
+  contents: read
+jobs:
+  integration-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/warder/
+            /source/
+            /tools/
+            /design/
+            /assets/warder/downloads/picons/channels/manifest.json
+            /assets/warder/downloads/picons/channels/SHA256SUMS
+            /assets/warder/downloads/picons/channels/retired.json
+            /assets/warder/downloads/ui/spinners/
+            /assets/warder/runtime-network-dependencies.json
+            /assets/warder/channel-picon-build.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Classify changed files
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != pull_request && "$GITHUB_EVENT_NAME" != push ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$BASE" "$PR_HEAD"
+          python3 .github/warder/picon-ci.py scope --base "$BASE" --head "$PR_HEAD" >> "$GITHUB_OUTPUT"
+      - name: Verify RAW catalogue or replay the approved immutable Release
+        if: steps.scope.outputs.catalogue == 'true'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BASE" && -f assets/warder/downloads/picons/channels/retired.json ]]; then
+            python3 .github/warder/picon-ci.py retirement-state
+            exit 0
+          fi
+          result=$(python3 .github/warder/picon-ci.py catalogue --base "$BASE")
+          printf '%s\n' "$result"
+          grep -Exq '(raw|retirement)_verified=true' <<< "$result" && exit 0
+          python3 - <<'PYRELEASE'
+          import hashlib, json, os, re, subprocess, sys
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from urllib.request import urlopen
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          folder = Path("assets/warder/downloads/picons/channels")
+          manifest, sums = folder / "manifest.json", folder / "SHA256SUMS"
+          base = os.environ["BASE"]
+          raw, previous = manifest.read_bytes(), git("show", f"{base}:{manifest}")
+          index = sums.read_bytes()
+          if previous == raw:
+              sys.exit(0)  # The shared verifier already checked the SHA256SUMS index.
+          document, prior = json.loads(raw), json.loads(previous)
+          overlay = document.get("builtin_release_updates", {})
+          old = prior.get("builtin_release_updates", {}).get("packages", [])
+          refs = {r["ref"] for r in overlay.get("packages", []) if r not in old}
+          root = "https://raw.githubusercontent.com/Evolution-by-Warder/PiconHub-Warder-Evolution"
+          with TemporaryDirectory() as work:
+              work = Path(work)
+              if len(refs) == 1:
+                  ref = refs.pop()
+                  if not re.fullmatch("[0-9a-f]{40}", ref):
+                      sys.exit("Invalid Release commit")
+                  with urlopen(f"{root}/{ref}/reports/sat-manager/publication-request.json", timeout=45) as response:
+                      request = response.read(2 * 1024 * 1024)
+                  if json.loads(request)["baseline_sha256"] == hashlib.sha256(previous).hexdigest():
+                      # Existing publisher; this fingerprint is trusted independently of the data PR.
+                      trusted = "4d0164aad70341608585492f57880cfcba280914"
+                      tool = work / "extend-manager-catalogue.py"
+                      with urlopen(f"{root}/{trusted}/tools/{tool.name}", timeout=45) as response:
+                          tool.write_bytes(response.read(256 * 1024))
+                      if git("hash-object", str(tool)).strip() != b"ffe323bc630ae7ea54581993bed8e95d53c0157e":
+                          sys.exit("Exporter fingerprint mismatch")
+                      (work / "request").write_bytes(request)
+                      (work / "base").write_bytes(previous)
+                      subprocess.run([sys.executable, str(tool), "builtin", "project", "--request", str(work / "request"),
+                                      "--baseline", str(work / "base"), "--folder", str(work / "out"), "--ref", ref], check=True)
+                      if ((work / "out" / manifest.name).read_bytes() != raw or
+                              (work / "out" / sums.name).read_bytes() != index):
+                          sys.exit("Catalogue differs from the verified Release")
+                      sys.exit(0)
+          # Retain exact rollback to a previous, protected main catalogue.
+          if git("rev-parse", "--is-shallow-repository").strip() == b"true":
+              git("fetch", "--quiet", "--no-tags", "--unshallow", "--filter=blob:none", "origin", base)
+          expected = git("ls-tree", "HEAD", "--", str(manifest), str(sums))
+          for revision in git("log", "--first-parent", "--format=%H", base, "--", str(manifest)).decode().splitlines():
+              if git("ls-tree", revision, "--", str(manifest), str(sums)) == expected:
+                  sys.exit(0)
+          sys.exit("Unverified Release change or unknown rollback target")
+          PYRELEASE
+      - name: Verify the installed integration version
+        if: steps.scope.outputs.skin == 'true' || steps.scope.outputs.radio == 'true'
+        run: |
+          set -euo pipefail
+          VERSION="$(cat source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version)"
+          case "$VERSION" in 1.0.80|1.0.82|1.0.83|1.0.84|1.0.85|1.0.86|1.0.87|1.0.88|1.0.89|1.0.90|1.0.91|1.0.92|1.0.93|1.0.94) ;; *) echo "Unexpected integration/release version: $VERSION"; exit 1 ;; esac
+          grep -qx "Version: $VERSION-1" source/control/control
+      - name: Diagnose historical layout checksum drift without modifying graphics
+        if: steps.scope.outputs.skin == 'true'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import importlib.util,hashlib,json,xml.etree.ElementTree as ET
+          s=importlib.util.spec_from_file_location('style','tools/style-setup-screens.py')
+          m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+          baseline=json.loads(m.FIXTURE.read_text())
+          layouts=m.extract(m.PLUGIN.read_text())
+          for name,(source,actual) in layouts.items():
+              close='</screen>' if name=='selectIconsDisplayed' else ''
+              original=ET.fromstring(baseline['skins'][name]+close)
+              now=ET.fromstring(actual+close)
+              expected=set(m.widget_ids(original))
+              observed=set(m.widget_ids(now))
+              print('LAYOUT',name,'SHA256',hashlib.sha256(actual.encode()).hexdigest(),
+                    'missing_ids',repr(sorted(expected-observed)),
+                    'extra_ids',repr(sorted(observed-expected)),
+                    'reproducible',actual.strip()==m.themed(name,baseline['skins'][name]).strip())
+          art=json.loads(Path('design/settings-header-asset.json').read_text())
+          raw=(Path('source/package-root')/art['path']).read_bytes()
+          print('CURRENT MAIN BANNER',art['path'],
+                'sha256',hashlib.sha256(raw).hexdigest(),
+                'historical_pin',art['sha256'],
+                'width_height',int.from_bytes(raw[16:20],'big'),int.from_bytes(raw[20:24],'big'))
+          PY
+      - name: Receiver-friendly source syntax and packaging hooks
+        if: steps.scope.outputs.skin == 'true' || steps.scope.outputs.radio == 'true'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import ast
+          files=list(Path('source/package-root').rglob('*.py'))
+          for f in files:
+              ast.parse(f.read_text(encoding='utf8'), filename=str(f), feature_version=(3,9))
+          assert len(files)>100
+          print("Enigma2 Py3.9 syntax: PASS",len(files))
+          PY
+          for s in preinst postinst prerm postrm; do sh -n "source/control/$s"; done
+      - name: Validate approved skin repairs
+        if: steps.scope.outputs.skin == 'true'
+        run: |
+          set -euo pipefail
+          for t in \
+            test-warder-mips-runtime.py \
+            test-channel-picon-settings.py \
+            test-warder-channel-worker.py \
+            test_warder_storage_safety.py \
+            test_iptv_infobar_service_name.py \
+            test_warder_menu_icon_bindings.py \
+            test_warder_mainmenu_toggle.py \
+            test_warder_integrated_skin.py \
+            test_warder_primetime_placements.py \
+            test_warder_spinner_order.py \
+            test_warder_storage_safety.py \
+            test_fastscan_epg_name_geometry.py \
+            test_fastscan_epg_owner_sync.py \
+            test_fastscan_epg_invisible_rows.py \
+            test_fastscan_epg_repaint_cache.py; do
+            echo "RUN $t"
+            python3 -B "tools/$t" -q
+          done
+      - name: Validate integrated Radio modes
+        if: steps.scope.outputs.radio == 'true'
+        run: |
+          set -euo pipefail
+          for t in \
+            test_unified_radio_saver.py \
+            test-radio-live.py \
+            test-radio-country-close-list145.py \
+            test-radio-hidden-list-refresh147.py \
+            test-radio-world.py \
+            test-radio-country-logo-cleanup.py; do
+            echo "RUN $t"
+            python3 -B "tools/$t" -q
+          done
+          echo "FullHDGlass integrated receiver-independent checks: PASS"

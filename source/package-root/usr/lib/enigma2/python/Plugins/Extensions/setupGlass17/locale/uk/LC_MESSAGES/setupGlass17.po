@@ -1,0 +1,1894 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FHD Glass17\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-01-15 17:02+0100\n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk_UA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-Basepath: C:/temp/to_locale\n"
+"X-Generator: Poedit 2.1.1\n"
+"X-Poedit-SearchPath-0: .\n"
+
+msgid "No tuner data"
+msgstr "Дані тюнера відсутні"
+
+msgid " failed"
+msgstr " невдало"
+
+msgid "AutoColors"
+msgstr "авто Кольори"
+
+msgid "White"
+msgstr "Білі"
+
+msgid "Green"
+msgstr "зелений"
+
+msgid "Orange"
+msgstr "помаранчевий"
+
+msgid "Red"
+msgstr "червоний"
+
+msgid "Purple"
+msgstr "Фіолетовий"
+
+msgid "Gray"
+msgstr "сірий"
+
+msgid "Blue"
+msgstr "синій"
+
+msgid "Yellow"
+msgstr "жовтий"
+
+msgid "Auto"
+msgstr "Автоматично"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "from image"
+msgstr "Із системного образу"
+
+msgid "G17 (Ch. Name)"
+msgstr "G17 (назва каналу)"
+
+msgid "Default"
+msgstr "Типово"
+
+msgid "only Picon"
+msgstr "Лише пікон"
+
+msgid "only Time"
+msgstr "Лише час"
+
+msgid "VU+ (Ch. Name)"
+msgstr "VU+ (Назва каналу)"
+
+msgid "VU+ (Act. event)"
+msgstr "VU+ (Поточна передача)"
+
+msgid "VU+ (Ch. Name + Act. event)"
+msgstr "VU+ (Назва каналу + Поточна передача)"
+
+msgid "G17 (Act. event)"
+msgstr "G17 (поточна передача)"
+
+msgid "G17 (Ch. Name + Act. event)"
+msgstr "G17 (назва каналу + поточна передача)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Act. event)"
+msgstr "G17 (угорі: назва каналу, унизу: поточна передача)"
+
+msgid "G17 (Top:Ch. Name, Bottom:Snr and Agc)"
+msgstr "G17 (угорі: назва каналу, унизу: SNR та AGC)"
+
+msgid "VU+ Ultimo"
+msgstr "VU+ Ultimo"
+
+msgid "Picon and Time"
+msgstr "Пікон і час"
+
+msgid "Default 2"
+msgstr "Типово 2"
+
+msgid "VU+ Duo2 Snr,Agc"
+msgstr "VU+ Duo2 Snr,Agc"
+
+msgid "VU+ Duo2 Snr,Agc,RPM,Temp."
+msgstr "VU+ Duo2 Snr,Agc,RPM,Temp."
+
+msgid "VU+ 4k Snr,Agc"
+msgstr "VU+ 4k Snr,Agc"
+
+msgid "Duo2 Snr,Agc,RPM,Temp. 2"
+msgstr "Duo2 Snr,Agc,RPM,Temp. 2"
+
+msgid "Classical"
+msgstr "Класичний"
+
+msgid "with ZZPicon"
+msgstr "Із ZZPicon"
+
+msgid "with Picon 400x240"
+msgstr "з піктограмою каналу 400 × 240"
+
+msgid "Glass17"
+msgstr "Glass17"
+
+msgid "Glass17(+next event)"
+msgstr "Glass17 (+ наступна передача)"
+
+msgid "with PIG(+next event)"
+msgstr "З PIG (+ Наступна передача)"
+
+msgid "Glass17(+next, date)"
+msgstr "Glass17 (+ наступна передача, дата)"
+
+msgid "New style"
+msgstr "Новий стиль"
+
+msgid "New style with PIG"
+msgstr "Новий стиль із PIG"
+
+msgid "PIG(+next event,left)"
+msgstr "PIG (+ Наступна передача, ліворуч)"
+
+msgid "PIG(+act,next,left)"
+msgstr "PIG (+ Поточна передача, Наступна передача, ліворуч)"
+
+msgid "The Core 88"
+msgstr "The Core 88"
+
+msgid "PIG(+several event)"
+msgstr "PIG (+ Кілька передач)"
+
+msgid "G17(+several event)"
+msgstr "G17 (+ кілька передач)"
+
+msgid "New style(+several event)"
+msgstr "Новий стиль (+ Кілька передач)"
+
+msgid "PIG(+act,several,left)"
+msgstr "PIG (+ Поточна передача, Кілька передач, ліворуч)"
+
+msgid "with PIG"
+msgstr "З PIG"
+
+msgid "G17 events"
+msgstr "Передачі G17"
+
+msgid "Big Icons"
+msgstr "Великі значки"
+
+msgid "Poster"
+msgstr "Постер"
+
+msgid "PIG + PIP"
+msgstr "PIG + PIP"
+
+msgid "PIP"
+msgstr "PIP"
+
+msgid "yes"
+msgstr "Так"
+
+msgid "no"
+msgstr "Ні"
+
+msgid "Icons"
+msgstr "Іконки"
+
+msgid "Icons Right"
+msgstr "Піктограми праворуч"
+
+msgid "List"
+msgstr "Список"
+
+msgid "List and Icon"
+msgstr "Список і піктограма"
+
+msgid "Icons Bar"
+msgstr "Панель піктограм"
+
+msgid "simply PIG"
+msgstr "Лише PIG"
+
+msgid "Sat and Prov"
+msgstr "Супутник і провайдер"
+
+msgid "only Sat"
+msgstr "Лише супутник"
+
+msgid "only Prov"
+msgstr "Лише провайдер"
+
+msgid "only Weather"
+msgstr "Лише погода"
+
+msgid "Sat and Weather"
+msgstr "Супутник і погода"
+
+msgid "Prov and Weather"
+msgstr "Провайдер і погода"
+
+msgid "Sat, Prov and Weather"
+msgstr "Супутник, провайдер і погода"
+
+msgid "InfoECM by Duri"
+msgstr "InfoECM по Дурі"
+
+msgid "None"
+msgstr "жоден"
+
+msgid "Weather"
+msgstr "Погода"
+
+msgid "Standard"
+msgstr "Стандартний"
+
+msgid "Simple"
+msgstr "Простий"
+
+msgid "Ecminfo only"
+msgstr "Лише дані ECM"
+
+msgid "Ecminfo and CAID"
+msgstr "Дані ECM і CAID"
+
+msgid "CAID and SID"
+msgstr "CAID і SID"
+
+msgid "SID only"
+msgstr "Лише SID"
+
+msgid "CAID, SID, VPID"
+msgstr "CAID, SID, VPID"
+
+msgid "Percentage"
+msgstr "Відсотки"
+
+msgid "Colored gauge"
+msgstr "Кольоровий індикатор"
+
+msgid "System info"
+msgstr "Системна інформація"
+
+msgid "Event - extended description"
+msgstr "Передача – розширений опис"
+
+msgid "Side infobar"
+msgstr "Бічна інфопанель"
+
+msgid "Event and side infobar"
+msgstr "Передача та бічна інфопанель"
+
+msgid "Event - now and next"
+msgstr "Поточна передача / Наступна передача"
+
+msgid "Event now/next and side infobar"
+msgstr "Поточна передача / Наступна передача + Бічна інфопанель"
+
+msgid "Black"
+msgstr "Чорні"
+
+msgid "with PIG(+ch.name,number)"
+msgstr "З PIG (+ Назва каналу, Номер)"
+
+msgid "no time"
+msgstr "Без часу"
+
+msgid "with internet check"
+msgstr "З перевіркою з’єднання"
+
+msgid "with frame"
+msgstr "З рамкою"
+
+msgid "big"
+msgstr "Великий"
+
+msgid "Autostop"
+msgstr "Автоматична зупинка"
+
+msgid "Roll back"
+msgstr "Прокрутити назад"
+
+msgid "Enhanced Weather"
+msgstr "Покращена погода"
+
+msgid "Satellite"
+msgstr "сателіт"
+
+msgid "Name"
+msgstr "ім'я"
+
+msgid "Number"
+msgstr "нумерувати"
+
+msgid "disabled"
+msgstr "Вимкнено"
+
+msgid "User defined path"
+msgstr "Шлях користувача"
+
+msgid "Static"
+msgstr "Статичний"
+
+msgid "Dynamic"
+msgstr "Динамічний"
+
+msgid "Animation"
+msgstr "Анімація"
+
+msgid "Transponder data"
+msgstr "Дані транспондера"
+
+msgid "Real tuner data"
+msgstr "Реальні дані тюнера"
+
+msgid "All available"
+msgstr "Усі доступні"
+
+msgid "Selected in Netatmo plugin"
+msgstr "Вибрано у плагіні Netatmo"
+
+msgid "IMDb"
+msgstr "IMDb"
+
+msgid "TMDb"
+msgstr "TMDb"
+
+msgid "Transparent"
+msgstr "Прозорі"
+
+msgid "Full HD GLass17 spinner"
+msgstr "Індикатор завантаження FullHDGlass17"
+
+msgid "Full HD Glass17 Setup"
+msgstr "Налаштування FullHDGlass17"
+
+msgid ""
+"Sorry, \"ftp\" is unavailable yet, check your internet connection or "
+"firewall settings !!!"
+msgstr ""
+"Вибачте, ftp є досі неодоступним, перевірте інтернет з'єднання або "
+"налаштування фаєрволу !!"
+
+msgid "OLED type"
+msgstr "Тип OLED"
+
+msgid "Set OLED off in Standby"
+msgstr "Вимкнути OLED в деж. режимі"
+
+msgid "Listbox font size"
+msgstr "Розмір шрифту списку"
+
+msgid "Mute picture transparency"
+msgstr "Прозорість зображення вимкнення звуку"
+
+msgid "Set binaries"
+msgstr "Встановити binary"
+
+msgid "Style:"
+msgstr "Стиль:"
+
+msgid "Title color:"
+msgstr "Колір Заголовку:"
+
+msgid "Picon default, marker, next ..."
+msgstr "Picon default, маркер, наступний ..."
+
+msgid "Icons type"
+msgstr "Тип іконок"
+
+msgid "Menu type"
+msgstr "Тип Меню"
+
+msgid "Permanent Extra Infobar"
+msgstr "Постійна додаткова інфопанель"
+
+msgid "Standard Infobar type"
+msgstr "Тип стандартної інфопанелі"
+
+msgid "Volume type"
+msgstr "Тип гучності"
+
+msgid "Set Volume and Mute positions"
+msgstr "Bключити позицію обсязі"
+
+msgid "Channel selection type"
+msgstr "Тип вибору каналів"
+
+msgid "Movie selection type"
+msgstr "Тип вибору фільмів"
+
+msgid "EPG selection type"
+msgstr "Тип вибору EPG"
+
+msgid "EventView type"
+msgstr "Тип перегляду передачі"
+
+msgid "PIG type"
+msgstr "Тип PIG"
+
+msgid "Extendend description font size"
+msgstr "Розмір шрифту розширеного опису"
+
+msgid "color"
+msgstr "колір"
+
+msgid "Channel selection font size"
+msgstr "Розмір шрифту списку каналів"
+
+msgid "EPG list font size"
+msgstr "Розмір шрифту списку EPG"
+
+msgid "Dish screen"
+msgstr "Екран антени"
+
+msgid "AudioSelection"
+msgstr "Вибір аудіо"
+
+msgid "Set PluginBrowser - OE 2.0"
+msgstr "Встановити PluginBrowser - OE 2.0"
+
+msgid "Set user encoding.conf"
+msgstr "Встановити user encoding.conf"
+
+msgid "ChannelSelection 2xOK"
+msgstr "Вибір каналу (2×OK)"
+
+msgid "Enable windowstylescrollbar"
+msgstr "Активувати windowstylescrollbar"
+
+msgid "On/Off icons"
+msgstr "Значки увімкнено/вимкнено"
+
+msgid "Service scan long list"
+msgstr "Розгорнутий список сканування сервісів"
+
+msgid "Extended Number ZAP Picon Size"
+msgstr "Розмір піктограми під час вибору каналу цифрами"
+
+msgid "GUI will now be restarted to activate restored options:"
+msgstr "Для активації опції відновлення буде виконаний рестарт GUI:"
+
+msgid "GUI will now be restarted, updated files founded !!!"
+msgstr "Буде виконаий рестарт GUI, файли оновлень знайдено !!!"
+
+msgid "ECM and TP Status"
+msgstr "Стан ECM та транспондера"
+
+msgid "No data"
+msgstr "Дані відсутні"
+
+msgid "No info from Cam"
+msgstr "Відсутнє інфо з Ему"
+
+msgid "Bitrate Stopped"
+msgstr "Бітрейт Зупинено"
+
+msgid "No info about Caids"
+msgstr "Відсутнє інфо про Сис. Кодув."
+
+msgid "Free To Air"
+msgstr "Некодований"
+
+msgid "Starting Bitrate"
+msgstr "Старт Бітрейта"
+
+msgid "Bitrate"
+msgstr "Бітрейт"
+
+msgid "Btr: too high - stopped"
+msgstr "Бтр: надто високий - зупинено"
+
+msgid "Bitrate stopped"
+msgstr "Бітрейт зупинено"
+
+msgid "Preparing Bitrate"
+msgstr "Підготування Бітрейта"
+
+msgid "Error reading CaIds !!!"
+msgstr "Помилка читання Сис. Кодув. !!!"
+
+msgid "Unsuported CA found, no correct ECM info !!!"
+msgstr "Виявлено непідтримувану сис. кодув., невірна інфо. ECM !!!"
+
+msgid "Available:"
+msgstr "Доступно:"
+
+msgid "Used:"
+msgstr "Використано:"
+
+msgid "Remaining:"
+msgstr "Залишилось:"
+
+msgid "Radio"
+msgstr "Радіо"
+
+msgid "Streaming service"
+msgstr "Служба потокового мовлення"
+
+msgid "IP stream"
+msgstr "IP-потік"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Download menu"
+msgstr "Меню Завантаження"
+
+msgid "Changelog"
+msgstr "Список Змін"
+
+msgid "Update"
+msgstr "Оновлення скіна"
+
+msgid "Restore config"
+msgstr "Bідновлення конфігурації"
+
+msgid "Reset all settings of FHDG 17"
+msgstr "Скинути всі налаштування FHDG 17"
+
+msgid "ECM"
+msgstr "ECM"
+
+msgid "EXTRA INFOBAR"
+msgstr "ДОДАТКОВА ІНФОПАНЕЛЬ"
+
+msgid "INFOBAR"
+msgstr "Інфопанель"
+
+msgid "POSTER"
+msgstr "ПОСТЕР"
+
+msgid "HDD/SSD"
+msgstr "HDD/SSD"
+
+msgid "NETWORK"
+msgstr "Мережа"
+
+msgid "MENU"
+msgstr "Меню"
+
+msgid "CHANNEL SELECTION"
+msgstr "вибір каналу"
+
+msgid "EPG SELECTION"
+msgstr "ВИБІР EPG"
+
+msgid "EVENT VIEW"
+msgstr "ПЕРЕГЛЯД ПЕРЕДАЧІ"
+
+msgid "SPECIAL INFO"
+msgstr "СПЕЦІАЛЬНА ІНФОРМАЦІЯ"
+
+msgid "USER INFO"
+msgstr "Інформація користувача"
+
+msgid "NETATMO"
+msgstr "NETATMO"
+
+msgid "OLED"
+msgstr "OLED"
+
+msgid "TUNER"
+msgstr "Тюнер"
+
+msgid "ENHANCED WEATHER"
+msgstr "Розширена погода"
+
+msgid "WEATHER"
+msgstr "ПОГОДА"
+
+msgid "PATHS"
+msgstr "Шляхи до файлів конфігурації скіну"
+
+msgid "VOLUME"
+msgstr "ГУЧНІСТЬ"
+
+msgid "LISTBOX FONT SIZE"
+msgstr "РОЗМІР ШРИФТУ СПИСКУ"
+
+msgid "ANIMATIONS"
+msgstr "АНІМАЦІЇ"
+
+msgid "OTHER"
+msgstr "ІНШИЙ"
+
+msgid "Color(s)"
+msgstr "Колір (кольори)"
+
+msgid "ECM line type"
+msgstr "Тип ECM line"
+
+msgid "ECM refresh time"
+msgstr "ECM Час оновлення"
+
+msgid "Enable show address in ECM info"
+msgstr "Показувати адресу в інфо ECM"
+
+msgid "ECM info from current displayed channel only"
+msgstr "Показувати інформацію ECM лише для поточного каналу"
+
+msgid "Display CW0/1 in Side bar"
+msgstr "Показувати CW0/1 на бічній панелі"
+
+msgid "Show PID in ECM line"
+msgstr "Показувати PID у рядку ECM"
+
+msgid "Show CHID in ECM line"
+msgstr "Показувати CHID у рядку ECM"
+
+msgid "ECM line"
+msgstr "Рядок ECM"
+
+msgid "ECM Labels"
+msgstr "Підписи ECM"
+
+msgid "ECM Values"
+msgstr "Значення ECM"
+
+msgid "Enable Enhanced Infobar"
+msgstr "Активувати Розширену Інфопанель"
+
+msgid "Vertical Offset"
+msgstr "Вертикальне зміщення"
+
+msgid "Date format"
+msgstr "Формат дати"
+
+msgid "Second picon type"
+msgstr "Другий тип іконок"
+
+msgid "Animated Weather Icons"
+msgstr "Анімовані значки погоди"
+
+msgid "Animation speed (ms)"
+msgstr "Швидкість анімації (мс)"
+
+msgid "Enable icon"
+msgstr "Увімкнути значок"
+
+msgid "Enable icon of Unknown CAID"
+msgstr "Увімкнути значок для невідомого CAID"
+
+msgid "Audio type of current track"
+msgstr "Формат поточної звукової доріжки"
+
+msgid "Progressive/Interlace detection"
+msgstr "Визначення прогресивної або черезрядкової розгортки"
+
+msgid "Tuner info"
+msgstr "Інформація про тюнер"
+
+msgid "Hide SNR/AGC (Q/S) if value is 0"
+msgstr "Приховувати SNR/AGC (Q/S), якщо значення дорівнює 0"
+
+msgid "CI info"
+msgstr "Інформація CI"
+
+msgid "Enable full bitrate info"
+msgstr "Показувати повну інформацію бітрейта"
+
+msgid "Bitrate auto stop limit"
+msgstr "Авто зупинка бітрейту ліміт"
+
+msgid "Enable eBitrateCalculator"
+msgstr "Увімкнути eBitrateCalculator"
+
+msgid "Show Satellite position in TP info"
+msgstr "Показувати позицію сат в інфо ТП"
+
+msgid "Provider"
+msgstr "Провайдер"
+
+msgid "Temp/RPM"
+msgstr "Temp/RPM"
+
+msgid "CPU/Mem"
+msgstr "CPU/Mem"
+
+msgid "Temp. HDD/SSD"
+msgstr "Temp. HDD/SSD"
+
+msgid "Progress bar pixmap"
+msgstr "Зображення індикатора прогресу"
+
+msgid "Progress bar background pixmap"
+msgstr "Фонове зображення індикатора прогресу"
+
+msgid "CPU/Mem, RPM/Temp, Provider"
+msgstr "CPU/Mem, RPM/Temp, Провайдер"
+
+msgid "TP type"
+msgstr "Тип транспондера"
+
+msgid "TP info"
+msgstr "Інформація про транспондер"
+
+msgid "Video resolution"
+msgstr "Роздільна здатність відео"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Time"
+msgstr "Час"
+
+msgid "Seconds"
+msgstr "Секунди"
+
+msgid "Channel name"
+msgstr "Назва каналу"
+
+msgid "Event now"
+msgstr "Поточна передача"
+
+msgid "Event next"
+msgstr "Наступна передача"
+
+msgid "Progress bar foreground"
+msgstr "Передній план індикатора прогресу"
+
+msgid "Progress bar background"
+msgstr "Фон індикатора прогресу"
+
+msgid "Enable typewriting"
+msgstr "Активувати машинопис"
+
+msgid "Ignore infobar timeout"
+msgstr "Ігнорувати тайм-аут для infobar"
+
+msgid "Enable fade"
+msgstr "Активувати згасання"
+
+msgid "Speed of fade"
+msgstr "Швидкість згасання"
+
+msgid "Enable fade in"
+msgstr "Активувати плавну появу"
+
+msgid "Show recording icon"
+msgstr "Показувати піктограму запису"
+
+msgid "Channel name type"
+msgstr "Тип Назва каналу"
+
+msgid "Set Position"
+msgstr "Встан. позицію"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Search delay (s)"
+msgstr "Затримка пошуку (с)"
+
+msgid "Erase poster cache"
+msgstr "Очистити кеш постерів"
+
+msgid "Removing current Poster"
+msgstr "Видалення поточного постера"
+
+msgid "Movieplayer infobar HDD/SSD state"
+msgstr "Стан HDD/SSD в інфопанелі відеопрогравача"
+
+msgid "Enable HDD/SSD power state check"
+msgstr "Активувати перевірку стану живл. HDD/SSD"
+
+msgid "Wake up HDD/SSD if needed"
+msgstr "Прокидайтеся HDD/SSD, якщо це необхідно"
+
+msgid "Enable control of network status"
+msgstr "Включення контролю стану сітка"
+
+msgid "IP Address"
+msgstr "IP-адреса"
+
+msgid "Network speed"
+msgstr "Швидкість мережі"
+
+msgid "Menu Icons"
+msgstr "Mеню iконки"
+
+msgid "Enable empty icons in Menu type - Icons"
+msgstr "Включити порожні значки в меню тип - Ікони"
+
+msgid "Enable Animation (Menu: Icons/Icons Bar)"
+msgstr "Включення анімації (Menu: Icons/Icons Bar)"
+
+msgid "Display remaining time in extra EPG"
+msgstr "Показувати час до завершення в додатковому EPG"
+
+msgid "Text rolling type"
+msgstr "Текст типу прокатки"
+
+msgid "Text rolling start delay"
+msgstr "Текст затримка пуску прокатки"
+
+msgid "Service name font size"
+msgstr "Розмір шрифту назви каналу"
+
+msgid "Service info font size"
+msgstr "Розмір шрифту інформації про канал"
+
+msgid "Line height"
+msgstr "Висота рядка"
+
+msgid "EPG Description"
+msgstr "Опис EPG"
+
+msgid "EPG Description - selected"
+msgstr "Опис EPG (вибрано)"
+
+msgid "Channel name - selected"
+msgstr "Назва каналу (вибрано)"
+
+msgid "Enable Special info timeout"
+msgstr "Включити спеціальні тайм-аут інформація"
+
+msgid "extensions"
+msgstr "розширення"
+
+msgid "Special info in main menu"
+msgstr "Спеціальний інформація в головному меню"
+
+msgid "Enable Permanent User info"
+msgstr "Показувати постійно Інфо Користувача"
+
+msgid "User info act./next switching"
+msgstr "Інфо Користувача перемикання зараз/наст."
+
+msgid "Station"
+msgstr "Станція"
+
+msgid "Stations switch time"
+msgstr "Інтервал перемикання станцій"
+
+msgid "Enable OLED off in standby"
+msgstr "Вимкнути OLED в дуж. режимі"
+
+msgid "Number of tuners"
+msgstr "кількість тюнерів"
+
+msgid "Hide tuner in standby or missing tuner"
+msgstr "Приховувати тюнер у режимі очікування або за його відсутності"
+
+msgid "Active"
+msgstr "активний"
+
+msgid "Active in the background"
+msgstr "активною у фоновому режимі"
+
+msgid "Standby mode"
+msgstr "Режим очікування"
+
+msgid "Missing"
+msgstr "відсутній"
+
+msgid "Recording"
+msgstr "Запис"
+
+msgid "Recording and live"
+msgstr "Запис і прямий ефір"
+
+msgid "Show Astronomical Information"
+msgstr "Показувати астрономічні дані"
+
+msgid "Temperature unit"
+msgstr "Одиниця температури"
+
+msgid "UV index"
+msgstr "УФ-індекс"
+
+msgid "Wind speed"
+msgstr "Швидкість вітру"
+
+msgid "Weather Title"
+msgstr "Заголовок погоди"
+
+msgid "Weather location"
+msgstr "Погода в місті"
+
+msgid "Error"
+msgstr "помилка"
+
+msgid "Reconnect time"
+msgstr "повторно час"
+
+msgid "Display nighttime icons"
+msgstr "Показувати нічні значки"
+
+msgid "Enable next city in Weather"
+msgstr "Включити навпроти міста погода"
+
+msgid "API-Key OpenWeatherMap"
+msgstr "Ключ API OpenWeatherMap"
+
+msgid "Forecast for more days"
+msgstr "Прогноз на додаткові дні"
+
+msgid "More days switch time"
+msgstr "Інтервал перемикання додаткових днів"
+
+msgid "Show yesterday"
+msgstr "показує вчора"
+
+msgid "Find a city"
+msgstr "Знайти місто"
+
+msgid "Weather Icons"
+msgstr "Погода іконки"
+
+msgid "State"
+msgstr "Стан"
+
+msgid "Warm"
+msgstr "теплий"
+
+msgid "Cold"
+msgstr "застуда"
+
+msgid "Fair"
+msgstr "досить добрий"
+
+msgid "temperature"
+msgstr "температура"
+
+msgid "Picons/Icons path"
+msgstr "Шлях до Іконок"
+
+msgid "FHDG Configuration file"
+msgstr "Файл конфігурації FHDG"
+
+msgid "Path to satellites.xml"
+msgstr "Шлях до satellites.xml"
+
+msgid "Bigger"
+msgstr "Більший"
+
+msgid "Big"
+msgstr "Великий"
+
+msgid "Medium"
+msgstr "Середній"
+
+msgid "Small"
+msgstr "Малий"
+
+msgid "Smaller"
+msgstr "Менший"
+
+msgid "Enable Animations"
+msgstr "Увімкнути анімацію"
+
+msgid "(Infobar) Picon"
+msgstr "(Інфопанель) Піктограма каналу"
+
+msgid "(Infobar) Second Picon"
+msgstr "(Інфопанель) Друга піктограма каналу"
+
+msgid "(Infobar) Poster"
+msgstr "(Інфопанель) Постер"
+
+msgid "(Infobar) ECM line"
+msgstr "(Інфопанель) Рядок ECM"
+
+msgid "(Infobar) TP info/type"
+msgstr "(Інфопанель) Інформація/тип транспондера"
+
+msgid "(Menu) Big Icons/Icons"
+msgstr "(Меню) Великі значки/значки"
+
+msgid "(Channel selection) picon/Prov/Sat"
+msgstr "(Список каналів) піктограма/провайдер/супутник"
+
+msgid "VTi SplitScreen"
+msgstr "Розділений екран VTi"
+
+msgid "Reference separating char"
+msgstr "Символ розділення референсів"
+
+msgid "Ignore leading 0 in time"
+msgstr "Ігнорувати початковий нуль у часі"
+
+msgid "Ignore leading 0 in date"
+msgstr "Ігнорувати початковий нуль у даті"
+
+msgid "Calculation of channel numbers"
+msgstr "Обчислення номерів каналів"
+
+msgid "Enable CAID PIDs"
+msgstr "Показувати Піди Сис. Кодування"
+
+msgid "Neutrino keymap"
+msgstr "Розкладка Neutrino"
+
+msgid "Full HD Glass17 spinner"
+msgstr "Індикатор завантаження FullHDGlass17"
+
+msgid "Localization of the skin"
+msgstr "Переклад скіна"
+
+msgid "Enable Clear memory"
+msgstr "Активувати Clear memory"
+
+msgid "Enable user encoding.conf"
+msgstr "Активувати user encoding.conf"
+
+msgid "RadioScreenSaver"
+msgstr "Екранна заставка радіо"
+
+msgid "IPTV Radio Detection"
+msgstr "Визначення IPTV-радіо"
+
+msgid "Exit"
+msgstr "Вихід"
+
+msgid "now?"
+msgstr "зараз?"
+
+msgid "Erase finished successfully!"
+msgstr "Видалення успішно завершено!"
+
+msgid "Color Sample"
+msgstr "Зразок кольору"
+
+msgid "Version:"
+msgstr "Версія:"
+
+msgid "Extra Screen"
+msgstr "Екстра Вікно"
+
+msgid ""
+"Website: www.hdglass16.eu, Donation: PayPal account \"hd_glass@pobox.sk\""
+msgstr "Вебсайт: www.hdglass16.eu. Пожертви на рахунок PayPal hd_glass@pobox.sk"
+
+msgid "None files detected!"
+msgstr "Файли не знайдено!"
+
+msgid "Error reading version info!"
+msgstr "Помилка читання інфо версії!"
+
+msgid "New version:"
+msgstr "Нова версія:"
+
+msgid "detected"
+msgstr "знайдено"
+
+msgid "You have actual version installed, no update needed."
+msgstr "У вас встановлена остання версія, відсутня потреба у оновленні."
+
+msgid "Installing package:"
+msgstr "Встановлення пакету:"
+
+msgid "Error while downloading file!"
+msgstr "Помилка під час завантаження файлу!"
+
+msgid "Update finished successfully!"
+msgstr "Оновлення успішно завершено!"
+
+msgid "Do you want restart GUI to activate version"
+msgstr "Бажаєте перезавантажити GUI для активації версії"
+
+msgid "Restart GUI now?"
+msgstr "Перезавантажити GUI зараз?"
+
+msgid "Error while updating to new version!!!"
+msgstr "Помилка під час оновлення до нової версії!!!"
+
+msgid "The file satellites.xml do not exists in selected dir"
+msgstr "Файл satellites.xml відсутній у вибраній теці"
+
+msgid "GUI will now be restarted to activate changes in:"
+msgstr "Для активації змін буде виконаний рестарт GUI:"
+
+msgid "Sorry, cannot create dir on path:"
+msgstr "Вибачте, не можливо створити папку або шлях:"
+
+msgid "Fade cannot be used, alhpa file missing!!!"
+msgstr "Використання згасання не можливе, відсутній альфа файл!!!"
+
+msgid "HDD/SSD power state check is not available for SH4"
+msgstr "Перевірка стану живлення HDD/SSD відсутня для SH4"
+
+msgid "Set Clear memory"
+msgstr "Встановити Clear memory"
+
+msgid "Set original encoding.conf"
+msgstr "Встановити original encoding.conf"
+
+msgid "is incorrect, please, select existing/correct screen !!!"
+msgstr "неправильне, виберіть існуюче/правильне вікно !!!"
+
+msgid "is incorrect, please, select correct icons !!!"
+msgstr "є невірні, виберіть коректні іконки !!!"
+
+msgid "is incorrect, style will not be changed!!!"
+msgstr "являється невірним, стиль не буде змінено!!!"
+
+msgid "Save again to apply all setup changes without style change"
+msgstr "Збережіть ще раз, щоб застосувати всі налаштування без зміни стилю"
+"Зберегти знову для застосування усіх змін налаштувань без збереження змін "
+"стилю"
+
+msgid "Special Info type"
+msgstr "Спеціальний тип інформація"
+
+msgid "User info type"
+msgstr "Тип Інфо Користувача"
+
+msgid "HDD/SSD state"
+msgstr "Стан HDD/SSD"
+
+msgid "10 days forecast"
+msgstr "Прогноз на 10 днів"
+
+msgid "Do you want restart GUI to activate the screen:"
+msgstr "Бажаєте перезавантажити GUI для активації вікна:"
+
+msgid "Config loaded successfully!"
+msgstr "Конфігурація успішно завантажений"
+
+msgid "Welcome in setup"
+msgstr "Вітаємо у налаштуваннях"
+
+msgid "Wait for the file downloads to complete"
+msgstr "Дочекайтеся завершення завантаження файлів"
+
+msgid "Select"
+msgstr "Вибрати"
+
+msgid "Cleaning Picons"
+msgstr "прибирання Picons"
+
+msgid "Start Download"
+msgstr "Почати завантаження"
+
+msgid "picon white"
+msgstr "Білі піктограми каналів"
+
+msgid "picon black"
+msgstr "Чорні піктограми каналів"
+
+msgid "picon 400x240"
+msgstr "Піктограми каналів 400 × 240"
+
+msgid "picon 220x132"
+msgstr "Піктограми каналів 220 × 132"
+
+msgid "piconProv 220x132"
+msgstr "Піктограми провайдерів 220 × 132"
+
+msgid "piconSat 220x132"
+msgstr "Піктограми супутників 220 × 132"
+
+msgid "piconProv black"
+msgstr "Чорні піктограми провайдерів"
+
+msgid "piconSat black"
+msgstr "Чорні піктограми супутників"
+
+msgid "piconCam black"
+msgstr "Чорні піктограми CAM"
+
+msgid "piconWeather black"
+msgstr "Чорні значки погоди"
+
+msgid "piconProv white"
+msgstr "Білі піктограми провайдерів"
+
+msgid "piconSat white"
+msgstr "Білі піктограми супутників"
+
+msgid "piconCam white"
+msgstr "Білі піктограми CAM"
+
+msgid "piconWeather white"
+msgstr "Білі значки погоди"
+
+msgid "picon OLED"
+msgstr "Піктограми OLED"
+
+msgid "ZZPicon"
+msgstr "ZZPicon"
+
+msgid "Help"
+msgstr "Довідка"
+
+msgid "Set of icons and prewievs"
+msgstr "Набір значків і попередніх переглядів"
+
+msgid "ExtraScreens graphics"
+msgstr "Графіка додаткових екранів"
+
+msgid "Menu icons"
+msgstr "Значки меню"
+
+msgid "Weather icons"
+msgstr "Погода іконки"
+
+msgid "Channelselection icons"
+msgstr "Значки списку каналів"
+
+msgid "Result"
+msgstr "Результат"
+
+msgid "ERROR"
+msgstr "ПОМИЛКА"
+
+msgid "Tool 7zip is missing, you can download it from DOWNLOAD MENU"
+msgstr "Інструмент 7zip відсутній; його можна завантажити в МЕНЮ ЗАВАНТАЖЕНЬ"
+
+msgid "SUCCESSFUL"
+msgstr "УСПІШНО"
+
+msgid "Total:"
+msgstr "Загалом:"
+
+msgid "Deleted:"
+msgstr "видалений:"
+
+msgid "Sorry, too low free space"
+msgstr "На жаль, занадто низько вільного місця"
+
+msgid "Required"
+msgstr "необхідний"
+
+msgid "Free"
+msgstr "вільно"
+
+msgid "failed"
+msgstr "невдало"
+
+msgid "file(s) downloaded/updated."
+msgstr "файл(и) завантажено/оновлено."
+
+msgid "file(s) from"
+msgstr "файл(и) від"
+
+msgid "Loading URL tools failed"
+msgstr "Не вдалося завантажити інструменти URL"
+
+msgid "Internet connection failed"
+msgstr "Помилка підключення до Інтернету"
+
+msgid "Unknown error detected, try again!!!"
+msgstr "Визначено невідому помилку, повторіть спробу!!!"
+
+msgid "Previews downloaded successfully!"
+msgstr "Приклади завантажено успішно!"
+
+msgid "Previews:"
+msgstr "Приклади:"
+
+msgid "Delete"
+msgstr "видаляти"
+
+msgid "Edit color"
+msgstr "Редагувати колір"
+
+msgid "Style menu"
+msgstr "Меню Стилів"
+
+msgid "Sorry, you have entered a wrong color:"
+msgstr "Вибачте, але введено невірний колір:"
+
+msgid "Sorry, writing color:"
+msgstr "Вибачте, запис кольору:"
+
+msgid "failed !!!"
+msgstr "невдало !!!"
+
+msgid "Color:"
+msgstr "Колір:"
+
+msgid "writed successfully !!!"
+msgstr "записано успішно !!!"
+
+msgid "Sorry, write to g17Screens.cfg failed !!!"
+msgstr "Не вдалося записати дані в g17Screens.cfg!"
+
+msgid "Changes writed successfully !!!"
+msgstr "Зміни успішно записані !!!"
+
+msgid "Edit"
+msgstr "Редагувати"
+
+msgid "Picon path"
+msgstr "Шлях до піктограм каналів"
+
+msgid "Choose Icons"
+msgstr "Вибір Іконок"
+
+msgid "No Changelog info !!!"
+msgstr "Відсутня інформація Спис. змін !!!"
+
+msgid "Edit line"
+msgstr "редагувати лінія"
+
+msgid "Delete line"
+msgstr "видалити рядок"
+
+msgid "Add line"
+msgstr "Додати рядок"
+
+msgid "up"
+msgstr "вгору"
+
+msgid "down"
+msgstr "вниз"
+
+msgid "Please enter a city name"
+msgstr "Будь ласка, введіть назву міста"
+
+msgid "Website data reading timeout"
+msgstr "Перевищено час очікування даних вебсайту"
+
+msgid "None city detected"
+msgstr "Без місто виявлено"
+
+#: Warder TEST194
+msgid "Choose satellite positions for channel picon downloads and updates."
+msgstr "Виберіть супутникові позиції, для яких завантажуватимуться й оновлюватимуться піктограми каналів."
+
+#: Warder TEST194
+msgid "Choose picon resolution for channel lists and skin screens."
+msgstr "Виберіть роздільність піктограм для списків каналів і екранів скіну."
+
+#: Warder TEST194
+msgid "Choose transparent, black or white channel picon artwork."
+msgstr "Виберіть прозорі, чорні або білі піктограми каналів."
+
+#: Warder TEST194
+msgid "Choose where channel picons are downloaded and updated."
+msgstr "Виберіть місце завантаження й оновлення піктограм каналів."
+
+#: Warder TEST194
+msgid "Choose whether to sync picons from TV lists or download full selected packages."
+msgstr "Виберіть синхронізацію зі списками ТБ або завантаження повних вибраних пакетів."
+
+#: Warder TEST194
+msgid "No position selected"
+msgstr "Позицію не вибрано"
+
+#: Warder TEST194
+msgid "Select at least one satellite position."
+msgstr "Виберіть принаймні одну супутникову позицію."
+
+#: Warder TEST194
+msgid "Updated:"
+msgstr "Оновлено:"
+
+#: Warder TEST194
+msgid "Selected upstream picons were not installed:"
+msgstr "Вибрані upstream-піктограми не встановлено:"
+
+#: Warder TEST194
+msgid "selected receiver service(s) have no matching picon in the selected packages."
+msgstr "для вибраних сервісів приймача немає відповідних піктограм у вибраних пакетах."
+
+msgid "Choose an available channel picon size and the large channel selection icon package."
+msgstr "Виберіть доступний розмір піконів каналів і пакет великих піктограм вибору каналів."
+
+msgid "Choose a channel picon colour supported at the selected size."
+msgstr "Виберіть колір піконів, доступний для вибраного розміру."
+
+msgid "Choose the available provider picon variant."
+msgstr "Виберіть доступний варіант піконів провайдера."
+
+msgid "Choose the available satellite picon variant."
+msgstr "Виберіть доступний варіант супутникових піконів."
+
+msgid "Choose black or white CAM picons."
+msgstr "Виберіть чорні або білі CAM-пікони."
+
+msgid "Choose black or white weather information picons."
+msgstr "Виберіть чорні або білі пікони погоди."
+
+msgid "Provider picons"
+msgstr "Пікони провайдера"
+
+msgid "Satellite picons"
+msgstr "Супутникові пікони"
+
+msgid "CAM picons"
+msgstr "CAM-пікони"
+
+msgid "Weather picons"
+msgstr "Пікони погоди"
+
+msgid "Large for selected channel selection types"
+msgstr "Великі піктограми для вибраних типів списку каналів"
+
+msgid "No legacy picon archive is available for the selected positions and variant."
+msgstr "Для вибраних позицій і варіанта немає доступного архіву старих піконів."
+
+msgid "Invalid picon destination"
+msgstr "Неприпустиме розташування піконів"
+
+msgid "Large channel selection icons (710 x 682)"
+msgstr "Великі піктограми для вибраних типів списку каналів (710 x 682)"
+
+# TEST196 Warder picon settings
+msgid "Satellite positions"
+msgstr "Супутникові позиції"
+
+# TEST196 Warder picon settings
+msgid "Picon resolution"
+msgstr "Роздільність піконів"
+
+# TEST196 Warder picon settings
+msgid "Picon colour"
+msgstr "Колір піконів"
+
+# TEST196 Warder picon settings
+msgid "Picon location"
+msgstr "Розташування піконів"
+
+# TEST196 Warder picon settings
+msgid "Update method"
+msgstr "Спосіб оновлення"
+
+# TEST196 Warder picon settings
+msgid "No resolution selected"
+msgstr "Не вибрано роздільну здатність"
+
+# TEST196 Warder picon settings
+msgid "No colour selected"
+msgstr "Не вибрано колір"
+
+# TEST196 Warder picon settings
+msgid "No update method selected"
+msgstr "Не вибрано спосіб оновлення"
+
+# TEST196 Warder picon settings
+msgid "Receiver memory"
+msgstr "Пам'ять приймача"
+
+# TEST196 Warder picon settings
+msgid "Hard disk"
+msgstr "Жорсткий диск"
+
+# TEST196 Warder picon settings
+msgid "USB storage"
+msgstr "USB-накопичувач"
+
+# TEST196 Warder picon settings
+msgid "SD card"
+msgstr "SD-картка"
+
+# TEST196 Warder picon settings
+msgid "MMC storage"
+msgstr "MMC-накопичувач"
+
+# TEST196 Warder picon settings
+msgid "Root picon directory"
+msgstr "Коренева тека піктограм каналів"
+
+# TEST196 Warder picon settings
+msgid "User defined"
+msgstr "Визначено користувачем"
+
+# TEST196 Warder picon settings
+msgid "User defined..."
+msgstr "Визначено користувачем..."
+
+# TEST196 Warder picon settings
+msgid "50 x 30 - Mini picons"
+msgstr "50 × 30 — мініпіктограми каналів"
+
+# TEST196 Warder picon settings
+msgid "220 x 132 - Picons"
+msgstr "220 × 132 – Пікони"
+
+# TEST196 Warder picon settings
+msgid "400 x 240 - Large picons"
+msgstr "400 × 240 — великі піктограми каналів"
+
+# TEST196 Warder picon settings
+msgid "710 x 682 - Large icons for selected channel list types"
+msgstr "710 × 682 — великі значки для вибраних типів списку каналів"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV lists"
+msgstr "Синхронізувати зі списками ТБ"
+
+# TEST196 Warder picon settings
+msgid "Synchronize with TV and radio lists"
+msgstr "Синхронізувати зі списками ТБ і радіо"
+
+# TEST196 Warder picon settings
+msgid "Copy all; replace current selected-position picons"
+msgstr "Копіювати все; замінити піктограми вибраних позицій"
+
+# TEST196 Warder picon settings
+msgid "Copy all; incremental update"
+msgstr "Копіювати все; поступове оновлення"
+
+# TEST196 Warder picon settings
+msgid "Download destination:"
+msgstr "Тека завантаження:"
+
+# TEST196 Warder picon settings
+msgid "Choose 50 x 30, 220 x 132, 400 x 240 or 710 x 682 channel selection icons."
+msgstr "Виберіть значки списку каналів 50 × 30, 220 × 132, 400 × 240 або 710 × 682."
+
+# TEST196 Warder picon settings
+msgid "Choose how channel picons are synchronized or copied for selected positions."
+msgstr "Виберіть спосіб синхронізації або копіювання піктограм каналів для вибраних позицій."
+
+# TEST196 Warder picon settings
+msgid "Choose a resolution, colour, location and update method before downloading."
+msgstr "Перед завантаженням виберіть роздільну здатність, колір, місце збереження та спосіб оновлення."
+
+# TEST196 Warder picon settings
+msgid "Create picon directory?"
+msgstr "Створити теку піктограм каналів?"
+
+# TEST196 Warder picon settings
+msgid "Cannot create picon destination"
+msgstr "Не вдалося створити теку призначення"
+
+# TEST196 Warder picon settings
+msgid "Picon destination is not writable"
+msgstr "Неможливо записати дані в теку призначення"
+
+# TEST196 Warder picon settings
+msgid "Select an existing directory."
+msgstr "Виберіть наявну теку."
+
+# TEST196 Warder picon settings
+msgid "Cannot read picon destination"
+msgstr "Не вдалося прочитати теку призначення"
+
+# TEST196 Warder picon settings
+msgid "Could not remove stale selected-position picon"
+msgstr "Не вдалося видалити застарілу піктограму вибраної позиції"
+
+# TEST196 Warder picon settings
+msgid "Could not replace selected-position picons safely."
+msgstr "Не вдалося безпечно замінити піктограми вибраних позицій."
+
+# TEST196 Warder picon settings
+msgid "selected receiver services have no matching picon in the selected packages."
+msgstr "Для вибраних сервісів приймача немає відповідних піктограм у вибраних пакетах."
+
+# TEST196 Warder picon settings
+msgid "%d picon successfully updated"
+msgstr "%d піктограму успішно оновлено"
+
+# TEST196 Warder picon settings
+msgid "%d picons successfully updated"
+msgstr "%d піктограм успішно оновлено"
+
+# TEST196 Warder picon settings
+msgid "%d service selected"
+msgstr "Вибрано %d сервіс"
+
+# TEST196 Warder picon settings
+msgid "%d services selected"
+msgstr "Вибрано %d сервіси"
+
+# TEST196 localized download results
+msgid "No picons were downloaded."
+msgstr "Піктограми каналів не завантажено."
+
+# TEST196 localized download results
+msgid "%d of %d picons failed to install"
+msgstr "Не вдалося встановити %d із %d піктограм"
+# TEST196 storage safety
+msgid "Selected storage is not mounted"
+msgstr "Вибране сховище не змонтоване"
+
+msgid "Provider logos"
+msgstr "Логотипи провайдерів"
+
+msgid "TV platform and service provider logos."
+msgstr "Логотипи телевізійних платформ і провайдерів."
+
+msgid "Satellite logos"
+msgstr "Логотипи супутників"
+
+msgid "Satellite logos and graphical identifiers."
+msgstr "Логотипи супутників і графічні позначення."
+
+msgid "%s / %s: %d picons updated; %d failures"
+msgstr "%s / %s: оновлено %d піктограм; помилок: %d"
+
+msgid "Total: %d picons updated"
+msgstr "Загалом оновлено %d піктограм"
+
+msgid "Failures: %d"
+msgstr "Помилок: %d"
+
+msgid "PARTIAL SUCCESS"
+msgstr "ЧАСТКОВИЙ УСПІХ"
+
+
+# Completed operation result dialog button.
+msgid "Close"
+msgstr "Закрити"
+
+# TEST202 auxiliary composite result counts.
+msgid "Fallback %d/%d; safe overlay %d/%d; errors %d"
+msgstr "Резерв %d/%d; безпечний шар %d/%d; помилки %d"
+
+# Warder selector summary
+msgid "FastScan tables selected"
+msgstr "Вибрано таблиці FastScan"
+
+msgid "Archive extraction failed"
+msgstr "Не вдалося розпакувати архів"
+
+msgid "Catalog"
+msgstr "Каталог"
+
+msgid "Channel manifest verified"
+msgstr "Маніфест каналів перевірено"
+
+msgid "Channel picons"
+msgstr "Пікони каналів"
+
+msgid "Choose a resolution, colour and update method before downloading."
+msgstr "Перед завантаженням виберіть роздільну здатність, колір і спосіб оновлення."
+
+msgid "Completed steps"
+msgstr "Виконані кроки"
+
+msgid "Confirm selection"
+msgstr "Підтвердити вибір"
+
+msgid "Download catalog verified"
+msgstr "Каталог завантажень перевірено"
+
+msgid "Download completed"
+msgstr "Завантаження завершено"
+
+msgid "Download completed with errors"
+msgstr "Завантаження завершено з помилками"
+
+msgid "Download is not available yet."
+msgstr "Файл поки що недоступний для завантаження."
+
+msgid "Download progress"
+msgstr "Перебіг завантаження"
+
+msgid "Downloaded package checksum does not match!"
+msgstr "Контрольна сума завантаженого пакунка не збігається!"
+
+msgid "Downloading"
+msgstr "Завантаження"
+
+msgid "Extracting"
+msgstr "Розпакування"
+
+msgid "Invalid Warder download catalog entry."
+msgstr "Некоректний запис у каталозі завантажень Warder."
+
+msgid "Invalid extraction path"
+msgstr "Некоректний шлях розпакування"
+
+msgid "Invalid update metadata."
+msgstr "Некоректні метадані оновлення."
+
+msgid "Preparing channel packages"
+msgstr "Підготовка пакунків каналів"
+
+msgid "Preparing downloads"
+msgstr "Підготовка завантажень"
+
+msgid "Preserved legacy archive is not available in Warder migration catalogue"
+msgstr "Збережений старий архів недоступний у каталозі міграції Warder"
+
+msgid "Prime Time clock"
+msgstr "Час початку прайм-тайму"
+
+msgid "Select country"
+msgstr "Вибрати країну"
+
+msgid "Show Prime Time for selected channel"
+msgstr "Показувати прайм-тайм вибраного каналу"
+
+msgid "Sorry, download server is unavailable, check your internet connection !!!"
+msgstr "Сервер завантажень недоступний. Перевірте з’єднання з інтернетом."
+
+msgid "System spinner restore failed"
+msgstr "Не вдалося відновити системну анімацію очікування"
+
+msgid "System spinner restored"
+msgstr "Системну анімацію очікування відновлено"
+
+msgid "This download is not available in Warder repository yet."
+msgstr "Цей файл ще недоступний у сховищі Warder."
+
+msgid "Unsafe Warder download catalog entry."
+msgstr "Небезпечний запис у каталозі завантажень Warder."
+
+msgid "Verifying"
+msgstr "Перевірка"
+
+msgid "Verifying and installing"
+msgstr "Перевірка та встановлення"
+
+msgid "Warder channel picon publication is currently unavailable."
+msgstr "Опубліковані пікони каналів Warder зараз недоступні."
+
+msgid "Warder channel picons"
+msgstr "Пікони каналів Warder"
+
+msgid "Warder picons were skipped; other selected downloads will continue."
+msgstr "Пікони Warder пропущено. Решту вибраних файлів буде завантажено."
+
+msgid "picons"
+msgstr "пікони"
+
+msgid "7zip is not available for this receiver architecture."
+msgstr "7zip недоступний для архітектури цього приймача."
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Channel-list picon source"
+msgstr "Джерело піконів списку каналів"
+
+msgid "Choose the waiting animation. Save to apply it after a GUI restart."
+msgstr "Виберіть анімацію очікування. Збережіть для застосування після перезапуску інтерфейсу."
+
+msgid "Choose where to save the backup configuration file hdg17.conf. Default: /usr/share/enigma2/hd_glass17/. Press OK to choose another folder, then SAVE to save the backup."
+msgstr "Виберіть теку для резервного файлу конфігурації hdg17.conf. Типово: /usr/share/enigma2/hd_glass17/. Натисніть OK для вибору іншої теки, потім SAVE для збереження копії."
+
+msgid "Choose with OK"
+msgstr "Вибрати кнопкою OK"
+
+msgid "Configure the FullHDGlass skin"
+msgstr "Налаштувати скін FullHDGlass"
+
+msgid "Confirm"
+msgstr "Підтвердити"
+
+msgid "DAB+ information"
+msgstr "Інформація DAB+"
+
+msgid "Default spinner of image"
+msgstr "Стандартний спінер іміджу"
+
+msgid "Dove"
+msgstr "Голуб"
+
+msgid "Downloading selected spinner..."
+msgstr "Завантаження вибраної анімації…"
+
+msgid "Enable this option to display your own channel picons from a selected folder. Downloads still use Warder storage; your folder is never modified."
+msgstr "Увімкніть, щоб показувати власні пікони каналів із вибраної теки. Завантаження й далі зберігаються у сховищі Warder, а ваша тека залишається без змін."
+
+msgid "FullHDGlass configuration"
+msgstr "FullHDGlass Warder Evolution"
+
+msgid "Install 7zip from the Download menu, then retry the selected download."
+msgstr "Установіть 7zip із меню завантажень і повторіть вибране завантаження."
+
+msgid "Loading spinner list..."
+msgstr "Завантаження списку анімацій…"
+
+msgid "Online list unavailable. Installed spinners are available."
+msgstr "Онлайн-список недоступний. Установлені анімації доступні."
+
+msgid "Prefer 50x30"
+msgstr "Віддавати перевагу 50×30"
+
+msgid "Press OK to choose a folder containing your channel picons. The skin only reads PNG files here for InfoBars and channel lists; it never downloads, changes or deletes them."
+msgstr "Натисніть OK і виберіть теку з власними піконами каналів. Скін лише читає з неї PNG для інфопанелей і списків каналів. Він нічого не завантажує в цю теку, не змінює й не видаляє файлів."
+
+msgid "Radio mode"
+msgstr "Режим радіо"
+
+msgid "Selected settings"
+msgstr "Вибрані налаштування"
+
+msgid "Spinner download failed. Try again."
+msgstr "Не вдалося завантажити. Спробуйте ще раз."
+
+msgid "Storage for downloaded graphics sets, picons and other skin data. Saving a changed path creates hdg17_files here."
+msgstr "Сховище завантажених графічних наборів, піконів та інших даних скіна. Після збереження зміненого шляху тут створюється hdg17_files."
+
+msgid "Storage for graphics sets, picons and data"
+msgstr "Сховище графічних наборів, піконів і даних"
+
+msgid "System setting"
+msgstr "Системне налаштування"
+
+msgid "System setting keeps the image's original picon lookup. Prefer 50x30 uses picon_50x30, then picon for each missing logo. Save and restart the GUI."
+msgstr "Системне налаштування зберігає початковий порядок пошуку піконів в образі. За переваги 50×30 спершу перевіряється picon_50x30, а для кожного відсутнього логотипа — picon. Збережіть зміни й перезапустіть графічний інтерфейс."
+
+msgid "The spinner could not be changed. Your existing files were preserved."
+msgstr "Не вдалося змінити анімацію. Ваші наявні файли збережено."
+
+msgid "Unable to restore bundled default icons. Please reinstall the skin."
+msgstr "Не вдалося відновити стандартні значки. Перевстановіть скін."
+
+msgid "Add Timer"
+msgstr "Додати таймер"
+
+msgid "Available space"
+msgstr "Вільне місце"
+
+msgid "Broadcast:"
+msgstr "Ефір:"
+
+msgid "Choose another location"
+msgstr "Вибрати інше сховище"
+
+msgid "Continue anyway"
+msgstr "Усе одно продовжити"
+
+msgid "Country:"
+msgstr "Країна:"
+
+msgid "Custom picon location"
+msgstr "Власне розташування піктограм"
+
+msgid "Duration:"
+msgstr "Тривалість:"
+
+msgid "EPG Search"
+msgstr "Пошук в EPG"
+
+msgid "EPG Search is not installed."
+msgstr "Додаток EPG Search не встановлено."
+
+msgid "FullHDGlass skin storage"
+msgstr "Сховище скіна FullHDGlass"
+
+msgid "Genre:"
+msgstr "Жанр:"
+
+msgid "Goto Date/Time"
+msgstr "Перейти до дати й часу"
+
+msgid "Internal storage download warning"
+msgstr "Увага! Завантаження у внутрішню пам’ять"
+
+msgid "Large downloads can fill receiver memory."
+msgstr "Великі завантаження можуть заповнити пам’ять приймача."
+
+msgid "Own picon folder"
+msgstr "Тека власних піконів"
+
+msgid "PROGRAM INFO"
+msgstr "Інформація про передачу"
+
+msgid "Paths for Skin Data, Picons and Settings"
+msgstr "Шляхи до даних скіна, піктограм і налаштувань"
+
+msgid "Rating:"
+msgstr "Оцінка:"
+
+msgid "Selected picon folder does not exist."
+msgstr "Вибраної теки піконів не існує."
+
+msgid "Spinner"
+msgstr "Індикатор очікування"
+
+msgid "Station name:"
+msgstr "Назва станції:"
+
+msgid "Station:"
+msgstr "Станція:"
+
+msgid "Use own channel picons"
+msgstr "Власні пікони каналів"
+
+msgid "Year:"
+msgstr "Рік:"

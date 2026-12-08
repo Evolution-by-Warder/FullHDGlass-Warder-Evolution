@@ -1,0 +1,34 @@
+{
+  "baseline": "1.0.15",
+  "candidate": "1.0.16-test251",
+  "settings_classes": [
+    "setupGlass17ScreenSetup",
+    "downloadMenu",
+    "satSelectorScr",
+    "warderPositionSelectorScr",
+    "styleSelectorScr",
+    "selectScreenShowed",
+    "selectIconsDisplayed",
+    "historyScreen",
+    "weatherCitySelector",
+    "cityFinder",
+    "dirBrowser"
+  ],
+  "other_screen_classes": [
+    "WarderProgramInfo",
+    "SpecialScreen",
+    "ExtraInfo17",
+    "g17SetupSummary",
+    "SelectPosition"
+  ],
+  "controller_functions": 390,
+  "config_entries": 202,
+  "feeds_sha256": {
+    "update.json": "c344299d26d32f7cd17451a3b07c31c3b016f92057df881d99f2bd9298056038",
+    "update-test.json": "6740f808a923298ef46a445e6ee74e78dcc83bc75ca6104cfffa4c137f9c974d",
+    "update-production.json": "6740f808a923298ef46a445e6ee74e78dcc83bc75ca6104cfffa4c137f9c974d"
+  },
+  "current_feed_version": "1.0.18",
+  "production_feed_version": "1.0.69",
+  "test_feed_version": "1.0.69"
+}

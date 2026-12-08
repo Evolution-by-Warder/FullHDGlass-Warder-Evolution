@@ -1,0 +1,296 @@
+FullHDGlass 1.0.86 — 23.11.2026
+Opravené sťahovanie satelitných piconov pre veľké balíky 13°E a 19,2°E, ktoré predtým zlyhalo na nedostatku miesta v /tmp.
+Overovaný ZIP sa teraz dočasne ukladá priamo na zvolené HDD/SSD s piconmi, nie do obmedzeného /tmp.
+Zachovaná rezerva 64 MiB voľného miesta, SHA-256 jednotlivých častí aj celého balíka, bezpečné PNG a atomické nahrádzanie jednotlivých piconov.
+Pracovný ZIP sa po úspechu alebo chybe odstráni; existujúce picony a osobné súbory zostávajú zachované.
+Všetky potvrdené opravy 1.0.85 pre EPG, výber kanálov a diagnostiku zostávajú zachované.
+Po aktualizácii reštartujte Enigma2. Fyzický test presného nového spôsobu sťahovania ešte čaká.
+
+FullHDGlass 1.0.85 — 23.11.2026
+Opravené prekrývanie názvov staníc a EPG pomocou správnej geometrie číselného stĺpca a názvu programu.
+Po zmene počtu zobrazovaných staníc sa spoločne prepočítajú výšky riadkov, veľkosti piconov a pozície textov bez zatvárania zoznamu.
+Zachované voliteľné GLES rolovanie dlhých názvov EPG a natívne zobrazenie na ostatných systémoch.
+Nápoveda v nastavení piconov sa zobrazuje vo väčšom priestore nad farebnými tlačidlami.
+Riadok „Máš zvolené“ zobrazuje aj číslo typu menu, výber kanálov, EPG/GLES a nastavenia písma pri zachovaní Infobaru, ikon a HDD/SSD.
+Iba tento riadok má x=15, šírku 1890 a font Regular 23; celú HDD cestu prijímačovo potvrdil vlastník v TEST3 na OpenATV 8.1.
+Rádio, všetky picony, grafika aj osobné nastavenia zostávajú zachované. Po aktualizácii reštartujte Enigma2.
+
+FullHDGlass 1.0.77 — 10.11.2026
+Úplný reset obnoví všetkých 148 originálnych ikon bez stiahnutej grafickej sady aj vtedy, keď je už zvolený typ 1.
+Premenovaná položka úložiska grafiky a piconov s viacjazyčnou nápovedou; samostatná nápoveda k zálohe hdg17.conf.
+Odstránená neplatná predvolená hodnota poskytovateľa počasia MSN.
+Bezstratovo optimalizovaných 15 PNG obrázkov s úsporou 686 901 bajtov bez zmeny obrazových pixelov.
+Pôvodné JPG pozadie rádia aj doterajšie funkcie zostávajú zachované. Po aktualizácii reštartujte GUI.
+
+FullHDGlass 1.0.73 — 08.11.2026
+Výber staníc: opravené dlhé názvy EPG zasahujúce do pravých indikátorov priebehu na OpenATV.
+Dlhý názov programu na vybranej stanici sa plynulo posúva vo vyhradenom priestore a umožní prečítať aj jeho koniec bez prekrytia progressbaru.
+Názvy programov na ostatných staniciach zostávajú pokojné a bezpečne skrátené.
+Obmedzené zbytočné prekresľovanie stojaceho textu; zachovaná plynulosť posúvania vybraného dlhého názvu.
+Zachované zvýraznenie stanice, picony, pôvodné fonty a nastavenia veľkosti písma.
+Farebné progressbary, percentá a zostávajúci čas zostávajú vo svojich stĺpcoch.
+OpenPLi 9.2: opravený prázdny predvolený zoznam staníc použitím natívneho vykresľovania OpenPLi namiesto vrstvy určenej pre OpenATV.
+Zachované pôvodné indikátory a správanie zoznamu OpenPLi; rolovanie názvov na OpenPLi táto verzia nepridáva.
+Zachované funkčné rozloženia PIG, oddeľovač Prime Time a panel so šiestimi nasledujúcimi udalosťami.
+Zachované rozloženie PluginBrowser a schválená oprava horného okraja.
+Overené na GigaBlue s OpenATV 7.6 a 8.1 a OpenPLi 9.2; po aktualizácii reštartujte GUI.
+
+FullHDGlass 1.0.72 — 08.11.2026
+Vylepšené zisťovanie rozlíšenia IPTV aj pri neúplných údajoch služby.
+Doplnené náhradné načítanie šírky obrazu priamo z dekodéra.
+Doplnené náhradné načítanie výšky obrazu priamo z dekodéra.
+Zachované pôvodné čítanie rozlíšenia, keď sú údaje dostupné.
+Zobrazovanie skutočných rozmerov obrazu bez pevne určených hodnôt.
+Zachovaná informácia p/i, ak ju poskytuje Enigma2.
+Pôvodné spracovanie DVB rozlíšenia zostáva zachované.
+Opravené prekrývanie CAID textu a farebných indikátorov v Infobare 76.
+Vyhradený priestor so šírkou 1020 px pre CAID riadok.
+Pridané horizontálne rolovanie pri dlhých CAID údajoch.
+Počas rolovania zostávajú dostupné celé údaje CAID, SID aj VPID.
+Pridané plynulé opakovanie textu s krátkym oddeľovačom.
+Odstránený dlhý prázdny úsek na konci cyklu.
+Jemne zrýchlené rolovanie na interval 220 ms.
+Zmeny CAID riadka sa týkajú iba Infobaru 76.
+Popis aktualizácie sa zobrazuje v jazyku Enigma2, ak je preklad dostupný; náhradou je angličtina.
+Zachované predošlé opravy Prime Time, EPG a migrácie 9.50 aj používateľské nastavenia. Po aktualizácii reštartujte GUI.
+
+FullHDGlass 1.0.69 — 05.11.2026
+Nový výber zdroja piconov v zozname staníc: predvolené Systémové nastavenie obnoví pôvodné vyhľadávanie podľa image.
+Preferovať 50×30 zostáva voliteľné, s náhradou zo spoločnej sady. Uložte a reštartujte GUI.
+
+FullHDGlass 1.0.68 — 05.11.2026
+Zoznam staníc uprednostní picon_50x30; chýbajúce logá použije z picon.
+Veľké náhľady zachovajú vlastnú sadu a podporujú spoločnú náhradu.
+Po aktualizácii reštartujte GUI.
+
+FullHDGlass 1.0.67 — 05.11.2026
+Pozície 34,5°W a 50°E sú vo výberoch zoradené podľa orbitálnej pozície. Uložené výbery, pôvodné indexy a všetky tri pozadia zostávajú zachované. Po aktualizácii reštartujte GUI.
+
+FullHDGlass 1.0.66 — 04.11.2026
+Podpora 34,5°W a 50°E vo všetkých troch rozmeroch a pozadiach Transparent, White a Black. Kontrola kompletných pozadí satelitov aj providerov; uložené profily zostávajú zachované. Po aktualizácii reštartujte GUI.
+
+FullHDGlass 1.0.65 — 03.11.2026
+Opravené grafické Multi EPG FullHDGlass pre OpenPLi so schváleným rozložením, vykresľovaním a grafikou z OpenATV. Zjednotené fonty, pozadia buniek a časová os; priamo pribalené pôvodné grafické súbory a ikony časovačov. Červené tlačidlo otvára spoločný detail programu, zelené časovač, žlté dátum a čas a modré vyhľadávanie v EPG. Spoločný balík pre OpenPLi a OpenATV. Po aktualizácii reštartujte GUI.
+
+FullHDGlass 1.0.63 — 02.11.2026
+Spoločná verzia pre OpenPLi a OpenATV. Opravený prehliadač pluginov a výška jeho riadkov, natívne väzby obrazoviek, klávesnica, potvrdzovacie a informačné okná a voliteľné časovače. Rámiky v 15 rozloženiach náhľadu zostávajú zachované; video zohľadňuje posunutie a zmenšenie OSD. Zahrnuté sú úpravy pre OpenATV 8.1, GLES a WQHD. Existujúce nastavenia vrátane používateľskej veľkosti písma zostávajú zachované. Po aktualizácii reštartujte GUI.
+
+FullHDGlass 1.0.62-test6 — 02.11.2026
+Náhľady s rámikom: zarovnanie videa pri posunutom alebo zmenšenom OSD.
+Rámiky, rádiové náhľady aj natívna obsluha dekodéra a PiP zostávajú zachované.
+
+FullHDGlass 1.0.62-test5 — 02.11.2026
+OpenPLi: opravené potvrdzovacie a informačné okná nastavení vrátane voliteľného časovača.
+Zachované natívne potvrdenie výberu a zrušenie.
+
+FullHDGlass 1.0.62-test4 — 02.11.2026
+OpenPLi: obnovený zoznam pluginov, popisy, ikony a spúšťanie.
+Opravená výška riadkov pri prehliadaní, sťahovaní a odstraňovaní pluginov.
+
+FullHDGlass 1.0.62-test3 — 02.11.2026
+OpenPLi: opravené natívne tlačidlá a kompletná klávesnica.
+Systémové súbory Enigma2 zostávajú zachované.
+
+FullHDGlass 1.0.62-test2 — 02.11.2026
+Škálovanie nastavení, počasia, ECM a spinnerov pre WQHD.
+Pripravené natívne väzby a celé riadky pre OpenATV 8.1.
+
+FullHDGlass 1.0.62-test1 — 01.11.2026
+Opravené texty prehliadača obrázkov a tlačidlá denníka motora.
+Správna ikona paraboly pri PiP a popisy staršieho správcu swapu.
+
+FullHDGlass 1.0.61 — 01.11.2026
+Celé riadky ponúk, čitateľné hlavičky a časová os EPG.
+Opravené popisy CoolTVGuide a displej nastavení prijímača.
+
+FullHDGlass 1.0.59 — 01.11.2026
+Čitateľné farebné tlačidlá a trvalé Menu v LCD4linux.
+Prehľadnejšie Rýchle menu a farebné prúžky aj na TV.
+
+FullHDGlass 1.0.58-test3 — 01.11.2026
+Farebné prúžky pod tlačidlami Rýchleho menu sú kreslené nepriehľadnou grafikou.
+Zachované trvalé Menu v LCD4linux a celé rozloženie ponúk.
+
+FullHDGlass 1.0.58-test2 — 01.11.2026
+Trvalo viditeľné Menu v LCD4linux a upravené Rýchle menu.
+Viac viditeľných položiek, primerané písmo a opravená hlavička.
+
+FullHDGlass 1.0.58-test1 — 01.11.2026
+Čitateľné farebné popisy tlačidiel a ponuka Menu v LCD4linux.
+Spodná lišta má rezervu od okraja obrazovky.
+
+FullHDGlass 1.0.57 — 01.11.2026
+Čitateľné písmo v nastaveniach pluginov podľa výšky riadkov.
+Menšie inštalačné okno so správnym stavom a priebehom.
+Opravené nastavenie obrazu a päť posledných zmien v histórii.
+
+1.0.56-test3
+- Zmenšené a vycentrované okno inštalácie (1200 × 675), čitateľný stav, priebeh a denník.
+
+FullHDGlass 1.0.56-test2 — 01.11.2026
+Písmo nastavení pluginov sa prispôsobuje výške riadkov.
+Opravené stavové texty, priebeh a denník pri inštalácii.
+Zachovaná oprava otvorenia nastavenia vylepšenia obrazu.
+
+FullHDGlass 1.0.56-test1 — 01.11.2026
+Opravené otvorenie nastavení vylepšenia obrazu v OpenATV 8.1.
+Testovacia verzia; rozloženie a nastavenia zostávajú zachované.
+
+FullHDGlass 1.0.55 — 01.11.2026
+Opravené meranie videa a zvuku a rýchlejší nábeh bitrate.
+Pomocné programy pre ARM, MIPS32r2 a AArch64; odstránený starý ARM program.
+
+FullHDGlass 1.0.53 — 31.10.2026
+Obaly skladieb pri DAB majú rovnakú veľkosť ako pri bežnom rádiu.
+Horné DAB okno je zarovnané s panelom textu piesne.
+
+FullHDGlass 1.0.52 — 31.10.2026
+Výber spinnerov využíva dostupnú plochu obrazovky.
+Správna veľkosť a pomer strán náhľadov bez orezávania.
+
+FullHDGlass 1.0.51 — 31.10.2026
+Opravené číselné prepínanie kanálov a spoľahlivejšia inštalácia.
+Prehľadnejšie náhľady ikon, inštalačný výpis a správne číslo verzie.
+Výber animácie čakania a presnejšie rozpoznávanie interpretov.
+
+FullHDGlass 1.0.49 — 31.10.2026
+Predvolená grafika DAB+ informácií pri chýbajúcich obrázkoch stanice.
+Po prijatí obrázka sa automaticky zobrazí obsah vysielaný stanicou.
+
+FullHDGlass 1.0.48 — 31.10.2026
+Samostatné zobrazenie obrázkov stanice a obalu skladby v režime DAB/DAB+.
+Čistejšia hlavička nastavení bez názvov rubrík pod dátumom.
+
+FullHDGlass 1.0.47 — 31.10.2026
+Prehľadnejšia História so štyrmi poslednými záznamami a krátkymi popismi.
+Jasné označenie režimu rádia v zvolenom jazyku prostredia.
+Vylepšená animácia počas čakania.
+
+FullHDGlass 1.0.46-test1 — 31.10.2026
+Plynulejšie zobrazenie pôvodnej animácie holubice počas čakania.
+
+FullHDGlass 1.0.45 — 30.10.2026
+Spoľahlivejšie tlačidlá a lepšia kompatibilita programového sprievodcu.
+Úplnejšie obrazovky nastavení a správnejšie informácie o videu.
+
+FullHDGlass 1.0.44 — 30.10.2026
+Rádiové stanice sa po inštalácii pridajú automaticky.
+Vlastné zoznamy staníc zostávajú zachované.
+
+FullHDGlass Warder Evolution 1.0.43 — 30.10.2026
+Virtuálna klávesnica zobrazuje popis poľa z pluginu, režim zadávania, jazyk a popisy tlačidiel. Podklady klávesov majú jednotných 67 px. Zostavovanie kontroluje kompatibilitu s overenou aj aktuálnou klávesnicou OpenATV.
+
+FullHDGlass Warder Evolution 1.0.42 — 30.10.2026
+Nápoveda a náhľady informačných panelov používajú spoločnú štruktúru assets/warder/downloads. Pomocné ZIP balíky už nie sú prílohami inštalačných vydaní. Obsah archívov, kontrolné súčty a existujúca cache zostávajú platné.
+
+FullHDGlass Warder Evolution 1.0.41 — 29.10.2026
+Produkčné vydanie na pokyn vlastníka: 84 stĺpcov 3 px, medzery 1 px, pôvodné farby a priehľadný pohyblivý equalizér TEST2. Hotové snímky namiesto drahého segmentového vykresľovania, tichá prevádzka, ohraničené RAM cache a upratovanie dočasných súborov. Riadna aktualizácia z 1.0.39 aj TEST2; nastavenia, texty, obaly a RDS/DAB zachované.
+
+FullHDGlass Warder Evolution 1.0.40-test1 — 29.10.2026
+Jemný farebný equalizér: 84 stĺpcov 3 px, medzery 1 px, priehľadné pozadie, plynulé farby. Vypnuté automatické diagnostické logy, opravené upratovanie dočasných súborov a ohraničené RAM cache.
+Testovací balík; fyzické overenie na prijímači čaká.
+
+FullHDGlass Warder Evolution 1.0.39 — 29. októbra 2026
+Produkčné vydanie rádiového systému overeného v TEST13 na prijímači.
+Obal a text skladby; presné párovanie nahrávok, zdroje SK/CZ, SuperMusic na pozadí bez tokenu a obnovenie neúspešných vyhľadávaní.
+Zachované nastavenia, RDS/DAB, schválená grafika a týždenné obnovenie rádio bouquetu.
+
+1.0.38-test13: SuperMusic.cz ako zdroj pôvodných textov; ohraničené bežné overenie návštevníka, použitie relácie, presná zhoda interpreta a názvu a odstránenie akordov. Zachovaná pozitívna cache, opätovné overenie starších negatívnych výsledkov. Bez zmeny grafiky rádia.
+
+1.0.38-test12: KaraokeTexty.sk/.cz a Akordy Kytary.cz ako nové zdroje pôvodných textov; opravený zápis MIROSLAV ZBIRKA-Biely Kvet bez medzier a plné mená hostí oddelené lomkou; overený kredit skladby Hrajte trúbky. SuperMusic a LyricFind sú preskúmané, ich automatické načítanie zatiaľ nie je overené.
+
+1.0.38-test11: Rozpoznanie skratky Kroky F. Janecka, overených kreditov duetu Každá trampota má svou mez a označenia Stromy (Original Version); hosť FT. bez zátvoriek, číslo súboru 24_ pred menom interpreta a obnovenie staršej negatívnej cache.
+
+1.0.38-test10: Spoločná identita skladieb pre texty a obaly, oprava číselných prefixov a overených mien, regionálna priorita, nové zdroje Ujdeto, Písničky-akordy a Tekstowo, overená oficiálna stránka Pavla Rotha a opakovanie po čiastočnom výpadku bez prepínania stanice.
+
+1.0.38-test9: Odfiltrovaný oznam Hudba.sk o chýbajúcom texte; pokračovanie v ostatných zdrojoch a vyradenie starých falošných pozitívnych záznamov z cache.
+
+1.0.38-test8: Pripojené Hudba.sk a textypisni.youradio.cz, súbežné získavanie textov, úplné overenie interpreta a názvu; zachovaný schválený vzhľad rádia.
+
+1.0.38-test7: Kompaktný rám podľa skutočného pomeru obalu, zvislé vycentrovanie oproti textu; zachovaná nová hlavička, rýchlejší equalizér a optimalizácie textov z TEST6.
+
+1.0.38-test6: Rádio: hlavička s dňom, dátumom a sekundami .00; rýchlejší equalizér; súbežná záloha textov, správne stavy, menej požiadaviek, zachovanie textu pri obrátených metadátach.
+
+1.0.38-test5: Pomalé zdroje textov: 10-sekundový limit, záložný zdroj hneď po prvom pokuse, spoločný časový rozpočet, presné Retry-After.
+
+1.0.38-test4: Radio lyrics: fallback provider, transient-error retries, plain display from LRC, collaboration metadata normalization. SK/CZ coverage remains partial.
+
+1.0.38-test2 - Opravený skutočný TV podklad radio.mvi: odstránený pôvodný rám. Zostavenie overuje zhodu dekódovaného MVI s aktuálnym JPG.
+
+1.0.38-test1 - Skúšobný rádio dizajn: natívne písmo, automatické texty piesní s presnou zhodou, vysoký panel obalu a spodné údaje stanice. Produkčné aktualizácie sa nemenia.
+
+1.0.37 - Tiché týždenné obnovenie Warder Radio Streams: vlastné SK/CZ na začiatku, SHA256, bezpečné nahradenie a načítanie bez prerušenia prehrávania.
+
+1.0.36: Spoločná ponuka IPTV rádiá SK/CZ s PiconHubom: tri rozmery a tri pozadia. Picony 213 položiek, obnovený bouquet 321 položiek; 108 položiek zatiaľ bez vhodného overeného piconu. Overené archívy, sťahovanie na pozadí a zachovanie nesúvisiacich piconov.
+
+1.0.35: Zobrazenie samostatných informačných správ internetového rádia (napr. Hudba na maximum) v existujúcom riadku vedľa loga. Zachované presné vyhľadávanie obalov iba podľa interpreta a skladby.
+
+1.0.34: Presná zhoda celého zoznamu interpretov v oboch poradiach metadát, aj pri oddeľovačoch čiarka, and a &. Opravený prípad Europa 2 ALL THE TIME / John Summit, The Chainsmokers & Ilsey.
+
+1.0.33: Rozpoznanie všetkých interpretov aj pri presunutí hosťa z rádia do názvu skladby ako feat. v katalógu. Zhodovať sa musia všetky mená aj názov skladby.
+
+1.0.32: Zachovaná zhoda interpreta a skladby; doplnený MusicBrainz/Cover Art Archive, limity obrázkov a jeden opakovaný pokus.
+
+1.0.31: Opravené obaly regionálnych rádií: katalógy SK, CZ a US; zhoda celého interpreta a skladby aj bez diakritiky. Nesúvisiace skladby a interpreti sa naďalej odmietajú. Vzhľad rádia bez zmeny.
+
+1.0.29: Spoločný Warder zdroj DAB; DAB a DVB-T na začiatku. Rovnaký overený katalóg a engine ako PiconHub, sťahovanie na pozadí a obnova pri chybe. DAB aj v celkových satelitných balíkoch.
+
+FullHDGlass Warder Evolution 1.0.21
+Ochrana návratu z výberu do priehľadných nastavení: malé LiveTV sa neotvorí.
+
+FullHDGlass Warder Evolution 1.0.20
+Jemne priehľadné nastavenia a výbery bez LiveTV podľa GSU; zachované ovládanie a grafické náhľady.
+
+1.0.19
+Zaradenie medzi nainštalované Balíčky vzhľadu; bezpečný prechod názvu balíka cez 1.0.18. Vnútorné cesty a nastavenia zostávajú zachované.
+
+1.0.17
+Používateľom schválená ostrá verzia založená na TEST270. Čisté číslo verzie v balíku a hlavičkách; schválené správanie a grafika zachované.
+
+1.0.16-test270
+- Nižší horizont zemegule v bannere zlepšuje čitateľnosť sekúnd. Verzia je zobrazená v dvoch riadkoch: označenie Verzia: a pod ním číslo, vo všetkých obrazovkách s hlavičkou.
+
+1.0.16-test269
+- Pravý zoznam úvodnej ponuky je natiahnutý po spodný rám. Výška 720 px zobrazí 18 riadkov namiesto 17 a odstráni tmavú medzeru. Horný okraj je posunutý o 4 px nahor, aby sa celý ďalší riadok zmestil v pôvodnom ráme.
+
+1.0.16-test268
+- Spoločná viacjazyčná šablóna textov aktualizácie vo FullHDGlass a PiconHub: rovnaká ponuka, priebeh, dokončenie a tlačidlo Potvrdiť. Mení sa iba názov projektu, verzia a popis zmien.
+
+1.0.16-test267
+- Kratšie farebné čiary nad tlačidlami v dialógových oknách. Čiary sú vycentrované nad príslušným nápisom a zladené s PiconHub.
+
+1.0.16-test266
+- Opravený pád výberových okien v OpenATV pri otvorení rozlíšenia piconov a ďalších volieb.
+
+1.0.16-test265
+- Zjednotené logo FullHDGlass a PiconHub: spoločná okrúhla lebka a čitateľné dvojriadkové názvy.
+
+1.0.16-test264
+- Fix invisible update question, release notes and message text above the opaque dialog background.
+
+* FullHDGlass by Warder — 1.0.16-test263
+- Malé IPK: voliteľné archívy náhľadov sa sťahujú na pozadí.
+- Trvalá overená cache vo vybranom dátovom priečinku skinu.
+- Čítanie disku a príprava PNG prebiehajú mimo hlavného vlákna GUI.
+
+* FullHDGlass by Warder — 1.0.16-test262
+- Názov v Pluginoch: Konfigurácia FullHDGlass Warder Evolution.
+- Čitateľná ikona v štýle PiconHub: lebka a vedľa FullHD / Glass na priehľadnom pozadí.
+
+* FullHDGlass by Warder — 1.0.16-test261
+- Konfigurácia presunutá výhradne do zoznamu pluginov.
+- Spoločný banner, dátum, živý čas so sekundami a verzia.
+- Jednotné výberové, vstupné a potvrdzovacie okná vrátane aktualizácie a resetu.
+- Menšie obrázky s priehľadným pozadím v Ponuke sťahovania; viac riadkov naraz.
+- Extra infobar: zrozumiteľné označenie typov a nepriehľadný podklad náhľadu.
+- Zoznam typov ikon výškovo vycentrovaný voči pravému náhľadu.
+- Výber OLED sa otvorí aj bez 7zip; nástroj sa kontroluje pred sťahovaním.
+- Rozpoznanie systémových 7zz / 7z / 7za aj vlastného nástroja 7zip.
+- Zachované pripravené náhľady a asynchrónne načítanie pre svižné menu.
+- Odstránená duplicitná verzia pod bannerom a staré záznamy histórie.
+
+* Poďakovanie
+Pokračovanie FullHDGlass od Warder.
+Pôvodní autori a prispievatelia FullHDGlass zostávajú uvedení v projekte.
+Zdroje piconov zahŕňajú prácu s3n0 a Chocholousek.
+

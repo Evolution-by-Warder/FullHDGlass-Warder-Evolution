@@ -1,0 +1,122 @@
+Pinned Warder Master source: 2827fed5b2e6ae4697f08ca57a8c2298079d410f
+Build 120 packages across all matched selectors; exclude only audited ambiguous refs from generic 0.8W/16.0E packages.
+Rebuild after persistent-publication integrity gates; runtime cut-over remains locked.
+Build deterministic split publication candidate using existing Warder raw-GitHub parts model.
+Rebuild with per-part SHA256/size publication integrity and SHA256SUMS.
+Retry after manifest now includes every split part SHA256 and size.
+Rebuild after split validator no longer requires duplicate monolithic ZIPs in publication tree.
+Rebuild after clean preparer rewrite and py_compile gate.
+Authoritative rebuild: fixed compile gate newline and upload only split publication payload plus manifests.
+Final integrity rebuild: independently reassemble every split package and verify full size/SHA256.
+Pre-publication lock rebuild: publication plan and two-phase cutover gates enabled.
+Receiver-contract rebuild: manifest trust, runtime queue, collision and two-phase cutover gates enabled.
+Authoritative resolution/selectors rebuild: exact SATLIST identity, PNG IHDR resolution and split-manifest v2 gates.
+End-to-end planner rebuild: selective/FULL package planning, integrity-complete download jobs and expanded receiver/materializer gates.
+Final batch validation: clean fixtures, explicit runtime lock, selective-only service install and atomic no-delete staging.
+Receiver queue integration validation: one logical Warder job, strict manifest ambiguity rejection, syntax gates, legacy continuation.
+QC diagnosis rebuild: isolate invalid PNG source packages and expose exact blocked selector/family in CI.
+PNG parser correction rebuild: real binary signature, package QC and receiver gates.
+Direct PNG parser regression gate enabled after binary-signature correction.
+Receiver manifest regex correction plus resolution-aware publication and missing-upstream reporting.
+Receiver manifest diagnostic assertion enabled after filename-regex fix.
+Timer-yielded receiver queue and strict selective completeness gate.
+Cutover collision validator aligned to authoritative 08W/160E selector IDs.
+Collision selector source-coverage gate plus timer-yielded receiver queue validation.
+Green artifact evidence rebound; resolution-aware split identity and blocked-package gates enabled.
+Embed inner manifest/SHA256SUMS reproducibility evidence in uploaded artifact.
+Inner content-hash build evidence plus streamed receiver download bounds.
+Fail-closed validation for inner artifact content evidence; hashes recorded only from generated BUILD-EVIDENCE.json.
+Publication plan now requires exact inner manifest/SHA256SUMS evidence matching the green build record.
+Mixed queue: locked Warder stays retry-ready while separately selected legacy downloads continue.
+Warder runtime errors keep prepared selection retry-ready and run only once per mixed queue session.
+Only complete Warder success clears prepared/pending; missing-upstream remains retry-ready.
+Batch hardening: mixed lock message retained, Warder rows excluded from legacy dispatch, retry assertions scoped, manifest URLs pinned to production repo/main/path.
+Selective safety: empty bouquet/service input resolves to zero packages and retry-ready error; only explicit FULL may select all packages.
+Batch mode isolation: position-filtered selective excludes unknown orbital services; explicit FULL selectors stay scoped; empty selective remains zero-package fail-closed.
+Consolidated fail-closed batch: scoped retry tests, reject zero-package non-empty actions, orbital-filter isolation, empty-selective safety.
+Preference and cleanup hardening: invalid style/resolution fail closed; temp channel archive cleanup verified through finally/unlink contract.
+Final pre-publication runtime audit: temp cleanup and zero-package contract now explicitly regression-gated; runtime publication remains locked.
+Reproducibility closure: publication preflight is now bound to identical inner manifest/SHA256SUMS fingerprints from successful runs 37280907429 and 37280958615.
+Checkpoint closure: PRE_PUBLICATION_PASS is machine-gated against fingerprint drift and explicitly requires publication/runtime to remain false.
+Large closure batch: full 57/40/38/2/17 selector contract gated; explicit runtime publication false gate; publication preflight now runs inside every build workflow.
+Deep contract closure: splitter hard-limited to 20 MiB; receiver manifest rejects oversized parts and part/package byte-sum mismatch before download; regressions added.
+Canonical assembly closure: receiver requires exact package.zip.part00..N ordering in addition to 20 MiB, per-part integrity, byte-sum and final package integrity contracts.
+Archive install closure: symlink/path/extension/size/ratio/duplicate guards retained; PNG signature now verified before atomic destination replacement.
+Archive/canonical closure rerun: duplicate-part regression accepts either earlier canonical-order rejection or duplicate rejection; PNG signature install guard included.
+Receiver filesystem closure: selective identities canonicalized/deduplicated; protected system trees rejected as picon destinations; archive signature and atomic-install gates retained.
+Filesystem race closure: canonical destination persisted after creation and revalidated as a non-symlink directory before every package/free-space/install step.
+Normalization closure: canonical underscore service references are now idempotently accepted alongside colon/#SERVICE forms; destination race guard retained.
+Retry production publication after strict BUILD-EVIDENCE JSON newline fix.
+Production publish retry: BUILD-EVIDENCE serialization hardened and self-validated.
+Runtime cutover validation: verified production manifest enabled on working branch.
+
+RUNTIME_CUTOVER_FULL_VALIDATION_TARGETS:
+- runtime publication gate enabled only on warder-modernization-work until validation is fully green
+- production manifest URL pinned exactly to raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/assets/warder/downloads/picons/channels/manifest.json
+- production main backend remains commit c78047bd5c0bdfdd522cec69673fa95ac2376da6 during validation; no publication write is authorized
+- validate schema, pinned Warder Master source ref 2827fed5b2e6ae4697f08ca57a8c2298079d410f, 114 packages, 124 canonical parts, three channel families, 20 MiB maximum part size
+- validate trusted HTTPS host/path, canonical part00..N ordering, per-part bytes and SHA256, package byte sum, full reassembly bytes and SHA256
+- validate selective sync never falls through to FULL, FULL semantics remain explicit, empty selective stays empty, position filtering and unknown orbital exclusion remain fail-closed
+- validate generic 16.0E excludes exactly 2 audited ambiguous service refs and generic 0.8W excludes exactly 3; all other services remain included, identical payloads deduplicate once, and provider packages remain isolated
+- validate unsupported style/resolution, zero-package and malformed manifest cases fail closed
+- validate ZIP traversal/path, symlink, duplicate, extension, size, compression and PNG-signature guards
+- validate destination protection and revalidation before each install; atomic os.replace install and tempfile cleanup
+- validate runtime errors and incomplete selective sync remain retry-ready
+- preserve legacy https://picon.cz/download/%s/ fallback and mixed Warder+legacy queue behavior
+- do not modify Radio TEST191 or unrelated plugin/runtime assets
+- do not create a public GitHub Release
+- workflow permissions must remain contents: read and one-time production publication marker must remain absent
+- final verdict must distinguish CI/integrity PASS from external raw HTTP reachability if direct HTTP cannot be independently tested
+- only after every executable gate is green is runtime cutover eligible for a separate controlled production step
+Runtime cutover full validation retry after aligning persistent publication test.
+Full validation retry after synchronizing persistent publication evidence with verified production main backend.
+Full state-aware validation retry after upgrading pre-publication-only gates for verified PUBLISHED runtime-cutover state.
+Consolidated validation after state-aware publication gates, live/locked runtime tests, IPK gate alignment, and Plugin Manager skin compatibility fix.
+Final consolidated retry: live queue test now follows plugin's explicit runtime_publication injection path.
+Broad cleanup validation: refreshed runtime-network cutover evidence and added PackageAction blank-screen regression gate.
+Post-green cleanup validation: state-accurate workflow/two-phase log wording after successful broad cutover and PackageAction regression run.
+Maximum-batch stabilization: post-publication docs/checkpoint synchronization, workflow status wording, runtime-network evidence, PackageAction regression gate, package lifecycle/version audit. Radio TEST191 untouched; no main runtime merge.
+Runtime-message stabilization: remove obsolete pre-publication receiver wording; guard fail-closed publication-unavailable message; retain legacy fallback and TEST191 Radio lock.
+Published-resolution contract validation: GUI/runtime expose only manifest-backed 220x132; reject unpublished 400x240 fail-closed. Includes prior runtime-message/docs/network/PackageAction stabilization.
+Validate lossless Trezor legacy archive inventory integration
+Retry pinned Trezor archive migration validation
+Validate pinned Trezor manifest join and migration hardening
+Validate network-independent pinned legacy catalogue
+Validate pinned legacy runtime resolver
+Revalidate corrected legacy resolver generator
+Validate corrected resolver CI shell block
+Validate repaired resolver generator and workflow
+Validate single-line legacy resolver invocation
+Validate pinned legacy runtime cutover batch
+Validate runtime migration regression gate
+Revalidate scoped legacy downloader regression
+Validate focused legacy picon runtime gate
+Validate cutover with pinned legacy resolver
+Validate retired picon.cz dependency audit
+Validate retired legacy host policy
+Validate cached legacy resolver trust contract
+Validate exact unresolved legacy ID set
+Validate resolver provenance and exact URL identity
+Validate fail-closed legacy source metadata
+Validate equivalent duplicate legacy source IDs
+Validate requested legacy ID ambiguity guard
+Validate migration provenance and input cardinality batch
+Validate runtime URL identity and PackageAction tuple batch
+Preflight write test: 2026-10-05T11:17Z (no publication approval)
+
+TEST197 follow-up build: service-scoped generic orbital collision exclusions with exact per-reference provenance. Preserve production-main 114-package runtime and no-write policy; upload only the branch candidate artifact.
+Post-TEST197 service-scoped collision candidate: run updated manifest/preflight and upload 120-package candidate artifact; do not publish backend to main.
+Candidate-only validation fix: allow split preparation to validate 120 packages while production publisher remains pinned to its separate approved 114-package gate. Preserve orbital and ZIP-coverage provenance in split manifest.
+Candidate artifact retry on latest TEST198 source and regression assertions; do not publish to main.
+Retry 120-package candidate with current TEST198 regression assertions.
+Retry channel candidate with latest per-package result regressions.
+Retry 120-package candidate with stable selector-ID binding and updated regression suite.
+Retry 120-package candidate with canonical-token-only selection and current regressions.
+Retry candidate after legacy archive selector identity fix; no main publication.
+Build candidate against the exact final TEST198 source head; no production backend publication.
+
+TEST199 receiver runtime manifest repair: persist the validated 120-package candidate and split parts under work-branch test-candidate; no main changes.
+
+TEST candidate publication retry: rebase candidate asset commit over current warder-modernization-work head before pushing; no main write.
+
+TEST candidate retry: stage validated split candidate in the workflow workspace before receiver-contract validation, then publish the exact staged payload to the work branch.

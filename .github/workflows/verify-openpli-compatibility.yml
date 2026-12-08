@@ -1,0 +1,131 @@
+name: Verify OpenPLi compatibility
+on:
+  workflow_call:
+  push:
+    branches: [compat/openpli9-20261102]
+  pull_request:
+    paths: [source/**, plugin/**, tools/**, compatibility/**, design/openpli-compatibility/**, .github/workflows/verify-openpli-compatibility.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+# Keep the latest PR validation only; older queued commits are superseded.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        upstream_ref: [release-9.2, develop]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/warder
+            source
+            tools
+            design
+            docs
+            reports
+      - name: Classify changed files
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$BASE" "$PR_HEAD"
+          python3 .github/warder/picon-ci.py scope --base "$BASE" --head "$PR_HEAD" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.scope.outputs.skin == 'true'
+        with:
+          repository: OpenPLi/enigma2
+          ref: ${{ matrix.upstream_ref }}
+          path: upstream/enigma2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: steps.scope.outputs.skin == 'true'
+        with:
+          python-version: '3.14'
+      - name: Check imports and real native call signatures
+        if: steps.scope.outputs.skin == 'true'
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONWARNINGS: ignore
+        run: |
+          python tools/materialize-atv-epg-assets.py
+          python tools/test-atv-epg-paint.py --upstream upstream/enigma2/lib/python -q
+          python tools/test-openpli-graph-epg.py --upstream upstream/enigma2/lib/python -q
+          python tools/test-openpli-interface-guard.py -q
+          python tools/check-openpli-interfaces.py --plugin-root source/package-root/usr/lib/enigma2/python --upstream upstream/enigma2/lib/python --report /tmp/openpli-interfaces.json
+          python tools/test-framed-pig.py --upstream upstream/enigma2/lib/python -q
+          python tools/test-openpli-crash-regressions.py --upstream upstream/enigma2/lib/python -q
+          python tools/test-openpli-compat.py --upstream upstream/enigma2/lib/python --report /tmp/openpli-bindings.json -q
+          python tools/test-native-reference-scale.py --upstream upstream/enigma2/lib/python -q
+          python tools/test-channel-picons.py --upstream upstream/enigma2/lib/python -q
+          python tools/test-channel-picon-settings.py -q
+          python tools/test-list-row-fit.py --upstream upstream/enigma2/lib/python -q
+      - uses: actions/upload-artifact@v4
+        if: steps.scope.outputs.skin == 'true'
+        with:
+          name: fullhdglass-OpenPLi-${{ matrix.upstream_ref }}
+          path: /tmp/openpli-*.json
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/warder
+            source
+            tools
+            design
+            docs
+            reports
+      - name: Classify changed files
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            printf '%s\n' catalogue=true skin=true radio=true >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$BASE" "$PR_HEAD"
+          python3 .github/warder/picon-ci.py scope --base "$BASE" --head "$PR_HEAD" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.scope.outputs.skin == 'true'
+        with:
+          python-version: '3.14'
+      - if: steps.scope.outputs.skin == 'true'
+        run: python -m pip install --quiet 'Pillow==12.3.0'
+      - if: steps.scope.outputs.skin == 'true'
+        run: |
+          python tools/test-setup-style.py -q
+          python tools/test-neutrino-short-ok.py -q
+          python tools/test-runtime-safety.py
+          python tools/test-wqhd-plugins.py -q
+          python tools/test-config-font-compat.py -q
+
+
