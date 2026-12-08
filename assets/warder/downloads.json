@@ -3,6 +3,13 @@
   "project": "FullHDGlass17 Warder Evolution",
   "delivery": "raw-github",
   "assets": {
+    "animWeatherIconsWarder": {
+      "filename": "Warder-Weather-Motion.zip",
+      "root": "warderWeatherMotion",
+      "sha256": "9552efe4affd65622d069afc00f13a8b0f9b96136d2b42d3f2aebb173e9e55c5",
+      "size": 20058464,
+      "url": "https://raw.githubusercontent.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/main/assets/warder/downloads/weather/animated/Warder-Weather-Motion.zip"
+    },
     "piconCam-b": {
       "filename": "piconCam-black.zip",
       "size": 441325,
