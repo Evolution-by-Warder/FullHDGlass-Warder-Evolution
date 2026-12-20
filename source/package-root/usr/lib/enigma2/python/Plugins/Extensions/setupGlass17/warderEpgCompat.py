@@ -19,7 +19,30 @@ def configure_graph(config):
                 item.value = value
 
 
+def _install_graph_picons(config):
+    try:
+        from Components.EpgList import EPGList
+        from ServiceReference import ServiceReference
+        from Tools.Alternatives import GetWithAlternative
+        from Tools.Directories import sanitizeFilename
+        from .warderChannelPicons import install_graph_epg
+        from .warderUserPicons import selected_source
+    except (ImportError, AttributeError):
+        return
+
+    def custom_folder():
+        enabled, path = selected_source(config)
+        return path if enabled else None
+
+    install_graph_epg(EPGList,
+        lambda: config.skin.primary_skin.value == 'hd_glass17/skin.xml',
+        lambda: config.plugins.setupGlass17.par39.value,
+        GetWithAlternative, lambda ref: ServiceReference(ref).getServiceName(),
+        sanitizeFilename, get_custom=custom_folder)
+
+
 def install(epg_module, config, StaticText, translate, program_info, report_error=None, info_bar=None):
+    _install_graph_picons(config)
     # Native row-based Multi EPG uses its own action controller. Installing
     # its scoped yellow/blue navigation must not depend on the graphical
     # EPG compatibility hook, which may be absent on older image versions.
