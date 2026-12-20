@@ -37,7 +37,7 @@ def name_aliases(reference, get_name, sanitize):
         sub(r'(fhd|uhd|hd|sd|4k)$', '', legacy).strip()) if n))
 
 
-def find_picon(reference, base, alternative, get_name, sanitize, prefer_mini=False, custom_folder=None):
+def find_picon(reference, base, alternative, get_name, sanitize, prefer_mini=False, custom_folder=None, request_missing=True):
     if not base:
         return ''
     references = reference_names(reference, alternative)
@@ -72,7 +72,7 @@ def find_picon(reference, base, alternative, get_name, sanitize, prefer_mini=Fal
                 return path
     # Notify the optional live-radio bridge only after an actual picon miss.
     # Never touch the read-only Own Picons source or block the GUI on HTTP.
-    if custom_folder is None:
+    if request_missing and custom_folder is None:
         try:
             from Plugins.Extensions.setupGlass17.warderRadioLive import request_picon
             request_picon(reference)
@@ -106,3 +106,24 @@ def install(service_list, is_active, get_base, alternative, get_name, sanitize, 
             changed = True
     return changed
 
+
+def install_graph_epg(listing_class, is_active, get_base, alternative, get_name, sanitize, get_custom=None):
+    """Use the skin's picon source only for native graphical EPG rows."""
+    original = getattr(listing_class, 'buildGraphEntry', None)
+    if not callable(original) or getattr(original, '_warder_graph_picons', False):
+        return False
+
+    @wraps(original)
+    def build(listing, service, service_name, events, picon, channel, *args, **kwargs):
+        if picon is None and getattr(listing, 'showPicon', False) and is_active():
+            try:
+                picon = find_picon(service, get_base(), alternative, get_name, sanitize,
+                    custom_folder=get_custom() if get_custom is not None else None,
+                    request_missing=False) or None
+            except (AttributeError, OSError, TypeError, ValueError):
+                pass
+        return original(listing, service, service_name, events, picon, channel, *args, **kwargs)
+
+    build._warder_graph_picons = True
+    listing_class.buildGraphEntry = build
+    return True
