@@ -1,0 +1,179 @@
+"""FullHDGlass scrollbars: paint only native list and text scrollbars.
+Do not change native mode, width, positioning, rows, text, selection or scrolling.
+"""
+from functools import wraps
+
+GOLD='#00b89b56'
+TRACK='#00211d16'
+EDGE='#00574a30'
+
+
+def _call_first(widget,names,*args):
+    for name in names:
+        fn=getattr(widget,name,None)
+        if callable(fn):
+            try:
+                fn(*args)
+                return True
+            except (TypeError,RuntimeError,ValueError,AttributeError):
+                pass
+    return False
+
+
+def _round(widget,names,width):
+    radius=max(1,min(6,int(width)//2))
+    if not _call_first(widget,names,radius,15):
+        _call_first(widget,names,radius)
+
+
+def paint_component(component,listbox,scroll_label,parse_color):
+    instance=getattr(component,'instance',None)
+    if instance is None:return
+    if isinstance(instance,listbox):
+        _call_first(instance,('setScrollbarForegroundColor','setSliderForegroundColor'),parse_color(GOLD))
+        _call_first(instance,('setScrollbarBackgroundColor',),parse_color(TRACK))
+        _call_first(instance,('setScrollbarBorderColor','setSliderBorderColor'),parse_color(EDGE))
+        try:width=instance.getScrollbarWidth()
+        except (AttributeError,RuntimeError,TypeError,ValueError):width=12
+        _round(instance,('setScrollbarRadius',),width or 12)
+    elif isinstance(component,scroll_label):
+        slider=getattr(component,'slider',None)
+        if slider is None:slider=getattr(component,'scrollbar',None)
+        if slider is None:return
+        _call_first(slider,('setForegroundColor',),parse_color(GOLD))
+        _call_first(slider,('setSliderForegroundColor',),parse_color(GOLD))
+        _call_first(slider,('setBackgroundColor',),parse_color(TRACK))
+        _call_first(slider,('setBorderColor',),parse_color(EDGE))
+        try:width=slider.size().width()
+        except (AttributeError,RuntimeError,TypeError,ValueError):width=12
+        _round(slider,('setCornerRadius',),width or 12)
+
+
+def native_channel_row(component):
+    """Use native content dimensions, and cap to the real scrollbar reserve.
+    Never guess width or modify widget geometry. A missing native API leaves
+    the old selection untouched rather than overlap a scrollbar.
+    """
+    widget=getattr(component,'instance',None)
+    if widget is None:return None
+    try:total=widget.size().width();height=widget.getItemHeight()
+    except (AttributeError,RuntimeError,TypeError,ValueError):return None
+    if total<10 or height<4:return None
+    width=None
+    for obj in (getattr(component,'l',None),widget):
+        for name in ('getItemSize','getEntrySize'):
+            fn=getattr(obj,name,None)
+            if callable(fn):
+                try:
+                    w=fn().width()
+                    if 0<w<=total:width=w;break
+                except (AttributeError,RuntimeError,TypeError,ValueError):pass
+        if width is not None:break
+    reserve=getattr(widget,'getScrollbarListOffset',None)
+    if callable(reserve):
+        try:
+            unavailable=int(reserve())
+            if 0<=unavailable<total:
+                width=min(width,total-unavailable) if width is not None else total-unavailable
+        except (AttributeError,RuntimeError,TypeError,ValueError):pass
+    if width is None or width<10:return None
+    return int(width),int(height)
+
+
+def paint_channel_row(component,listbox,parse_color,picture,palette="brown"):
+    widget=getattr(component,'instance',None)
+    if not isinstance(widget,listbox):return
+    attrs=dict(getattr(component,'skinAttributes',None) or ())
+    if attrs.get('selectionDisabled')=='1':return
+    try:
+        if widget.getOrientation()!=listbox.orVertical:return
+    except (AttributeError,RuntimeError,TypeError):return
+    geometry=native_channel_row(component)
+    if geometry is None:return
+    state=(id(widget),geometry,palette)
+    if getattr(component,'_warder_channel_row_paint_state',None)==state:return
+    pix=picture(*geometry,palette)
+    if pix is None:return
+    setter=getattr(widget,'setSelectionPixmap',None) or getattr(widget,'setSelectionPicture',None)
+    if not callable(setter):return
+    # The bitmap already has rounded ends; avoid two overlapping radius painters.
+    _call_first(widget,('setItemCornerRadiusSelected',),0,0)
+    setter(pix)
+    _call_first(widget,('setForegroundColorSelected',),parse_color('#00d8c394'))
+    component._warder_channel_row_paint_state=state
+    _call_first(widget,('invalidate',))
+
+
+def install_channel_row(screen,listbox,parse_color,picture,get_palette=lambda: "brown"):
+    names=getattr(screen,'skinName',())
+    if isinstance(names,str):names=(names,)
+    names=tuple(names or ())+(type(screen).__name__,)
+    if not any(n=='ChannelSelection' or n=='ChannelSelectionRadio' or n.startswith('ChannelSelection-') for n in names if isinstance(n,str)):return
+    component=screen.get('list')
+    if component is None:return
+    from weakref import ref
+    owner=ref(component)
+    def repaint():
+        c=owner()
+        if c is not None:
+            try:paint_channel_row(c,listbox,parse_color,picture,get_palette())
+            except (AttributeError,RuntimeError,TypeError,ValueError,OverflowError,OSError):pass
+    component._warder_channel_row_repaint=repaint
+    callbacks=getattr(component,'onSelectionChanged',None)
+    if isinstance(callbacks,list) and not getattr(component,'_warder_channel_row_callback',None):
+        # Bouquet changes can toggle the on-demand scrollbar without a new screen.
+        # Existing native notification is preserved; only redraw when width changes.
+        def changed():
+            c=owner()
+            if c is not None:c._warder_channel_row_repaint()
+        component._warder_channel_row_callback=changed
+        callbacks.append(changed)
+    repaint()
+
+def install(original):
+    """Use native screen lifecycle, including previously instantiated SAT lists.
+    No timer, custom thumb, resize, global skin reload, or key mapping.
+    Native backends without rounding keep their own safe scrollbar geometry.
+    """
+    from Screens.Screen import Screen
+    from Components.ScrollLabel import ScrollLabel
+    from enigma import eListbox
+    from skin import parseColor
+
+    def paint(screen,desktop=None):
+        try:
+            if original.config.skin.primary_skin.value!='hd_glass17/skin.xml':return
+            desktop=desktop if desktop is not None else getattr(screen,'desktop',None)
+            if desktop is None or desktop.size().width()<700:return # Do not change front-panel LCD.
+            components=list(screen.values())+list(getattr(screen,'renderer',()))
+            seen=set()
+            for component in components:
+                if id(component) in seen:continue
+                seen.add(id(component))
+                try:paint_component(component,eListbox,ScrollLabel,parseColor)
+                except (AttributeError,RuntimeError,TypeError,ValueError,OverflowError):pass
+            from .controls import selection_picture
+            from .runtime_selection_palette import committed
+            install_channel_row(screen,eListbox,parseColor,selection_picture,lambda:committed(original.config))
+        except (AttributeError,ImportError,RuntimeError,TypeError,ValueError):pass
+
+    # Replace the paint callback on a hot update, never stack screen hooks.
+    Screen._warder_scrollbar_paint=staticmethod(paint)
+    base_create=Screen.createGUIScreen
+    if not getattr(base_create,'_warder_scrollbar_paint_hook',False):
+        @wraps(base_create)
+        def create(screen,parent,desktop,*args,**kwargs):
+            result=base_create(screen,parent,desktop,*args,**kwargs)
+            Screen._warder_scrollbar_paint(screen,desktop)
+            return result
+        create._warder_scrollbar_paint_hook=True
+        Screen.createGUIScreen=create
+    base_show=Screen.show
+    if not getattr(base_show,'_warder_scrollbar_paint_hook',False):
+        @wraps(base_show)
+        def show(screen,*args,**kwargs):
+            result=base_show(screen,*args,**kwargs)
+            Screen._warder_scrollbar_paint(screen)
+            return result
+        show._warder_scrollbar_paint_hook=True
+        Screen.show=show

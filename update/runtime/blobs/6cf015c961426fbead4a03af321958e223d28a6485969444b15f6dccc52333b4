@@ -1,0 +1,121 @@
+"""One native FullHDGlass channel-selection fill preference (par232)."""
+from functools import wraps
+
+KEY='Channel selection fill color'
+DEFAULT='brown'
+# Stable storage IDs; only the gradient fill changes. Frame stays Warder gold.
+PALETTES={
+ 'brown':((76,61,38),(31,27,22)),
+ 'black':((20,20,20),(5,5,6)),
+ 'gray':((63,65,68),(26,27,30)),
+ 'blue':((32,59,91),(11,24,44)),
+ 'green':((31,67,48),(10,28,21)),
+ 'red':((83,35,43),(35,15,20)),
+ 'purple':((69,42,87),(28,16,39)),
+ 'copper':((86,49,32),(36,22,17)),
+}
+# Label followed by 8 shades and a compact help string, actual 20 UI languages.
+TEXT={
+'en':('Selection background color','Warder brown','Black','Graphite','Dark blue','Dark green','Burgundy','Purple','Copper','Change the fill of the selected channel row. Gold frame and rounding remain unchanged.'),
+'sk':('Farba podkladu označenia','Warder hnedá','Čierna','Grafitová','Tmavomodrá','Tmavozelená','Bordová','Fialová','Medená','Mení farbu výplne označeného riadka. Zlatý rámik aj oblé rohy zostávajú.'),
+'cs':('Barva podkladu označení','Warder hnědá','Černá','Grafitová','Tmavě modrá','Tmavě zelená','Vínová','Fialová','Měděná','Mění barvu výplně označeného řádku. Zlatý rámeček a oblé rohy zůstanou.'),
+'de':('Hintergrundfarbe der Auswahl','Warder-Braun','Schwarz','Graphit','Dunkelblau','Dunkelgrün','Bordeaux','Violett','Kupfer','Ändert die Füllfarbe der gewählten Zeile. Goldrahmen und Rundung bleiben unverändert.'),
+'ru':('Цвет фона выделения','Коричневый Warder','Чёрный','Графитовый','Тёмно-синий','Тёмно-зелёный','Бордовый','Фиолетовый','Медный','Меняет цвет фона выбранной строки. Золотая рамка и скругления сохраняются.'),
+'al':('Ngjyra e sfondit të përzgjedhjes','Kafe Warder','E zezë','Grafit','Blu e errët','Jeshile e errët','Bordo','Vjollcë','Bakër','Ndryshon mbushjen e rreshtit të zgjedhur. Korniza e artë dhe cepat e rrumbullakosur ruhen.'),
+'el':('Χρώμα φόντου επιλογής','Καφέ Warder','Μαύρο','Γραφίτης','Σκούρο μπλε','Σκούρο πράσινο','Μπορντό','Μωβ','Χάλκινο','Αλλάζει το γέμισμα της επιλεγμένης γραμμής. Το χρυσό πλαίσιο και οι στρογγυλές γωνίες διατηρούνται.'),
+'es':('Color de fondo de selección','Marrón Warder','Negro','Grafito','Azul oscuro','Verde oscuro','Burdeos','Morado','Cobre','Cambia el relleno de la fila seleccionada. El marco dorado y las esquinas redondeadas se mantienen.'),
+'et':('Valiku taustavärv','Warder pruun','Must','Grafiit','Tumesinine','Tumeroheline','Bordoo','Lilla','Vaskne','Muudab valitud rea täitevärvi. Kuldne raam ja ümarad nurgad jäävad alles.'),
+'fa':('رنگ پس‌زمینه انتخاب','قهوه‌ای واردر','سیاه','گرافیتی','آبی تیره','سبز تیره','زرشکی','بنفش','مسی','رنگ زمینه ردیف انتخاب‌شده را تغییر می‌دهد؛ قاب طلایی و گوشه‌های گرد حفظ می‌شوند.'),
+'fr':('Couleur de fond de la sélection','Marron Warder','Noir','Graphite','Bleu foncé','Vert foncé','Bordeaux','Violet','Cuivre','Modifie le fond de la ligne sélectionnée. Le cadre doré et les coins arrondis sont conservés.'),
+'hu':('Kijelölés háttérszíne','Warder barna','Fekete','Grafit','Sötétkék','Sötétzöld','Bordó','Lila','Réz','A kijelölt sor kitöltését módosítja. Az arany keret és a lekerekített sarkok megmaradnak.'),
+'it':('Colore di sfondo della selezione','Marrone Warder','Nero','Grafite','Blu scuro','Verde scuro','Bordeaux','Viola','Rame','Cambia il riempimento della riga selezionata. Cornice dorata e angoli arrotondati restano.'),
+'lt':('Pasirinkimo fono spalva','Warder ruda','Juoda','Grafito','Tamsiai mėlyna','Tamsiai žalia','Bordo','Violetinė','Vario','Keičia pasirinktos eilutės užpildą. Auksinis rėmelis ir apvalūs kampai išlieka.'),
+'nl':('Achtergrondkleur van selectie','Warder bruin','Zwart','Grafiet','Donkerblauw','Donkergroen','Bordeauxrood','Paars','Koper','Wijzigt de vulling van de geselecteerde regel. Gouden rand en afgeronde hoeken blijven behouden.'),
+'pl':('Kolor tła zaznaczenia','Warder brązowy','Czarny','Grafitowy','Ciemnoniebieski','Ciemnozielony','Bordowy','Fioletowy','Miedziany','Zmienia wypełnienie zaznaczonego wiersza. Złota ramka i zaokrąglone rogi pozostają.'),
+'pt':('Cor de fundo da seleção','Castanho Warder','Preto','Grafite','Azul escuro','Verde escuro','Bordô','Roxo','Cobre','Altera o preenchimento da linha selecionada. A moldura dourada e os cantos arredondados mantêm-se.'),
+'ro':('Culoarea fundalului selecției','Maro Warder','Negru','Grafit','Albastru închis','Verde închis','Bordo','Violet','Cupru','Schimbă umplerea rândului selectat. Rama aurie și colțurile rotunjite rămân neschimbate.'),
+'tr':('Seçim arka plan rengi','Warder kahverengi','Siyah','Grafit','Koyu mavi','Koyu yeşil','Bordo','Mor','Bakır','Seçili satırın dolgu rengini değiştirir. Altın çerçeve ve yuvarlak köşeler korunur.'),
+'zh':('选中行背景颜色','Warder 棕色','黑色','石墨灰','深蓝色','深绿色','酒红色','紫色','铜色','更改选中频道行的填充色。保留金色边框和圆角。'),
+}
+
+def palette(value):return value if value in PALETTES else DEFAULT
+
+def gradient(value):return PALETTES[palette(value)]
+
+def labels(module):
+    try:lang=module._warderSelectedLanguage(module.config)
+    except (AttributeError,TypeError,ValueError):lang='en'
+    return TEXT.get(lang,TEXT['en'])
+
+def choices(module):return list(zip(PALETTES,labels(module)[1:9]))
+
+def committed(config):
+    try:
+        item=config.plugins.setupGlass17.par232
+        return palette(item.saved_value or DEFAULT)
+    except (AttributeError,TypeError,ValueError):return DEFAULT
+
+def refresh_labels(module,setting):
+    new=choices(module)
+    old=list(setting.getSelectionList()) if callable(getattr(setting,'getSelectionList',None)) else [(k,setting.description[k]) for k in setting.choices]
+    if old!=new:
+        value=setting.value
+        setting.setChoices(new,default=DEFAULT)
+        if setting.value!=value:setting.value=value
+
+def install(module):
+    from Components.config import ConfigSelection
+    settings=module.config.plugins.setupGlass17
+    # Existing native numbered registry makes Save, Cancel, backup and restore
+    # use the same setting without a second file or changing any native save code.
+    if len(module.ALL_CFG)==231 and not hasattr(settings,'par232'):
+        settings.par232=ConfigSelection(default=DEFAULT,choices=choices(module))
+        module.ALL_CFG.append(KEY)
+    elif len(module.ALL_CFG)!=232 or module.ALL_CFG[231]!=KEY or not hasattr(settings,'par232'):
+        return False
+    setting=settings.par232;cls=module.setupGlass17ScreenSetup
+    refresh_labels(module,setting)
+    if '_warder_fill_original_runSetup' not in vars(cls):cls._warder_fill_original_runSetup=cls.runSetup
+    native=cls._warder_fill_original_runSetup
+    @wraps(native)
+    def run(self,*a,**kw):
+        result=native(self,*a,**kw)
+        current=self['list'].getCurrent() if not self.isMainMenu else None
+        if not current or current[0]!=13:return result
+        refresh_labels(module,setting)
+        if any(len(row)>1 and row[1] is setting for row in self.list):return result
+        self.list.append(module.getConfigListEntry('  '+labels(module)[0]+':',setting))
+        self['config'].list=self.list
+        self['config'].setList(self.list)
+        return result
+    cls.runSetup=run
+    if '_warder_fill_original_reset' not in vars(cls):cls._warder_fill_original_reset=cls.restoreTofactoryAnswerNow
+    reset=cls._warder_fill_original_reset
+    @wraps(reset)
+    def factory(self,answer):
+        if answer:setting.value=DEFAULT
+        return reset(self,answer)
+    cls.restoreTofactoryAnswerNow=factory
+    if '_warder_fill_original_check' not in vars(cls):cls._warder_fill_original_check=cls.chckSetup
+    check=cls._warder_fill_original_check
+    @wraps(check)
+    def check_setting(self,*a,**kw):
+        result=check(self,*a,**kw)
+        curr=self['config'].getCurrent() if not self.isMainMenu else None
+        if curr and len(curr)>1 and curr[1] is setting:self.doMyHelpWindow()
+        return result
+    cls.chckSetup=check_setting
+    return True
+
+def sample(owner,module):
+    current=owner['config'].getCurrent() if not owner.isMainMenu else None
+    if not current or len(current)<2 or current[1] is not getattr(module.config.plugins.setupGlass17,'par232',None):return False
+    # Reuse the native colour sample canvas, not an extra dialog.
+    top=gradient(current[1].value)[0]
+    owner.sampleColor('#%02x%02x%02x'%top)
+    owner['selected_item'].setText('')
+    for key in ('helpPicon','helpPiconFrame','helpTxtAnim','help_pict'):
+        widget=owner.get(key)
+        if widget is not None:widget.hide()
+    owner['help_txt'].setText(labels(module)[-1])
+    return True

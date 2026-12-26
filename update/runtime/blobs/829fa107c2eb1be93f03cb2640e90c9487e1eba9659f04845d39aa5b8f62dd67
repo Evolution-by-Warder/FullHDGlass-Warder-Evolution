@@ -1,0 +1,103 @@
+"""Expand picons only in the full-screen native OpenATV graphic guide.
+
+Keep the native list, timeline and event paint. No saved EPG config, XML,
+channel selection, PIG guide or infobar guide is changed.
+"""
+from functools import wraps
+
+TARGET_WIDTH = 120
+
+
+def _full_screen(screen):
+    names = getattr(screen, 'skinName', None)
+    return names == 'GraphicalEPG' or (isinstance(names, (list, tuple)) and
+        'GraphicalEPG' in names and 'GraphicalEPGPIG' not in names)
+
+
+def expand_geometry(listing):
+    if not getattr(listing, 'showPicon', False) or getattr(listing, 'showServiceTitle', False) or getattr(listing, 'showServiceNumber', False):
+        return False
+    service, event, picon = listing.service_rect, listing.event_rect, listing.picon_size
+    if service is None or event is None or picon is None:return False
+    # The native renderer fits the 220:132 picon into this rectangle. Keep
+    # enough space for every event and adapt to the selected number of rows.
+    border=max(0,int(listing.serviceBorderWidth))
+    usable=min(TARGET_WIDTH-2*border, max(0,picon.height())*5//3)
+    desired=min(usable+2*border, (service.width()+event.width())//4)
+    old=service.width();delta=desired-old
+    if delta<=0 or event.width()<=delta or service.height()<=0:return False
+    # Preserve the native origin and height; construct all targets before
+    # assigning anything so a mismatched native ABI leaves the list intact.
+    rect=type(service);size=type(picon)
+    new_service=rect(service.left(),service.top(),desired,service.height())
+    new_event=type(event)(event.left()+delta,event.top(),event.width()-delta,event.height())
+    new_picon=size(desired-2*border,picon.height())
+    listing.service_rect=new_service
+    listing.event_rect=new_event;listing.picon_size=new_picon
+    return True
+
+
+def patch_screen(screen, active):
+    if not _full_screen(screen):return False
+    try: listing=screen['list'];timeline=screen['timeline_text']
+    except (KeyError,AttributeError,TypeError):return False
+    if not callable(getattr(listing,'recalcEntrySize',None)) or not callable(getattr(timeline,'setEntries',None)):return False
+    if getattr(listing,'_warder_full_epg_picons',False):return True
+    original=listing.recalcEntrySize
+    @wraps(original)
+    def geometry(*args,**kwargs):
+        result=original(*args,**kwargs)
+        listing._warder_full_epg_expanded=False
+        if active():
+            try:listing._warder_full_epg_expanded=expand_geometry(listing)
+            except (TypeError,AttributeError,ValueError,RuntimeError):pass
+        return result
+    ticks=timeline.setEntries
+    @wraps(ticks)
+    def axis(component,now,lines,force):
+        if active() and getattr(component,'_warder_full_epg_expanded',False):
+            # Native entries are positioned relative to the ruler, while
+            # vertical lines are positioned relative to the EPG list. Align
+            # the two native widgets (historical skin XML starts the ruler
+            # after the channel column and would shift the captions twice).
+            try:
+                li,ti=component.instance,timeline.instance
+                if li is not None and ti is not None and component.service_rect is not None:
+                    p,q=li.position(),ti.position();a,b=li.size(),ti.size()
+                    if q.x()!=p.x():ti.move(type(q)(p.x(),q.y()));force=True
+                    if b.width()!=a.width():ti.resize(type(b)(a.width(),b.height()));force=True
+                    timeline.listWidth=a.width()
+                    key=(component.service_rect.width(),component.event_rect.width(),component.getTimeEpoch())
+                    if getattr(timeline,'_warder_full_epg_axis',None)!=key:force=True
+                    timeline._warder_full_epg_axis=key
+            except (TypeError,AttributeError,ValueError,RuntimeError):pass
+        return ticks(component,now,lines,force)
+    listing.recalcEntrySize=geometry
+    timeline.setEntries=axis
+    listing._warder_full_epg_picons=True
+    return True
+
+
+def install(native, epg_module=None, active=None):
+    if not getattr(native,'isATV',False):return False
+    if epg_module is None:
+        try:from Screens import EpgSelection as epg_module
+        except ImportError:return False
+    cls=getattr(epg_module,'EPGSelectionGrid',None) or getattr(epg_module,'EPGSelection',None)
+    if cls is None:return False
+    if active is None:
+        from importlib import import_module
+        runtime=import_module('Plugins.Extensions.setupGlass17.warder_hot_runtime')
+        package=__package__
+        def active():
+            loaded=runtime._loaded
+            return bool(loaded and getattr(loaded[2],'__package__',None)==package and native.config.skin.primary_skin.value=='hd_glass17/skin.xml')
+    if '_warder_full_epg_native_init' not in vars(cls):
+        cls._warder_full_epg_native_init=cls.__init__
+    original=cls._warder_full_epg_native_init
+    @wraps(original)
+    def init(self,*args,**kwargs):
+        original(self,*args,**kwargs)
+        if active():patch_screen(self,active)
+    cls.__init__=init
+    return True
