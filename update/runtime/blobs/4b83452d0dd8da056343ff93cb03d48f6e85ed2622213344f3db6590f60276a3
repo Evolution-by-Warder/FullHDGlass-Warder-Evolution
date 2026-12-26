@@ -1,0 +1,62 @@
+"""DAB satellite scopes. Names are derived only from native signed 4115 refs."""
+import re
+ALL='DAB'; PREFIX='DAB_SAT_'
+_PATTERN=re.compile(r'DAB_SAT_([1-9][0-9]{0,3})([EW])$')
+_REF=re.compile(r'4115_0_(?:1|2|C)_[A-F0-9]+(?:_[A-F0-9]+){6}\.png$')
+_groups=()
+def position(name):
+    if not isinstance(name,str) or not _REF.fullmatch(name):return None
+    f=name[:-4].split('_')
+    if len(f)!=10:return None
+    # Native buildReference uses actual parent type, and parent SID 0 is an
+    # explicit valid value in OpenATV's data-carrier feeds (e.g. 7E).
+    parent,tsid,onid,namespace,pid,sid,eid=(int(x,16) for x in f[3:])
+    if not (0<=parent<=0xffff and 0<=tsid<=0xffff and 0<=onid<=0xffff and 0<namespace<=0xffffffff and 0<pid<=0x1fff and 0<sid<=0xffff and 0<eid<=0xffff):return None
+    orbit=(namespace>>16)&0xffff
+    if not 0<orbit<3600:return None
+    return (3600-orbit,'W') if orbit>1800 else (orbit,'E')
+def id_for(name):
+    p=position(name)
+    return PREFIX+str(p[0])+p[1] if p else None
+def is_group(sid):
+    m=_PATTERN.fullmatch(str(sid or ''))
+    return bool(m and 0<int(m[1])<=1800)
+def is_dab(sid):return sid==ALL or is_group(sid)
+def label(sid):
+    if sid==ALL:return 'DAB / DAB+'
+    m=_PATTERN.fullmatch(sid)
+    if not m or not is_group(sid):return sid
+    n=int(m[1]);return 'DAB / DAB+ %s°%s'%(str(n//10) if n%10==0 else '%d.%d'%(n//10,n%10),m[2])
+def normalize(ids):
+    ids=list(dict.fromkeys(ids or ()))
+    if any(not is_dab(s) for s in ids):raise ValueError('Invalid DAB position selection')
+    return [ALL] if ALL in ids else ids
+def groups(files):
+    found={sid for n in files for sid in (id_for(n),) if sid}
+    return tuple(sorted(found,key=lambda sid: int(_PATTERN.fullmatch(sid)[1])*(-1 if sid.endswith('W') else 1)))
+def remember_projection(document, projection_type):
+    global _groups
+    if not isinstance(document,projection_type):return False
+    try:
+        data=document.dab_manifest(); packages=data['packages']; sets=[set(p['files']) for p in packages.values()]
+        if not sets or any(s!=sets[0] for s in sets):raise ValueError('Inconsistent DAB inventory')
+        if not sets[0]:raise ValueError('Empty DAB inventory')
+        _groups=groups(sets[0]);return True
+    except (ValueError,TypeError,KeyError):return False
+def choices():return [(sid,label(sid)) for sid in _groups]
+def scope(package,prefs):
+    """Only called after manifest verification. Specific positions fail closed on legacy manifest."""
+    names=set(package['files'])
+    if 'dab_selection' not in prefs:return None # historical planner owns scope
+    ids=normalize(prefs['dab_selection']);
+    if not ids:raise ValueError('No DAB position selected')
+    if ids==[ALL]:return names
+    if not package.get('standalone_dab_projection'):raise ValueError('Signed DAB position catalogue required')
+    if not set(ids)<=set(groups(names)):raise ValueError('Selected DAB position not in signed catalogue')
+    return {n for n in names if id_for(n) in ids}
+def missing(bouquet,covered,prefs):
+    wanted={name for name in bouquet if name.startswith('4115_')}
+    if 'dab_selection' in prefs:
+        ids=normalize(prefs['dab_selection'])
+        if ids!=[ALL]:wanted={n for n in wanted if id_for(n) in ids}
+    return wanted-set(covered)

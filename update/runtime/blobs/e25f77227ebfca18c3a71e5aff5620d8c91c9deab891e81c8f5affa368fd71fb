@@ -1,0 +1,56 @@
+"""Generation-local FullHDGlass DAB adapter; base module and files stay untouched."""
+from types import SimpleNamespace
+import shutil, zipfile
+from . import warder_dab_positions as positions
+
+def bind(native, sync):
+    engine=native.engine; original=engine.dab; translate=engine._
+    def binding(sid):
+        if not positions.is_dab(sid):raise ValueError('Invalid DAB selector')
+        return {'package_selector':sid,'transport':'dab'}
+    def is_dab(item):
+        return isinstance(item,dict) and set(item)=={'package_selector','transport'} and item.get('transport')=='dab' and positions.is_dab(item.get('package_selector'))
+    def label(prefs, translate=None):
+        if not native.selected(prefs):return ''
+        return ', '.join(positions.label(s) for s in positions.normalize(prefs.get('dab_selection',['DAB'])))
+    def plan(data,prefs,folder):
+        if 'dab_selection' not in prefs:return original.plan(data,prefs,folder)
+        package=data.get('packages',{}).get(prefs.get('style'))
+        if package is None:raise ValueError('DAB style has no verified package')
+        wanted=positions.scope(package,prefs)
+        legacy=dict(prefs,dab_only=True);legacy.pop('dab_selection',None)
+        result=original.plan(data,legacy,folder)
+        if result is None:return None
+        queue,job=result;queue['dab_names']&=wanted
+        return (queue,job) if queue['dab_names'] else None
+    class Runner(native.DABRunner):
+        def stage_dab(self,prefs,stages):
+            if 'dab_selection' not in prefs:return super().stage_dab(prefs,stages)
+            self.check_cancel()
+            self.event('stage',translate('Načítavam katalóg')+' DAB / DAB+')
+            if self.opener is engine.network_open:
+                document=sync.standalone_document(sync.RUNTIME_MANIFEST_URL,mirror=prefs.get('style')=='mirror_glass')
+                if document is None:raise engine.PiconError('Signed DAB position catalogue unavailable')
+                data=document.dab_manifest()
+            else:
+                # Explicit test/injected opener: ordinary native reader is retained;
+                # position scope still requires a genuine signed projection package.
+                data=original.read_manifest(self.opener,allow_standalone=False,mirror=prefs.get('style')=='mirror_glass')
+            result=plan(data,prefs,self.enigma2_dir)
+            if result is None:
+                if not prefs.get('positions'):raise engine.PiconError('DAB / DAB+ • unavailable')
+                self.event('stage','DAB / DAB+ • unavailable');return
+            queue,job=result;stage=engine.Stage(queue);stages.append(stage)
+            if shutil.disk_usage(stage.target).free < job['bytes']*3+8*1024*1024:raise engine.PiconError(translate('Na cieľovom úložisku nie je dosť voľného miesta.'))
+            archive=stage.work/'dab.zip';self.download(job,archive)
+            self.event('stage',translate('Overujem a rozbaľujem ')+'DAB / DAB+')
+            original.unpack(stage,archive,job,self.check_cancel)
+            if prefs['update_mode']==engine.sync.UPDATE_MODE_SYNC_TV_RADIO:
+                missing=positions.missing(original.bouquet_names(self.enigma2_dir),job['files'],prefs)
+                if missing:self.event('stage','DAB / DAB+: %d • unavailable'%len(missing))
+            self.event('processed','DAB / DAB+');archive.unlink()
+    class Worker(native.Worker):
+        def __init__(self,preferences,opener=engine.network_open,enigma2_dir='/etc/enigma2',lock_path='/tmp/piconhub-picons.lock'):
+            super().__init__(preferences,opener,enigma2_dir,lock_path)
+            self.runner=Runner(opener=opener,event=lambda *value:self.events.put(('event',value)),cancel=self.cancel,enigma2_dir=enigma2_dir,lock_path=lock_path)
+    return SimpleNamespace(DAB_BINDING=native.DAB_BINDING,binding=binding,is_dab=is_dab,is_radio=is_dab,selected=native.selected,ready=native.ready,label=label,Worker=Worker,positions=positions,remember=lambda doc:positions.remember_projection(doc,sync.StandaloneProjection),plan=plan)
