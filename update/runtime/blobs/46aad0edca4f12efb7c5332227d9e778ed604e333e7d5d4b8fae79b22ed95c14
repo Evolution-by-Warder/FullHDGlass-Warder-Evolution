@@ -1,0 +1,128 @@
+"""Reuse native complete-package installation for authenticated frame ZIPs."""
+import os,stat,tempfile,shutil,threading
+from queue import Queue,Empty
+def install_group(jobs, destination, wanted, fetch, install, progress=None, selective=None):
+    jobs = sorted(jobs, key=lambda j: j['part_index'])
+    if not os.path.isabs(destination) or os.path.islink(destination) or (not os.path.isdir(destination)):
+        raise ValueError('unsafe Warder destination')
+    first = jobs[0]
+    group = lambda j: (j['selector_id'], j['family'], j['resolution'], j.get('orbital_position'))
+    n = first['part_count']
+    if type(n) is not int or not 1 <= n <= 32 or len(jobs) != n or ([j['part_index'] for j in jobs] != list(range(n))) or any((group(j) != group(first) or j['part_count'] != n for j in jobs)):
+        raise ValueError('incomplete logical package')
+    if len({j['sha256'] for j in jobs}) != n:
+        raise ValueError('duplicate logical package part')
+    sizes = [j['bytes'] for j in jobs]
+    if any((j.get('frame_archive') for j in jobs)):
+        from .warder_frame_archives import limit
+        if not all((j.get('frame_archive') and type(j['bytes']) is int and (0 < j['bytes'] <= limit(j['style'])) for j in jobs)):
+            raise ValueError('invalid bounded frame part size')
+    elif any((type(x) is not int or not 0 < x <= 128 * 1024 ** 2 for x in sizes)):
+        raise ValueError('invalid bounded part size')
+    estimated = sum(sizes) if selective is None else min(sum(sizes), sum(len(set(j["files"]).intersection(wanted)) for j in jobs) * 512 * 1024)
+    needed = int(estimated * 2.2) + 74 * 1024 ** 2
+    if shutil.disk_usage(destination).free < needed:
+        raise ValueError('insufficient destination space for complete Warder package')
+    work = tempfile.mkdtemp(prefix='.warder-group-', dir=destination)
+    stage = os.path.join(work, 'new')
+    backup = os.path.join(work, 'previous')
+    os.mkdir(stage)
+    os.mkdir(backup)
+    installed = set()
+    available = set()
+    committed = []
+    moved = []
+    preserve_work = False
+    selected_bytes = 0
+    try:
+        for i, job in enumerate(jobs):
+            archive = os.path.join(work, 'part.zip')
+
+            last = [0]
+            def report(done, total, idx=i):
+                last[0] = done
+                if progress is not None:
+                    progress(selected_bytes + done if selective is not None else sum(sizes[:idx]) + done, sum(sizes))
+            try:
+                if selective is not None:
+                    got, all_names = selective(job, stage, wanted, report)
+                    selected_bytes += last[0]
+                else:
+                    fetch(job, archive, report)
+                    got, all_names = install(archive, stage, wanted)
+                if available & set(all_names) or installed & set(got):
+                    raise ValueError('overlapping service reference in signed logical package')
+                installed.update(got)
+                available.update(all_names)
+            finally:
+                try:
+                    os.unlink(archive)
+                except FileNotFoundError:
+                    pass
+        if set(os.listdir(stage)) != installed:
+            raise ValueError('unexpected staged member')
+        for name in sorted(installed):
+            if os.path.basename(name) != name or not name.endswith('.png'):
+                raise ValueError('invalid staged name')
+            s = os.path.join(stage, name)
+            d = os.path.join(destination, name)
+            if not stat.S_ISREG(os.lstat(s).st_mode):
+                raise ValueError('unsafe staged member')
+            if os.path.lexists(d) and (not stat.S_ISREG(os.lstat(d).st_mode)):
+                raise ValueError('unsafe existing member')
+        preserve_work = True
+        try:
+            for name in sorted(installed):
+                s = os.path.join(stage, name)
+                d = os.path.join(destination, name)
+                b = os.path.join(backup, name)
+                if os.path.lexists(d):
+                    os.replace(d, b)
+                    moved.append(name)
+                os.replace(s, d)
+                committed.append(name)
+        except BaseException:
+            for name in reversed(committed):
+                try:
+                    os.unlink(os.path.join(destination, name))
+                except FileNotFoundError:
+                    pass
+            for name in reversed(moved):
+                os.replace(os.path.join(backup, name), os.path.join(destination, name))
+            preserve_work = False
+            raise
+        preserve_work = False
+        return (installed, available)
+    finally:
+        if not preserve_work:
+            shutil.rmtree(work)
+
+class MultipartChannelWorker:
+
+    def __init__(self, jobs, destination, wanted, fetch, install, selective=None):
+        self.jobs = jobs
+        self.destination = destination
+        self.wanted = wanted
+        self.fetch = fetch
+        self.install = install
+        self.selective = selective
+        self.events = Queue()
+        self.thread = threading.Thread(target=self.run, name='WarderMultipartChannelDownload', daemon=True)
+
+    def start(self):
+        self.thread.start()
+
+    def drain(self):
+        while True:
+            try:
+                yield self.events.get_nowait()
+            except Empty:
+                return
+
+    def run(self):
+        try:
+            self.events.put(('stage', 'Downloading channel package'))
+            result = install_group(self.jobs, self.destination, self.wanted, self.fetch, self.install, lambda d, t: self.events.put(('bytes', (d, t))), self.selective)
+            self.events.put(('done', result))
+        except Exception as e:
+            self.events.put(('error', str(e)))
