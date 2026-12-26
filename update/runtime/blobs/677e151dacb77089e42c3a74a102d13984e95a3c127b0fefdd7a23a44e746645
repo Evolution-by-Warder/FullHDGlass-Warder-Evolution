@@ -1,0 +1,405 @@
+"""Private live preview: style only FullHDGlass's service/configuration screens.
+
+No skin.xml, Enigma2 core, config, channel lists, renderer or driver changes.
+Canonical screen classes and functions remain in the same process.
+"""
+from functools import wraps
+from types import MethodType
+from xml.etree import ElementTree as ET
+from . import theme
+
+# Every standalone full-screen settings window, not running InfoBar/EPG/LCD.
+SERVICES={
+ 'setupGlass17ScreenSetup','downloadMenu','satSelectorScr','warderPositionSelectorScr',
+ 'styleSelectorScr','selectScreenShowed','selectIconsDisplayed','historyScreen',
+ 'weatherCitySelector','cityFinder','dirBrowser','SpinnerChoice',
+ 'ChoiceBox','MessageBox','InputBox'
+}
+PKG='Plugins.Extensions.setupGlass17'
+
+def replace_pixmap(screen,node,asset):
+    """Replace only decoration labels whose canonical operations are show/hide."""
+    from Components.Pixmap import Pixmap
+    name=node.get('name')
+    old=screen[name]
+    visible=getattr(old,'visible',True)
+    screen[name]=Pixmap()
+    if not visible:screen[name].hide()
+    geom=theme.geometry(node);x,y,w,h=geom;z=node.get('zPosition','0')
+    node.attrib.clear()
+    node.attrib.update(name=name,position=f'{x},{y}',size=f'{w},{h}',
+        pixmap=asset,scale='1',alphatest='blend',zPosition=z)
+
+def prepare_xml(value,screen=None):
+    if not isinstance(value,str) or not value.lstrip().startswith('<screen'):return value
+    root=ET.fromstring(value)
+    if root.get('size')!='1920,1080':return value
+    from .theme import ROOT,GOLD,CLEAR
+    for node in list(root):
+        if node.get('render')=='WarderSettingsHeader':
+            xy=node.get('position');wh=node.get('size');z=node.get('zPosition','-3')
+            node.tag='ePixmap';node.attrib.clear()
+            node.attrib.update(position=xy,size=wh,zPosition=z,pixmap=str(ROOT/'header.png'),scale='1',alphatest='blend')
+        name=node.get('name','')
+        if screen is not None and name in screen and (name in ('warder_menu_panel_0','warder_menu_panel_5','warder_settings_panel_0','progress_bg')):
+            x,y,w,h=theme.geometry(node)
+            replace_pixmap(screen,node,theme.panel_path(w,h))
+        elif name.startswith(('warder_menu_panel_','warder_settings_panel_')):
+            node.set('backgroundColor',CLEAR);node.set('transparent','1')
+        if node.get('render')=='WarderSettingsPig' and screen is not None:
+            # Frame shares canonical preview visibility (synced in the native mode method).
+            from Components.Pixmap import Pixmap
+            x,y,w,h=theme.geometry(node);key='_warder_service_video_frame'
+            screen[key]=Pixmap()
+            ET.SubElement(root,'widget',name=key,position=f'{x-2},{y-2}',size=f'{w+4},{h+4}',
+                pixmap=str(ROOT/'live-video-frame.png'),alphatest='blend',scale='1',zPosition='3')
+    # Avoid invisible root where the header leaves TV video bleeding through.
+    root.set('backgroundColor',theme.BASE)
+    # Runtime version is distinct from the installed package version.
+    for n in root:
+        if n.get('name')=='warder_version' and screen is not None:
+            if 'warder_version' not in screen:
+                from Components.Label import Label
+                screen['warder_version']=Label('')
+            from .runtime_assets import runtime_version
+            from Plugins.Extensions.setupGlass17 import installed_version
+            screen['warder_version'].setText(runtime_version() or installed_version())
+    return theme.theme_skin(ET.tostring(root,encoding='unicode'),screen)
+
+def layout_ready(self):
+    from .controls import ThemeControls
+    controls=getattr(self,'_warder_service_controls',None)
+    if controls is None:self._warder_service_controls=ThemeControls(self)
+    else:controls.refresh()
+    if '_warder_service_video_frame' in self:
+        (self['_warder_service_video_frame'].show if getattr(self,'isMainMenu',False) else self['_warder_service_video_frame'].hide)()
+
+def decorate(self):
+    if getattr(self,'_warder_service_decorated',False):return
+    old=getattr(self,'skin',None)
+    if not isinstance(old,str) or not old.lstrip().startswith('<screen'):return
+    original_components=dict(self)
+    old_names=getattr(self,'skinName',None)
+    old_parsed=getattr(self,'parsedSkin',None)
+    old_menu=getattr(self,'_menuIcons',None)
+    old_download=dict(self.downloadIcons) if hasattr(self,'downloadIcons') else None
+    try:
+        # Keep all native configuration widget names and bindings with exact geometry.
+        from Tools.LoadPixmap import LoadPixmap
+        if type(self).__name__=='setupGlass17ScreenSetup':
+            self._menuIcons={int(p.stem):LoadPixmap(path=str(p)) for p in (theme.ROOT/'setup-menu').glob('*.png')}
+        if type(self).__name__=='downloadMenu':
+            for p in (theme.ROOT/'download-menu').glob('*.png'):
+                if p.stem in self.downloadIcons:self.downloadIcons[p.stem]=LoadPixmap(path=str(p))
+        new=prepare_xml(old,self)
+        if new==old:return
+        self.skin=new
+        self.skinName=['WarderGoldService_'+type(self).__name__]
+        self.parsedSkin=None
+        self.onLayoutFinish.append(MethodType(layout_ready,self))
+        self._warder_service_decorated=True
+    except (AttributeError,RuntimeError,TypeError,ValueError,KeyError,OSError,ET.ParseError) as err:
+        # Restore the original native screen, never block settings functionality.
+        for key in list(self.keys()):
+            if key not in original_components:del self[key]
+        for key,component in original_components.items():
+            if self.get(key) is not component:self[key]=component
+        self.skin=old;self.skinName=old_names;self.parsedSkin=old_parsed
+        if old_menu is not None:self._menuIcons=old_menu
+        if old_download is not None:self.downloadIcons=old_download
+        print('[WarderGlassService] Style failed:',type(self).__name__,type(err).__name__)
+
+# Exact 78 original preview thumbnails from the approved, bundled
+# warder-infobar-types.zip, visually audited by type. All source XMLs
+# have optional widgets; their presence alone cannot determine whether
+# the original preview actually shows the enhanced CAM/CAID panel.
+_PREVIEW_CAM=frozenset({1,2,3,4,5,6,7,12,14,15,16,18,19,20,21,22,23,24,25,26,27,31,34,35,37,40,41,46,47,58,64,88})
+_PREVIEW_CAID=frozenset({14,15,16,18,19,20,21,22,23,25,26,27,28,29,31,34,40,46,47,61,64,72,73,76,77,87,88,89,98,99})
+_PREVIEW_IDS=frozenset(range(1,66))|frozenset(range(70,78))|{87,88,89,98,99}
+# Original full-size screen and icon-set previews, audited against the
+# 10 genuine complete sets in more_icons.zip (148 PNGs per set).
+# The old 35/36/37/88 screenshots mix discontinued video colours with
+# handwriting-style CAID badges; set 2 is the matching available family.
+# Types 17/54/55 show no icon strip: preserve the manual choice there.
+_ICON_GROUPS={
+    1:{13,39,43,44,45,87,89},
+    2:{8,34,35,36,37,52,70,88},
+    3:{1,2,3,4,5,6,7,9,10,11,12,14,15,16,18,19,20},
+    4:set(range(21,33))|{38,40,41,46,48,49,50,51,60},
+    5:{33,53,56},
+    9:{42},
+    10:{47,57,58,59,61,62,63,64,65,71,72,73,74,75,76,77,98,99},
+}
+_PREVIEW_ICONS={i:kind for kind,ids in _ICON_GROUPS.items() for i in ids}
+_SELECTOR_SHA='65bbf33d497d15b4ebdbbf5b0e7aa4a178db13a5a9401da3fb595e940168f2a8'
+
+def selected_type_defaults(G,previous,chosen,available=lambda kind:False):
+    """Only a newly confirmed type applies its original optional panels.
+    Same-type selection, cancel and later edits preserve manual settings.
+    Keep the independent native user-info mode and its existing exclusion."""
+    chosen=int(chosen)
+    if int(previous)==chosen or chosen not in _PREVIEW_IDS:return
+    G.par5.value='1' if chosen in _PREVIEW_CAM and G.par31.value!='si' else '0'
+    G.par26.value=chosen in _PREVIEW_CAID
+    kind=_PREVIEW_ICONS.get(chosen)
+    if kind is not None and kind!=G.par1.value and available(kind):G.par1.value=kind
+
+def patch_class(cls):
+    # Re-opening after new private code uses current decorator, never nested wrappers.
+    if cls.__name__=='selectScreenShowed':
+        import inspect,textwrap,hashlib,types
+        # The old selector Cancel saved global style and color immediately.
+        # Leave the per-type choices available, but commit the active ones
+        # only from the parent settings Save, not from either Cancel path.
+        if '_warder_original_type_exit' not in vars(cls):cls._warder_original_type_exit=cls.exit
+        native_exit=cls._warder_original_type_exit
+        src_exit=textwrap.dedent(inspect.getsource(native_exit))
+        if hashlib.sha256(src_exit.encode()).hexdigest()=='f2ebd304f0ded4d22df98d12dcbe16683abe232280795c43bb6558d232593534':
+            marker='checkStyleFull(config.plugins.setupGlass17.par6.value, True)'
+            if src_exit.count(marker)!=1:raise ValueError('Native type cancel differs')
+            ns={};exec(compile(src_exit.replace(marker,'checkStyleFull(config.plugins.setupGlass17.par6.value, False)'),
+                               '<Warder native infobar type cancel>','exec'),{},ns)
+            cls.exit=types.FunctionType(ns['exit'].__code__,native_exit.__globals__,native_exit.__name__,native_exit.__defaults__,native_exit.__closure__)
+
+        if '_warder_original_type_save' not in vars(cls):cls._warder_original_type_save=cls.save
+        native_save=cls._warder_original_type_save
+        src=textwrap.dedent(inspect.getsource(native_save))
+        if hashlib.sha256(src.encode()).hexdigest()==_SELECTOR_SHA:
+            # Keep original callback and settings update order, append
+            # defaults only inside the confirmed native selection branch.
+            src=src.replace('\t\tconfig.plugins.setupGlass17.par6.value = int(tmp[0])',
+                '\t\tprevious = config.plugins.setupGlass17.par6.value\n\t\tconfig.plugins.setupGlass17.par6.value = int(tmp[0])')
+            src=src.replace('\t\tconfig.plugins.setupGlass17.par45.value = tmp[2]',
+                '\t\tconfig.plugins.setupGlass17.par45.value = tmp[2]\n\t\t_warder_selected_type_defaults(config.plugins.setupGlass17, previous, int(tmp[0]), checkIcons)')
+            ns={};exec(compile(src,'<Warder native infobar type selection>','exec'),{},ns)
+            native_save.__globals__['_warder_selected_type_defaults']=selected_type_defaults
+            cls.save=types.FunctionType(ns['save'].__code__,native_save.__globals__,native_save.__name__,native_save.__defaults__,native_save.__closure__)
+    if '_warder_service_original_init' not in vars(cls):cls._warder_service_original_init=cls.__init__
+    original=cls._warder_service_original_init
+    @wraps(original)
+    def init(self,*a,**kw):
+        live=False
+        if cls.__name__=="setupGlass17ScreenSetup":
+            from .live_apply import prepare_instance,capture
+            from importlib import import_module
+            native=import_module(PKG+".plugin")
+            live=prepare_instance(self,cls,native)
+        original(self,*a,**kw)
+        if live:capture(self,native)
+        decorate(self)
+    cls.__init__=init
+    if cls.__name__=='setupGlass17ScreenSetup':
+        if '_warder_original_picon_help' not in vars(cls):cls._warder_original_picon_help=cls.doMyHelpWindow
+        native_help=cls._warder_original_picon_help
+        @wraps(native_help)
+        def picon_help(self,*a,**kw):
+            if not self.isMainMenu:
+                from importlib import import_module
+                native=import_module(PKG+'.plugin')
+                from .runtime_selection_palette import sample
+                if sample(self,native):return None
+            result=native_help(self,*a,**kw)
+            if not self.isMainMenu:
+                from importlib import import_module
+                native=import_module(PKG+'.plugin')
+                selected=self['config'].getCurrent()
+                if selected and len(selected)>1 and selected[1] is native.config.plugins.setupGlass17.par231:
+                    text=native.ui_text("System setting keeps the image's original picon lookup. Prefer 50x30 uses picon_50x30, then picon for each missing logo. Save and restart the GUI.")
+                    parts=text.rsplit('. ',1)
+                    self['help_txt'].setText(parts[0]+'.' if len(parts)==2 else native.ui_text("System setting")+' / '+native.ui_text("Prefer 50x30"))
+            return result
+        cls.doMyHelpWindow=picon_help
+        if '_warder_service_original_mode' not in vars(cls):cls._warder_service_original_mode=cls._warderSetPanelMode
+        oldmode=cls._warder_service_original_mode
+        @wraps(oldmode)
+        def mode(self,*a,**kw):
+            result=oldmode(self,*a,**kw)
+            if '_warder_service_video_frame' in self:
+                (self['_warder_service_video_frame'].show if self.isMainMenu else self['_warder_service_video_frame'].hide)()
+            return result
+        cls._warderSetPanelMode=mode
+
+def refresh_weather_motion(module):
+    """Refresh approved weather artwork once per installed revision.
+    Native weather screens load their frames when opened, and the native
+    infobar timer refreshes its own frame references. No new timer or GUI restart.
+    """
+    from pathlib import Path
+    from hashlib import sha256
+    G=module.config.plugins.setupGlass17
+    base=Path(str(G.par39.value))
+    if not G.par39.value:return False
+    marker=base/'animIconWeather'/'.warder-motion-v2.json'
+    if not marker.is_file():return False
+    fingerprint=(str(base.resolve()),sha256(marker.read_bytes()).hexdigest())
+    if getattr(module,'_warder_motion_fingerprint',None)==fingerprint:return False
+    from enigma import clearPixmapCache
+    clearPixmapCache()
+    d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    if d is not None and d.chckWeaInafAnim():
+        # Leave existing frames/geometry intact until the native callback
+        # installs the replacements. The callback also owns the timer.
+        d.clrMemTimer.stop()
+        d.clrMemTimer.start(1,True)
+    module._warder_motion_fingerprint=fingerprint
+    return True
+
+def setup_optional_widgets(module):
+    """Only the active FullHDGlass Setup definition: description and footnote
+    are optional on native screens sharing Setup. Keep both when present.
+    Do not rewrite the installed XML or reload the GUI.
+    """
+    from skin import domScreens
+    from pathlib import Path
+    from copy import deepcopy
+    import os
+    if getattr(module.config.skin.primary_skin,'value','')!='hd_glass17/skin.xml':return False
+    entry=domScreens.get('Setup')
+    if not entry:return False
+    original,path=entry
+    if os.path.realpath(path)!=os.path.realpath(Path(module.SKINXML).parent):return False
+    root=deepcopy(original);changed=False
+    for name in ('description','footnote'):
+        node=root.find('widget[@name="%s"]'%name)
+        if node is not None and node.get('conditional') is None:
+            node.set('conditional',name);changed=True
+    if changed:domScreens['Setup']=(root,path)
+    return changed
+
+def repair_primary_actions(module):
+    """Repair the existing native SAT owner without test recovery/probes."""
+    from .runtime_config import pin_primary_action
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    if info is None or not getattr(info,'g17dialog',None):return False
+    am=info.get('g17Actions')
+    if am is None:return False
+    contexts=set(am.contexts)
+    if not contexts & {'g17Actions','g17ActionsSpecial','g17Actions_neutrino','g17Actions_neutrinoSpecial'}:return False
+    ok=pin_primary_action(module,info,'controlWindow17')
+    hide=pin_primary_action(module,info,'hideWindow17')
+    # Retain a working native callback or refresh wrapper; repair only a
+    # missing/non-callable target, and do not alter registered contexts.
+    if not callable(am.actions.get('ok_pressed')):am.actions['ok_pressed']=ok
+    if contexts & {'g17Actions','g17ActionsSpecial'} and not callable(am.actions.get('exit_pressed')):am.actions['exit_pressed']=hide
+    if contexts & {'g17Actions_neutrino','g17Actions_neutrinoSpecial'}:
+        fn=pin_primary_action(module,info,'warderNeutrinoChannelList17')
+        if not callable(am.actions.get('warder_neutrino_channel_list')):am.actions['warder_neutrino_channel_list']=fn
+    if contexts & {'g17ActionsSpecial','g17Actions_neutrinoSpecial'}:
+        fn=getattr(getattr(module,'_warder_special_controller',None),'press',None)
+        if not callable(fn):fn=pin_primary_action(module,info,'SpecialScreenWindow17')
+        if not callable(am.actions.get('showSpecialScreen')):am.actions['showSpecialScreen']=fn
+    return True
+
+def activate(original=None):
+    from importlib import import_module
+    original=original or import_module(PKG+'.plugin')
+    # ABI1 predates the 1.0.152 base IPK. For an older installed base,
+    # keep its own complete native service/graphics and apply just the EPG
+    # addition; do not identify that base as the later native IPK.
+    from .runtime_epg_picons import install as install_epg_picons
+    hot=import_module(PKG+'.warder_hot_runtime')
+    if hot.store.version_order(hot._seed_version()) < hot.store.version_order('1.0.152'):
+        native_seed=hot._namespace('seed',hot.BASE)
+        native_seed.activate(original)
+        install_epg_picons(original)
+        return original
+    from .live_apply import install_topology_guard
+    if not install_topology_guard(original):
+        raise ValueError('Native FullHDGlass topology ABI differs')
+    try:repair_primary_actions(original)
+    except (AttributeError,ValueError,TypeError) as err:print('[Warder primary actions]',type(err).__name__,str(err))
+    try:
+        from .runtime_scrollbars import install as install_scrollbars
+        install_scrollbars(original)
+    except (AttributeError,ImportError,RuntimeError,TypeError,ValueError):pass
+    try:setup_optional_widgets(original)
+    except (AttributeError,ImportError,ValueError,TypeError) as err:print('[Warder optional Setup widgets]',type(err).__name__,str(err))
+    # Production startup creates native windows once. Do not install the
+    # private TEST recovery/probe wrappers or open diagnostic files.
+    from .runtime_config import native_root_layer
+    from .live_apply import repair_description_layers
+    if getattr(original,'isATV',False):
+        classes=[(original.ExtraInfo17,1)]
+        try:
+            from Screens.G17_UserInfo import UserInfo17
+            classes.append((UserInfo17,2))
+        except ImportError:pass
+        for cls,layer in classes:
+            if '_warder_startup_root_init' not in vars(cls):cls._warder_startup_root_init=cls.__init__
+            base_init=cls._warder_startup_root_init
+            def wrapped(self,*args,_native=base_init,_layer=layer,**kwargs):
+                _native(self,*args,**kwargs)
+                try:self.skin=native_root_layer(self.skin,_layer)
+                except (ValueError,TypeError,AttributeError,ET.ParseError):pass
+                if _layer==2:
+                    def repair(instance):
+                        try:repair_description_layers(instance)
+                        except (AttributeError,ValueError,TypeError,ET.ParseError):pass
+                    self.onLayoutFinish.append(MethodType(repair,self))
+            cls.__init__=wrapped
+    from .runtime_infobar_weather import install
+    install(original)
+
+    # Native weather patches the original runSetup code before the palette wraps it.
+    try:
+        from .runtime_selection_palette import install as install_palette
+        install_palette(original)
+    except (AttributeError,ImportError,RuntimeError,TypeError,ValueError):pass
+
+    try:
+        from .runtime_misc import install_recording
+        install_recording()
+    except Exception as err:
+        print('[Warder recording icon]',type(err).__name__,str(err))
+    try:
+        # The previous save already committed par78. Reconcile this one
+        # registry entry now; no second edit and no plugin rescan.
+        from .runtime_picons import recover_shortcuts
+        recover_shortcuts(original)
+    except Exception as err:
+        print('[Warder extensions]',type(err).__name__,str(err))
+    try:
+        from .runtime_graphics import recover_switch_icons
+        recover_switch_icons(original)
+    except Exception as err:
+        print('[Warder On/Off icons]',type(err).__name__,str(err))
+    try:
+        from .runtime_menu import install_native_menu
+        install_native_menu(original)
+    except Exception as err:
+        print('[Warder native menu]',type(err).__name__,str(err))
+    try:
+        from .runtime_eventkeys import refresh_event_keys
+        info=getattr(getattr(original,'InfoBar',None),'instance',None)
+        G=original.config.plugins.setupGlass17
+        if info is not None and (G.par33.value or G.par71.value or getattr(original,'_warder_event_keys',None)):
+            refresh_event_keys(original,info.session)
+    except Exception as err:
+        print('[Warder event arrows]',type(err).__name__,str(err))
+    try:
+        from .runtime_forecast import install_forecast,refresh_forecast
+        weather=import_module(PKG+'.weather');provider=import_module(PKG+'.weaUtils')
+        install_forecast(weather,provider)
+        info=getattr(getattr(original,'InfoBar',None),'instance',None)
+        if info is not None:refresh_forecast(original,info.session)
+        from .runtime_assets import install_enhanced
+        install_enhanced(import_module(PKG+'.E_weather'))
+    except Exception as err:
+        print('[Warder extended forecast]',type(err).__name__,str(err))
+    try:
+        from .live_apply import recover_description_layers
+        recover_description_layers(original)
+    except Exception as err:
+        print('[Warder description layer]',type(err).__name__,str(err))
+    modules=[original,import_module(PKG+'.warderDialogs')]
+    try:modules.append(import_module(PKG+'.warderSpinnerScreen'))
+    except ImportError:pass
+    for module in modules:
+        for name in sorted(SERVICES):
+            cls=getattr(module,name,None)
+            if isinstance(cls,type) and cls.__module__.startswith(PKG+'.') and cls.__name__==name:
+                patch_class(cls)
+    install_epg_picons(original)
+    from .runtime_glass_download import install as install_glass_download
+    install_glass_download(original)
+    return original

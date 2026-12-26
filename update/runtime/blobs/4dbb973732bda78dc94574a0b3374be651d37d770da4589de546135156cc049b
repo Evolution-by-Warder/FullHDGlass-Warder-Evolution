@@ -1,0 +1,80 @@
+"""Private FullHDGlass candidate: share the signed PiconHub frame consumer."""
+from . import warder_frame_archives as frames
+from .. import warder_standalone as standalone
+from .. import warderPiconSync as sync
+
+def verified_base_document(url):
+    from .. import warder_podpis
+    if url!=sync.RUNTIME_MANIFEST_URL:raise ValueError("Unexpected frame source catalogue")
+    class FrameClient(standalone.CatalogueClient):
+        def refresh(self):
+            source=standalone.PARTS_URL
+            for _ in range(2):
+                sig=self._read_exact_source(source+'.sig',64)
+                raw=self._read_exact_source(source,standalone.MAX_CATALOGUE)
+                if len(sig)!=64:continue
+                try:valid=self._verify_ed25519(self._public_key,raw,sig) is None
+                except ValueError:valid=False
+                if valid:
+                    self._verified=standalone.validate(standalone.untrusted_json(raw),multipart=True)
+                    self._verified_envelope=(raw,sig)
+                    return self._verified["release_tag"]
+            raise ValueError("Untrusted frame source catalogue")
+    client=FrameClient(standalone.TRUSTED_DATA_KEY,standalone.TRUSTED_DATA_KEY_SHA256,warder_podpis.over_ed25519,multipart=True)
+    client.refresh()
+    projection=standalone.StandaloneProjection(client,client._catalogue())
+    if sync.validate_publication_manifest(projection,url):raise ValueError("Invalid signed frame source catalogue")
+    return projection
+
+def positions_from_projection(document):
+    if not isinstance(document, standalone.StandaloneProjection):
+        raise ValueError("Expected verified V3 source catalogue")
+    positions={}
+    for row in document._data["channels"]:
+        if row["family"]=="channel-transparent" and row["resolution"]=="220x132":
+            selector=row["selector_id"]
+            position=row.get("orbital_position") or sync.canonical_position_for_selector(selector)
+            if selector in positions and positions[selector]!=position:
+                raise ValueError("Conflicting signed selector position")
+            positions[selector]=position
+    return positions
+
+def frame_jobs(document,queue,style,state_path=None):
+    if style not in frames.STYLES or queue.get("resolution")!="220x132":
+        raise ValueError("Framed channel picons require 220x132")
+    if queue.get("state")!=sync.READY or queue.get("style")!=frames.STYLES[style]:
+        raise ValueError("Invalid prepared picon selection")
+    selectors=list(queue.get("package_selectors",()))
+    if not selectors:
+        raise ValueError("Select satellite positions")
+    if queue.get("mode") in (sync.UPDATE_MODE_SYNC_TV,sync.UPDATE_MODE_SYNC_TV_RADIO) and not queue.get("services"):
+        raise ValueError("No matching selected bouquet services")
+    catalogue=frames.FrameCatalogue.load(document,positions_from_projection(document),state_path)
+    return [dict(job,frame_catalogue=catalogue) for job in catalogue.archive_jobs(style,selectors,queue["resolution"],sync.catalogue_reference_position)]
+
+def fetch_job(job,archive,progress=None):
+    job["frame_catalogue"].stage_archive(job,archive,progress or (lambda done,total:None))
+
+def install_verified_members(archive,destination,wanted,job):
+    """Call only for a staging directory; no live picons replaced here."""
+    import os,zipfile
+    installed=set();available=set()
+    with zipfile.ZipFile(archive) as zf:
+        for name,data in frames.verified_members(zf,job):
+            available.add(name)
+            if wanted is not None and name not in wanted:continue
+            path=os.path.join(destination,name)
+            with open(path,"xb") as out:out.write(data)
+            installed.add(name)
+    return installed,available
+
+def frame_worker(jobs,destination,wanted):
+    """Reuse the existing complete logical-package transaction and rollback."""
+    from .runtime_frame_worker import MultipartChannelWorker
+    current={}
+    def fetch(job,archive,progress):
+        fetch_job(job,archive,progress)
+        current["job"]=job
+    def install(archive,stage,names):
+        return install_verified_members(archive,stage,names,current.pop("job"))
+    return MultipartChannelWorker(jobs,destination,wanted,fetch,install)
