@@ -1,0 +1,211 @@
+"""Generation-local signed DTT locator extension of the immutable receiver base."""
+from .. import warder_standalone as _native
+globals().update({k:v for k,v in vars(_native).items() if not k.startswith("__")})
+SINGLE_INDEX_FORMAT = "warder-picons-single-index-v1"
+SINGLE_INDEX_MAX = 4 * 1024**2
+SINGLE_INDEX_ROWS = 12000
+SINGLE_INDEX_PREFIX = b"WARDER-PICON-SINGLE-INDEX-V1\0"
+
+
+def single_json(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("ascii")
+
+
+def validate_single_index(doc, sha, size):
+    check(isinstance(doc, dict) and set(doc) == {"format", "sha256", "size", "members"}
+          and doc["format"] == SINGLE_INDEX_FORMAT and match(HASH, sha)
+          and doc["sha256"] == sha and type(doc["size"]) is int and doc["size"] == size,
+          "wrong signed picon archive binding")
+    entries = doc["members"]
+    check(isinstance(entries, dict) and 0 < len(entries) <= SINGLE_INDEX_ROWS, "invalid picon index size")
+    for name, row in entries.items():
+        check(match(PNG, name) and name == name.upper().removesuffix(".PNG") + ".png"
+              and isinstance(row, list) and len(row) == 5
+              and all(type(v) is int for v in row[:4]), "invalid picon index row")
+        start, length, method, png_bytes, sha256 = row
+        check(method in (0, 8) and 0 < png_bytes <= MAX_IMAGE and 0 < length <= MAX_IMAGE + 1024
+              and 0 <= start <= size - length and (method != 0 or png_bytes == length)
+              and match(HASH, sha256), "invalid picon index range")
+    return entries
+
+
+def read_single_index(raw, archive_sha, size, public_key, verify):
+    # The envelope is one object so a release cannot mix a body and a signature.
+    check(isinstance(raw, bytes) and 0 < len(raw) <= SINGLE_INDEX_MAX, "picon index exceeds byte limit")
+    envelope = json.loads(raw, object_pairs_hook=strict_object)
+    check(isinstance(envelope, dict) and set(envelope) == {"index", "signature"}
+          and isinstance(envelope["signature"], str)
+          and match(r"[0-9a-f]{128}", envelope["signature"]), "invalid picon index envelope")
+    index = envelope["index"]
+    check(verify(public_key, SINGLE_INDEX_PREFIX + single_json(index), bytes.fromhex(envelope["signature"])) is None,
+          "untrusted picon index signature")
+    return validate_single_index(index, archive_sha, size)
+
+
+def single_range_row(name, data, archive_sha, archive_size):
+    start, length, method, png_bytes, png_sha256 = data
+    return dict(name=name, start=start, length=length, method=method, png_bytes=png_bytes,
+                png_sha256=png_sha256, zip_sha256=archive_sha, zip_bytes=archive_size)
+
+"""Small signed locator + range-index bundle. No original ZIP is duplicated."""
+import hashlib
+import json
+import zlib
+
+SINGLES_BUNDLE_FORMAT = "warder-picons-singles-bundle-v1"
+SINGLES_MANIFEST_MAX = 512 * 1024
+SINGLES_BUNDLE_MAX = 128 * 1024 * 1024
+SINGLES_BUNDLE_DOMAIN = b"WARDER-PICON-SINGLE-BUNDLE-V1\0"
+
+
+def read_single_bundle_manifest(raw, public_key, verify, *, mirror=False):
+    check(isinstance(raw,bytes) and 0 < len(raw) <= SINGLES_MANIFEST_MAX, "picon locator exceeds byte limit")
+    envelope=json.loads(raw,object_pairs_hook=strict_object)
+    check(isinstance(envelope,dict) and set(envelope)=={"index","signature"}
+          and match(r"[0-9a-f]{128}",envelope["signature"]),"invalid picon locator envelope")
+    d=envelope["index"]
+    check(verify(public_key,SINGLES_BUNDLE_DOMAIN+single_json(d),bytes.fromhex(envelope["signature"])) is None,
+          "untrusted picon locator signature")
+    check(isinstance(d,dict) and set(d)=={"format","tag","sha256","size","archives"}
+          and d["format"]==SINGLES_BUNDLE_FORMAT and match(RELEASE_TAG_PATTERN,d["tag"])
+          and match(HASH,d["sha256"]) and type(d["size"]) is int and 0<d["size"]<=SINGLES_BUNDLE_MAX
+          and isinstance(d["archives"],dict) and 0<len(d["archives"])<=2000,"invalid picon locator")
+    last=0
+    intervals=[]
+    for sha,row in d["archives"].items():
+        check(match(HASH,sha) and isinstance(row,list) and len(row)==5
+              and all(type(v) is int for v in row[:4]) and match(HASH,row[4]),"invalid picon locator row")
+        start,length,expanded,zip_size,_=row
+        check(0<=start<=d["size"]-length and 0<length<=SINGLE_INDEX_MAX+1024
+              and 0<expanded<=SINGLE_INDEX_MAX and 0<zip_size<=(MAX_MIRROR_CHANNEL_ARCHIVE if mirror else MAX_ARCHIVE),"invalid picon locator bounds")
+        intervals.append((start,length))
+    for start,length in sorted(intervals):
+        check(start==last,"ambiguous or discontinuous picon locator ranges")
+        last=start+length
+    check(last==d["size"],"unexpected picon locator bundle extent")
+    return d
+
+
+def unpack_single_bundle_index(blob, locator, sha, zip_size):
+    _,length,expanded,archive_size,want=locator
+    check(len(blob)==length and zip_size==archive_size,"wrong picon locator archive or compressed size")
+    dec=zlib.decompressobj()
+    raw=dec.decompress(blob,expanded+1)
+    check(dec.eof and not dec.unused_data and not dec.unconsumed_tail
+          and len(raw)==expanded and hashlib.sha256(raw).hexdigest()==want,"wrong picon bundle index")
+    return validate_single_index(json.loads(raw,object_pairs_hook=strict_object),sha,zip_size)
+
+"""Optional PiconHub single-PNG reader; standard FullHDGlass bundle stays unchanged."""
+from urllib.error import HTTPError
+
+SINGLES_URL = URL.removesuffix("v1.json") + "singles-v1.json"
+MIRROR_SINGLES_URL = URL.removesuffix("v1.json") + "singles-v2.json"
+PARTS_SINGLES_URL = URL.removesuffix("v1.json") + "singles-v3-legacy.json"
+PARTS_MIRROR_SINGLES_URL = URL.removesuffix("v1.json") + "singles-v3-mirror.json"
+
+class IndexedCatalogueClient(CatalogueClient):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._single_indexes = {}
+        self._locator = None
+        self._locator_read = False
+
+    def refresh(self):
+        tag = super().refresh()
+        self._single_indexes.clear()
+        self._locator = None
+        self._locator_read = False
+        return tag
+
+    def indexed_entries(self, archive_sha):
+        doc = self._catalogue()
+        check(any(r["sha256"] == archive_sha for r in doc["channels"]),
+              "picon index archive is not a verified channel package")
+        size = doc["assets"][archive_sha]
+        if archive_sha in self._single_indexes:
+            entries = self._single_indexes[archive_sha]
+        else:
+            if not self._locator_read:
+                try:
+                    url = (PARTS_MIRROR_SINGLES_URL if self._mirror else PARTS_SINGLES_URL) if self._multipart else (MIRROR_SINGLES_URL if self._mirror else SINGLES_URL)
+                    raw = self._read_exact_source(url, SINGLES_MANIFEST_MAX)
+                except HTTPError as exc:
+                    if exc.code != 404 or exc.geturl() != url:
+                        raise
+                    exc.close()
+                else:
+                    self._locator = read_single_bundle_manifest(raw, self._public_key, self._verify_ed25519, mirror=self._mirror)
+                self._locator_read = True
+            if self._locator is None:
+                return None
+            loc = self._locator["archives"].get(archive_sha)
+            if loc is None:
+                return None
+            bundle_url = ROOT + self._locator["tag"] + "/" + self._locator["sha256"] + ".picon-index"
+            blob, _, _ = self._get_range(bundle_url, loc[0], loc[1], self._locator["size"])
+            entries = unpack_single_bundle_index(blob, loc, archive_sha, size)
+            # Bound memory even after many successive channel requests from one client.
+            if len(self._single_indexes) >= 4:
+                self._single_indexes.pop(next(iter(self._single_indexes)))
+            self._single_indexes[archive_sha] = entries
+        return entries
+
+    def indexed_receipt(self, archive_sha, name):
+        entries=self.indexed_entries(archive_sha)
+        row=entries.get(name) if entries is not None else None
+        return single_range_row(name,row,archive_sha,self._catalogue()["assets"][archive_sha]) if row is not None else None
+
+    def indexed_image(self, row):
+        return self._range_image(self._catalogue(), row)
+
+    def _range_image(self, doc, row):
+        data, status, content_range = self._get_range(asset_url(doc,row["zip_sha256"]),
+            row["start"], row["length"], row["zip_bytes"])
+        return recent_png(row,status,content_range,data)
+
+    def _get_range(self, url, start, length, total):
+        byte_range = "bytes={}-{}".format(start,start+length-1)
+        with self._request(url, byte_range) as reply:
+            check(reply.geturl() == url or valid_asset_redirect(reply.geturl()),
+                  "untrusted picon range response")
+            expected = "{}/{}".format(byte_range.replace("=", " "), total)
+            check(reply.status == 206 and reply.headers.get("Content-Range") == expected,
+                  "wrong HTTP range response")
+            blob=reply.read(length+1)
+            check(len(blob)==length, "picon range size differs")
+            return blob, reply.status, expected
+
+
+class IndexedStandaloneProjection(StandaloneProjection):
+    def exact_single_image(self, name, selectors, family="channel-black", resolution="220x132"):
+        """Match exact service, selected family/size and verified archive, never by channel name."""
+        allowed = {r["sha256"] for r in self._data["channels"]
+                   if r["selector_id"] in selectors and r["family"] == family
+                   and r["resolution"] == resolution}
+        receipts = []
+        for sha in sorted(allowed):
+            receipt = self.client.indexed_receipt(sha, name)
+            if receipt is not None:
+                receipts.append(receipt)
+        if not receipts:
+            return None
+        check(len({r["png_sha256"] for r in receipts}) == 1, "conflicting exact picons in selected packages")
+        return self.client.indexed_image(receipts[0])
+
+
+# Keep the installed sync/engine interface unchanged for this optional build.
+# Preserve FullHDGlass exact-single behavior; only the locator reader is added.
+
+
+def verified_mirror_projection(verifier):
+    client = IndexedCatalogueClient(TRUSTED_DATA_KEY, TRUSTED_DATA_KEY_SHA256, verifier, mirror=True, multipart=True)
+    client.refresh()
+    return StandaloneProjection(client, client._catalogue())
+
+
+def verified_projection(verifier):
+    client = IndexedCatalogueClient(TRUSTED_DATA_KEY, TRUSTED_DATA_KEY_SHA256, verifier, multipart=True)
+    client.refresh()
+    data = client._catalogue()
+    check({"dab", "skin_assets"} <= set(data), "standalone catalogue does not carry existing DAB and skin data")
+    return StandaloneProjection(client, data)

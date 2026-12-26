@@ -1,0 +1,185 @@
+"""Private FullHDGlass candidate: share the signed PiconHub frame consumer."""
+from . import warder_frame_archives as frames
+from .. import warder_standalone as standalone
+from . import warderDttSync as sync
+
+def verified_base_document(url):
+    from .. import warder_podpis
+    if url!=sync.RUNTIME_MANIFEST_URL:raise ValueError("Unexpected frame source catalogue")
+    # All metadata in a preflight must come from the same fresh snapshot.
+    # raw.githubusercontent.com can temporarily serve individually cached
+    # signed pointers from different releases. A per-preflight nonce leaves
+    # archive URLs and all signature/identity checks unchanged.
+    from uuid import uuid4
+    nonce=uuid4().hex
+    meta_root=standalone.PARTS_URL.rsplit('/',1)[0]+'/'
+    meta_names={'v3.json','v3.json.sig','frames-v1.json','frames-v1.json.sig',
+                'aux-frames-v1.json','aux-frames-v1.json.sig'}
+    class FrameClient(standalone.CatalogueClient):
+        def _read_exact_source(self,source,limit):
+            if source.startswith(meta_root) and source[len(meta_root):] in meta_names:
+                source=source+'?warder_snapshot='+nonce
+            return super()._read_exact_source(source,limit)
+        def refresh(self):
+            source=standalone.PARTS_URL
+            for _ in range(2):
+                sig=self._read_exact_source(source+'.sig',64)
+                raw=self._read_exact_source(source,standalone.MAX_CATALOGUE)
+                if len(sig)!=64:continue
+                try:valid=self._verify_ed25519(self._public_key,raw,sig) is None
+                except ValueError:valid=False
+                if valid:
+                    self._verified=standalone.validate(standalone.untrusted_json(raw),multipart=True)
+                    self._verified_envelope=(raw,sig)
+                    return self._verified["release_tag"]
+            raise ValueError("Untrusted frame source catalogue")
+    client=FrameClient(standalone.TRUSTED_DATA_KEY,standalone.TRUSTED_DATA_KEY_SHA256,warder_podpis.over_ed25519,multipart=True)
+    client.refresh()
+    projection=standalone.StandaloneProjection(client,client._catalogue())
+    if sync.validate_publication_manifest(projection,url):raise ValueError("Invalid signed frame source catalogue")
+    return projection
+
+def positions_from_projection(document):
+    if not isinstance(document, standalone.StandaloneProjection):
+        raise ValueError("Expected verified V3 source catalogue")
+    positions={}
+    for row in document._data["channels"]:
+        if row["family"]=="channel-transparent" and row["resolution"]=="220x132":
+            selector=row["selector_id"]
+            position=row.get("orbital_position") or sync.canonical_position_for_selector(selector)
+            if selector in positions and positions[selector]!=position:
+                raise ValueError("Conflicting signed selector position")
+            positions[selector]=position
+    return positions
+
+def frame_jobs(document,queue,style,state_path=None):
+    if style not in frames.STYLES or queue.get("resolution")!="220x132":
+        raise ValueError("Framed channel picons require 220x132")
+    if queue.get("state")!=sync.READY or queue.get("style")!=frames.STYLES[style]:
+        raise ValueError("Invalid prepared picon selection")
+    if not sync.accept_catalog_selectors(document, sync.RUNTIME_MANIFEST_URL):
+        raise ValueError("Invalid signed frame source catalogue")
+    queue.update(sync.migrate_dtt_queue(queue,document))
+    selectors=list(queue.get("package_selectors",()))
+    if not selectors:
+        raise ValueError("Select satellite positions")
+    if queue.get("mode") in (sync.UPDATE_MODE_SYNC_TV,sync.UPDATE_MODE_SYNC_TV_RADIO) and not queue.get("services"):
+        raise ValueError("No matching selected bouquet services")
+    catalogue=frames.FrameCatalogue.load(document,positions_from_projection(document),state_path)
+    # The production catalogue explicitly binds each full service reference to
+    # a selector and its signed SHA-256 index. Legacy namespaces and provider
+    # packs can contain cross-position aliases; reclassifying every member
+    # from its namespace rejects valid packages. Preserve the exact signed
+    # member list and the receiver's exact wanted-name filter.
+    jobs=[dict(job,frame_catalogue=catalogue) for job in catalogue.archive_jobs(style,selectors,queue["resolution"])]
+    if sync.verified_dtt_split(document):
+        ids=[sid for sid,pos in catalogue.positions.items() if pos=="dtt"]
+        all_dtt=catalogue.archive_jobs(style,ids,queue["resolution"]) if ids else []
+        aliases=sync.dtt_alias_plan(sync.wanted_picon_names(queue),selectors,
+            [(j["selector_id"],j["sha256"],j["files"]) for j in all_dtt])
+        for job in jobs:
+            job["dtt_aliases"]={target:(source,checksum) for target,(_,archive,source,checksum)
+                in aliases.items() if archive==job["sha256"]}
+    return jobs
+
+def fetch_job(job,archive,progress=None):
+    job["frame_catalogue"].stage_archive(job,archive,progress or (lambda done,total:None))
+
+def install_verified_members(archive,destination,wanted,job):
+    """Call only for a staging directory; no live picons replaced here."""
+    import os,zipfile
+    installed=set();available=set()
+    with zipfile.ZipFile(archive) as zf:
+        for name,data in frames.verified_members(zf,job,wanted=wanted):
+            path=os.path.join(destination,name)
+            with open(path,"xb") as out:out.write(data)
+            installed.add(name)
+    return installed,set(job["files"])
+
+def prefer_full_archive(job,count):
+    """Bound latency: small selections use ranges; large ones use one ZIP.
+    A range request's latency dominates tiny PNGs on receivers. Treat a
+    request as roughly four MiB of transfer when selecting the faster path.
+    Tiny archives are cheaper than multiple HTTP round trips even for
+    one PNG; larger archives with one wanted PNG remain selective.
+    """
+    if count<=0:return False
+    if job["bytes"]<=512*1024:return True
+    if count==1:return False
+    return (count>=32 or count*4*1024**2>=job["bytes"]*0.75
+            or (count>=8 and count*4>=job["png_count"]))
+
+def sync_group_key(job):
+    return (job.get("selector_id"),job.get("family"),job.get("resolution"))
+
+def logical_files(job):
+    files=dict(job["files"])
+    files.update({target:checksum for target,(_,checksum) in job.get("dtt_aliases",{}).items()})
+    return files
+
+def assigned_sync_names(jobs,wanted):
+    """Preserve the previous final writer for exact duplicate references.
+    An earlier package must not replace a correct later-package PNG on
+    every identical sync. Assign each wanted name once, to the last group
+    in the native execution order.
+    """
+    owners={}
+    groups={}
+    for job in jobs:
+        groups.setdefault(sync_group_key(job),[]).append(job)
+    for key,parts in groups.items():
+        for job in parts:
+            for name in set(logical_files(job)).intersection(wanted):
+                owners[name]=key
+    result={key:set() for key in groups}
+    for name,key in owners.items():
+        result[key].add(name)
+    return result
+
+def frame_worker(jobs,destination,wanted):
+    """Reuse complete logical-package transaction; aliases only from verified source bytes."""
+    from .runtime_frame_worker import MultipartChannelWorker
+    import hashlib,os
+    if not any(j.get("dtt_aliases") for j in jobs):
+        # Original exact path.
+        current={}
+        def fetch(job,archive,progress):
+            fetch_job(job,archive,progress);current["job"]=job
+        def install(archive,stage,names):
+            return install_verified_members(archive,stage,names,current.pop("job"))
+        def selective(job,stage,names,progress):
+            got=set();count=len(set(job["files"]).intersection(names))
+            for name,data in frames.selective_members(job["frame_catalogue"],job,names):
+                with open(os.path.join(stage,name),"xb") as out:out.write(data)
+                got.add(name);progress(len(got),count)
+            return got,set(job["files"])
+        return MultipartChannelWorker(jobs,destination,wanted,fetch,install,selective=selective if wanted is not None else None,full_part=prefer_full_archive)
+    # worker sees exact receiver-target names; the original jobs still authenticate source archives.
+    by_sha={job["sha256"]:job for job in jobs}
+    logical=[dict(job,files=logical_files(job)) for job in jobs]
+    current={}
+    def fetch(job,archive,progress):
+        original=by_sha[job["sha256"]];fetch_job(original,archive,progress);current["job"]=original
+    def sources(job,names):
+        result={}
+        for name in set(logical_files(job)).intersection(names):
+            src,checksum=job.get("dtt_aliases",{}).get(name,(name,job["files"].get(name)))
+            result.setdefault(src,[]).append((name,checksum))
+        return result
+    def write_members(job,stage,names,iterator,progress=lambda i,n:None):
+        mapping=sources(job,names);got=set();expected=sum(map(len,mapping.values()))
+        for name,data in iterator:
+            for target,checksum in mapping.get(name,[]):
+                if hashlib.sha256(data).hexdigest()!=checksum:raise ValueError("DTT alias digest differs")
+                with open(os.path.join(stage,target),"xb") as out:out.write(data)
+                got.add(target);progress(len(got),expected)
+        return got,set(logical_files(job))
+    def install(archive,stage,names):
+        import zipfile
+        original=current.pop("job")
+        with zipfile.ZipFile(archive) as zf:
+            return write_members(original,stage,names,frames.verified_members(zf,original,wanted=set(sources(original,names))))
+    def selective(job,stage,names,progress):
+        original=by_sha[job["sha256"]]
+        return write_members(original,stage,names,frames.selective_members(original["frame_catalogue"],original,set(sources(original,names))),progress)
+    return MultipartChannelWorker(logical,destination,wanted,fetch,install,selective=selective,full_part=prefer_full_archive)
