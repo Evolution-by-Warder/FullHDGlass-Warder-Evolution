@@ -1,0 +1,76 @@
+"""Activate the native committed graphics/data directory in running owners.
+Never copy, move, remove or redownload user content as part of this switch.
+"""
+import os,sys
+from pathlib import Path
+from .runtime_misc import _renderers
+from .runtime_picons import apply_picon_source,_native_renderers
+STORAGE_KEYS={'par124','par125'}
+
+def _root(values):
+    base=values.get('par124') if str(values.get('par125'))=='0' else values.get('par125')
+    if not base or not os.path.isabs(str(base)):return None
+    return Path(base)/'hdg17_files'
+
+def refresh_storage(module,session,base):
+    G=module.config.plugins.setupGlass17
+    wanted=_root({'par124':G.par124.value,'par125':G.par125.value})
+    if wanted is None or not G.par39.value or Path(G.par39.value).resolve()!=wanted.resolve():
+        raise ValueError('Native data path did not activate')
+    if not wanted.is_dir() or not (wanted/'poster').is_dir():
+        raise ValueError('Native data directory unavailable')
+    old=_root(base)
+    # A user-defined path changed while another location was selected.
+    if old is not None and old.resolve()==wanted.resolve():return
+    from enigma import clearPixmapCache
+    clearPixmapCache()
+    # These are the two original renderers whose module globals are
+    # calculated only at import. Unloaded modules will read par39 normally.
+    poster=str(wanted/'poster')
+    poster_names={'g17Poster','g17Poster2'}
+    for name in poster_names:
+        native=sys.modules.get('Components.Renderer.'+name)
+        if native is None:continue
+        if not hasattr(native,'PATH') or not hasattr(native,'FULLPATH'):
+            raise ValueError('Native poster path fields missing: '+name)
+        native.PATH=poster;native.FULLPATH=poster+'/%s.jpg'
+    for r in _native_renderers(module,session,poster_names):
+        name=type(r).__name__;timer=getattr(r,'_'+name+'__delayInitTimer',None)
+        if timer is not None:timer.stop()
+        r.last='Empty'
+        r.showPoster(None)
+        if getattr(r,'dest',None) is not None:r.dest=None
+        # The next native event/selection reloads the newly selected cache.
+    # Existing selected picons and the native C++ list lookup must not keep
+    # references to old storage. Reuse tested source refresh.
+    for r in _native_renderers(module,session,{'g17RefTVBQT','g17Prov','g17satTV','g17provTV'}):
+        cache=getattr(r,'nameCache',None)
+        if isinstance(cache,dict):cache.clear()
+        if hasattr(r,'pngname'):r.pngname=''
+    apply_picon_source(module,session,{'warderUserPicons.path'})
+    d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    if d is not None and d.session is session:
+        service=session.nav.getCurrentService()
+        if service is not None and getattr(d,'enaProvSat',False):
+            # Native provider/satellite resolver reads the new path.
+            d.tstprov=None;d.tstsat=None
+            d.setTunerInfo(service)
+        if getattr(d,'enaWeainf',False):
+            if d.chckWeaInafAnim():
+                d.timerpics.stop();d.pics=[];d.slideXX=0
+            d.pngnameWea=str(Path(module.SKINPATH)/'piconWdef.png')
+            d.clrMemTimer.stop();d.clrMemTimer.start(1,True)
+    # Classic weather has its own artwork references, cleared on reopen;
+    # enhancement screens normally open fresh.
+    owners=[getattr(getattr(module,'keyManage',None),'dialogKey',None),
+            getattr(getattr(module.InfoBar,'instance',None),'g17dialogUser',None)]
+    for w in owners:
+        if type(w).__name__=='WeatherScreen' and type(w).__module__=='Plugins.Extensions.setupGlass17.weather':
+            timer=getattr(w,'animTimer',None)
+            if timer is not None:timer.stop()
+            w.pics=None;w.slide=None
+            if getattr(w,'shown',False) and getattr(w,'weather_dict',None):
+                w._WeatherScreen__startShow()
+    # Diagnostic is a private test marker, not a file listing.
+    try:Path('/tmp/Warder-Storage-State.txt').write_text('ACTIVE '+str(wanted)+'\nPOSTER '+poster+'\n')
+    except OSError:pass

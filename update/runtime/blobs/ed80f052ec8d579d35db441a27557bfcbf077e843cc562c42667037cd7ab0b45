@@ -1,0 +1,149 @@
+"""One owner of the original Warder long-NEXT action.
+Dispatch only to visible, existing native weather/user-info screens.
+Preserve any unrelated callback and never rescan the system keymap.
+"""
+EVENT_KEYS={'par33','par71'}
+ACTION='eventNextPrev'
+
+def known_owner(callback):
+    owner=getattr(callback,'__self__',None)
+    kind=type(owner).__name__;mod=type(owner).__module__;name=getattr(callback,'__name__','')
+    return ((kind=='UserInfo17' and mod=='Screens.G17_UserInfo' and name=='changeEvent')
+            or (kind=='WeatherScreen' and mod=='Plugins.Extensions.setupGlass17.weather' and name=='changeCity')
+            or (kind=='SpecialController' and mod.endswith('.runtime_config') and name=='next_city')
+            or (kind=='EventKeys' and mod.endswith('.runtime_eventkeys') and name=='press'))
+
+def _visible(screen):
+    return screen is not None and getattr(screen,'shown',False)
+
+def _native(screen,kind,mod,method):
+    return _visible(screen) and type(screen).__name__==kind and type(screen).__module__==mod and callable(getattr(screen,method,None))
+
+class EventKeys:
+    def __init__(self,module,session):
+        self.module=module;self.session=session;self.previous=None
+    def _info(self):
+        return getattr(getattr(self.module,'InfoBar',None),'instance',None)
+    def arrow(self,direction):
+        info=self._info()
+        if info is None or self.session.current_dialog is not info:return 0
+        G=self.module.config.plugins.setupGlass17
+        special=getattr(getattr(self.module,'keyManage',None),'dialogKey',None)
+        user=getattr(info,'g17dialogUser',None)
+        if G.par71.value and direction=='right':
+            for d in (special,user):
+                if _native(d,'WeatherScreen','Plugins.Extensions.setupGlass17.weather','changeCity'):
+                    d.changeCity();return 1
+        if G.par33.value and str(G.par31.value) in ('e','e2','esi'):
+            if _native(user,'UserInfo17','Screens.G17_UserInfo','changeEvent'):
+                wanted=1 if direction=='right' else 0
+                if getattr(user,'eventShowed',None)!=wanted:user.changeEvent()
+                return 1
+        return 0
+    def press(self):
+        G=self.module.config.plugins.setupGlass17
+        info=self._info()
+        if info is None or self.session.current_dialog is not info:
+            return self.previous() if self.previous is not None else 0
+        mgr=getattr(self.module,'keyManage',None)
+        special=getattr(mgr,'dialogKey',None)
+        user=getattr(info,'g17dialogUser',None)
+        # Native special overlay has priority over the underlying user info.
+        if G.par71.value:
+            for d in (special,user):
+                if _native(d,'WeatherScreen','Plugins.Extensions.setupGlass17.weather','changeCity'):
+                    d.changeCity();return 1
+        if G.par33.value and str(G.par31.value) in ('e','e2','esi'):
+            if _native(user,'UserInfo17','Screens.G17_UserInfo','changeEvent'):
+                user.changeEvent();return 1
+        if self.previous is not None:return self.previous()
+        return 0
+
+def _install_arrows(controller,enabled):
+    """Reuse the actual open TV's existing action callbacks. OpenATV maps
+    both ButtonSetup cross keys and InfobarChannelSelection key release;
+    wrapping the native callbacks avoids a competing action-map priority.
+    """
+    from pathlib import Path
+    info=controller._info()
+    if info is None or getattr(info,'session',None) is not controller.session:return
+    key='_warderEventArrows'
+    am=info.get(key)
+    if am is not None:
+        # Dispose only our obsolete T39/T40 map, never native maps.
+        am.setEnabled(False);am.execEnd()
+        info.activeComponents[:]=[c for c in info.activeComponents if c is not am]
+        del info[key]
+    native={
+        'ButtonSetupActions':{'cross_left':'left','cross_right':'right'},
+        'InfobarChannelSelection':{'LeftPressed':'left','RightPressed':'right'},
+        'InfobarArrowSeekActions':{'left':'left','right':'right'},
+        'InfobarSeekActions':{'left':'left','right':'right'},
+    }
+    installed=[]
+    def wrapper(original,direction,tag):
+        def dispatch(*args,**kwargs):
+            result=controller.arrow(direction)
+            # On-demand diagnostic for exactly the two affected actions.
+            user=getattr(controller._info(),'g17dialogUser',None)
+            try:
+                Path('/tmp/Warder-EventKeys.txt').write_text(
+                    ('CONSUMED ' if result else 'PASSED ')+tag+
+                    ' current='+type(controller.session.current_dialog).__name__+
+                    ' user='+type(user).__module__+'.'+type(user).__name__+
+                    ' visible='+str(_visible(user))+'\n')
+            except OSError:pass
+            if result:return result
+            return original(*args,**kwargs)
+        dispatch._warder_event_arrow_original=original
+        return dispatch
+    for name,obj in list(info.items()):
+        actions=getattr(obj,'actions',None)
+        if not isinstance(actions,dict):continue
+        for context in getattr(obj,'contexts',()):
+            for action,direction in native.get(context,{}).items():
+                current=actions.get(action)
+                if not callable(current):continue
+                original=getattr(current,'_warder_event_arrow_original',current)
+                if not enabled:
+                    if current is not original:actions[action]=original
+                    continue
+                tag=context+'/'+action
+                actions[action]=wrapper(original,direction,tag)
+                installed.append(name+':'+tag)
+    try:Path('/tmp/Warder-EventKeys.txt').write_text(('READY native callbacks '+', '.join(installed) if enabled else 'DISABLED native callbacks restored')+'\n')
+    except OSError:pass
+    if enabled and not installed:raise ValueError('Native TV arrow callbacks unavailable')
+
+def refresh_event_keys(module,session):
+    from GlobalActions import globalActionMap
+    from Components.ActionMap import queryKeyBinding
+    G=module.config.plugins.setupGlass17
+    actions=globalActionMap.actions
+    old=actions.get(ACTION)
+    controller=getattr(module,'_warder_event_keys',None)
+    if controller is None or controller.session is not session or not isinstance(controller,EventKeys):
+        controller=EventKeys(module,session)
+        module._warder_event_keys=controller
+    if old is not None and getattr(old,'__self__',None) is not controller:
+        # Legacy special controller can hold an unrelated previous action.
+        owner=getattr(old,'__self__',None)
+        prior=getattr(owner,'previous_next',None) or getattr(owner,'previous',None)
+        if known_owner(old):
+            if prior is not None and not known_owner(prior):controller.previous=prior
+        else:controller.previous=old
+    enabled=bool(G.par33.value or G.par71.value)
+    _install_arrows(controller,enabled)
+    if not enabled:
+        if old is not None and known_owner(old):
+            if controller.previous is not None:actions[ACTION]=controller.previous
+            else:actions.pop(ACTION,None)
+        return
+    if not queryKeyBinding('GlobalActions',ACTION):
+        from keymapparser import readKeymap
+        from pathlib import Path
+        keymap=Path(module.PLUGINPATH)/'keymap3.xml'
+        if not keymap.is_file():raise ValueError('Original Warder NEXT keymap missing')
+        readKeymap(str(keymap))
+    if not queryKeyBinding('GlobalActions',ACTION):raise ValueError('Original Warder NEXT key not registered')
+    actions[ACTION]=controller.press

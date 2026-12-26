@@ -1,0 +1,43 @@
+"""Optional V2 weather animation from the configured Warder data directory."""
+from pathlib import Path
+import hashlib,inspect,textwrap,ast
+PACK='warderWeatherMotion'
+def motion_root(legacy,folder):
+    # The existing downloader sets par39 and the native fallback already
+    # points at <data>/animIconWeather/<code>. Preserve its chosen storage.
+    return Path(legacy).parent.parent/PACK/folder
+CODES=frozenset(('3','4','11','12','13','20','26','29','30','31','32','33','34','3200'))
+# Enhanced weather's Open-Meteo adapter uses legacy equivalents for drizzle,
+# snow and thunder. Static artwork still uses its exact original code.
+_ENHANCED={'9':'11','16':'13','35':'4'}
+def motion_path(code,fallback,enhanced=False):
+    code=str(code)
+    if enhanced:code=_ENHANCED.get(code,code)
+    root=motion_root(fallback,'weather-motion-v2')
+    if code in CODES and (root/code/'0.png').is_file():return str(root/code)
+    return fallback
+
+def runtime_version():
+    try:return (Path(__file__).parent/'version').read_text(encoding='ascii').strip()
+    except OSError:return ''
+
+def install_enhanced(module):
+    fn=module.mainmenu.letsgo
+    if not getattr(fn,'_warder_bundled_motion',False):
+        try:src=textwrap.dedent(inspect.getsource(fn))
+        except (OSError,TypeError):
+            p=Path(module.__file__).with_suffix('.py')
+            raw=p.read_text()
+            cls=next(n for n in ast.parse(raw).body if isinstance(n,ast.ClassDef) and n.name=='mainmenu')
+            method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='letsgo')
+            src=textwrap.dedent(''.join(raw.splitlines(True)[method.lineno-1:method.end_lineno]))
+        if hashlib.sha256(src.encode()).hexdigest()!=ENHANCED_SHA:raise ValueError('Unknown native enhanced weather source')
+        needle='path = config.plugins.setupGlass17.par39.value + "/animIconWeather/" + val'
+        if src.count(needle)!=1:raise ValueError('Unknown enhanced weather animation path')
+        src=src.replace(needle,'path = _warder_bundled_motion(val, config.plugins.setupGlass17.par39.value + "/animIconWeather/" + val, True)')
+        src=textwrap.dedent(src.expandtabs(8))
+        ns={};exec(compile('class mainmenu:\n'+textwrap.indent(src,'    '),'<Warder native enhanced motion>','exec'),{},ns)
+        fn.__code__=ns['mainmenu'].letsgo.__code__;fn._warder_bundled_motion=True
+    fn.__globals__['_warder_bundled_motion']=motion_path
+
+ENHANCED_SHA='e3038a5b20bc7d97e657984514a69daad568a8fc751e37e9cb139a74126edca9'

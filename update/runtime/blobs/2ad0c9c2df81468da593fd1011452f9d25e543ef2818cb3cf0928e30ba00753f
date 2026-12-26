@@ -1,0 +1,488 @@
+"""Scoped native settings activation: one owner per running subsystem.
+
+Settings are already parsed by Enigma2. The canonical save is the commit
+signal; the running owners get the committed values, not a second global
+configfile load, process restart, or global key map rescan.
+"""
+from pathlib import Path
+import types
+
+SPECIAL_KEYS={'par12','par34'}
+EXTRA_REBUILD_KEYS={'par2','par189','par161','par162','par163','par164','par167','par203','par1','par5','par26','par6','par8','par23','par58','par183','par198','par200','par201','par202',
+                    'par207','par209','par210','par211','par226','par222','par223'}
+_CONTEXTS={'g17Actions','g17ActionsSpecial','g17Actions_neutrino','g17Actions_neutrinoSpecial'}
+
+def native_root_layer(raw,layer):
+    """Root z must be present before native Screen.applySkin creates its
+    eWindow. eWidgetDesktop inserts roots by z at construction; setting z
+    on a root later does not reinsert it (OpenATV native eWidget/eWindow).
+    Retain exact original layout including all children and assets."""
+    import re
+    from xml.etree import ElementTree as ET
+    doc=ET.fromstring(raw)
+    if doc.tag!='screen':raise ValueError('Native screen template unavailable')
+    match=re.search(r'<screen\b[^>]*>',raw)
+    if match is None:raise ValueError('Native screen root unavailable')
+    prior=match.group(0)
+    # Do not lower a deliberate native root z.
+    wanted=max(int(doc.get('zPosition','0')),int(layer))
+    if wanted==int(doc.get('zPosition','0')) and 'zPosition' in doc.attrib:return raw
+    if re.search(r'\bzPosition\s*=',prior):
+        replacement=re.sub(r'\bzPosition\s*=\s*["\'][^"\']*["\']','zPosition="%s"'%wanted,prior,count=1)
+    else:replacement=prior[:-1]+' zPosition="%s">'%wanted
+    return raw[:match.start()]+replacement+raw[match.end():]
+
+def layered_instantiate(module,session,cls,args=(),layer=1):
+    if not getattr(module,'isATV',False):
+        return session.instantiateDialog(cls,*args,**({'zPosition':layer*1000} if module.ENA_Z else {}))
+    # Session.doInstantiateDialog accepts a factory and reads the returned
+    # native dialog's inline skin before applying its GUI. Native class
+    # identity, constructor, events and components are unchanged.
+    def factory(owner_session,*native_args):
+        d=cls(owner_session,*native_args)
+        d.skin=native_root_layer(d.skin,layer)
+        return d
+    return session.instantiateDialog(factory,*args)
+
+def special_state(module,session):
+    G=module.config.plugins.setupGlass17
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    if info is None or getattr(info,'session',None) is not session:return None
+    am=info.get('g17Actions')
+    if am is None or len(am.contexts)!=1 or am.contexts[0] not in _CONTEXTS:return None
+    desired='g17Actions'+('_neutrino' if G.par34.value else '')+('Special' if G.par12.value!='n' else '')
+    return info,am,desired
+
+def pin_primary_action(module,info,name):
+    """Keep the verified SAT InfoBar's methods bound to that instance.
+
+    Original hdg17inicialize's non-first-run branch clears methods on
+    InfoBarPlugins for other player instances. Existing SAT timer callbacks
+    remain bound; never copy the cleared class attribute into its ActionMap.
+    Pin only the existing primary instance, not classes or global keymaps.
+    """
+    if info is not getattr(getattr(module,'InfoBar',None),'instance',None):
+        raise ValueError('Not the primary Warder InfoBar')
+    fn=getattr(info,name,None)
+    if not callable(fn):
+        native=getattr(module,name,None)
+        if not getattr(module,'_warder_live_topology_guard',False) or not callable(native):
+            raise ValueError('Native Warder action unavailable: '+name)
+        fn=types.MethodType(native,info)
+    setattr(info,name,fn)
+    return fn
+
+def _native_help_callback(module,info,wanted):
+    # The canonical startup function is already hash-verified by the
+    # topology guard. Reuse its original no-op exactly as startup does.
+    # Do not touch the global keymap, other screens, or an unknown callback.
+    helpmap=info.get('helpActions')
+    if helpmap is None or 'displayHelp' not in helpmap.actions:return None
+    h=helpmap.actions['displayHelp']
+    original=next((x for x in module.hdg17inicialize.__code__.co_consts if isinstance(x,types.CodeType) and x.co_name=='doNothing'),None)
+    native=getattr(info,'showHelp',None)
+    if original is None or original.co_argcount or original.co_kwonlyargcount or original.co_freevars or not callable(native):
+        raise ValueError('Native HELP callback unavailable')
+    if getattr(h,'__code__',None) is original:
+        return (helpmap,h,native) if wanted=='n' else None
+    if h==native:
+        return (helpmap,h,types.FunctionType(original,module.hdg17inicialize.__globals__)) if wanted!='n' else None
+    raise ValueError('Unknown native HELP callback')
+
+def special_pending(module,session):
+    if not getattr(module,'_warder_live_topology_guard',False):return set()
+    state=special_state(module,session)
+    if state is None:return set()
+    info,am,desired=state
+    G=module.config.plugins.setupGlass17
+    result=set()
+    if am.contexts!=[desired]:result|=SPECIAL_KEYS
+    try:
+        if _native_help_callback(module,info,str(G.par12.value)) is not None:result.add('par12')
+    except ValueError:
+        # Keep a mismatch visible as pending rather than falsely applied.
+        result.add('par12')
+    mgr=module.keyManage
+    if G.par12.value=='n' and mgr.dialogKey is not None:result.add('par12')
+    if G.par12.value!='n' and mgr.dialogKey is not None and getattr(mgr,'_warder_desired_type',str(G.par12.value))!=str(G.par12.value):
+        result.add('par12')
+    return result
+
+def _special_class(module,wanted):
+    if wanted=='g':return module.SpecialScreen,()
+    if wanted=='w':
+        from Plugins.Extensions.setupGlass17.weather import WeatherScreen
+        return WeatherScreen,(module.config.plugins.setupGlass17.par171.value,)
+    if wanted=='i':
+        from Plugins.Extensions.setupGlass17.infoEcm_by_duri import InfoEcmScreen
+        return InfoEcmScreen,()
+    if wanted=='a':
+        from Plugins.Extensions.setupGlass17.Netatmo import NetatmoScreen
+        return NetatmoScreen,()
+    raise ValueError('Unknown special info type')
+
+def _native_global_owner(dialog):
+    if dialog is None:return False
+    from GlobalActions import globalActionMap
+    return getattr(globalActionMap.actions.get('eventNextPrev'),'__self__',None) is dialog
+
+def _stop_special(mgr,G):
+    timer=getattr(mgr,'specialinfoTimer',None)
+    if timer is not None:
+        timer.stop()
+        mgr.specialinfoTimer=None
+        if hasattr(mgr,'specialinfoTimer_conn'):mgr.specialinfoTimer_conn=None
+    G.par9.value=False
+    if mgr.dialogKey is not None:mgr.dialogKey.hide()
+
+def _dispose_special(mgr):
+    old=mgr.dialogKey
+    if old is None:return
+    if _native_global_owner(old):
+        # The global next-city/event key is independent of the special
+        # window. Never delete its live owner behind its bound callback.
+        raise ValueError('Special window owns the next-city key')
+    if not callable(getattr(mgr.session,'deleteDialog',None)):
+        raise ValueError('Native dialog disposal unavailable')
+    mgr.session.deleteDialog(old)
+    mgr.dialogKey=None
+
+class SpecialController:
+    """The existing Warder action map reads the committed config at key time.
+    No window allocation, networking or duplicate remote binding at startup.
+    """
+    def __init__(self,module,session):
+        self.module=module;self.session=session
+    def press(self):
+        try:return self._press()
+        except Exception as e:
+            print('[Warder live settings] special info:',type(e).__name__,str(e))
+            pending=getattr(self.module,'_warder_config_pending',{})
+            pending['par12']=self.module.config.plugins.setupGlass17.par12.value
+            self.module._warder_config_pending=pending
+            warn=getattr(self.session,'showWarning',None)
+            if callable(warn):warn('Zvolené informačné okno sa nepodarilo otvoriť.')
+            return 1
+    def _press(self):
+        module=self.module;G=module.config.plugins.setupGlass17
+        mgr=module.keyManage
+        wanted=getattr(mgr,'_warder_desired_type',str(G.par12.value))
+        if wanted=='n':return 0
+        if mgr.dialogKey is None:
+            cls,args=_special_class(module,wanted)
+            # Keep one original key registration. The global dispatcher
+            # owns it, not any individual newly constructed weather dialog.
+            flag=G.par71.value
+            if wanted=='w' and flag:G.par71.value=False
+            try:d=layered_instantiate(module,self.session,cls,args,3)
+            finally:
+                if wanted=='w' and flag:G.par71.value=flag
+            mgr.dialogKey=d;mgr._warder_active_type=wanted
+            from .runtime_eventkeys import refresh_event_keys
+            refresh_event_keys(module,self.session)
+            G.par9.value=False
+        module.ShowHideViaKey()
+        return 1
+    def _install_next_city(self,d):
+        from GlobalActions import globalActionMap
+        current=globalActionMap.actions.get('eventNextPrev')
+        oldowner=getattr(current,'__self__',None)
+        if current is not None and oldowner is not d and not (oldowner is self):
+            # Preserve a pre-existing native user info event action when
+            # weather is not actually on screen.
+            self.previous_next=current
+        elif oldowner is d:self.previous_next=None
+        elif not hasattr(self,'previous_next'):self.previous_next=None
+        self.weather_owner=d
+        globalActionMap.actions['eventNextPrev']=self.next_city
+    def next_city(self):
+        d=getattr(self,'weather_owner',None)
+        G=self.module.config.plugins.setupGlass17
+        if d is not None and getattr(d,'shown',False) and G.par71.value:
+            d.changeCity();return 1
+        previous=getattr(self,'previous_next',None)
+        if previous is not None:return previous()
+        return 0
+    def release_city(self,old):
+        if getattr(self,'weather_owner',None) is not old:return
+        from GlobalActions import globalActionMap
+        if getattr(globalActionMap.actions.get('eventNextPrev'),'__self__',None) is self:
+            prev=getattr(self,'previous_next',None)
+            if prev is None:globalActionMap.actions.pop('eventNextPrev',None)
+            else:globalActionMap.actions['eventNextPrev']=prev
+        self.weather_owner=None;self.previous_next=None
+
+def configure_special(module,session,changed,base):
+    if not changed&SPECIAL_KEYS:return
+    state=special_state(module,session)
+    if state is None:raise ValueError('Native Warder action map unavailable')
+    info,am,context=state
+    G=module.config.plugins.setupGlass17
+    mgr=module.keyManage
+    # keyManage.initKeyMng is not called at startup for None; initialize
+    # just its existing owner, without loading any global keymap.
+    mgr.session=session
+    if not hasattr(mgr,'specialinfoTimer'):mgr.specialinfoTimer=None
+    ctrl=getattr(module,'_warder_special_controller',None)
+    if ctrl is None or ctrl.session is not session or not isinstance(ctrl,SpecialController):
+        ctrl=SpecialController(module,session);module._warder_special_controller=ctrl
+    wanted=str(G.par12.value)
+    help_change=_native_help_callback(module,info,wanted)
+    oldtype=getattr(mgr,'_warder_active_type',{'WeatherScreen':'w','SpecialScreen':'g','InfoEcmScreen':'i','NetatmoScreen':'a'}.get(type(mgr.dialogKey).__name__,base.get('par12',wanted)))
+    if mgr.dialogKey is not None and (wanted=='n' or wanted!=oldtype):
+        old=mgr.dialogKey
+        if getattr(old,'shown',False) or any(row[0] is old for row in getattr(session,'dialog_stack',())):
+            _stop_special(mgr,G)
+        if _native_global_owner(old):
+            # A pre-T12 native weather binding can be owned by this exact
+            # dialog. Transfer ownership safely, not unregister global keys.
+            from GlobalActions import globalActionMap
+            action=globalActionMap.actions.get('eventNextPrev')
+            if type(old).__name__=='WeatherScreen' and getattr(action,'__self__',None) is old:
+                globalActionMap.actions.pop('eventNextPrev',None)
+            else:raise ValueError('Special window owns an unknown global key')
+        ctrl.release_city(old)
+        _stop_special(mgr,G)
+        _dispose_special(mgr)
+    mgr._warder_desired_type=wanted
+    actions={'ok_pressed':pin_primary_action(module,info,'controlWindow17')}
+    if G.par34.value:actions['warder_neutrino_channel_list']=pin_primary_action(module,info,'warderNeutrinoChannelList17')
+    else:actions['exit_pressed']=pin_primary_action(module,info,'hideWindow17')
+    if wanted!='n':actions['showSpecialScreen']=ctrl.press
+    # Update only the existing ActionMap object. Use native exec lifecycle
+    # and keep its place in Screen.activeComponents. No new key map file.
+    from Components.ActionMap import queryKeyBinding
+    if not all(callable(fn) and queryKeyBinding(context,name) for name,fn in actions.items()):
+        raise ValueError('Native key context is not registered')
+    oldcontexts=list(am.contexts);oldactions=am.actions
+    active=bool(getattr(am,'execActive',False))
+    if active:am.execEnd()
+    try:
+        if help_change is not None:
+            helpmap,_,replacement=help_change
+            helpmap.actions['displayHelp']=replacement
+        am.contexts=[context];am.actions=actions
+        if active:am.execBegin()
+    except Exception:
+        if active:am.execEnd()
+        am.contexts=oldcontexts;am.actions=oldactions
+        if help_change is not None:
+            helpmap,previous,_=help_change
+            helpmap.actions['displayHelp']=previous
+        if active:am.execBegin()
+        raise
+
+class RetryLater(RuntimeError):
+    """Native owner is busy; apply on its next safe opening."""
+
+def _native_infobar_timer_callback(module,info,old):
+    code=next(c for c in module.hdg17inicialize.__code__.co_consts if isinstance(c,types.CodeType) and c.co_name=='timerStateChck17')
+    for fn in old.onHide:
+        fc=getattr(fn,'__code__',None)
+        if fc is code:return fn
+        if fc is not None and fc.co_name==code.co_name and fc.co_code==code.co_code and fc.co_freevars==code.co_freevars:
+            cells=getattr(fn,'__closure__',None)
+            if cells and cells[0].cell_contents is info:return fn
+    # Original native timer callback closes over InfoBar only. A preview
+    # or earlier generation may have replaced the old overlay without
+    # the callback. Recreate that exact native closure once.
+    def cell(value):return (lambda:value).__closure__[0]
+    return types.FunctionType(code,module.__dict__,closure=(cell(info),))
+
+def _release_old_bitrate(old):
+    # The original native owner can stop its own bitrate helper even
+    # while the channel continues playing. It is not a service retune.
+    console=getattr(old,'container',None)
+    old.releaseSatelliteBitrate()
+    if console is not None and callable(getattr(console,'running',None)) and console.running():
+        raise RetryLater('Čakám na ukončenie merania bitrate')
+    if getattr(old,'isBit',False):
+        raise RetryLater('Čakám na ukončenie merania bitrate')
+    if console is not None:
+        # Disconnect only its exact bound callbacks after the helper
+        # stopped. Never leave a process callback pointing to a deleted
+        # native Screen.
+        for sig,method in (('dataAvail','dataAvail'),('appClosed','bitrateClosed')):
+            callbacks=getattr(console,sig,None);fn=getattr(old,method,None)
+            if callbacks is not None and fn is not None:
+                try:
+                    if fn in callbacks:callbacks.remove(fn)
+                except (TypeError,AttributeError,ValueError):
+                    raise ValueError('Native bitrate callback disposal unavailable')
+
+def seed_current_service(dialog,session):
+    """The native constructor runs evStart before the GUI exists. On a
+    live replacement the tuned-in and updated-info events have already
+    happened. Initialize this new owner from the existing service and
+    refresh its own renderers, not Navigation or the other screens.
+    No tune, stop, global event broadcast or configuration change."""
+    errors=[]
+    getter=getattr(session.nav,'getCurrentService',None)
+    service=getter() if callable(getter) else None
+    if service is not None and service.info() is not None:
+        for method in ('_ExtraInfo17__evTunedIn','_ExtraInfo17__evUpdatedInfo','_ExtraInfo17__updateEMM'):
+            try:getattr(dialog,method)()
+            except Exception as e:errors.append(method+': '+type(e).__name__)
+    # Match native Screen.reloadSkin: after native GUI creation refresh
+    # each new renderer only. In particular g17EmptyEpg.changed returns
+    # before instance creation and otherwise waits for the next event.
+    for renderer in getattr(dialog,'renderer',()):
+        if getattr(renderer,'instance',None) is not None:
+            try:renderer.changed((renderer.CHANGED_DEFAULT,))
+            except Exception as e:errors.append(type(renderer).__name__+': '+type(e).__name__)
+    dialog._warder_live_seed_errors=tuple(errors)
+    if errors:print('[Warder live] Current service refresh: '+', '.join(errors))
+    return not errors
+
+def refresh_native_icons(module):
+    """Native save already copies its selected icon pack. Verify the
+    copied files match it, then invalidate PNG cache once so both native
+    pixmap and MultiPixmap consumers load the actual new artwork.
+    No skin reload, global action changes or alterations to active TV."""
+    from enigma import clearPixmapCache
+    G=module.config.plugins.setupGlass17
+    kind=int(G.par1.value);base=Path(module.SKINPATH)
+    candidates=[]
+    if module.checkIcons(kind):candidates.append(Path(G.par39.value)/'more_icons'/('i_type-'+str(kind)))
+    if kind==1:candidates.append(base/'icons_factory')  # exact native factory restore
+    import hashlib
+    actual={}
+    for name in module.allIcons:
+        dst=base/'icons'/(name+'.png')
+        if not dst.is_file():raise ValueError('Native icon copy missing: '+name)
+        actual[name]=hashlib.sha256(dst.read_bytes()).digest()
+    if not any(all((src:=source/(name+'.png')).is_file() and hashlib.sha256(src.read_bytes()).digest()==h for name,h in actual.items()) for source in candidates):
+        raise ValueError('Selected native icon copy differs or set missing')
+    # Native save can retry while the old bitrate helper stops; do not
+    # clear again if the actual installed set has not changed.
+    fingerprint=(kind,hashlib.sha256(b''.join(actual.values())).hexdigest())
+    if getattr(module,'_warder_live_icon_fingerprint',None)!=fingerprint:
+        clearPixmapCache()
+        module._warder_live_icon_fingerprint=fingerprint
+
+def rebuild_extra(module,session,changed):
+    if not changed&EXTRA_REBUILD_KEYS:return False
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    old=getattr(info,'g17dialog',None)
+    if info is None or old is None or old is not module.G17_EXTRAINFO_INSTANCE or info.session is not session:
+        raise ValueError('Native extra infobar not initialized')
+    if getattr(old,'shown',False) or old is getattr(session,'current_dialog',None) or any(row[0] is old for row in getattr(session,'dialog_stack',())):
+        raise RetryLater('Infobar je ešte zobrazený')
+    if not callable(getattr(session,'deleteDialog',None)):
+        raise ValueError('Native dialog disposal unavailable')
+    callback=_native_infobar_timer_callback(module,info,old)
+    if 'par1' in changed:refresh_native_icons(module)
+    if changed&{'par161','par162','par163','par164','par167','par203'} and not getattr(module,'ENA_ANIM',False):
+        raise ValueError('Native widget animations not supported by this image')
+    prepared=None
+    engine_previous=None
+    if 'par189' in changed:
+        from .runtime_graphics import prepare_bitrate_engine,activate_bitrate_engine
+        prepared=prepare_bitrate_engine(module)
+        engine_previous=(module.ENAEBTR,module.ENAEBTR2,getattr(module,'eBitrateCalculator',None))
+    # Release the old engine while its original global mode is still active.
+    _release_old_bitrate(old)
+    new=None
+    try:
+        if prepared is not None:activate_bitrate_engine(module,prepared)
+        new=layered_instantiate(module,session,module.ExtraInfo17,(),1)
+        if new is None or type(new) is not type(old):raise ValueError('Native extra infobar construction failed')
+        if getattr(module,'isATV',False):
+            from xml.etree import ElementTree as ET
+            if getattr(new,'instance',None) is None or not getattr(new,'renderer',None):
+                raise ValueError('New native infobar has no GUI or renderers')
+            if int(ET.fromstring(new.skin).get('zPosition','0'))<1:
+                raise ValueError('Native infobar layer was not assigned before creation')
+        new.hide()
+        if not any(fn is callback for fn in new.onHide):new.onHide.append(callback)
+        # Native Screen.doClose runs registered ServiceEventTracker and
+        # renderer cleanup. Stop every eTimer owned by THIS old dialog
+        # before closing it. No global timer or playback changes.
+        # Exact eTimer-owned fields from released ExtraInfo17 source,
+        # works with images where eTimer is exposed as a factory.
+        for name in ('warderCaidScrollTimer','uhdTimer','runChkTimer','iptvInfoRetryTimer','emm_timer',
+                     'ecmCaidTimer','provRPMTimer','runBitTimer','hddTimer','runHBBTimer',
+                     'bitrateStartTimer','timerpics','clrMemTimer','restartBtrTimer','_warder_mixed_timer'):
+            t=getattr(old,name,None)
+            if t is not None:t.stop()
+        info.g17dialog=new;module.G17_EXTRAINFO_INSTANCE=new
+        session.deleteDialog(old)
+        seed_current_service(new,session)
+    except Exception:
+        if info.g17dialog is old:
+            if engine_previous is not None:activate_bitrate_engine(module,engine_previous)
+            module.G17_EXTRAINFO_INSTANCE=old
+            if new is not None and new is not old:
+                try:session.deleteDialog(new)
+                except Exception:pass
+        raise
+    return True
+
+class RefreshQueue:
+    """Perform a committed, pending native window refresh at the next
+    safe GUI event, not while the settings dialog is closing or old
+    overlay is displayed. The original Warder OK/EXIT callbacks remain
+    the only remote action handlers."""
+    def __init__(self,module,session,retry):
+        self.module=module;self.session=session;self.retry=retry
+        self.timer=module.eTimer()
+        try:self.connection=self.timer.timeout.connect(self.tick)
+        except AttributeError:
+            try:self.timer.timeout.get().append(self.tick)
+            except AttributeError:self.timer.callback.append(self.tick)
+            self.connection=None
+        self.keys=set();self.running=False;self.deadline=0
+    def schedule(self,keys):
+        import time
+        self.deadline=time.monotonic()+5
+        self.keys|=set(keys)
+        self.timer.stop()
+        if self.keys:self.timer.start(250,True)
+    def tick(self):
+        if self.running or not self.keys:return
+        self.running=True
+        try:
+            # Timer callback runs on GUI thread. If a native overlay is
+            # displayed the retry returns RetryLater; the next OK/EXIT or
+            # native hide callback will re-arm it.
+            result,again=self.retry(self.keys)
+            self.keys=set(result)
+            import time
+            if again and self.keys and time.monotonic()<self.deadline:self.timer.start(250,True)
+        finally:self.running=False
+    def kick(self):
+        if self.keys and not self.running:self.schedule(self.keys)
+    def before_key(self):
+        if self.keys and not self.running:
+            info=getattr(getattr(self.module,'InfoBar',None),'instance',None)
+            if info is not None and not getattr(getattr(info,'g17dialog',None),'shown',False):
+                self.tick()
+    def wrap_actions(self,info):
+        am=info.get('g17Actions')
+        if am is None:return
+        for key in ('ok_pressed','exit_pressed'):
+            fn=am.actions.get(key)
+            if not callable(fn) or getattr(fn,'_warder_refresh_owner',None) is self:continue
+            original=getattr(fn,'_warder_refresh_original',fn)
+            def action(fn=original):
+                self.before_key()
+                try:return fn()
+                finally:self.kick()
+            action._warder_refresh_owner=self
+            action._warder_refresh_original=original
+            am.actions[key]=action
+
+def attach_refresh_queue(module,session,retry):
+    q=getattr(module,'_warder_refresh_queue',None)
+    if q is None or q.session is not session:
+        q=RefreshQueue(module,session,retry)
+        module._warder_refresh_queue=q
+    else:q.retry=retry
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    if info is not None:
+        q.wrap_actions(info)
+        # Native callbacks stored on the existing screen. Append exactly
+        # one by identity. Neither focus nor key mappings are changed.
+        if not any(getattr(fn,'__self__',None) is q for fn in info.onExecBegin):info.onExecBegin.append(q.kick)
+        if not any(getattr(fn,'__self__',None) is q for fn in info.onHide):info.onHide.append(q.kick)
+    return q

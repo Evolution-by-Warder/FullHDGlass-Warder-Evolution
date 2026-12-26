@@ -1,0 +1,155 @@
+"""Restore original extended forecast paging with the current Open-Meteo data.
+Reuse native weather downloader, city/unit cache, actual renderer and timers.
+"""
+import ast,datetime,json,hashlib,inspect,textwrap,types
+from pathlib import Path
+from importlib import import_module
+
+FORECAST_KEYS={'par92','par143','par184'}
+_PROVIDER='a9fedea3caad3193363860a912dfb62022c781459534d16095e75e4f174c2f99'
+_WAKE='8a5a7dfd8167f2b2c894e99ac06c4c62f0e7857a33473a11a29750bfecfaa78d'
+_SHOW='f3942060136b523ae15d8754fa18dc3b945e6929938dc8cfc447653baf5f784f'
+
+def _mode(G):
+    return (11,0) if G.par143.value else (6,1 if G.par92.value else 0)
+
+def fetch_forecast(weather,city,units):
+    days,past=_mode(weather.config.plugins.setupGlass17)
+    result=dict(weather.openMeteo(city,units,days,past_days=past))
+    result['_warder_forecast_mode']=[days,past]
+    return result
+
+def cache_matches(weather,filename):
+    try:
+        with open(filename,'rb') as f:raw=json.load(f)
+        return raw.get('_warder_forecast_mode')==list(_mode(weather.config.plugins.setupGlass17))
+    except (OSError,ValueError,TypeError):return False
+
+def forecast_indices(daily,cur,more,yesterday):
+    # Dates from Open-Meteo's local timezone, not the receiver's timezone.
+    today=datetime.date.fromisoformat(str(cur.get('time',''))[:10])
+    dates=daily.get('time') or []
+    mapping={}
+    for i,x in enumerate(dates):
+        try:day=datetime.date.fromisoformat(str(x)[:10])
+        except (ValueError,TypeError):continue
+        mapping.setdefault(day,i)
+    wanted=[today+datetime.timedelta(days=n) for n in range(1,11 if more else 6)]
+    if not more and yesterday:wanted=[today-datetime.timedelta(days=1)]+wanted[:4]
+    return tuple(mapping.get(day) for day in wanted)
+
+def fill_forecast(weather,dialog,cur,daily,format_date):
+    G=weather.config.plugins.setupGlass17
+    try:indices=forecast_indices(daily,cur,bool(G.par143.value),bool(G.par92.value))
+    except (ValueError,TypeError):return
+    for slot,idx in enumerate(indices,1):
+        if idx is None:continue # preserve native unknown data for a missing date
+        try:dialog.weather_dict['date%s'%slot]=format_date(weather.weaText(daily['time'][idx]).replace('-',' '))
+        except (ValueError,IndexError,KeyError,TypeError):continue
+        for field,target in (('temperature_2m_max','temp'),('temperature_2m_min','templow')):
+            try:dialog.weather_dict[target+str(slot)]=str(int(round(float(daily[field][idx]))))
+            except (ValueError,IndexError,KeyError,TypeError,OverflowError):pass
+        try:
+            code=daily['weather_code'][idx]
+            dialog.weather_dict['text%s'%slot]=weather.weaText(weather.wmoText(code))
+            dialog.weather_dict['picon%s'%slot]=weather.nigttime(weather.wmoPicon(code,False))
+        except (ValueError,IndexError,KeyError,TypeError):pass
+
+def today_index(cur,daily):
+    try:return list(daily.get('time') or []).index(str(cur.get('time',''))[:10])
+    except ValueError:return 0
+
+def has_second_page(dialog,unknown):
+    return any(dialog.weather_dict.get('date%s'%n,unknown)!=unknown for n in range(6,11))
+
+def _src(fn,sha,owner=None,mod=None):
+    # T43 may already have swapped the live code object. Read the original
+    # installed source in that case, not the generated code object's filename.
+    try:src=textwrap.dedent(inspect.getsource(fn))
+    except (OSError,TypeError):
+        path=Path(mod.__file__)
+        if path.suffix=='.pyc':path=path.with_suffix('.py')
+        raw=path.read_text()
+        tree=ast.parse(raw)
+        node=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name==owner) if owner else tree
+        method=next(n for n in node.body if isinstance(n,ast.FunctionDef) and n.name==fn.__name__)
+        src=textwrap.dedent(''.join(raw.splitlines(True)[method.lineno-1:method.end_lineno]))
+    if sha not in (hashlib.sha256(src.encode()).hexdigest(),hashlib.sha256(src.rstrip('\n').encode()).hexdigest()):raise ValueError('Unknown native weather implementation')
+    return src
+
+def _replace(src,a,b):
+    if src.count(a)!=1:raise ValueError('Native forecast anchor differs: '+a[:60])
+    return src.replace(a,b)
+
+def _code(fn,source,owner=None):
+    # Class context is mandatory: Python mangles self.__startShow to
+    # self._WeatherScreen__startShow. A standalone def silently loses it.
+    out={}
+    if owner:
+        source='class '+owner+':\n'+textwrap.indent(source,'    ')
+        exec(compile(source,'<Warder original forecast live activation>','exec'),{},out)
+        f=getattr(out[owner],'_'+owner+fn.__name__)
+    else:
+        exec(compile(source,'<Warder original forecast live activation>','exec'),{},out)
+        f=out[fn.__name__]
+    return f.__code__,f.__defaults__
+
+def install_forecast(weather,provider):
+    from .runtime_assets import motion_path
+    if getattr(weather,'_warder_forecast_version',0)==55:
+        weather.WeatherScreen._WeatherScreen__startShow.__globals__['_warder_bundled_motion']=motion_path
+        return
+    if weather.ENA_MSN:raise ValueError('Open-Meteo is not the active provider')
+    f=provider.openMeteo;w=weather.WeatherScreen._WeatherScreen__wakeup;s=weather.WeatherScreen._WeatherScreen__startShow
+    a=_src(f,_PROVIDER,mod=provider)
+    a=_replace(a,"def openMeteo(city, unit='C', days=6):","def openMeteo(city, unit='C', days=6, past_days=0):")
+    a=_replace(a,"+ '|' + str(days)","+ '|' + str(days) + ('|past='+str(past_days) if past_days else '')")
+    a=_replace(a,"min(int(days),10)","min(int(days),16)")
+    a=_replace(a,"d=get('https://api.open-meteo.com/v1/forecast?'","if past_days: p['past_days']=min(1,int(past_days))\n\t\td=get('https://api.open-meteo.com/v1/forecast?'")
+    b=_src(w,_WAKE,'WeatherScreen',weather)
+    b=_replace(b,"d = openMeteo(config.plugins.setupGlass17.par13.value if str(config.plugins.setupGlass17.par13.value).startswith(\"om|\") else config.plugins.setupGlass17.par13.getText(), self.units, 6)","d = _warder_forecast_fetch(config.plugins.setupGlass17.par13.value if str(config.plugins.setupGlass17.par13.value).startswith(\"om|\") else config.plugins.setupGlass17.par13.getText(), self.units)")
+    b=_replace(b,"if fileTime >= lt or os.path.getsize(XML_FILE) < 300:","if fileTime >= lt or os.path.getsize(XML_FILE) < 300 or not _warder_forecast_cache(XML_FILE):")
+    # Sunrise/sunset must still refer to today when the request contains yesterday.
+    b=_replace(b,"if sr: self.weather_dict['sunrise']=ignZero(weaText(sr[0]).split('T')[-1][:5])","ti=_warder_forecast_today(cur,daily)\n\t\t\tif ti < len(sr): self.weather_dict['sunrise']=ignZero(weaText(sr[ti]).split('T')[-1][:5])")
+    b=_replace(b,"if ss: self.weather_dict['sunset']=ignZero(weaText(ss[0]).split('T')[-1][:5])","if ti < len(ss): self.weather_dict['sunset']=ignZero(weaText(ss[ti]).split('T')[-1][:5])")
+    b=_replace(b,"self.weaTimer.stop()","_warder_forecast_prepare(self)\n\tself.weaTimer.stop()")
+    start=b.index('\t\t\tfor n in range(1,6):')
+    end=b.index('\t\texcept Exception as e:',start)
+    b=b[:start]+'\t\t\tif ENA_10: self.Yidx=0\n\t\t\t_warder_forecast_fill(self,cur,daily,fixDate)\n'+b[end:]
+    c=_src(s,_SHOW,'WeatherScreen',weather)
+    c=_replace(c,'path = config.plugins.setupGlass17.par39.value + "/animIconWeather/" + self.weather_dict[\'picon%s\' % x]', 'path = _warder_bundled_motion(self.weather_dict[\'picon%s\' % x], config.plugins.setupGlass17.par39.value + "/animIconWeather/" + self.weather_dict[\'picon%s\' % x])')
+    c=_replace(c,"if ENA_10:\n\t\tself.YTimer.start(1000*int(config.plugins.setupGlass17.par184.value))","if ENA_10 and _warder_forecast_second(self,UNKNOWN_STATE):\n\t\tself.YTimer.start(1000*int(config.plugins.setupGlass17.par184.value))")
+    # Compile all three before modifying any native running owner.
+    compiled=[(f,_code(f,a)),(w,_code(w,b,'WeatherScreen')),(s,_code(s,c,'WeatherScreen'))]
+    g=w.__globals__
+    g.update(_warder_forecast_fetch=lambda city,unit:fetch_forecast(weather,city,unit),
+             _warder_forecast_cache=lambda path:cache_matches(weather,path),
+             _warder_forecast_today=today_index,
+             _warder_forecast_fill=lambda dialog,cur,daily,fmt:fill_forecast(weather,dialog,cur,daily,fmt),
+             _warder_forecast_second=has_second_page,
+             _warder_forecast_prepare=lambda dialog:prepare_dialog(weather,dialog),_warder_bundled_motion=motion_path)
+    for fn,(code,defaults) in compiled:fn.__code__=code;fn.__defaults__=defaults
+    weather._warder_forecast_version=55
+
+def prepare_dialog(weather,d):
+    from .live_apply import _new_native_timer
+    want=bool(weather.config.plugins.setupGlass17.par143.value)
+    timer=getattr(d,'YTimer',None)
+    if timer is not None:timer.stop()
+    if want and timer is None:
+        d.YTimer,d.YTimer_conn=_new_native_timer(weather.eTimer,d._WeatherScreen__startShow)
+    d.Yidx=0
+    weather.ENA_10=want
+
+def refresh_forecast(module,session):
+    from .live_apply import _weather_dialogs
+    weather=import_module('Plugins.Extensions.setupGlass17.weather')
+    provider=import_module('Plugins.Extensions.setupGlass17.weaUtils')
+    install_forecast(weather,provider)
+    want=bool(module.config.plugins.setupGlass17.par143.value)
+    for d in _weather_dialogs(module,session):
+        if not isinstance(d,weather.WeatherScreen):continue
+        prepare_dialog(weather,d)
+    weather.ENA_10=want
+    # Inactive screens require no network work during setup. Their native
+    # onShow fetches the correct cached/requested date range on next open.

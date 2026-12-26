@@ -1,0 +1,172 @@
+"""Native paint-only refresh of picon choices and menu shortcuts."""
+from pathlib import Path
+from .runtime_misc import _renderers
+from importlib import import_module
+
+ASSETS={'marker','bouquet','next','picon_default','buttons/nopicon','piconWdef','icons/75'}
+SOURCE_KEYS={'par231','warderUserPicons.enabled','warderUserPicons.path'}
+MENU_KEYS={'par78','par85','warderSkinMainMenu.enabled'}
+PICON_RENDERERS={'g17RefTV','g17RefTV3','g17PicRef','g17PicRef2','g17satTV','g17provTV'}
+
+def _native_renderers(module,session,names):
+    for r in _renderers(module,session):
+        cls=type(r)
+        if cls.__name__ in names and cls.__module__=='Components.Renderer.'+cls.__name__:
+            if getattr(r,'instance',None) is not None:yield r
+
+def _list_owner(module,session):
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    owner=getattr(info,'servicelist',None)
+    return owner,getattr(owner,'servicelist',None)
+
+def _refresh_list(module,session):
+    """Reuse the existing C++ list's already installed native lookup. The
+    Warder wrapper reads the committed folder/preference on every call.
+    Do not setList(), setMode(), moveSelection(), reloadSkin() or touch keys."""
+    import Components.ServiceList as native
+    owner,c=_list_owner(module,session)
+    if c is None:
+        return # no live channel list; its next construction uses the native wrapper
+    if getattr(c,'instance',None) is None:return
+    method=getattr(c,'setMode',None)
+    code=getattr(method,'__code__',None)
+    names=set(getattr(code,'co_names',()))
+    callback=next((getattr(native,n,None) for n in ('getChannelSelectionPiconName','getPiconName')
+                   if n in names and getattr(getattr(native,n,None),'_warder_channel_picons',False)),None)
+    l=getattr(c,'l',None);setter=getattr(l,'setGetPiconNameFunc',None)
+    if callable(setter) and callback is not None and 'setGetPiconNameFunc' in names:
+        # Match the actual OpenATV native ServiceListLegacy method.
+        enable=getattr(getattr(module.config,'usage',None),'service_icon_enable',None)
+        if enable is None:raise ValueError('Native picon enable setting unavailable')
+        setter(callback if enable.value else None)
+    elif not any(getattr(getattr(native,n,None),'_warder_channel_picons',False)
+                 for n in ('getChannelSelectionPiconName','getPiconName')):
+        raise ValueError('Native channel picon lookup unavailable')
+    # The hidden channel list paints again when opened. Invalidate the
+    # existing widget if supported, without resetting selection/content.
+    invalidate=getattr(c.instance,'invalidate',None)
+    if callable(invalidate):
+        try:invalidate()
+        except TypeError:pass # some images expose only the region overload
+
+def apply_default_picons(module,session):
+    """Verify all 7 original copied default assets, then refresh only
+    owners actually displaying one of those assets. Never replace logos."""
+    from enigma import clearPixmapCache
+    base=Path(module.SKINPATH)
+    style=str(module.config.plugins.setupGlass17.par41.value)
+    if style not in ('Black','White'):raise ValueError('Native default picon style unavailable')
+    suffix='-wdef.png' if style=='White' else '-def.png'
+    originals={}
+    for n in ASSETS:
+        canonical=base/(n+'.png');variant=base/(n+suffix)
+        if not canonical.is_file() or not variant.is_file() or canonical.read_bytes()!=variant.read_bytes():
+            raise ValueError('Native default picon copy differs: '+n)
+        originals[str(canonical)]=str(variant)
+    clearPixmapCache()
+    for r in _native_renderers(module,session,PICON_RENDERERS):
+        path=originals.get(getattr(r,'pngname',None))
+        if path:r.instance.setPixmapFromFile(path)
+    d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    if d is not None:
+        def update(widget,path):
+            selected=originals.get(path)
+            item=d.get(widget)
+            if selected and item is not None and getattr(item,'instance',None) is not None:item.instance.setPixmapFromFile(selected)
+        update('g17picon',getattr(d,'pngnamePic',None))
+        update('picSat',getattr(d,'pngnamesat',None))
+        update('picProv',getattr(d,'pngname',None))
+        # Static second picon has a known active source. Rotating/weather
+        # animation callbacks own their own current frame; leave them alone.
+        G=module.config.plugins.setupGlass17
+        mode=str(G.par8.value)
+        if getattr(d,'enaProvSat',False):
+            if mode=='1':update('picProvSat',getattr(d,'pngnamesat',None))
+            elif mode=='2':update('picProvSat',getattr(d,'pngname',None))
+            elif mode=='3' and not G.par169.value:update('picProvSat',getattr(d,'pngnameWea',None))
+    _refresh_list(module,session)
+
+def apply_picon_source(module,session,keys):
+    """The native lookup remains authoritative, including its per-service
+    fallback and read-only user folder. Refresh only existing picon owners."""
+    own=bool(keys&{'warderUserPicons.enabled','warderUserPicons.path'})
+    if own:
+        enabled,path=module._warderSelectedPiconSource(module.config)
+        if enabled and (not path or not Path(path).is_dir()):raise ValueError('Vlastný priečinok piconov neexistuje')
+        from enigma import clearPixmapCache
+        clearPixmapCache()
+        for r in _native_renderers(module,session,{'g17RefTV','g17RefTV3','g17PicRef','g17PicRef2'}):
+            if isinstance(getattr(r,'nameCache',None),dict):r.nameCache.clear()
+            old=getattr(r,'pngname','')
+            r.pngname=''
+            # NumberZap overlay should never pop up after settings saved.
+            if type(r).__name__=='g17PicRef2':continue
+            if type(r).__name__ in ('g17RefTV','g17RefTV3') and getattr(r.source,'service',None) is None:continue
+            try:r.changed((r.CHANGED_DEFAULT,))
+            except Exception:
+                r.pngname=old
+                raise
+        d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+        if d is not None:
+            ref=session.nav.getCurrentlyPlayingServiceReference()
+            if ref is not None:
+                saved=(d.sname,d.pngnamePic)
+                try:
+                    d.sname='';d.pngnamePic=''
+                    d.showPicon(ref.toString())
+                except Exception:
+                    d.sname,d.pngnamePic=saved
+                    raise
+    _refresh_list(module,session)
+
+def _descriptor_function(item):
+    # OpenATV/Dreambox native descriptors expose the constructor's fnc
+    # as .function. Older compatible implementations may retain .fnc.
+    fn=getattr(item,'function',None)
+    return fn if fn is not None else getattr(item,'fnc',None)
+
+def apply_shortcuts(module,keys):
+    """Native descriptors are re-registered only for this plugin's own
+    extension shortcut. Main menu descriptor already evaluates configuration
+    on each invocation: never rescan plugins or run session-start callbacks."""
+    from Components.PluginComponent import plugins
+    descriptor=module.PluginDescriptor
+    if module.config.skin.primary_skin.value!='hd_glass17/skin.xml':raise ValueError('FullHDGlass not active')
+    if not any(_descriptor_function(x) is module.startSetup17 for x in plugins.getPlugins(descriptor.WHERE_MENU)):
+        raise ValueError('Native FullHDGlass main-menu descriptor unavailable')
+    if 'par78' not in keys:return
+    where=descriptor.WHERE_EXTENSIONSMENU
+    current=[x for x in plugins.getPlugins(where) if _descriptor_function(x) is module.main17]
+    G=module.config.plugins.setupGlass17
+    wanted=None if str(G.par78.value)=='n' else G.par78.getText()+' (FullHDGlass)'
+    if len(current)==(0 if wanted is None else 1) and (wanted is None or current[0].name==wanted):return
+    if not callable(getattr(plugins,'removePlugin',None)) or not callable(getattr(plugins,'addPlugin',None)):
+        raise ValueError('Native extension registry unavailable')
+    new=descriptor(name=wanted,where=where,fnc=module.main17,needsRestart=False) if wanted is not None else None
+    if new is not None:
+        path=(getattr(current[0],'path',None) if current else None) or module.PLUGINPATH
+        if callable(getattr(new,'updateIcon',None)):new.updateIcon(path)
+        elif hasattr(new,'path'):new.path=path
+    removed=[]
+    try:
+        for x in current:plugins.removePlugin(x);removed.append(x)
+        if new is not None:plugins.addPlugin(new)
+    except Exception:
+        if new is not None and any(x is new for x in plugins.getPlugins(where)):
+            plugins.removePlugin(new)
+        for x in removed:plugins.addPlugin(x)
+        raise
+    actual=[x for x in plugins.getPlugins(where) if _descriptor_function(x) is module.main17]
+    if len(actual)!=(0 if wanted is None else 1) or (wanted is not None and actual[0].name!=wanted):
+        raise ValueError('Native extension shortcut did not update')
+
+def recover_shortcuts(module):
+    """Apply the already saved T28 choice on the next settings opening."""
+    apply_shortcuts(module,{'par78'})
+    pending=dict(getattr(module,'_warder_config_pending',{}))
+    reasons=dict(getattr(module,'_warder_config_pending_reasons',{}))
+    for k in MENU_KEYS:
+        pending.pop(k,None);reasons.pop(k,None)
+    module._warder_config_pending=pending
+    module._warder_config_pending_reasons=reasons
+    module._warder_live_pending_restart=bool(pending)

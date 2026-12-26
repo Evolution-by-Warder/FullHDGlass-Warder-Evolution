@@ -1,0 +1,131 @@
+"""Live native switch icons and scoped animations, no GUI reload."""
+from pathlib import Path
+from xml.etree import ElementTree as ET
+import copy
+SWITCH_KEYS={'par190'}
+ANIM_KEYS={'par161','par162','par163','par164','par165','par166','par167','par203'}
+EXTRA_ANIM_KEYS=ANIM_KEYS-{'par165','par166'}
+BITRATE_KEYS={'par2','par189'}
+
+def _switch_xml(after):
+    root=ET.fromstring(after)
+    expected={'menu_on':'hd_glass17/sv-on.png','menu_off':'hd_glass17/sv-off.png'}
+    current={x.get('name'):x.get('filename') for n in root.findall('switchpixmap')
+             for x in n.findall('pixmap') if x.get('name') in expected}
+    return expected,current
+
+def apply_switch_icons(module,after):
+    """The actual Dreambox One bytecode requires BOTH the system graphic
+    flag and the native menu_on/menu_off registry. Make the skin's explicit
+    On/Off choice drive that matching system display setting as well."""
+    import skin
+    from Components.config import ConfigBoolean,ConfigYesNo,configfile
+    from Tools.LoadPixmap import LoadPixmap
+    if module.config.skin.primary_skin.value!='hd_glass17/skin.xml':raise ValueError('FullHDGlass not active')
+    wanted=bool(module.config.plugins.setupGlass17.par190.value)
+    expected,current=_switch_xml(after)
+    if wanted and current!=expected:raise ValueError('Native On/Off icon XML not activated')
+    if not wanted and current:raise ValueError('Native On/Off icon XML still active')
+    code=getattr(ConfigBoolean.getMulti,'__code__',None)
+    names=set(getattr(code,'co_names',()))
+    registry=getattr(skin,'switchPixmap',None)
+    if not {'switchPixmap','boolean_graphic','graphic'}<=names or not isinstance(registry,dict):
+        raise ValueError('Native checkbox pixmap registry not available on this image')
+    setting=getattr(module.config.usage,'boolean_graphic',None)
+    if setting is None or not callable(getattr(setting,'save',None)):raise ValueError('System graphic setting unavailable')
+    prepared={}
+    if wanted:
+        for key,filename in expected.items():
+            src=Path(module.SKINPATH)/Path(filename).name
+            if not src.is_file():raise ValueError('Native On/Off icon missing')
+            image=LoadPixmap(path=str(src))
+            if image is None:raise ValueError('Native On/Off icon cannot be loaded')
+            prepared[key]=image
+    old={key:registry[key] for key in expected if key in registry};prior=setting.value
+    try:
+        if wanted:registry.update(prepared)
+        else:
+            for key in expected:registry.pop(key,None)
+        setting.value=wanted
+        # The real native rendering entry point must now choose the correct
+        # result for both values, not just report a changed configuration.
+        expected_type='pixmap' if wanted else 'text'
+        for val in (True,False):
+            probe=ConfigYesNo(default=val)
+            if probe.getMulti(False)[0]!=expected_type:
+                raise ValueError('Native checkbox rendering did not change')
+        if prior!=wanted:
+            setting.save();configfile.save()
+    except Exception:
+        for key in expected:registry.pop(key,None)
+        registry.update(old)
+        if setting.value!=prior:
+            setting.value=prior;setting.save();configfile.save()
+        raise
+
+def recover_switch_icons(module):
+    """Apply the already stored choice once on first T31 opening."""
+    if getattr(module,'_warder_switch_t31_ready',False):return
+    if module.config.skin.primary_skin.value!='hd_glass17/skin.xml':return
+    if not getattr(module,'ENA_ONOFF',False):return
+    raw=Path(module.SKINXML).read_bytes()
+    expected,current=_switch_xml(raw)
+    wanted=bool(module.config.plugins.setupGlass17.par190.value)
+    if (wanted and current!=expected) or (not wanted and current):
+        # The original native skin-only function owns persistence. It is
+        # idempotent on an already matching XML and never reloads the GUI.
+        module.setONOFF()
+        raw=Path(module.SKINXML).read_bytes()
+    apply_switch_icons(module,raw)
+    module._warder_switch_t31_ready=True
+    pending=dict(getattr(module,'_warder_config_pending',{}))
+    reasons=dict(getattr(module,'_warder_config_pending_reasons',{}))
+    pending.pop('par190',None);reasons.pop('par190',None)
+    module._warder_config_pending=pending
+    module._warder_config_pending_reasons=reasons
+    module._warder_live_pending_restart=bool(pending)
+
+def prepare_bitrate_engine(module):
+    """Match the canonical startup selection, preparing without changing
+    any live measurement until its native owner has released it."""
+    wanted=bool(module.config.plugins.setupGlass17.par189.value) and module.chckBtr()
+    if not wanted:return False,False,None
+    from Plugins.Extensions.BitrateViewer.bitratecalc import eBitrateCalculator
+    api2=False
+    try:
+        f=Path(module.PYTHONPATH)/'Plugins/Extensions/BitrateViewer/plugin.py'
+        api2='eBitrateCalculator(vpid, dvbnamespace' in f.read_text()
+    except OSError:pass # exact native fallback
+    return True,api2,eBitrateCalculator
+
+def activate_bitrate_engine(module,prepared):
+    enabled,api2,factory=prepared
+    module.ENAEBTR=enabled;module.ENAEBTR2=api2
+    if factory is not None:module.eBitrateCalculator=factory
+
+def refresh_animation_screens(module,session,after,keys):
+    """The old animation callbacks apply only at native widget creation.
+    Recreate only the owning persistent screen via its proven native reload;
+    future menus are naturally built with saved config and original styles."""
+    from .live_apply import _registry_plan,apply_xml,_skin_names,MENU_SCREENS,_signature
+    if not getattr(module,'ENA_ANIM',False):raise ValueError('Native widget animations not supported by this image')
+    names=set()
+    G=module.config.plugins.setupGlass17
+    if keys&{'par161','par162'} and not bool(G.par4.value):names.add('InfoBar')
+    if keys&{'par161','par166'}:names.add('ChannelSelection')
+    if keys&{'par161','par165'}:
+        for d in getattr(session,'allDialogs',()):
+            names|=_skin_names(d)&MENU_SCREENS
+    if not names:return
+    plan,registry=_registry_plan(module,after,names)
+    from .live_apply import _xml
+    raw,_=_xml(after)
+    for name in names:
+        if name not in raw or name not in registry:continue
+        if name in plan:continue
+        old,path=registry[name]
+        if Path(path).resolve()!=Path(module.SKINXML).resolve().parent:raise ValueError('Native animation owner not registered')
+        new=copy.deepcopy(raw[name])
+        if 'resolution' not in new.attrib and 'resolution' in old.attrib:new.set('resolution',old.get('resolution'))
+        plan[name]=((old,path),(new,path))
+    apply_xml(plan,registry,session)

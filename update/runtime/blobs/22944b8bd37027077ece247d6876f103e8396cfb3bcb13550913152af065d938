@@ -1,0 +1,169 @@
+"""Scoped native settings which previously waited for Enigma2 restart."""
+from pathlib import Path
+from importlib import import_module
+from xml.etree import ElementTree as ET
+import copy, hashlib, inspect, textwrap, sys
+
+RECORD_MODULE='Components.Converter.g17ConditionalShowHide'
+NUMBER_MODULE='Components.Converter.g17ServiceNum'
+MISC_KEYS={'par47','par114','par126','par48','par141'}
+_RECORD_SHA={
+    'calcVisibility':'9b26ec39f2fcaa9a9bc53e499afac3c12c55a22d5742f8a16f05f34674a46b2b',
+    'changed':'f6acb71ea1831ddb9fe80bc4877e7107fad1e898f0e8ef088b49c05a1d6595f8',
+    'connectDownstream':'169757bfaab6d306216b783258e99f9d622998985df5dc4e2f72a61b177a3433'
+}
+
+def _renderers(module,session):
+    """Only existing native owners and their renderer/source chains."""
+    dialogs=list(getattr(session,'allDialogs',()))
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    dialogs.extend((info,getattr(info,'servicelist',None),getattr(info,'g17dialog',None),
+                    getattr(info,'g17dialogUser',None),getattr(module,'G17_EXTRAINFO_INSTANCE',None),
+                    getattr(getattr(module,'keyManage',None),'dialogKey',None),
+                    getattr(session,'current_dialog',None)))
+    dialogs.extend(r[0] for r in getattr(session,'dialog_stack',()) if r)
+    seen=set()
+    for d in dialogs:
+        for r in getattr(d,'renderer',()):
+            if id(r) not in seen:
+                seen.add(id(r));yield r
+
+def _converters(module,session,cls):
+    seen=set()
+    for r in _renderers(module,session):
+        item=getattr(r,'source',None)
+        while item is not None and id(item) not in seen:
+            seen.add(id(item))
+            if isinstance(item,cls):yield item
+            item=getattr(item,'source',None)
+
+def _hide_record(c):
+    if c.blink:
+        c.stopBlinking() # native stop and hide all connected recording widgets
+    else:
+        for r in c.downstream_elements:r.visible=False
+
+def install_recording():
+    """The shipped converter used to return early when disabled, even with
+    a running blink timer. Its native constructor also ignored the setting.
+    Correct both paths in this process without touching RecordState itself."""
+    mod=import_module(RECORD_MODULE);cls=mod.g17ConditionalShowHide
+    if getattr(cls,'_warder_record_live',False):return cls
+    methods={}
+    for name,h in _RECORD_SHA.items():
+        fn=getattr(cls,name)
+        src=textwrap.dedent(inspect.getsource(fn))
+        if hashlib.sha256(src.encode()).hexdigest()!=h:raise ValueError('Unknown recording-icon converter')
+        methods[name]=fn
+    def enabled():return bool(mod.config.plugins.setupGlass17.par114.value)
+    def calc(self):
+        return methods['calcVisibility'](self) if enabled() else False
+    def changed(self,what):
+        if enabled():return methods['changed'](self,what)
+        _hide_record(self)
+    cls.calcVisibility=calc
+    cls.changed=changed
+    cls._warder_record_live=True
+    return cls
+
+def apply_recording(module,session):
+    cls=install_recording()
+    for c in _converters(module,session,cls):
+        c.changed((c.CHANGED_DEFAULT,))
+
+def apply_mute(module,session,after):
+    """Use the original immutable Mute variant and reload only its native
+    window. No global cache invalidation or volume state changes."""
+    from .live_apply import _registry_plan,apply_xml,_skin_names
+    import skin
+    G=module.config.plugins.setupGlass17
+    base=Path(module.SKINPATH)
+    filename='mute-1.png' if G.par47.value else 'mute-2.png'
+    selected=base/filename;copied=base/'mute.png'
+    if not selected.is_file() or not copied.is_file():raise ValueError('Native Mute artwork missing')
+    if selected.read_bytes()!=copied.read_bytes():raise ValueError('Native Mute artwork was not saved')
+    plan,registry=_registry_plan(module,after,{'Mute'})
+    old,path=registry['Mute']
+    raw=ET.fromstring(after)
+    matches=raw.findall("screen[@name='Mute']")
+    if len(matches)!=1:raise ValueError('Native Mute layout unavailable')
+    target=copy.deepcopy(matches[0])
+    nodes=target.findall("ePixmap[@pixmap='hd_glass17/mute.png']")
+    if len(nodes)!=1:raise ValueError('Native Mute pixmap unavailable')
+    nodes[0].set('pixmap',str(selected))
+    if 'resolution' not in target.attrib and 'resolution' in old.attrib:target.set('resolution',old.get('resolution'))
+    if not hasattr(session,'allDialogs'):raise ValueError('Native Mute dialog registry unavailable')
+    # A true native reload reads a new path even if the generic file was
+    # already cached. Preserve the native screen and its recorded state.
+    plan={'Mute':((old,path),(target,path))}
+    apply_xml(plan,registry,session)
+
+def apply_number_mode(module,session):
+    """Reuse the actual old static numbering implementation when needed.
+    New converters also read the current flag. No channel change or list
+    rebuild; invalidate only the existing number converters."""
+    mod=sys.modules.get(NUMBER_MODULE)
+    if mod is None:return # subsequent native import reads committed config
+    cls=mod.g17ServiceNum;wanted=str(module.config.plugins.setupGlass17.par126.value)=='0'
+    owners=list(_converters(module,session,cls))
+    if not hasattr(mod,'ENA_S'):raise ValueError('Native channel-number mode unavailable')
+    oldmode=mod.ENA_S
+    prior=[(c,{n:(hasattr(c,n),getattr(c,n,None)) for n in ('allChBq','lastService','lastNum','count')}) for c in owners]
+    try:
+        mod.ENA_S=wanted
+        table=None
+        if wanted and owners:
+            # One detached native converter builds the exact original
+            # read-only TV/radio channel reference table once.
+            table=cls('Number').allChBq
+            if not isinstance(table,dict):raise ValueError('Native static channel numbers unavailable')
+        for c in owners:
+            if wanted:c.allChBq=table
+            c.lastService=None;c.lastNum='';c.count=0
+            c.changed((c.CHANGED_DEFAULT,))
+    except Exception:
+        mod.ENA_S=oldmode
+        for c,values in prior:
+            for n,(exists,value) in values.items():
+                if exists:setattr(c,n,value)
+                elif hasattr(c,n):delattr(c,n)
+            try:c.changed((c.CHANGED_DEFAULT,))
+            except Exception:pass
+        raise
+
+def satellite_names(module):
+    """Use the same native configured file and orbital notation as init."""
+    G=module.config.plugins.setupGlass17
+    source=Path(str(G.par141.value)+'satellites.xml')
+    table={}
+    for s in ET.parse(source).getroot().findall('sat'):
+        name=s.get('name');pos=s.get('position')
+        if not name or not pos:continue
+        pos='%s.%s'%(pos[:-1],pos[-1:])
+        pos=pos[1:]+'W' if pos.startswith('-') else pos+'E'
+        if pos.startswith('.'):pos='0'+pos
+        if not module.ISP38:name=name.encode('utf-8')
+        table[pos]=str(name)
+    return table
+
+def apply_satellite_names(module,session):
+    G=module.config.plugins.setupGlass17
+    wanted=bool(G.par48.value)
+    old=module.allSat
+    table=old if wanted else satellite_names(module)
+    d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    try:
+        module.allSat=table
+        if d is None:return
+        if d.session is not session:raise ValueError('Native tuner display owner unavailable')
+        service=session.nav.getCurrentService()
+        if service is None:return
+        fi=service.frontendInfo()
+        data=fi and fi.getAll(False) or {}
+        # Refresh the currently playing satellite service only. The native
+        # next tune handles every other service in the usual way.
+        if str(data.get('tuner_type')) in ('DVB-S','DVB-S2','0') or 'orbital_position' in data:
+            d.setTunerInfo(service)
+    except Exception:
+        module.allSat=old
+        raise

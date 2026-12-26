@@ -1,0 +1,271 @@
+"""Preserve original Warder menu art with the modern image's actual menu engine."""
+from pathlib import Path
+from functools import wraps
+from types import MethodType
+from importlib import import_module
+from xml.etree import ElementTree as ET
+import copy
+from .runtime_misc import _renderers
+
+GRID={'Icons':'AllMenuIcons','Icons Right':'AllMenuIconsRight','Icons Bar':'BarMenuIcons'}
+TUNER_KEYS={'par104','par105','par106','par107','par108','par112','par113','par139'}
+
+def refresh_tuners(module,session):
+    """The original native tuner renderer reads all eight settings on every
+    redraw. Redraw it now instead of waiting for a tune/recording event."""
+    for r in _renderers(module,session):
+        cls=type(r)
+        if cls.__name__=='g17TunersLabel' and cls.__module__=='Components.Renderer.g17TunersLabel' and getattr(r,'instance',None) is not None:
+            r.re_changed()
+
+def next_index(index,count,direction,bar=False):
+    if count<=0:return 0
+    delta={'left':-1,'right':1,'up':-1 if bar else -4,'down':1 if bar else 4,'pageUp':-7 if bar else -16,'pageDown':7 if bar else 16}[direction]
+    n=index+delta
+    return count-1 if n<0 else 0 if n>=count else n
+
+def slots(index,count,bar):
+    start=index-3 if bar else (index//16)*16
+    return tuple(n if 0<=n<count else None for n in range(start,start+(7 if bar else 16)))
+
+def grid_xml(root):
+    """The original AllMenuIcons/Right/Bar geometry is retained. A tiny
+    off-screen native Listbox preserves the actual menu selection source,
+    and a native menuimage widget preserves its normal selection callback."""
+    root=copy.deepcopy(root);root.set('name','WarderNativeIconMenu');root.set('flags','wfNoBorder');root.set('position','0,0')
+    # Original 177x177 viewport received legacy 177px artwork. The
+    # current downloadable icon pack contains much larger PNGs.
+    # Fit the whole original image instead of cropping its top-left.
+    for node in root.findall('widget'):
+        if (node.get('name') or '').startswith('Ico'):
+            node.set('scale','1');node.set('alphatest','blend')
+    h=ET.SubElement(root,'widget',source='menu',render='Listbox',position='1930,0',size='10,10',zPosition='-5',transparent='1',scrollbarMode='showNever')
+    c=ET.SubElement(h,'convert',type='TemplatedMultiContent')
+    c.text='{"template":[MultiContentEntryText(pos=(0,0),size=(10,10),text=0)],"fonts":[gFont("Regular",8)],"itemHeight":10}'
+    ET.SubElement(root,'widget',name='menuimage',position='1930,20',size='1,1',zPosition='-5',transparent='1')
+    return root
+
+def _asset(module,key,empty=False):
+    base=Path(module.SKINPATH)
+    data=Path(str(module.config.plugins.setupGlass17.par39.value))
+    number=str(module.config.plugins.setupGlass17.par69.value)
+    if not key or Path(key).name!=key or '/' in key or '\\' in key:key='undefined'
+    name=('empty' if empty else key)+'.png'
+    candidates=[data/'menuIcons'/number/name]
+    if not empty:candidates.append(data/'menuIconsBig'/name)
+    candidates.append(base/'menu'/name)
+    for f in candidates:
+        if f.is_file():return str(f)
+    if not empty:
+        f=base/'menu'/'undefined.png'
+        if f.is_file():return str(f)
+    return ''
+
+def _rows(source):
+    return tuple(source.list or ())
+
+def _draw(screen,module,native):
+    if not getattr(screen,'_warder_grid_ready',False):return
+    s=screen['menu'];rows=_rows(s);count=len(rows);index=s.getSelectedIndex()
+    bar=screen._warder_grid_mode=='Icons Bar'
+    for i,n in enumerate(slots(index,count,bar),1):
+        icon=screen['Ico'+str(i)];label=screen['Description'+str(i)]
+        if n is None:
+            label.setText('')
+            pic=_asset(module,'empty',True) if not bar and module.config.plugins.setupGlass17.par60.value else ''
+        else:
+            row=rows[n];label.setText(str(row[native.WIDGET_TEXT]))
+            pic=_asset(module,str(row[native.WIDGET_KEY]))
+        if pic and getattr(icon,'instance',None) is not None:
+            # Load once per visible slot/file revision. Scrolling should
+            # never re-decode all of the large icons on the same page.
+            try:
+                st=Path(pic).stat();fingerprint=(id(icon.instance),pic,st.st_mtime_ns,st.st_size)
+            except OSError:fingerprint=(id(icon.instance),pic)
+            if getattr(icon,'_warder_art',None)!=fingerprint:
+                icon.instance.setScale(1)
+                icon.instance.setPixmapFromFile(pic)
+                icon._warder_art=fingerprint
+            icon.show()
+        else:icon.hide()
+    if not bar:
+        screen['Page'].setText('%d / %d'%(index//16+1,max(1,(count+15)//16)))
+        from enigma import ePoint
+        if count:
+            x,y=screen._warder_grid_positions[index%16]
+            for name in ('selection_frame','selection_frame1'):
+                screen[name].instance.move(ePoint(x,y));screen[name].show()
+        else:
+            for name in ('selection_frame','selection_frame1'):screen[name].hide()
+
+class GridAnimation:
+    """Original optional icon collapse (3px/20ms), only on physical OK.
+    The native menu still executes the selected action exactly once.
+    Closing, hiding or changing selection cancels the scoped animation.
+    """
+    def __init__(self,screen,module,native):
+        self.screen=screen;self.module=module;self.native=native
+        self.active=False;self.timer=None
+    def press(self):
+        screen=self.screen
+        G=self.module.config.plugins.setupGlass17
+        if not screen._warder_grid_ready or not getattr(getattr(G,'par63',None),'value',False) or getattr(screen,'sortMode',False):return 0
+        if self.active:return 1
+        source=screen['menu'];row=source.getCurrent()
+        if not row:return 0
+        index=source.getSelectedIndex()
+        slot=4 if screen._warder_grid_mode=='Icons Bar' else index%16+1
+        icon=screen['Ico'+str(slot)];label=screen['Description'+str(slot)]
+        if getattr(icon,'instance',None) is None:return 0
+        from enigma import eTimer
+        try:
+            point=icon.instance.position();size=icon.instance.size()
+            self.x,self.y=point.x(),point.y()
+            self.w,self.h=size.width(),size.height()
+            if self.h<=0 or self.w<=0:return 0
+            self.icon=icon.instance;self.label=label
+            self.row=row;self.slot=slot;self.yoff=0
+            if self.timer is None:
+                self.timer=eTimer();self.timer.callback.append(self.tick)
+            label.setText(self.module._('Starting'))
+            self.active=True;self.timer.start(10,True)
+            return 1
+        except Exception:
+            self.cancel()
+            return 0
+    def selection_changed(self):
+        if self.active and self.screen['menu'].getCurrent()!=self.row:self.cancel()
+    def tick(self):
+        if not self.active:return
+        try:
+            if self.screen['menu'].getCurrent()!=self.row:
+                self.cancel();return
+            self.yoff+=3
+            if self.yoff>self.h:
+                self.cancel()
+                self.screen.okbuttonClick()
+                return
+            from enigma import ePoint,eSize
+            self.icon.resize(eSize(self.w,max(0,self.h-self.yoff)))
+            self.icon.move(ePoint(self.x,self.y+self.yoff))
+            self.timer.start(20,True)
+        except Exception:
+            self.cancel()
+            raise
+    def cancel(self):
+        if self.timer is not None:self.timer.stop()
+        if not self.active:return
+        self.active=False
+        from enigma import ePoint,eSize
+        self.icon.move(ePoint(self.x,self.y));self.icon.resize(eSize(self.w,self.h))
+        self.label.setText(str(self.row[self.native.WIDGET_TEXT]))
+    def dispose(self):
+        self.cancel()
+        if self.timer is not None:
+            if self.tick in self.timer.callback:self.timer.callback.remove(self.tick)
+            self.timer=None
+
+def install_native_menu(module):
+    """Only on the verified OpenATV native Menu shape; never replace the
+    system Menu.py or duplicate the original action/PIN/plugin handlers."""
+    def unavailable(reason):
+        module._warder_icon_menu_ready=False
+        print('[Warder native menu] unavailable:',reason)
+        try:Path('/tmp/Warder-Menu-State.txt').write_text('UNAVAILABLE '+reason+'\n')
+        except OSError:pass
+        return False
+    if not getattr(module,'isATV',False):return unavailable('Not OpenATV')
+    native=import_module('Screens.Menu')
+    cls=native.Menu
+    if getattr(cls,'_warder_icon_menu_adapter_version',0)==37:
+        module._warder_icon_menu_ready=True;return True
+    if not all(hasattr(native,n) for n in ('WIDGET_TEXT','WIDGET_KEY','WIDGET_IMAGE')):return unavailable('Missing native row constants')
+    if not all(callable(getattr(cls,n,None)) for n in ('keyUp','keyDown','keyPageUp','keyPageDown','okbuttonClick','selectionChanged')):return unavailable('Missing native navigation methods')
+    original=cls.__init__
+    if getattr(cls,'_warder_icon_menu_adapter_version',0)in (33,34,35):
+        original=original.__wrapped__
+    # Verify the original controller exposes its actual list/menu state.
+    if not {'menuList','skinName','selectionChanged'}<=set(getattr(original,'__code__',None).co_names):return unavailable('Unexpected native Menu constructor')
+    import skin
+    if not all(name in skin.domScreens for name in GRID.values()):return unavailable('Missing original grid skin definitions')
+    for name in GRID.values():
+        node,path=skin.domScreens[name]
+        if Path(path).resolve()!=Path(module.SKINXML).resolve().parent:return unavailable('Grid definition belongs to another skin: '+name)
+    from Components.ActionMap import ActionMap
+    @wraps(original)
+    def init(self,*a,**kw):
+        original(self,*a,**kw)
+        if module.config.skin.primary_skin.value!='hd_glass17/skin.xml':return
+        mode=str(module.config.plugins.setupGlass17.par7.value)
+        if mode not in GRID or type(self) is not cls:return
+        source=self['menu']
+        if not all(callable(getattr(source,k,None)) for k in ('getSelectedIndex','setIndex')) or 'menuimage' not in self:return
+        from Components.Pixmap import Pixmap
+        from Components.Sources.StaticText import StaticText
+        node,_=skin.domScreens[GRID[mode]]
+        root=grid_xml(node)
+        self._warder_grid_mode=mode;self._warder_grid_ready=False
+        positions=[]
+        for i in range(1,8 if mode=='Icons Bar' else 17):
+            self['Ico'+str(i)]=Pixmap()
+            self['Description'+str(i)]=StaticText('')
+            pos=root.find("widget[@name='Ico%d']"%i).get('position')
+            positions.append(tuple(map(int,pos.split(','))))
+        self._warder_grid_positions=positions
+        if mode!='Icons Bar':
+            self['Page']=StaticText('')
+            self['selection_frame']=Pixmap();self['selection_frame1']=Pixmap()
+        self.skin=ET.tostring(root,encoding='unicode')
+        self.skinName=['WarderNativeIconMenu']
+        # One's native Menu (not its MenuHorizontal subclass) has no
+        # keyLeft/keyRight. Bind the real NavigationActions context for
+        # this screen only, leaving native list, OK, PIN and sort intact.
+        def move(direction):
+            if not self._warder_grid_ready:return 0
+            if getattr(self,'_warder_icon_animation',None) and self._warder_icon_animation.active:return 1
+            count=len(_rows(source))
+            if not count:return 1
+            self.currentIndex=source.getSelectedIndex()
+            source.setIndex(next_index(self.currentIndex,count,direction,mode=='Icons Bar'))
+            if getattr(self,'sortMode',False) and getattr(self,'selectedEntry',None) is not None:self.moveAction()
+            _draw(self,module,native)
+            return 1
+        self['warderGridNavigation']=ActionMap(['NavigationActions'],{
+            d:(lambda d=d:move(d)) for d in ('left','right','up','down','pageUp','pageDown')},-2)
+        animation=GridAnimation(self,module,native)
+        self._warder_icon_animation=animation
+        self['warderGridOK']=ActionMap(['OkCancelActions'],{'ok':animation.press},-2)
+        def redraw():
+            animation.selection_changed()
+            _draw(self,module,native)
+        # Native Screen.createGUIScreen on the receiver (1fbae8f) executes
+        # non-bound objects as skin applet code, not as Python callbacks.
+        # Both lifecycle callbacks must therefore be real bound methods.
+        def ready(owner):
+            owner._warder_grid_ready=True;redraw()
+            try:Path('/tmp/Warder-Menu-State.txt').write_text('DISPLAYED '+mode+' '+str(len(_rows(source)))+' entries\n')
+            except OSError:pass
+        def close(owner):
+            owner._warder_grid_ready=False
+            animation.dispose()
+            for seq in (source.onSelectionChanged,getattr(source,'onListUpdated',[])):
+                if redraw in seq:seq.remove(redraw)
+        source.onSelectionChanged.append(redraw)
+        if hasattr(source,'onListUpdated'):source.onListUpdated.append(redraw)
+        self.onLayoutFinish.append(MethodType(ready,self));self.onHide.append(animation.cancel);self.onClose.append(MethodType(close,self))
+    cls.__init__=init
+    cls._warder_icon_menu_adapter=True;cls._warder_icon_menu_adapter_version=37
+    module._warder_icon_menu_ready=True
+    try:Path('/tmp/Warder-Menu-State.txt').write_text('READY native Menu / NavigationActions\n')
+    except OSError:pass
+    return True
+
+def apply_menu_registry(module,after):
+    """A freshly opened native Menu reads the new definitions. Do not
+    rebuild its still-open ancestor under the settings dialog."""
+    from .live_apply import _registry_plan,MENU_SCREENS
+    if str(module.config.plugins.setupGlass17.par7.value) in GRID:
+        if not getattr(module,'_warder_icon_menu_ready',False):raise ValueError('Native icon menu adapter unavailable')
+        return
+    plan,registry=_registry_plan(module,after,MENU_SCREENS)
+    for n,(_,new) in plan.items():registry[n]=new
