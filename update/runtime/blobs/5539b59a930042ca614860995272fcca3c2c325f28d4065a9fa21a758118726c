@@ -1,0 +1,192 @@
+"""Reuse native complete-package installation for authenticated frame ZIPs."""
+import os,stat,tempfile,shutil,threading,hashlib
+from queue import Queue,Empty
+def same_png(destination,name,digest):
+    """Read only bounded regular files; do not follow a symlink."""
+    if os.path.basename(name)!=name or not name.endswith('.png'):
+        return False
+    try:
+        # Non-blocking prevents an accidental FIFO/device from hanging the worker.
+        fd=os.open(os.path.join(destination,name),os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+        with os.fdopen(fd,'rb') as f:
+            before=os.fstat(f.fileno())
+            if not stat.S_ISREG(before.st_mode) or not 0<before.st_size<=512*1024:
+                return False
+            b=f.read(512*1024+1)
+            after=os.fstat(f.fileno())
+            if (before.st_size,before.st_mtime_ns,before.st_ino)!=(after.st_size,after.st_mtime_ns,after.st_ino):
+                return False
+            return len(b)==before.st_size and hashlib.sha256(b).hexdigest()==digest
+    except (OSError,ValueError):
+        return False
+
+def install_group(jobs, destination, wanted, fetch, install, progress=None, selective=None, full_part=None, stats=None):
+    jobs = sorted(jobs, key=lambda j: j['part_index'])
+    if not os.path.isabs(destination) or os.path.islink(destination) or (not os.path.isdir(destination)):
+        raise ValueError('unsafe Warder destination')
+    first = jobs[0]
+    group = lambda j: (j['selector_id'], j['family'], j['resolution'], j.get('orbital_position'))
+    n = first['part_count']
+    if type(n) is not int or not 1 <= n <= 32 or len(jobs) != n or ([j['part_index'] for j in jobs] != list(range(n))) or any((group(j) != group(first) or j['part_count'] != n for j in jobs)):
+        raise ValueError('incomplete logical package')
+    if len({j['sha256'] for j in jobs}) != n:
+        raise ValueError('duplicate logical package part')
+    sizes = [j['bytes'] for j in jobs]
+    if any((j.get('frame_archive') for j in jobs)):
+        from .warder_frame_archives import limit
+        if not all((j.get('frame_archive') and type(j['bytes']) is int and (0 < j['bytes'] <= limit(j['style'])) for j in jobs)):
+            raise ValueError('invalid bounded frame part size')
+    elif any((type(x) is not int or not 0 < x <= 128 * 1024 ** 2 for x in sizes)):
+        raise ValueError('invalid bounded part size')
+    already=set()
+    if selective is not None:
+        # Only the framed bouquet-sync path supplies selective. Other download
+        # and replace-all modes retain their existing behavior.
+        available=set()
+        expected={}
+        for job in jobs:
+            names=set(job["files"])
+            if available & names:
+                raise ValueError('overlapping service reference in signed logical package')
+            available.update(names)
+            expected.update({name:job["files"][name] for name in names.intersection(wanted)})
+        already={name for name,digest in expected.items() if same_png(destination,name,digest)}
+        wanted=set(wanted).difference(already)
+        if not wanted.intersection(available):
+            if stats is not None:
+                stats.update(already=already,written=set())
+            if progress is not None:progress(1,1)
+            return already,available
+    if selective is None:
+        estimated=sum(sizes)
+        needed=int(estimated*2.2)+74*1024**2
+        weights=sizes
+        full=[True]*n
+    else:
+        # Count only wanted signed identities, not the size of entire ZIPs.
+        counts=[len(set(j["files"]).intersection(wanted)) for j in jobs]
+        full=[bool(count and full_part and full_part(j,count)) for j,count in zip(jobs,counts)]
+        # At most one archive is staged at a time; hash-verified wanted members
+        # and their replaced files share the same transaction directory.
+        selected_max=sum(min(size,count*512*1024) for size,count in zip(sizes,counts))
+        needed=max([size for size,whole in zip(sizes,full) if whole] or [0])+2*selected_max+74*1024**2
+        weights=counts
+    total_weight=sum(weights)
+    if shutil.disk_usage(destination).free < needed:
+        raise ValueError('insufficient destination space for complete Warder package')
+    work = tempfile.mkdtemp(prefix='.warder-group-', dir=destination)
+    stage = os.path.join(work, 'new')
+    backup = os.path.join(work, 'previous')
+    os.mkdir(stage)
+    os.mkdir(backup)
+    installed = set()
+    available = set()
+    committed = []
+    moved = []
+    preserve_work = False
+    completed_weight = 0
+    try:
+        for i, job in enumerate(jobs):
+            archive = os.path.join(work, 'part.zip')
+            def report(done,total,idx=i):
+                if progress is not None:
+                    # For adaptive transfers, use the actual fraction of each
+                    # part's transfer or selected PNGs, not undeclared full bytes.
+                    fraction=min(1.0,max(0.0,done/max(1,total)))
+                    progress(int((completed_weight+weights[idx]*fraction)*1000),max(1,total_weight*1000))
+            try:
+                if selective is not None and not weights[i]:
+                    got,all_names=set(),set(job["files"])
+                elif selective is not None and not full[i]:
+                    got,all_names=selective(job,stage,wanted,report)
+                else:
+                    fetch(job,archive,report)
+                    got,all_names=install(archive,stage,wanted)
+                if available & set(all_names) or installed & set(got):
+                    raise ValueError('overlapping service reference in signed logical package')
+                installed.update(got)
+                available.update(all_names)
+                completed_weight+=weights[i]
+                if progress is not None:progress(completed_weight*1000,max(1,total_weight*1000))
+            finally:
+                try:
+                    os.unlink(archive)
+                except FileNotFoundError:
+                    pass
+        if set(os.listdir(stage)) != installed:
+            raise ValueError('unexpected staged member')
+        for name in sorted(installed):
+            if os.path.basename(name) != name or not name.endswith('.png'):
+                raise ValueError('invalid staged name')
+            s = os.path.join(stage, name)
+            d = os.path.join(destination, name)
+            if not stat.S_ISREG(os.lstat(s).st_mode):
+                raise ValueError('unsafe staged member')
+            if os.path.lexists(d) and (not stat.S_ISREG(os.lstat(d).st_mode)):
+                raise ValueError('unsafe existing member')
+        preserve_work = True
+        try:
+            for name in sorted(installed):
+                s = os.path.join(stage, name)
+                d = os.path.join(destination, name)
+                b = os.path.join(backup, name)
+                if os.path.lexists(d):
+                    os.replace(d, b)
+                    moved.append(name)
+                os.replace(s, d)
+                committed.append(name)
+        except BaseException:
+            for name in reversed(committed):
+                try:
+                    os.unlink(os.path.join(destination, name))
+                except FileNotFoundError:
+                    pass
+            for name in reversed(moved):
+                os.replace(os.path.join(backup, name), os.path.join(destination, name))
+            preserve_work = False
+            raise
+        preserve_work = False
+        if stats is not None:
+            stats.update(already=already,written=installed)
+        return (installed|already, available)
+    finally:
+        if not preserve_work:
+            shutil.rmtree(work)
+
+class MultipartChannelWorker:
+
+    def __init__(self, jobs, destination, wanted, fetch, install, selective=None, full_part=None):
+        self.jobs = jobs
+        self.destination = destination
+        self.wanted = wanted
+        self.fetch = fetch
+        self.install = install
+        self.selective = selective
+        self.full_part=full_part
+        self.stats={}
+        self.events = Queue()
+        self.thread = threading.Thread(target=self.run, name='WarderMultipartChannelDownload', daemon=True)
+
+    def start(self):
+        self.thread.start()
+
+    def drain(self):
+        while True:
+            try:
+                yield self.events.get_nowait()
+            except Empty:
+                return
+
+    def run(self):
+        try:
+            self.events.put(('stage', 'Downloading channel package'))
+            last=[-1]
+            def report(done,total):
+                percent=min(100,int(100*done/max(1,total)))
+                if percent!=last[0]:
+                    last[0]=percent
+                    self.events.put(('bytes',(done,total)))
+            result=install_group(self.jobs,self.destination,self.wanted,self.fetch,self.install,report,self.selective,self.full_part,self.stats)
+            self.events.put(('done', result))
+        except Exception as e:
+            self.events.put(('error', str(e)))
