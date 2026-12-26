@@ -1,0 +1,222 @@
+"""Pinned production-only pre-rendered Warder frame archives (stdlib receiver)."""
+import hashlib,io,json,os,re,stat,struct,tempfile,zipfile
+from pathlib import Path
+from .. import warder_standalone as standalone
+FAMILIES=('black','white','mirror_glass');COLORS=('diamond','emerald','gold','ruby','sapphire','silver')
+STYLES={'glass_'+f+'_'+c:f for f in FAMILIES for c in COLORS}
+URL=standalone.PARTS_URL.removesuffix('v3.json')+'frames-v1.json'
+MAX_MANIFEST=4*1024**2;MAX_INDEX=8*1024**2;MAX_PNG=512*1024
+HEX=re.compile(r'[0-9a-f]{64}\Z');REF=re.compile(r'[A-F0-9]+(?:_[A-F0-9]+){9}\.png\Z')
+def require(ok,message):
+    if not ok:raise ValueError(message)
+def digest(data):return hashlib.sha256(data).hexdigest()
+def pairs(values):
+    result=dict(values);require(len(result)==len(values),'Duplicate frame JSON field');return result
+def sha(x):return isinstance(x,str) and HEX.fullmatch(x) is not None
+def integer(x,maximum):return type(x) is int and 0<x<=maximum
+def info(rec,limit):
+    require(isinstance(rec,dict) and set(rec)=={'sha256','bytes'} and sha(rec['sha256']) and integer(rec['bytes'],limit),'Invalid frame object')
+def limit(style):return (240 if STYLES[style]=='mirror_glass' else 120)*1024**2
+
+def generation_floor(path):
+    try:
+        fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+        with os.fdopen(fd,'rb') as f:
+            a=os.fstat(f.fileno());require(stat.S_ISREG(a.st_mode) and a.st_uid==os.geteuid() and a.st_nlink==1 and not a.st_mode&0o022 and a.st_size<=32,'Unsafe frame generation state');raw=f.read(33)
+        require(re.fullmatch(rb'[1-9][0-9]{0,15}\n',raw) is not None,'Invalid frame generation state');return int(raw)
+    except FileNotFoundError:return 1
+
+def remember_generation(path,generation):
+    path=Path(path);floor=generation_floor(path);require(generation>=floor,'Frame generation rollback')
+    if generation==floor and path.exists():return
+    # Root-owned private state only; no permission changes on shared /etc/enigma2.
+    parent=path.parent;parent.mkdir(mode=0o700,parents=False,exist_ok=True)
+    a=parent.lstat();require(stat.S_ISDIR(a.st_mode) and a.st_uid==os.geteuid() and not a.st_mode&0o022,'Unsafe frame state directory')
+    tmp=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=parent,prefix='.frames-generation-',delete=False) as out:
+            tmp=out.name;out.write((str(generation)+'\n').encode());out.flush();os.fsync(out.fileno())
+        os.replace(tmp,path);tmp=None
+    finally:
+        if tmp:os.unlink(tmp)
+
+class FrameCatalogue:
+    def __init__(self,raw,sig,verify,base_raw,positions,opener=standalone.open_archive,generation_floor=1):
+        require(isinstance(raw,bytes) and 0<len(raw)<=MAX_MANIFEST and isinstance(sig,bytes) and len(sig)==64 and verify(raw,sig),'Invalid signed frame catalogue')
+        d=json.loads(raw,object_pairs_hook=pairs)
+        fields={'format','scope','complete','generation','catalogue_sha256','source_manifest_sha256','approval_receipt_sha256','resolution','source_ref_count','variant_png_count','selector_count','releases','packages'}
+        require(isinstance(d,dict) and set(d)==fields and d['format']=='warder-picon-frame-archives-v1' and d['scope']=='PRODUCTION' and d['complete'] is True and d['resolution']=='220x132','Incomplete production frame catalogue')
+        require(d['catalogue_sha256']==digest(base_raw) and sha(d['source_manifest_sha256']) and sha(d['approval_receipt_sha256']),'Frame catalogue base differs')
+        require(integer(d['generation'],10**15) and d['generation']>=generation_floor,'Frame generation rollback')
+        require(integer(d['source_ref_count'],200000) and integer(d['selector_count'],512) and d['selector_count']==len(positions) and d['variant_png_count']==d['source_ref_count']*18,'Unexpected frame coverage')
+        if d['generation']==1:require(d['source_ref_count']==47478 and d['selector_count']==57,'First frame release coverage differs')
+        require(isinstance(d['releases'],dict) and set(d['releases'])==set(STYLES),'Incomplete frame styles')
+        self.opener=opener;self.positions=dict(positions);self.releases=d['releases'];self.generation=d['generation'];self.rows={};self._style=None;self._indexes={};self.complete=True
+        for style,r in self.releases.items():
+            tag='piconframes-'+STYLES[style]+'-'+style.rsplit('_',1)[1]+'-'+d['source_manifest_sha256'][:16]
+            require(isinstance(r,dict) and set(r)=={'id','tag','receipt_sha256','receipt_bytes','assets','png_count','index_bundle'} and integer(r['id'],10**15) and r['tag']==tag and sha(r['receipt_sha256']) and integer(r['receipt_bytes'],MAX_INDEX) and integer(r['assets'],10000) and r['png_count']==d['source_ref_count'],'Invalid frame release binding')
+            info(r['index_bundle'],MAX_INDEX)
+        require(isinstance(d['packages'],list) and 18*len(positions)<=len(d['packages'])<=18*len(positions)*128,'Invalid frame parts')
+        archives=set()
+        for row in d['packages']:
+            require(isinstance(row,dict) and set(row)=={'selector_id','style','resolution','part_index','part_count','sha256','bytes','png_count','index','source_index_sha256','release_id','release_tag'},'Unexpected frame package fields')
+            style=row['style'];selector=row['selector_id'];require(style in STYLES and selector in positions and row['resolution']=='220x132','Invalid frame selector or size')
+            release=self.releases[style];require(row['release_id']==release['id'] and row['release_tag']==release['tag'],'Wrong frame release')
+            require(sha(row['sha256']) and row['sha256'] not in archives and integer(row['bytes'],limit(style)) and integer(row['png_count'],20000) and sha(row['source_index_sha256']),'Invalid frame package');archives.add(row['sha256']);info(row['index'],MAX_INDEX)
+            require(integer(row['part_count'],128) and type(row['part_index']) is int and 0<=row['part_index']<row['part_count'],'Invalid frame part')
+            self.rows.setdefault((style,selector),[]).append(dict(row))
+        require(set(self.rows)=={(s,p) for s in STYLES for p in positions},'Frame selector coverage differs')
+        for rs in self.rows.values():
+            n=len(rs);require({r['part_index'] for r in rs}==set(range(n)) and all(r['part_count']==n for r in rs) and len({r['source_index_sha256'] for r in rs})==1,'Incomplete frame package parts')
+        for style in STYLES:
+            rows=[r for (s,_),rs in self.rows.items() if s==style for r in rs]
+            require(sum(r['png_count'] for r in rows)==d['source_ref_count'] and self.releases[style]['assets']==len(rows)+2,'Frame release count differs')
+        for selector in positions:
+            totals={sum(r['png_count'] for r in self.rows[(style,selector)]) for style in STYLES}
+            require(len(totals)==1,'Frame style source coverage differs')
+    @classmethod
+    def load(cls,document,positions,state_path=None):
+        client=document.client;raw_base,base_sig=client._verified_envelope
+        require(client._multipart and client._verified['format']==standalone.PARTS_FORMAT,'Expected verified V3 source catalogue')
+        floor=generation_floor(state_path) if state_path is not None else 1
+        def verify(raw,sig):
+            try:return client._verify_ed25519(client._public_key,raw,sig) is None
+            except ValueError:return False
+        # Same fixed repository pointer, signature binds bytes and V3 digest;
+        # a concurrent pointer change may cause only one bounded refetch.
+        for attempt in range(2):
+            sig=client._read_exact_source(URL+'.sig',64);raw=client._read_exact_source(URL,MAX_MANIFEST)
+            if len(sig)==64 and verify(raw,sig):
+                result=cls(raw,sig,verify,raw_base,positions,generation_floor=floor)
+                if state_path is not None:remember_generation(state_path,result.generation)
+                return result
+        raise ValueError('Untrusted frame catalogue signature')
+    def _url(self,style,checksum,suffix):return standalone.ROOT+self.releases[style]['tag']+'/'+checksum+suffix
+    def _open(self,url):
+        src=self.opener(url)
+        try:require(getattr(src,'status',200)==200 and (src.geturl()==url or standalone.valid_asset_redirect(src.geturl())),'Untrusted frame asset response')
+        except BaseException:src.close();raise
+        return src
+    def _index_bundle(self,style):
+        if self._style==style:return self._indexes
+        self._style=None;self._indexes={}
+        rows=[r for (s,_),rs in self.rows.items() if s==style for r in rs];expected={}
+        for r in rows:
+            x=r['index'];require(x['sha256'] not in expected or expected[x['sha256']]==x['bytes'],'Conflicting frame index size');expected[x['sha256']]=x['bytes']
+        b=self.releases[style]['index_bundle'];url=self._url(style,b['sha256'],'.picon-index.zip')
+        with self._open(url) as src:data=src.read(b['bytes']+1)
+        require(len(data)==b['bytes'] and digest(data)==b['sha256'],'Frame index bundle integrity failure')
+        result={}
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            members=archive.infolist();require([x.filename for x in members]==[h+'.json' for h in sorted(expected)],'Frame index bundle inventory differs')
+            for i,h in zip(members,sorted(expected)):
+                require(i.compress_type==zipfile.ZIP_STORED and i.compress_size==i.file_size==expected[h] and not i.is_dir() and not i.flag_bits&1 and not stat.S_ISLNK(i.external_attr>>16),'Unsafe frame index member')
+                raw=archive.read(i);require(digest(raw)==h,'Frame index SHA differs');index=json.loads(raw,object_pairs_hook=pairs)
+                require(isinstance(index,dict) and all(REF.fullmatch(k) and sha(v) for k,v in index.items()),'Invalid frame PNG index');result[h]=index
+        self._style=style;self._indexes=result;return result
+    def archive_jobs(self,style,selectors,resolution='220x132',position_of=None):
+        require(style in STYLES and resolution=='220x132' and selectors and len(set(selectors))==len(selectors),'Invalid frame selection');indexes=self._index_bundle(style);jobs=[]
+        for selector in selectors:
+            require((style,selector) in self.rows,'Selected frame selector unavailable');seen=set();position=self.positions[selector]
+            for row in sorted(self.rows[(style,selector)],key=lambda r:r['part_index']):
+                idx=indexes[row['index']['sha256']];require(len(idx)==row['png_count'] and not seen.intersection(idx),'Invalid exact frame member count')
+                if position_of is not None and position is not None:require(all(position_of(k[:-4])==position for k in idx),'Frame transport identity differs')
+                seen.update(idx);jobs.append(dict(row,files=idx,family='channel-'+style,dynamic_selector=True,orbital_position=position,frame_archive=True))
+        return jobs
+    def stage_archive(self,job,target,progress=lambda i,n:None):
+        require(any(all(job.get(k)==v for k,v in row.items()) for row in self.rows.get((job['style'],job['selector_id']),())),'Unauthorized frame package')
+        target=Path(target);require(target.parent.is_dir() and not target.parent.is_symlink() and not target.is_symlink(),'Unsafe frame stage destination');tmp=None;n=0;h=hashlib.sha256();url=self._url(job['style'],job['sha256'],'.zip')
+        try:
+            with self._open(url) as src,tempfile.NamedTemporaryFile(dir=target.parent,prefix='.frames-',delete=False) as out:
+                tmp=out.name
+                while True:
+                    data=src.read(128*1024)
+                    if not data:break
+                    n+=len(data);require(n<=job['bytes'] and len(data)<=128*1024,'Oversized frame archive');h.update(data);out.write(data);progress(n,job['bytes'])
+                require(n==job['bytes'] and h.hexdigest()==job['sha256'],'Frame archive integrity failure');out.flush();os.fsync(out.fileno())
+            os.replace(tmp,target);tmp=None
+        finally:
+            if tmp:os.unlink(tmp)
+
+def verified_members(archive,job,cancel=lambda:None,wanted=None):
+    expected=job['files'];members=archive.infolist();require(len(members)==len(expected)==job['png_count'] and sum(i.file_size for i in members)<=job['bytes'],'Frame ZIP inventory differs');seen=set()
+    for i in members:
+        cancel();name=i.filename
+        require(name in expected and name not in seen and not i.is_dir() and not i.flag_bits&1 and not stat.S_ISLNK(i.external_attr>>16) and i.compress_type==zipfile.ZIP_STORED and i.compress_size==i.file_size and 0<i.file_size<=MAX_PNG,'Unsafe frame ZIP member');seen.add(name)
+        if wanted is not None and name not in wanted:continue
+        b=archive.read(i);require(len(b)>=24 and b[:8]==b'\x89PNG\r\n\x1a\n' and b[12:16]==b'IHDR' and struct.unpack('>II',b[16:24])==(220,132) and digest(b)==expected[name],'Frame PNG integrity failure');yield name,b
+
+class RangeZipReader(io.RawIOBase):
+    """Random-access HTTP range reader; never accepts an entire archive response."""
+    def __init__(self, url, size, request=standalone._request, progress=None):
+        self.url=url; self.size=size; self.request=request; self.progress=progress
+        self.pos=0; self.fetched=0; self.cache_start=0; self.cache=b''
+    def readable(self):return True
+    def seekable(self):return True
+    def tell(self):return self.pos
+    def seek(self,offset,whence=0):
+        pos=offset if whence==0 else self.pos+offset if whence==1 else self.size+offset if whence==2 else -1
+        require(0<=pos<=self.size,'Invalid selective ZIP offset')
+        self.pos=pos
+        return pos
+    def prefetch(self,start,stop):
+        require(0<=start<stop<=self.size,'Invalid selective ZIP range')
+        rng='bytes=%d-%d'%(start,stop-1)
+        with self.request(self.url,rng) as response:
+            require(response.geturl()==self.url or standalone.valid_asset_redirect(response.geturl()),'Untrusted frame range redirect')
+            require(response.status==206 and response.headers.get('Content-Range')=='bytes %d-%d/%d'%(start,stop-1,self.size),'Incorrect HTTP range response')
+            block=response.read(stop-start+1)
+            require(len(block)==stop-start,'Incomplete HTTP range response')
+        self.fetched+=len(block)
+        if self.progress:self.progress(self.fetched,self.size)
+        self.cache_start=start;self.cache=block
+    def read(self,n=-1):
+        if n<0:n=self.size-self.pos
+        n=min(n,self.size-self.pos)
+        if not n:return b''
+        start=self.pos;end=start+n
+        if not (self.cache_start<=start and end<=self.cache_start+len(self.cache)):
+            self.prefetch(start,end)
+        data=self.cache[start-self.cache_start:end-self.cache_start]
+        self.pos=end
+        return data
+
+def selective_members(catalogue,job,wanted,request=standalone._request,progress=None):
+    """Read central directory and only requested PNG members; each is SHA-verified."""
+    require(any(all(job.get(k)==v for k,v in row.items()) for row in catalogue.rows.get((job['style'],job['selector_id']),())),'Unauthorized frame package')
+    expected=job['files']
+    targets=set(expected).intersection(wanted)
+    if not targets:return
+    url=catalogue._url(job['style'],job['sha256'],'.zip')
+    with RangeZipReader(url,job['bytes'],request,progress) as reader:
+        reader.prefetch(max(0,job['bytes']-65536),job['bytes'])
+        with zipfile.ZipFile(reader) as archive:
+            members=archive.infolist()
+            require(len(members)==len(expected)==job['png_count'] and sum(i.file_size for i in members)<=job['bytes'],'Frame ZIP inventory differs')
+            seen=set()
+            for i in members:
+                name=i.filename
+                require(name in expected and name not in seen and not i.is_dir() and not i.flag_bits&1 and not stat.S_ISLNK(i.external_attr>>16) and i.compress_type==zipfile.ZIP_STORED and i.compress_size==i.file_size and 0<i.file_size<=MAX_PNG,'Unsafe frame ZIP member')
+                seen.add(name)
+            ordered=sorted(members,key=lambda n:n.header_offset)
+            # ZIP local-header spans are found from the central directory.
+            # Only adjacent selected entries are batched; no unwanted PNG payloads.
+            batch=[];start=stop=0
+            def emit(group,left,right):
+                reader.prefetch(left,right)
+                for i in group:
+                    b=archive.read(i)
+                    require(len(b)>=24 and b[:8]==b'\x89PNG\r\n\x1a\n' and b[12:16]==b'IHDR' and struct.unpack('>II',b[16:24])==(220,132) and digest(b)==expected[i.filename],'Frame PNG integrity failure')
+                    yield i.filename,b
+            for idx,i in enumerate(ordered):
+                off=i.header_offset
+                end=ordered[idx+1].header_offset if idx+1<len(ordered) else archive.start_dir
+                require(0<=off<end<=job['bytes'] and i.file_size+30<=end-off<=i.file_size+131072,'Invalid ZIP local member span')
+                if i.filename not in targets:
+                    if batch:yield from emit(batch,start,stop);batch=[]
+                    continue
+                if batch and end-start>2*1024**2:
+                    yield from emit(batch,start,stop);batch=[]
+                if not batch:start=off
+                batch.append(i);stop=end
+            if batch:yield from emit(batch,start,stop)
