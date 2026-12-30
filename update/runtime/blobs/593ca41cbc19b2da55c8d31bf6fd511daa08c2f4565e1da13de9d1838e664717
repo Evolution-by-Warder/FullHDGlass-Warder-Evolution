@@ -1,0 +1,142 @@
+"""Private candidate reader for signed auxiliary-frame archives."""
+import hashlib,json,os,re,stat,struct,tempfile,zipfile
+from pathlib import Path
+from . import warder_frame_archives as frames
+from .. import warder_standalone as standalone
+from .runtime_frame_worker import install_group
+ROOTS={'aux-prov':'piconProv','aux-sat':'piconSat','aux-cam':'piconCam','aux-weather':'picWeaInf'}
+URL=standalone.PARTS_URL.removesuffix('v3.json')+'aux-frames-v1.json'
+MAX_BYTES=128*1024**2
+V1_FOCUS={group:set(frames.V1_STYLES) for group in ROOTS}
+V1_FOCUS['aux-weather'].add('transparent')
+V2_FOCUS={group:set(frames.STYLES) for group in ROOTS if group!='aux-weather'}
+V2_URL=standalone.PARTS_URL.removesuffix('v3.json')+'aux-frames-v2.json'
+
+
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+def hashbytes(b):return hashlib.sha256(b).hexdigest()
+def inventory_hash(names):
+    return hashbytes(json.dumps(sorted(names),ensure_ascii=False,separators=(',',':')).encode('utf-8'))
+def dimension(group,style,version=1):
+    if version==2 and group=='aux-weather':return '150x90'
+    return '220x132' if group in ('aux-prov','aux-sat') or frames.STYLES.get(style)=='mirror_glass' else '150x90'
+
+class AuxCatalogue:
+    def __init__(self,raw,sig,verify,base_raw,source_counts,opener=standalone.open_archive,version=None):
+        require(isinstance(raw,bytes) and len(raw)<=1024*1024 and len(sig)==64 and verify(raw,sig),'Untrusted signed auxiliary frame catalogue')
+        d=json.loads(raw,object_pairs_hook=frames.pairs)
+        detected={'warder-aux-frame-archives-v1':1,'warder-aux-frame-archives-v2':2}.get(d.get('format')) if isinstance(d,dict) else None
+        require(detected in (1,2) and (version is None or detected==version),'Unexpected auxiliary catalogue version')
+        self.version=detected;self.coverage=d.get('coverage','complete-32') if detected==2 else None
+        require(detected!=2 or self.coverage in ('complete-32','additive-new-14'),'Invalid auxiliary frame coverage')
+        focus=V1_FOCUS if detected==1 else {g:set(frames.NEW_STYLES) for g in V2_FOCUS} if self.coverage=='additive-new-14' else V2_FOCUS
+        require(set(d)-({'coverage'} if detected==2 else set())=={'format','scope','complete','generation','catalogue_sha256','approval_receipt_sha256','release_tag','groups','packages'},'Unexpected auxiliary frame catalogue')
+        require(d['scope']=='PRODUCTION' and d['complete'] is True,'Incomplete auxiliary frame catalogue')
+        require(d['catalogue_sha256']==hashbytes(base_raw) and frames.sha(d['approval_receipt_sha256']) and frames.integer(d['generation'],10**15),'Auxiliary frame source differs')
+        require(d['release_tag']=='piconframes-aux-'+d['approval_receipt_sha256'][:16],'Invalid auxiliary release binding')
+        self.tag=d['release_tag'];self.generation=d['generation'];self.opener=opener;self.rows={}
+        require(set(d['groups'])==set(focus),'Missing auxiliary group')
+        for group,record in d['groups'].items():
+            require(set(record)=={'png_count','inventory_sha256'} and record['png_count']==source_counts[group] and frames.sha(record['inventory_sha256']),'Auxiliary inventory differs')
+        for row in d['packages']:
+            require(set(row)=={'group','style','root','resolution','sha256','bytes','png_count','unpacked_bytes'},'Unexpected auxiliary frame package')
+            g=row['group'];style=row['style'];key=(g,style)
+            require(g in focus and style in focus[g] and key not in self.rows and row['root']==ROOTS[g] and row['resolution']==dimension(g,style,detected),'Invalid auxiliary frame selection')
+            require(row['png_count']==d['groups'][g]['png_count'] and frames.sha(row['sha256']) and frames.integer(row['bytes'],MAX_BYTES) and frames.integer(row['unpacked_bytes'],MAX_BYTES),'Invalid auxiliary frame archive')
+            self.rows[key]=dict(row,inventory_sha256=d['groups'][g]['inventory_sha256'])
+        require(set(self.rows)=={(g,s) for g,styles in focus.items() for s in styles},'Incomplete auxiliary frame coverage')
+    @classmethod
+    def load(cls,document,state_path=None,choices=None):
+        require(isinstance(document,standalone.StandaloneProjection),'Expected signed V3 source catalogue')
+        client=document.client
+        raw_base,base_sig=client._verified_envelope
+        data=document._data
+        counts={}
+        for g,root in ROOTS.items():
+            if g in ('aux-prov','aux-sat'):
+                row=next(x for x in data['auxiliary'] if x['asset_id']==root+'-mirror_glass')
+            else:
+                row=data['skin_assets'][('piconCam' if g=='aux-cam' else 'piconWeather')+'-mirror_glass']
+            counts[g]=row['png_count']
+        def verify(raw,sig):
+            try:return client._verify_ed25519(client._public_key,raw,sig) is None
+            except ValueError:return False
+        from urllib.error import HTTPError
+        v2_state=Path(str(state_path)+'-v2') if state_path is not None else None
+        parts=[]
+        for endpoint,limit in ((V2_URL+'.sig',64),(V2_URL,1024*1024)):
+            try:parts.append(client._read_exact_source(endpoint,limit))
+            except HTTPError as exc:
+                if exc.code!=404:raise
+                parts.append(None)
+        if parts==[None,None]:
+            require(v2_state is None or not v2_state.exists(),'Auxiliary catalogue version rollback')
+            require(not choices or all(g in V1_FOCUS and s in V1_FOCUS[g] for g,s in choices.items()),'Selected auxiliary effect is not yet published')
+            state=state_path;version=1
+            sig=client._read_exact_source(URL+'.sig',64);raw=client._read_exact_source(URL,1024*1024)
+        else:
+            require(None not in parts,'Incomplete auxiliary catalogue publication')
+            sig,raw=parts;state=v2_state;version=2
+        result=cls(raw,sig,verify,raw_base,counts,version=version)
+        if state is not None:frames.remember_generation(state,result.generation)
+        if result.version==2 and choices:
+            missing={g:s for g,s in choices.items() if (g,s) not in result.rows}
+            if missing:
+                require(all(g in V1_FOCUS and s in V1_FOCUS[g] and (g=='aux-weather' or result.coverage=='additive-new-14') for g,s in missing.items()),'Selected auxiliary effect is not published')
+                sig=client._read_exact_source(URL+'.sig',64);raw=client._read_exact_source(URL,1024*1024)
+                legacy=cls(raw,sig,verify,raw_base,counts,version=1)
+                if state_path is not None:frames.remember_generation(state_path,legacy.generation)
+                return MixedAux(result,legacy)
+        return result
+    def job(self,group,style):
+        row=self.rows.get((group,style))
+        require(row is not None,'Selected logo frame is unavailable')
+        return dict(row,selector_id=group,family=style,part_count=1,part_index=0,orbital_position=None)
+    def fetch(self,job,archive,progress):
+        row=self.rows.get((job['group'],job['style']))
+        require(row is not None and all(job.get(k)==v for k,v in row.items()),'Unauthorized auxiliary package')
+        url=standalone.ROOT+self.tag+'/'+row['sha256']+'.zip'
+        size=0;h=hashlib.sha256()
+        with self.opener(url) as src,open(archive,'wb') as out:
+            require(getattr(src,'status',200)==200 and (src.geturl()==url or standalone.valid_asset_redirect(src.geturl())),'Untrusted auxiliary archive response')
+            while True:
+                b=src.read(128*1024)
+                if not b:break
+                size+=len(b);require(size<=row['bytes'],'Oversized auxiliary archive')
+                h.update(b);out.write(b)
+                if progress:progress(size,row['bytes'])
+        require(size==row['bytes'] and h.hexdigest()==row['sha256'],'Auxiliary archive integrity failure')
+    def install(self,group,style,destination,progress=None,stage=None):
+        job=self.job(group,style)
+        if stage:stage('download')
+        def extract(archive,folder,wanted):
+            if stage:stage('extract')
+            return extract_verified(archive,folder,job)
+        got,available=install_group([job],str(destination),None,self.fetch,extract,progress)
+        return len(got),len(available)
+
+def extract_verified(archive,destination,job):
+    from pathlib import PurePosixPath
+    expected=tuple(map(int,job['resolution'].split('x')))
+    seen=set();fold=set();total=0
+    with zipfile.ZipFile(archive) as z:
+        members=z.infolist()
+        require(len(members)==job['png_count'],'Auxiliary archive count differs')
+        for info in members:
+            parts=PurePosixPath(info.filename).parts
+            require(len(parts)==2 and parts[0]==job['root'] and parts[1] not in ('','.','..') and '\\' not in info.filename and parts[1].lower().endswith('.png') and not info.is_dir() and not info.flag_bits&1 and not stat.S_ISLNK(info.external_attr>>16),'Unsafe logo member')
+            name=parts[1];require(name.casefold() not in fold and 0<info.file_size<=512*1024 and info.compress_type==zipfile.ZIP_STORED,'Duplicate or invalid logo member')
+            data=z.read(info);total+=len(data)
+            require(len(data)>=24 and data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR' and struct.unpack('>II',data[16:24])==expected,'Invalid logo PNG')
+            with open(Path(destination)/name,'xb') as f:f.write(data)
+            seen.add(name);fold.add(name.casefold())
+    require(total==job['unpacked_bytes'] and inventory_hash(seen)==job['inventory_sha256'],'Auxiliary logo inventory mismatch')
+    return seen,seen
+
+class MixedAux:
+    def __init__(self,current,legacy):self.current=current;self.legacy=legacy
+    def owner(self,group,style):
+        return self.current if (group,style) in self.current.rows else self.legacy
+    def job(self,group,style):return self.owner(group,style).job(group,style)
+    def install(self,group,style,*args,**kwargs):return self.owner(group,style).install(group,style,*args,**kwargs)

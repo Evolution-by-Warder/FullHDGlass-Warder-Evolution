@@ -1,0 +1,152 @@
+"""Authenticated 36-style weather catalogues. No network request on render path."""
+import hashlib,json,os,stat,struct,tempfile,zipfile
+from pathlib import Path
+from urllib.error import HTTPError
+from . import warder_frame_archives as frames
+from .runtime_frame_worker import install_group
+from .. import warder_standalone as standalone
+FORMAT='warder-weather-cards-v2'
+URL=standalone.PARTS_URL.removesuffix('v3.json')+'weather-cards-v2.json'
+STYLES=frozenset(frames.STYLES)|{'black','white','mirror_glass','transparent'}
+CODES=('3','4','11','12','13','20','26','29','30','31','32','33','34','3200')
+PROBE_NAMES=frozenset(('11.png','26.png','32.png'))
+LIMIT=1024*1024
+MAX_PACK=32*1024*1024
+_CACHE=(None,None)
+_CACHE_PATH=None
+
+def expected_names(kind):
+    if kind=='static':return {str(i)+'.png' for i in range(48)}
+    if kind=='animated':return {c+'/'+str(i)+'.png' for c in CODES for i in range(1 if c=='3200' else 64)}
+    raise ValueError('Unknown weather card kind')
+
+def canonical_digest(index):
+    return frames.digest(json.dumps(index,sort_keys=True,separators=(',',':')).encode())
+
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+
+def verify(raw,sig):
+    from .. import warder_podpis
+    try:return warder_podpis.over_ed25519(standalone.TRUSTED_DATA_KEY,raw,sig) is None
+    except (OSError,ValueError):return False
+
+def decode(raw,sig,base_raw=None,verify_fn=verify):
+    require(isinstance(raw,bytes) and 0<len(raw)<=LIMIT and isinstance(sig,bytes) and len(sig)==64 and verify_fn(raw,sig),'Untrusted signed weather catalogue')
+    d=json.loads(raw,object_pairs_hook=frames.pairs)
+    require(isinstance(d,dict) and set(d)-{'coverage'}=={'format','scope','complete','generation','catalogue_sha256','approval_receipt_sha256','release_tag','packages','probes'},'Unexpected weather catalogue fields')
+    require(d['format']==FORMAT and d['scope']=='PRODUCTION' and d['complete'] is True and frames.integer(d['generation'],10**15),'Incomplete production weather catalogue')
+    require(frames.sha(d['catalogue_sha256']) and (base_raw is None or d['catalogue_sha256']==frames.digest(base_raw)) and frames.sha(d['approval_receipt_sha256']),'Weather catalogue source differs')
+    require(d['release_tag']=='weather-cards-v2-'+d['approval_receipt_sha256'][:20],'Invalid weather release binding')
+    coverage=d.get('coverage','complete-36')
+    require(coverage in ('complete-36','additive-new-14'),'Invalid weather style coverage')
+    styles=STYLES if coverage=='complete-36' else set(frames.NEW_STYLES)
+    require(set(d['packages'])=={s+'/'+k for s in styles for k in ('static','animated')} and set(d['probes'])==styles,'Incomplete weather style coverage')
+    for key,rec in d['packages'].items():
+        s,k=key.split('/')
+        require(isinstance(rec,dict) and set(rec)=={'style','kind','sha256','bytes','count','index_sha256'} and rec['style']==s and rec['kind']==k and frames.sha(rec['sha256']) and frames.sha(rec['index_sha256']) and frames.integer(rec['bytes'],MAX_PACK) and rec['count']==len(expected_names(k)),'Invalid weather package record')
+    for names in d['probes'].values():
+        require(isinstance(names,dict) and set(names)==PROBE_NAMES and all(frames.sha(h) for h in names.values()),'Invalid weather probe record')
+    return d
+
+def _state_path():
+    global _CACHE_PATH
+    if _CACHE_PATH is None:
+        from ..warder_config_paths import private_dir
+        _CACHE_PATH=private_dir('fullhdglass')/'weather-cards-v2.envelope'
+    return _CACHE_PATH
+
+def save(raw,sig,path=None):
+    path=Path(path or _state_path())
+    previous=read_cached(path,strict=True)
+    data=decode(raw,sig)
+    require(previous is None or data['generation']>=previous['generation'],'Weather catalogue version rollback')
+    fd=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent,prefix='.weather-registry-',delete=False) as out:
+            fd=out.name;out.write(sig+raw);out.flush();os.fsync(out.fileno())
+        os.replace(fd,path);fd=None
+    finally:
+        if fd:os.unlink(fd)
+
+def read_cached(path=None,strict=False):
+    """Signature check once per changed small envelope; never network or render."""
+    global _CACHE
+    try:
+        path=Path(path or _state_path())
+        meta=path.lstat()
+        require(stat.S_ISREG(meta.st_mode) and meta.st_uid==os.geteuid() and meta.st_nlink==1 and not meta.st_mode&0o022 and 64<meta.st_size<=LIMIT+64,'Unsafe weather registry cache')
+        key=(str(path),meta.st_ino,meta.st_mtime_ns,meta.st_size)
+        if _CACHE[0]==key:return _CACHE[1]
+        fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+        with os.fdopen(fd,'rb') as f:
+            now=os.fstat(f.fileno())
+            require((now.st_ino,now.st_mtime_ns,now.st_size)==key[1:],'Weather registry cache changed')
+            packet=f.read(LIMIT+65)
+        result=decode(packet[64:],packet[:64])
+        _CACHE=(key,result)
+        return result
+    except FileNotFoundError:return None
+    except (OSError,TypeError,ValueError):
+        if strict:raise
+        return None
+
+class WeatherCatalogue:
+    def __init__(self,raw,sig,base_raw,opener=standalone.open_archive):
+        self.raw=raw;self.sig=sig;self.document=decode(raw,sig,base_raw);self.opener=opener
+    @classmethod
+    def load(cls,document,state_path,style,legacy_styles):
+        client=document.client
+        base_raw,_=client._verified_envelope
+        parts=[]
+        for endpoint,limit in ((URL+'.sig',64),(URL,LIMIT)):
+            try:parts.append(client._read_exact_source(endpoint,limit))
+            except HTTPError as exc:
+                if exc.code!=404:raise
+                parts.append(None)
+        if parts==[None,None]:
+            require(style in legacy_styles,'Selected weather design is not yet published')
+            require(not Path(state_path).exists() and not (Path(state_path).parent/'weather-cards-v2.envelope').exists(),'Weather catalogue version rollback')
+            return None
+        require(None not in parts,'Incomplete weather catalogue publication')
+        sig,raw=parts
+        result=cls(raw,sig,base_raw)
+        floor=frames.generation_floor(state_path)
+        require(result.document['generation']>=floor,'Weather catalogue version rollback')
+        frames.remember_generation(state_path,result.document['generation'])
+        if style not in result.document['probes']:
+            require(result.document.get('coverage')=='additive-new-14' and style in legacy_styles,'Selected weather design is not published')
+            return None
+        return result
+    def install_static(self,style,base,progress=None,stage=None):
+        require(style in STYLES,'Unknown weather style')
+        rec=self.document['packages'][style+'/static'];dest=Path(base)/'picWeaInf'
+        dest.mkdir(exist_ok=True)
+        job=dict(rec,selector_id='aux-weather',family=style,part_count=1,part_index=0,resolution='150x90',orbital_position=None)
+        # Cache the already verified registry before changing native probes.
+        # Old installed images still match the old v1 registry if staging fails.
+        save(self.raw,self.sig)
+        def fetch(j,archive,report):
+            if stage:stage('download')
+            size=0;h=hashlib.sha256();url=standalone.ROOT+self.document['release_tag']+'/'+rec['sha256']+'.zip'
+            with self.opener(url) as src,open(archive,'wb') as out:
+                require(getattr(src,'status',200)==200 and (src.geturl()==url or standalone.valid_asset_redirect(src.geturl())),'Untrusted weather response')
+                for b in iter(lambda:src.read(128*1024),b''):
+                    size+=len(b);require(size<=rec['bytes'],'Weather archive too large')
+                    h.update(b);out.write(b);report(size,rec['bytes'])
+            require(size==rec['bytes'] and h.hexdigest()==rec['sha256'],'Weather archive identity mismatch')
+        def extract(archive,folder,wanted):
+            if stage:stage('extract')
+            index={}
+            with zipfile.ZipFile(archive) as z:
+                members=z.infolist();names=expected_names('static')
+                require(len(members)==len(names) and set(i.filename for i in members)==names,'Weather archive inventory mismatch')
+                for i in members:
+                    require(not i.is_dir() and not stat.S_ISLNK(i.external_attr>>16) and not i.flag_bits&1 and i.compress_type==zipfile.ZIP_STORED and 0<i.file_size<=512*1024,'Invalid weather member')
+                    b=z.read(i);require(b[:8]==b'\x89PNG\r\n\x1a\n' and b[12:16]==b'IHDR' and struct.unpack('>II',b[16:24])==(150,90),'Invalid weather PNG')
+                    index[i.filename]=frames.digest(b)
+                    with open(Path(folder)/i.filename,'xb') as f:f.write(b)
+            require(canonical_digest(index)==rec['index_sha256'] and all(index[k]==v for k,v in self.document['probes'][style].items()),'Weather static content identity mismatch')
+            return set(index),set(index)
+        got,available=install_group([job],str(dest),None,fetch,extract,progress)
+        return len(got),len(available)

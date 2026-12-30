@@ -1,0 +1,67 @@
+"""Separate exact DAB effect catalogue; never classify DAB as TV/radio channel packs."""
+import hashlib,json,os,tempfile
+from pathlib import Path
+from . import warder_frame_archives as frames
+from . import warder_dab_positions as positions
+from .. import warder_standalone as standalone
+FORMAT='warder-dab-frames-v2'
+URL=standalone.PARTS_URL.removesuffix('v3.json')+'dab-frames-v2.json'
+MAX_MANIFEST=4*1024*1024
+MAX_PACK=32*1024*1024
+
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+
+class DabCatalogue:
+    def __init__(self,raw,sig,verify,base_raw,source_names,opener=standalone.open_archive):
+        require(isinstance(raw,bytes) and 0<len(raw)<=MAX_MANIFEST and isinstance(sig,bytes) and len(sig)==64 and verify(raw,sig),'Untrusted signed DAB effect catalogue')
+        d=json.loads(raw,object_pairs_hook=frames.pairs)
+        require(isinstance(d,dict) and set(d)=={'format','scope','complete','generation','catalogue_sha256','source_ref_count','resolution','release_tag','packages'},'Unexpected DAB effect catalogue fields')
+        require(d['format']==FORMAT and d['scope']=='PRODUCTION' and d['complete'] is True and d['resolution']=='220x132' and frames.integer(d['generation'],10**15),'Incomplete DAB effect catalogue')
+        require(d['catalogue_sha256']==frames.digest(base_raw) and d['source_ref_count']==len(source_names)>0 and all(positions.position(n) is not None for n in source_names),'DAB effect source differs')
+        require(d['release_tag']=='dabframes-v2-'+d['catalogue_sha256'][:16],'Invalid DAB release binding')
+        self.rows={};self.generation=d['generation'];self.tag=d['release_tag'];self.opener=opener
+        for r in d['packages']:
+            require(isinstance(r,dict) and set(r)=={'style','sha256','bytes','png_count','files'} and r['style'] in frames.STYLES and r['style'] not in self.rows and frames.sha(r['sha256']) and frames.integer(r['bytes'],MAX_PACK) and r['png_count']==len(source_names),'Invalid DAB effect archive')
+            require(isinstance(r['files'],dict) and set(r['files'])==set(source_names) and all(frames.sha(v) for v in r['files'].values()),'DAB reference inventory differs')
+            self.rows[r['style']]=r
+        require(set(self.rows)==set(frames.STYLES),'Incomplete DAB effect styles')
+    @classmethod
+    def load(cls,document,state_path,style,selected):
+        client=document.client
+        base_raw,_=client._verified_envelope
+        names=set(document._data['dab']['transparent']['files'])
+        require(all(set(row['files'])==names for row in document._data['dab'].values()),'Inconsistent base DAB inventory')
+        def verify(raw,sig):
+            try:return client._verify_ed25519(client._public_key,raw,sig) is None
+            except ValueError:return False
+        sig=client._read_exact_source(URL+'.sig',64);raw=client._read_exact_source(URL,MAX_MANIFEST)
+        result=cls(raw,sig,verify,base_raw,names)
+        require(style in result.rows,'Selected DAB effect is not published')
+        require(result.generation>=frames.generation_floor(state_path),'DAB effect generation rollback')
+        # Position filtering uses exact native DAB reference metadata, never channel selectors.
+        positions.scope(result.package(style),{'dab_selection':selected})
+        frames.remember_generation(state_path,result.generation)
+        return result
+    def package(self,style):
+        r=self.rows.get(style);require(r is not None,'Unavailable DAB effect style')
+        return dict(r,url=standalone.ROOT+self.tag+'/'+r['sha256']+'.zip',resolution='220x132',standalone_dab_projection=self)
+    def download_dab(self,job,path,progress):
+        expected=self.package(job['style'])
+        require(all(job.get(k)==v for k,v in expected.items()),'Unauthorized DAB effect package')
+        path=Path(path);require(path.parent.is_dir() and not path.parent.is_symlink() and not path.exists(),'Unsafe DAB effect destination')
+        temp=None;count=0;h=hashlib.sha256()
+        try:
+            with self.opener(expected['url']) as src,tempfile.NamedTemporaryFile(dir=path.parent,prefix='.dab-effect-',delete=False) as out:
+                temp=out.name
+                require(getattr(src,'status',200)==200 and (src.geturl()==expected['url'] or standalone.valid_asset_redirect(src.geturl())),'Untrusted DAB effect response')
+                while True:
+                    data=src.read(128*1024)
+                    if not data:break
+                    count+=len(data);require(count<=job['bytes'] and len(data)<=128*1024,'Oversized DAB effect archive')
+                    out.write(data);h.update(data);progress(count,job['bytes'])
+                require(count==job['bytes'] and h.hexdigest()==job['sha256'],'DAB effect archive identity differs')
+                out.flush();os.fsync(out.fileno())
+            os.replace(temp,path);temp=None
+        finally:
+            if temp:os.unlink(temp)

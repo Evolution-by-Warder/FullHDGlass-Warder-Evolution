@@ -1,0 +1,422 @@
+"""Dedicated framed animation for the native ExtraInfo17 weather picon.
+Retains native provider, refresh cadence, frame timer and all other infobar widgets.
+"""
+from pathlib import Path
+import ast,hashlib,inspect,textwrap
+from xml.etree import ElementTree as ET
+from .runtime_assets import PACK,motion_root
+from . import runtime_weather_cards as weather_cards
+from . import runtime_weather_temperature as weather_temperature
+def card_root(module):
+    return Path(str(module.config.plugins.setupGlass17.par39.value))/PACK/'infobar-weather'
+CLEAR_SHA='5e53ea6e92f40a5b710caac47d17986d3e74de5be6f2634494f7ede23f350f8d'
+CODES=frozenset(('3','4','11','12','13','20','26','29','30','31','32','33','34','3200'))
+
+def geometry(d):
+    tree=ET.fromstring(d.skin)
+    result=[]
+    for name in ('picProvSat','weaTxt'):
+        node=tree.find(".//widget[@name='%s']"%name)
+        if node is None:raise ValueError('Native weather widget missing')
+        pos=tuple(map(int,node.get('position').split(',')))
+        size=tuple(map(int,node.get('size').split(',')))
+        if len(pos)!=2 or len(size)!=2 or min(size)<=0:raise ValueError('Unknown weather geometry')
+        result.append((pos,size))
+    return result
+
+def frame_path(d,code,legacy,module=None):
+    code=str(code)
+    if code not in CODES:return legacy
+    try:
+        (pos,(w,h)),_=geometry(d)
+        # Native 5:3 picon slot, including larger picon variants. Never
+        # draw our framed art into arbitrary small/aspect-mismatched slots.
+        if w<100 or h<60 or abs(w/h-5/3)>.12:return legacy
+        if module is not None:
+            base=Path(legacy).parent.parent
+            style=weather_cards.selected_style(base)
+            if style:
+                selected=weather_cards.member_path(base,style,'animated',code)
+                if selected:return selected
+                watch_card(module,d,base,style,'animated')
+        path=motion_root(legacy,'infobar-weather')/code
+        if not (path/'0.png').is_file():return legacy
+        return str(path)
+    except (ValueError,TypeError,AttributeError,ET.ParseError,OSError):return legacy
+
+def native_layout(module,d,path,animated):
+    branded=bool(path and ((animated and Path(path).parent==card_root(module)) or weather_cards.is_native_card(str(module.config.plugins.setupGlass17.par39.value),path,'animated' if animated else 'static')))
+    was=getattr(d,'_warder_infobar_weather_card',False)
+    if not (branded or was):return False
+    try:
+        ((x,y),(w,h)),((tx,ty),(tw,th))=geometry(d)
+        label=d['weaTxt'].instance
+        pix=d['picProvSat'].instance
+        if label is None or pix is None:return False
+        if branded:
+            pix.resize(module.eSize(w,h));pix.move(module.ePoint(x,y))
+            # The left side of the 5:3 art is intentionally reserved
+            # for the original live temperature and configurable color.
+            lw=max(1,round(w*.34));lh=max(th,round(h*.34))
+            label.resize(module.eSize(lw,lh))
+            style=Path(path).parent.name
+            mirror=(style in weather_cards.STYLE and ('mirror_glass' in style or style in ('freeze_frame_mirror','ice_mirror')))
+            if mirror and weather_temperature.show(module,d,x,y,w,h):
+                pass
+            else:
+                weather_temperature.hide(d)
+                label.move(module.ePoint(x+round(w*.095),y+(h-lh)//2))
+                d['weaTxt'].show()
+        else:
+            weather_temperature.hide(d)
+            pix.resize(module.eSize(w,h));pix.move(module.ePoint(x,y))
+            label.resize(module.eSize(tw,th));label.move(module.ePoint(tx,ty))
+        d._warder_infobar_weather_card=branded
+        return branded
+    except (AttributeError,KeyError,ValueError,TypeError,ET.ParseError):return False
+
+def static_temperature_inset(module,d):
+    """Keep the original static picon and native color/font. Inset the
+    label only when the original template anchors it against a picon edge."""
+    try:
+        ((x,y),(w,h)),((tx,ty),(tw,th))=geometry(d)
+        if w<100 or h<60 or not (x<=tx<x+w and y<=ty<y+h):return
+        if tx+tw>x+w or ty+th>y+h:return
+        nx=max(tx,x+max(8,round(w*.06))) if tx-x<round(w*.06) else tx
+        ny=max(ty,y+max(7,round(h*.09))) if ty-y<round(h*.09) else ty
+        if nx+tw>x+w or ny+th>y+h:return
+        label=d['weaTxt'].instance
+        if label is not None:
+            label.move(module.ePoint(nx,ny))
+    except (AttributeError,KeyError,ValueError,TypeError,ET.ParseError):return
+
+def install(module):
+    fn=module.ExtraInfo17.clearMem
+    # Keep the function identity, because existing native timers hold its
+    # bound method. Update helper globals on subsequent generation activation.
+    if not getattr(fn,'_warder_infobar_weather_v54',False):
+        try:src=textwrap.dedent(inspect.getsource(fn))
+        except (OSError,TypeError):
+            source=Path(module.__file__)
+            if source.suffix=='.pyc':source=source.with_suffix('.py')
+            original=source.read_text()
+            cls=next(n for n in ast.parse(original).body if isinstance(n,ast.ClassDef) and n.name=='ExtraInfo17')
+            method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='clearMem')
+            src=textwrap.dedent(''.join(original.splitlines(True)[method.lineno-1:method.end_lineno]))
+        if hashlib.sha256(src.encode()).hexdigest()!=CLEAR_SHA:
+            raise ValueError('Unknown native Infobar weather method')
+        def change(a,b):
+            nonlocal src
+            if src.count(a)!=1:raise ValueError('Unknown native weather anchor')
+            src=src.replace(a,b)
+        change('png = wmoPicon(code, not bool(cur.get("is_day", 1)))','png = nigttime(wmoPicon(code, not bool(cur.get("is_day", 1))))')
+        change('\t\tif self.chckWeaInafAnim():','\t\tpath = None\n\t\t_warder_mixed_prepare(self, png)\n\t\tif self.chckWeaInafAnim():')
+        change('path = config.plugins.setupGlass17.par39.value + "/animIconWeather/" + png',
+               'path = _warder_infobar_frame_path(self, png, config.plugins.setupGlass17.par39.value + "/animIconWeather/" + png)')
+        change("if len(self.pics) != 0:\n\t\t\t\tself['picProvSat'].instance.resize(eSize(90,90))\n\t\t\t\tself['picProvSat'].instance.move(ePoint(self.posX_PSW+30,self.posY_PSW))",
+               "if len(self.pics) != 0:\n\t\t\t\tif not _warder_infobar_layout(self, path, True):\n\t\t\t\t\tself['picProvSat'].instance.resize(eSize(90,90))\n\t\t\t\t\tself['picProvSat'].instance.move(ePoint(self.posX_PSW+30,self.posY_PSW))")
+        change("if not f or (MIPS_RUNTIME and not self.pics):\n",
+               "if not f or (MIPS_RUNTIME and not self.pics):\n\t\t\t\t_warder_infobar_layout(self, None, False)\n")
+        change('\t\telse:\n\t\t\tif png != "":\n\t\t\t\tself.path = "picWeaInf"',
+               '\t\telse:\n\t\t\t_warder_infobar_layout(self, None, False)\n\t\t\t_warder_infobar_static_label(self)\n\t\t\tif png != "":\n\t\t\t\tself.path = "picWeaInf"')
+        change('\t\t\tself.updpicProvSat(self.pngnameWea)\n\t\tself["weaTxt"].setText(txt)',
+               '\t\t\tif _warder_mixed_refresh_slot(self): self.updpicProvSat(self.pngnameWea)\n\t\tself["weaTxt"].setText(txt)')
+        ns={}
+        # Preserve native private names (__isOn), including on Dreambox.
+        exec(compile('class ExtraInfo17:\n'+textwrap.indent(src,'    '),'<Warder native infobar weather>','exec'),{},ns)
+        fn.__code__=ns['ExtraInfo17'].clearMem.__code__
+        fn._warder_infobar_weather_v54=True
+        fn._warder_infobar_weather_v53=True
+        fn._warder_infobar_weather_v52=True
+        fn._warder_infobar_weather_v50=True
+    fn.__globals__.update(_warder_infobar_frame_path=lambda d,c,l:frame_path(d,c,l,module),_warder_infobar_layout=lambda d,p,a:native_layout(module,d,p,a),_warder_infobar_static_label=lambda d:static_temperature_inset(module,d),_warder_mixed_prepare=lambda d,c:mixed_prepare(module,d,c),_warder_mixed_refresh_slot=lambda d:mixed_refresh_slot(module,d))
+    install_mixed_native(module)
+    d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    revision=str(Path(__file__).parent)
+    if d is not None and getattr(d,'enaWeainf',False) and getattr(d,'_warder_weather_card_revision',None)!=revision:
+        refresh_day_night(module)
+        d._warder_weather_card_revision=revision
+        if rotation_mode(module) and mixed_visible(d):mixed_show(module,d)
+
+
+def refresh_day_night(module):
+    """Update the existing Infobar at the next GUI timer event. Native
+    OpenMeteo cache is reused and its temperature source remains untouched."""
+    d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    if d is None or not getattr(d,'enaWeainf',False):return
+    if mixed_mode(module):
+        mixed_pause(d)
+        d._warder_mixed_frames=[]
+        d._warder_mixed_frame_key=None
+    elif d.chckWeaInafAnim():
+        # Never leave previous night/day frames playing while the new
+        # cached weather condition is being selected.
+        d.timerpics.stop()
+        d.pics=[];d.slideXX=0
+    elif getattr(d,'_warder_infobar_weather_card',False):
+        d.timerpics.stop();d.pics=[];d.slideXX=0
+        native_layout(module,d,None,False)
+    d.clrMemTimer.stop()
+    d.clrMemTimer.start(1,True)
+
+def watch_card(module,d,base,style,kind):
+    key=weather_cards.request(base,style,kind)
+    if weather_cards.job_state(key)!='running':return
+    pending=getattr(d,'_warder_card_pending',None)
+    if pending is None:
+        pending=set();d._warder_card_pending=pending
+    pending.add(key)
+    if getattr(d,'_warder_card_timer',None) is not None:return
+    from .live_apply import _new_native_timer
+    def close():
+        timer=getattr(d,'_warder_card_timer',None)
+        if timer is not None:timer.stop()
+        d._warder_card_timer=None;d._warder_card_connection=None
+        d._warder_card_pending=set()
+    def poll():
+        ready=False
+        for k in tuple(d._warder_card_pending):
+            state=weather_cards.job_state(k)
+            if state=='running':continue
+            d._warder_card_pending.discard(k)
+            if state=='ready' and weather_cards.selected_style(k[0])==k[1]:ready=True
+        t=getattr(d,'_warder_card_timer',None)
+        if t is not None and d._warder_card_pending:t.start(500,True)
+        else:
+            if t is not None:t.stop()
+            d._warder_card_timer=None;d._warder_card_connection=None
+        if ready and getattr(module,'G17_EXTRAINFO_INSTANCE',None) is d:
+            refresh_day_night(module)
+    timer,connection=_new_native_timer(module.eTimer,poll)
+    d._warder_card_timer=timer;d._warder_card_connection=connection
+    if not getattr(d,'_warder_card_close_bound',False):
+        d.onClose.append(close);d._warder_card_close_bound=True
+    timer.start(500,True)
+
+def static_card(module,d,path):
+    # Only intercept the weather image, never the rotating provider/satellite
+    # icons or the standalone forecast screen.
+    if path!=getattr(d,'pngnameWea',None) or not path:return False
+    try:
+        (pos,(w,h)),_=geometry(d)
+        if w<100 or h<60 or abs(w/h-5/3)>.12:return False
+        code=Path(path).stem
+        if not code.isdigit() or not 0<=int(code)<48:return False
+        base=str(module.config.plugins.setupGlass17.par39.value)
+        style=weather_cards.selected_style(base)
+        if not style:return False
+        selected=weather_cards.member_path(base,style,'static',code)
+        if not selected:
+            watch_card(module,d,base,style,'static');return False
+        if not native_layout(module,d,selected,False):return False
+        d['picProvSat'].instance.setPixmapFromFile(selected)
+        return True
+    except (AttributeError,KeyError,ValueError,TypeError,ET.ParseError,OSError):return False
+
+# Native mixed mode rotation remains owned by timerpicsEvent. An independent
+# frame timer runs ONLY during the weather slot and only while Infobar is shown.
+MIXED_MODES=frozenset(('4','5','6'))
+ROTATION_MODES=MIXED_MODES|{'0'}
+
+def rotation_mode(module):
+    return str(module.config.plugins.setupGlass17.par8.value) in ROTATION_MODES
+def mixed_mode(module):
+    return str(module.config.plugins.setupGlass17.par8.value) in MIXED_MODES
+
+def mixed_enabled(module):
+    return mixed_mode(module) and bool(module.config.plugins.setupGlass17.par169.value)
+
+def mixed_pause(d):
+    t=getattr(d,'_warder_mixed_timer',None)
+    if t is not None:t.stop()
+
+def mixed_stop(module,d,restore=True):
+    mixed_pause(d)
+    if getattr(d,'_warder_mixed_active',False):
+        d._warder_mixed_active=False
+        if restore:native_layout(module,d,None,False)
+
+def mixed_close(module,d):
+    weather_temperature.hide(d)
+    mixed_stop(module,d,False)
+    t=getattr(d,'_warder_mixed_timer',None)
+    cb=getattr(d,'_warder_mixed_callback',None)
+    if t is not None and cb is not None:
+        try:
+            if cb in t.callback:t.callback.remove(cb)
+        except (AttributeError,TypeError):pass
+    d._warder_mixed_connection=None
+    d._warder_mixed_timer=None;d._warder_mixed_callback=None
+    d._warder_mixed_frames=[]
+
+def mixed_visible(d):
+    return bool(getattr(d,'_ExtraInfo17__isOn',False)) and bool(getattr(d,'shown',True))
+
+def mixed_tick(module,d):
+    mixed_pause(d)
+    if not mixed_enabled(module) or getattr(d,'_warder_mixed_slot',None)!='weather' or not mixed_visible(d):
+        return
+    frames=getattr(d,'_warder_mixed_frames',())
+    if not frames:return
+    widget=d['picProvSat'].instance
+    if widget is None:return
+    i=getattr(d,'_warder_mixed_index',0)%len(frames)
+    widget.setPixmap(frames[i])
+    d._warder_mixed_index=(i+1)%len(frames)
+    ms=int(module.config.plugins.setupGlass17.par170.value)
+    if getattr(module,'MIPS_RUNTIME',False):ms=module.weather_delay(ms)
+    d._warder_mixed_timer.start(ms,True)
+
+def mixed_timer(module,d):
+    if getattr(d,'_warder_mixed_timer',None) is not None:return
+    from .live_apply import _new_native_timer
+    callback=lambda:mixed_tick(module,d)
+    timer,connection=_new_native_timer(module.eTimer,callback)
+    d._warder_mixed_timer=timer;d._warder_mixed_connection=connection;d._warder_mixed_callback=callback
+    if not getattr(d,'_warder_mixed_cleanup_bound',False):
+        d.onClose.append(lambda:mixed_close(module,d))
+        d._warder_mixed_cleanup_bound=True
+
+def mixed_prepare(module,d,code):
+    if not mixed_enabled(module):
+        mixed_stop(module,d)
+        d._warder_mixed_frames=[];d._warder_mixed_frame_key=None
+        return
+    legacy=str(module.config.plugins.setupGlass17.par39.value)+'/animIconWeather/'+str(code)
+    path=frame_path(d,code,legacy,module)
+    # The approved framed art is the intended mixed-mode presentation. Use
+    # native static picon if this weather state/artwork is unavailable.
+    if Path(path).parent!=card_root(module) and not weather_cards.is_native_card(str(module.config.plugins.setupGlass17.par39.value),path,'animated'):
+        mixed_stop(module,d)
+        d._warder_mixed_frames=[];d._warder_mixed_frame_key=None
+        return
+    key=(path,str(card_root(module)))
+    if getattr(d,'_warder_mixed_frame_key',None)==key and getattr(d,'_warder_mixed_frames',None):return
+    mixed_pause(d)
+    count=1 if str(code)=='3200' else 64
+    indices=module.weather_frame_indices(count) if getattr(module,'MIPS_RUNTIME',False) else range(count)
+    frames=[module.LoadPixmap(str(Path(path)/('%d.png'%i))) for i in indices]
+    d._warder_mixed_frames=[f for f in frames if f is not None]
+    d._warder_mixed_index=0;d._warder_mixed_frame_key=key
+
+def mixed_refresh_slot(module,d):
+    # Do not let a background weather data refresh replace a visible
+    # provider or satellite symbol before its native phase ends.
+    return not mixed_mode(module) or getattr(d,'_warder_mixed_slot',None) not in ('provider','satellite')
+
+def mixed_render(module,d,path):
+    """Intercept the exact native second-picon paint; native label
+    show/hide and the original 2s rotation sequence are unchanged."""
+    if not mixed_mode(module):
+        if getattr(d,'_warder_mixed_active',False):mixed_stop(module,d)
+        d._warder_mixed_slot=None
+        if path==getattr(d,'pngnameWea',None):return static_card(module,d,path)
+        native_layout(module,d,None,False)
+        return False
+    if path==getattr(d,'pngnameWea',None):slot='weather'
+    elif path==getattr(d,'pngnamesat',None):slot='satellite'
+    else:slot='provider'
+    d._warder_mixed_slot=slot
+    if slot!='weather' or not mixed_enabled(module):
+        mixed_stop(module,d)
+        if slot=='weather':
+            if static_card(module,d,path):return True
+            static_temperature_inset(module,d)
+        else:native_layout(module,d,None,False)
+        return False
+    frames=getattr(d,'_warder_mixed_frames',())
+    key=getattr(d,'_warder_mixed_frame_key',None)
+    if not frames or not key or not native_layout(module,d,key[0],True):
+        mixed_stop(module,d)
+        if static_card(module,d,path):return True
+        static_temperature_inset(module,d);return False
+    d._warder_mixed_active=True
+    mixed_timer(module,d)
+    widget=d['picProvSat'].instance
+    widget.setPixmap(frames[getattr(d,'_warder_mixed_index',0)%len(frames)])
+    if mixed_visible(d):mixed_tick(module,d)
+    return True
+
+def mixed_rotation(module,d):
+    if not rotation_mode(module):return True
+    if not mixed_visible(d):
+        mixed_pause(d)
+        return False
+    if getattr(d,'aSw',None) not in ROTATION_MODES:return True
+    if d.steps<=0:d.steps=d.maxSlide
+    return True
+
+def mixed_hide(module,d):
+    mixed_pause(d)
+    if rotation_mode(module) and getattr(d,'timerpics',None) is not None:d.timerpics.stop()
+
+def mixed_show(module,d):
+    if rotation_mode(module):
+        if getattr(d,'enaProvSat',False) and getattr(d,'timerpics',None) is not None and not d.timerpics.isActive():
+            if getattr(d,'aSw',None)==str(module.config.plugins.setupGlass17.par8.value) and getattr(d,'maxSlide',0) in (2,3) and getattr(d,'slide',0)>0:
+                d.timerpics.start(2000,True)
+            else:d.chckSatProv()
+        if mixed_enabled(module) and getattr(d,'_warder_mixed_slot',None)=='weather':
+            d.updpicProvSat(d.pngnameWea)
+        else:mixed_pause(d)
+    else:mixed_pause(d)
+
+def refresh_mixed_mode(module,session,changed):
+    if 'par169' not in changed or not mixed_mode(module):return
+    d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    if d is None or not getattr(d,'enaWeainf',False):return
+    if d.session is not session:raise ValueError('Native Infobar session mismatch')
+    if not mixed_enabled(module):
+        mixed_stop(module,d);d._warder_mixed_frames=[];d._warder_mixed_frame_key=None
+        if getattr(d,'_warder_mixed_slot',None)=='weather':
+            d.updpicProvSat(d.pngnameWea)
+    d.clrMemTimer.stop();d.clrMemTimer.start(1,True)
+
+_MIXED_SHA={
+    'setOn':'258926980f0b773ca3dab33c52f8cc1282d21ec9c041a094d2f6600f2174d82e',
+    'stopEcmCaidInfo':'73fe87f4febfc9289de2410bf336eb2f2fbc3e3529172bc8b9e94c3c86c34deb',
+    'updpicProvSat':'ad1a125c34f0cfe4b057961a5af79e5d45182cc14bda5b7391fc46ae9debc9d4',
+    'runSetup':'f8fd30e04da34d8f1a0e2ab0d3964eb50f0d8109f218a7676a7478c7e56f8c49',
+    'timerpicsEvent':'f7abd3fbbc93d9f2a2bfc8c4fa0de6cd8f57e5c598b9143bd924a946d8be4b93',
+}
+def install_mixed_native(module):
+    targets=((module.ExtraInfo17,'setOn'),(module.ExtraInfo17,'stopEcmCaidInfo'),
+             (module.ExtraInfo17,'updpicProvSat'),(module.ExtraInfo17,'timerpicsEvent'),(module.setupGlass17ScreenSetup,'runSetup'))
+    # A palette wrapper may already be installed on a subsequent activation.
+    # Weather owns the original function, not the closure of the cosmetic wrapper.
+    native_targets=[(getattr(cls,'_warder_fill_original_runSetup',getattr(cls,name))
+                     if name=='runSetup' else getattr(cls,name),cls,name) for cls,name in targets]
+    prepared=[]
+    for fn,cls,name in native_targets:
+        if getattr(fn,'_warder_mixed_weather54',False):continue
+        src=textwrap.dedent(inspect.getsource(fn))
+        if hashlib.sha256(src.encode()).hexdigest()!=_MIXED_SHA[name]:raise ValueError('Unknown native mixed weather method: '+name)
+        # Normalize the original file's tab/space mixture only after
+        # exact source verification; one legacy body line starts with space+tabs.
+        src=textwrap.dedent(src.expandtabs(8))
+        indent=' '*(len(src.splitlines()[1])-len(src.splitlines()[1].lstrip()))
+        if name=='setOn':src+=indent+'_warder_mixed_show(self)\n'
+        elif name=='stopEcmCaidInfo':
+            src=src.replace('self.__isOn = False','self.__isOn = False\n'+indent+'_warder_mixed_hide(self)',1)
+        elif name=='updpicProvSat':
+            src=src.replace('self["picProvSat"].instance.setPixmapFromFile(w)','if not _warder_mixed_render(self,w): self["picProvSat"].instance.setPixmapFromFile(w)',1)
+        elif name=='timerpicsEvent':
+            needle='self.timerpics.stop()'
+            assert src.count(needle)==1
+            src=src.replace(needle,needle+'\n'+indent+'if not _warder_mixed_rotation(self): return',1)
+        else:
+            needle='if config.plugins.setupGlass17.par8.value == "3":'
+            if src.count(needle)!=1:raise ValueError('Native Infobar setting anchor differs')
+            src=src.replace(needle,'if config.plugins.setupGlass17.par8.value in ("3","4","5","6"):')
+        ns={}
+        exec(compile('class '+cls.__name__+':\n'+textwrap.indent(src,'    '),'<Warder native mixed weather>','exec'),{},ns)
+        prepared.append((fn,getattr(ns[cls.__name__],name).__code__))
+    # Validate all code replacements before publishing any, and make all
+    # helpers visible before a native callback can execute the new code.
+    for fn,code in prepared:
+        if len(code.co_freevars)!=len(fn.__closure__ or ()):
+            raise ValueError('Native mixed weather closure differs: '+fn.__name__)
+    for fn,cls,name in native_targets:
+        fn.__globals__.update(_warder_mixed_show=lambda d:mixed_show(module,d),
+           _warder_mixed_hide=lambda d:mixed_hide(module,d),_warder_mixed_render=lambda d,p:mixed_render(module,d,p),_warder_mixed_rotation=lambda d:mixed_rotation(module,d))
+    for fn,code in prepared:fn.__code__=code;fn._warder_mixed_weather54=True

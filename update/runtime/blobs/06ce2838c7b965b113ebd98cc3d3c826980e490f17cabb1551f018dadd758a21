@@ -1,0 +1,124 @@
+# -*- coding: utf-8 -*-
+"""Private FullHDGlass download-menu controller candidate.
+
+Menu planning only: this module performs no installation, filesystem or network
+operations. The caller supplies verified data availability and existing selected
+satellite selectors, resolution, destination and update method. Merely choosing
+a design never downloads anything or changes the live skin.
+"""
+from dataclasses import dataclass
+from typing import Optional, Tuple
+
+# The approved order is identical for every picon group and All in One.
+BACKGROUNDS = (("black", "Black"), ("white", "White"),
+               ("mirror_glass", "Mirror Glass"), ("transparent", "Transparent"))
+COLORS = (("gold", "Gold"), ("sapphire", "Sapphire"), ("ruby", "Ruby"),
+          ("emerald", "Emerald"), ("silver", "Silver"), ("diamond", "Black Diamond"))
+FRAMES = ((None, "Original"),) + COLORS + (("freeze_frame", "Freeze Frame"), ("ice", "ICE"))
+GLASS_SUBMENU = "glass-colours"
+_EFFECT_BASE = {"black":"dark","white":"white","mirror_glass":"mirror","transparent":"transparent"}
+ALL = "all-in-one"
+# Native download-menu order, not a new order. Animated weather remains an
+# independent legacy item and is not modified/implicitly downloaded here.
+GROUPS = ("wp-style", "aux-prov", "aux-sat", "aux-cam", "aux-weather")
+DEST_GROUP = {"wp-style": "picon", "aux-prov": "piconProv", "aux-sat": "piconSat",
+              "aux-cam": "piconCam", "aux-weather": "picWeaInf"}
+MAIN_ROWS = ("wp-pos", "wp-res", "wp-style", "wp-mode", "aux-prov", "aux-sat",
+             "aux-cam", "aux-weather", "oa", "h", "i", "a", "m", "mb", "w", "wanim", "7z")
+
+@dataclass(frozen=True)
+class Design:
+    background: str
+    frame: Optional[str] = None
+    def __post_init__(self):
+        if self.background not in dict(BACKGROUNDS):
+            raise ValueError("unsupported background")
+        if self.frame not in dict(FRAMES):
+            raise ValueError("unsupported frame")
+    @property
+    def key(self):
+        if self.frame is None:return self.background
+        if self.frame in ("freeze_frame","ice"):return self.frame+"_"+_EFFECT_BASE[self.background]
+        return "glass_%s_%s" % (self.background, self.frame)
+    def label(self, translate=lambda s: s):
+        background=translate(dict(BACKGROUNDS)[self.background])
+        return background if self.frame is None else "%s + %s" % (background, translate(dict(FRAMES)[self.frame]))
+
+@dataclass(frozen=True)
+class Job:
+    group: str
+    style: str
+    selector_ids: Tuple[str, ...]
+    resolution: str
+    destination_group: str
+    update_mode: Optional[str] = None
+
+class DownloadSelection:
+    def __init__(self):
+        self._selected = {}
+    @property
+    def selected(self):
+        return dict(self._selected)
+    def choose(self, group, design):
+        if not isinstance(design, Design): raise TypeError("design required")
+        if group == ALL:
+            self._selected.update({item: design for item in GROUPS})
+        elif group in GROUPS:
+            self._selected[group] = design
+        else:
+            raise ValueError("invalid picon group")
+    def cancel(self):
+        """Cancel a choice dialog: leave the working selection unchanged."""
+        return self.selected
+    def unselect(self, group):
+        if group == ALL: self._selected.clear()
+        elif group in GROUPS: self._selected.pop(group,None)
+        else: raise ValueError("invalid picon group")
+    def common_design(self):
+        values={self._selected.get(group) for group in GROUPS}
+        return next(iter(values)) if len(values)==1 and None not in values else None
+    def plan(self, *, selectors, resolution, update_mode, available):
+        """Only build validated requested jobs; never expand satellite positions.
+
+        ``available(group, style, resolution, selectors)`` must consult the
+        production-verified manifests and return True for the exact pack(s).
+        All requested jobs are validated before the first download can begin.
+        Original sizes stay available via the existing caller. Framed station
+        data is currently published only at 220x132.
+        """
+        result=[]; selected=tuple(dict.fromkeys(selectors or ()))
+        for group in GROUPS:
+            design=self._selected.get(group)
+            if design is None:continue
+            if group=="wp-style":
+                if not selected or not resolution or not update_mode:
+                    raise ValueError("select satellite positions, resolution and update method first")
+                if design.frame and resolution!="220x132":
+                    raise ValueError("new framed channel picons require 220x132")
+                res=resolution; ids=selected; mode=update_mode
+            else:
+                res="220x132"; ids=(); mode=None
+            if not available(group,design.key,res,ids):
+                raise ValueError("selected pack is not available in a verified catalogue: %s/%s" % (group,design.key))
+            result.append(Job(group,design.key,ids,res,DEST_GROUP[group],mode))
+        return tuple(result)
+
+def menu_rows(existing_rows):
+    """Prepend one shortcut and retain every existing row byte-for-byte."""
+    existing=list(existing_rows)
+    if tuple(row[0] for row in existing)!=MAIN_ROWS:raise ValueError("native menu order changed")
+    return [(ALL,"All in One – all picons at once")]+existing
+
+def background_choices(translate=lambda s:s):
+    return tuple((translate(label)+' – '+translate('Choose frame')+'  ▶',key) for key,label in BACKGROUNDS)
+
+def frame_choices(background, translate=lambda s:s):
+    if background not in dict(BACKGROUNDS):raise ValueError("unsupported background")
+    return ((translate("Original"),Design(background)),
+            (translate("Glass")+"  ▶",GLASS_SUBMENU),
+            (translate("Freeze Frame"),Design(background,"freeze_frame")),
+            (translate("ICE"),Design(background,"ice")))
+
+def glass_choices(background, translate=lambda s:s):
+    if background not in dict(BACKGROUNDS):raise ValueError("unsupported background")
+    return tuple((translate(label),Design(background,frame)) for frame,label in COLORS)
