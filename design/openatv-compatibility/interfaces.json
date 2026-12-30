@@ -825,6 +825,29 @@
           "SetupValue": "StaticText"
         },
         "mandatory_widgets": []
+      },
+      "expected_by_ref": {
+        "8.0": {
+          "components": {
+            "entry": "StaticText",
+            "value": "StaticText"
+          },
+          "mandatory_widgets": []
+        },
+        "8.0-next": {
+          "components": {
+            "entry": "StaticText",
+            "value": "StaticText"
+          },
+          "mandatory_widgets": []
+        },
+        "master": {
+          "components": {
+            "entry": "StaticText",
+            "value": "StaticText"
+          },
+          "mandatory_widgets": []
+        }
       }
     },
     {
@@ -894,8 +917,14 @@
     "Own bundled modules and native C++ APIs are covered by the recorded audit and runtime tests, not Python export discovery."
   ],
   "reviewed_additional_upstreams": {
-    "master": "f219f5754c748a68f6dc5e99b1ce742df3d4c383",
-    "8.0-next": "266beaa50c464f1a6983a3a64133f6047482aee8",
-    "8.0": "ed5ece12c32264fccd61f2bc65b4635954e7efd4"
+    "master": "da3c80f22a9e9750e746b95010ca29604b9c56c2",
+    "8.0-next": "79aa1013f5c8ec84d74d7efe668fbb454ca2ed11",
+    "8.0": "3f4bc9fd9a962db6e1b284fb8b1f8e2df54d2b6f"
+  },
+  "reviewed_setup_summary_runtime": {
+    "minimum_generation": 15,
+    "reviewed_manifest_sha256": "aa4bee21e5602925b564a0471c0effb71b2e9294a2fddd77cf264b79c63ffa44",
+    "legacy_contract_preserved": true,
+    "verification": "tools/verify-published-setup-summary.py verifies current production signature, activation and both OLED layouts against current OpenATV; new baseline is conditional on successful signed runtime publication."
   }
 }

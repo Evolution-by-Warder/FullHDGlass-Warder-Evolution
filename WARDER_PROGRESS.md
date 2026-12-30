@@ -1,3 +1,10 @@
+## 30. 12. 2026 — schválená kompatibilita FullHDGlass 1.0.167 a údržba
+
+- Vlastník schválil presnú OLED opravu a čistenie 14:51:32 CET. OpenATV 8.0, 8.0-next a master odstránili tri zastarané zdroje SetupTitle, SetupEntry, SetupValue; pôvodné OLED geometrie sa nemenia. Produkčný IPK 1.0.154 zostáva nedotknutý; podpísaný runtime generácie 15 opravuje iba zdroje v pamäti pre aktuálne natívne SetupSummary pri ďalšom otvorení. Staršie a ostatné systémy zostávajú pôvodné.
+- Trezor source PR #477, schvaľovací marker #478, chránený beh 52764895440 SUCCESS. Verejný runtime head `082a0a40080e50103c8ec7fba88e93343651288a`, manifest SHA-256 `aa4bee21e5602925b564a0471c0effb71b2e9294a2fddd77cf264b79c63ffa44`, podpis `b01e9c7ef4c10245cf44c788526f3dd48901e39d57bbb9ef535a07fdf92c7c62`, 128 overených objektov, 3 zmenené objekty 24 818 B. Pinned upstream tri AST kontroly a oba OLED layouty vrátane negatívnych prípadov PASS; nezávislé RAW Ed25519 overenie a tri zmenené objekty PASS; fyzický prijímač zatiaľ neoverený.
+- CI zachováva historický kontrakt a zavádza presné alternatívy len pre tri revidované OpenATV vetvy. Nová kontrola vyžaduje skutočne podpísaný produkčný manifest, hash zdrojov, aktivačný hook a obidva OLED layouty; bez správnej publikácie neprejde.
+- PR #8 zostáva čistiaca dávka s aktualizovanými overeniami a dokumentáciou, nie IPK vydanie. Aktualizovaný základ aktuálneho main po publikovaní runtime je `082a0a40080e50103c8ec7fba88e93343651288a`; po úspechu všetkých relevantných CI nasleduje bežný merge.
+
 ## 30. 12. 2026 — schválená údržba starých distribučných kópií (bez IPK)
 
 - Schválený rozsah po audite ôsmich repozitárov: 1 352 starších TEST častí menu archívov (892 266 892 B) a 24 zastaraných IPK/SHA súborov (19 IPK, 426 201 270 B); spolu 1 376 odstránení z aktuálneho stromu (1 318 468 162 B). Základ main `3e751ed49cad6095ea76fc09dd6e78bf577e39a9`.

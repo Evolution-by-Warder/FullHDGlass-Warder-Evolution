@@ -89,6 +89,7 @@ jobs:
         run: |
           python tools/test-openatv-interface-guard.py -v
           python tools/check-openatv-interfaces.py --manifest design/openatv-compatibility/interfaces.json --ref "${{ matrix.upstream_ref }}" --upstream upstream/enigma2/lib/python
+          python tools/verify-published-setup-summary.py --upstream upstream/enigma2/lib/python
       - name: Exercise legacy and current EPG, system screens, codec and keyboard
         if: steps.scope.outputs.skin == 'true'
         shell: bash
