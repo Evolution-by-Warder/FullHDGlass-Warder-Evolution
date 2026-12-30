@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--upstream', required=True, type=Path)
+parser.add_argument('--ref', default='', help='Exact reviewed upstream ref for relocated native controllers')
 args, rest = parser.parse_known_args()
 UPSTREAM = args.upstream
 
@@ -146,7 +147,9 @@ class NativeBindingTests(unittest.TestCase):
         return BoundScreen(EDITS['picshow'][variant], fields('Plugins/Extensions/PicturePlayer/ui.py', 'picshow'))
 
     def positioner(self, variant):
-        return BoundScreen(EDITS['PositionerSetupLog'][variant], fields('Plugins/SystemPlugins/PositionerSetup/plugin.py', 'PositionerSetupLog'))
+        contract = next(c for c in json.loads((ROOT / 'design/openatv-compatibility/interfaces.json').read_text())['contracts'] if c['class']=='PositionerSetupLog')
+        module = contract.get('module_by_ref', {}).get(args.ref, contract['module'])
+        return BoundScreen(EDITS['PositionerSetupLog'][variant], fields(module.replace('.', '/') + '.py', 'PositionerSetupLog'))
 
     def test_original_picture_captions_are_not_rendered_and_blue_is_absent(self):
         screen = self.picture('original_screen')
