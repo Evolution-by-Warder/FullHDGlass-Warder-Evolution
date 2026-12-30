@@ -1,0 +1,55 @@
+"""Private candidate: preserve native SetupSummary OLED bindings."""
+from copy import deepcopy
+from functools import wraps
+from pathlib import Path
+import os
+
+ALIASES = {"SetupTitle": "Title", "SetupEntry": "entry", "SetupValue": "value"}
+
+def repair(instance, module, registry):
+    if not getattr(module, "isATV", False):
+        return False
+    if getattr(module.config.skin.primary_skin, "value", "") != "hd_glass17/skin.xml":
+        return False
+    if any(old in instance for old in ALIASES) or not all(new in instance for new in ALIASES.values()):
+        return False
+    current = registry.get("SetupSummary")
+    if not current:
+        return False
+    screen, path = current
+    if os.path.realpath(path) != os.path.realpath(Path(module.SKINXML).parent):
+        return False
+    if screen.tag != "screen" or screen.get("name") != "SetupSummary" or screen.get("id") not in {"1", "2"}:
+        return False
+    # Match the exact three named Label bindings in the approved native OLED layout.
+    targets = [n for n in screen if n.tag == "widget" and n.get("source") in ALIASES]
+    if len(targets) != 3 or {n.get("source") for n in targets} != set(ALIASES) or any(n.get("render") != "Label" for n in targets):
+        return False
+    root = deepcopy(screen)
+    for node in root:
+        if node.tag == "widget" and node.get("source") in ALIASES:
+            node.set("source", ALIASES[node.get("source")])
+    registry["SetupSummary"] = (root, path)
+    return True
+
+def install(module, native=None, registry=None):
+    if not getattr(module, "isATV", False):
+        return False
+    if native is None:
+        from Screens.Setup import SetupSummary as native
+    if registry is None:
+        from skin import domScreens as registry
+    if getattr(native.__init__, "_warder_setup_summary_native_aliases", False):
+        return False
+    original = native.__init__
+    @wraps(original)
+    def initialize(self, *args, **kwargs):
+        original(self, *args, **kwargs)
+        if type(self) is native:
+            try:
+                repair(self, module, registry)
+            except (AttributeError, TypeError, ValueError, OSError):
+                pass
+    initialize._warder_setup_summary_native_aliases = True
+    native.__init__ = initialize
+    return True
