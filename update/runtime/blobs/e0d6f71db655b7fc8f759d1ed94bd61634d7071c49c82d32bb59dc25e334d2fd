@@ -1,0 +1,268 @@
+"""FullHDGlass service paint only. Native Enigma2 owns all list contents,
+focus, selection, key dispatch and widget lifetime, including async SAT refresh.
+No list callbacks or per-list timer. Never retain a native listbox.
+"""
+from pathlib import Path
+import math,struct,zlib,tempfile,os
+from enigma import eListbox,eTimer,getDesktop
+from Tools.LoadPixmap import LoadPixmap
+from skin import parseColor
+
+ART=Path(__file__).parent/'images'/'warder-gold'
+_PIXMAPS={};_PATHS={};_TEMP=None
+
+def _chunk(kind,data):return struct.pack('!I',len(data))+kind+data+struct.pack('!I',zlib.crc32(kind+data)&0xffffffff)
+def selection_png(width,height,palette="brown",outline=True):
+    """Actual native list dimensions, including changing inline pane row heights.
+    Scanline construction takes O(height*radius), not a per-pixel full-screen render.
+    """
+    width=max(4,int(width));height=max(4,int(height));pad=max(1,min(3,height//15));r=max(2,min(17,height//5,(width-2)//2));edge=2 if height>=40 else 1
+    def inset(y,h,rad):
+        d=min(y,h-1-y)
+        return max(0,rad-int(math.sqrt(max(0,rad*rad-(rad-d-1)**2)))) if d<rad else 0
+    from .runtime_selection_palette import gradient
+    top,bottom=gradient(palette)
+    rows=[];innerh=height-2*pad
+    for y in range(height):
+        if y<pad or y>=height-pad:rows.append(b'\0'+b'\0'*(4*width));continue
+        yy=y-pad;outer=inset(yy,innerh,r);tail=outer;available=width-2*outer
+        if not outline:
+            t=y/max(1,height-1);rgb=tuple(round(a+(c-a)*t) for a,c in zip(top,bottom))
+            middle=bytes(rgb+(255,))*available
+        elif yy<edge or yy>=innerh-edge or available<=2*edge:
+            middle=bytes((160,129,66,255))*available
+        else:
+            inn=max(outer+edge,edge+inset(yy-edge,innerh-2*edge,max(1,r-edge)))
+            b=inn-outer;t=y/max(1,height-1);rgb=tuple(round(a+(c-a)*t) for a,c in zip(top,bottom))
+            middle=bytes((160,129,66,255))*b+bytes(rgb+(255,))*max(0,width-2*inn)+bytes((160,129,66,255))*b
+        rows.append(b'\0'+b'\0'*(4*outer)+middle+b'\0'*(4*tail))
+    return b'\x89PNG\r\n\x1a\n'+_chunk(b'IHDR',struct.pack('!IIBBBBB',width,height,8,6,0,0,0))+_chunk(b'IDAT',zlib.compress(b''.join(rows),6))+_chunk(b'IEND',b'')
+
+def selection_path(w,h,palette="brown",outline=True):
+    """A UI cache may disappear while Enigma2 is running (e.g. /tmp
+    cleanup). Recreate the private directory and missing PNGs on demand.
+    Failure to write a decoration must NEVER prevent opening a native list.
+    """
+    global _TEMP
+    from .runtime_selection_palette import palette as safe_palette
+    w,h=int(w),int(h);palette=safe_palette(palette);key=(w,h,palette,bool(outline))
+    payload=None
+    for _ in range(2):
+        scratch=None
+        try:
+            if _TEMP is None or _TEMP.is_symlink() or not _TEMP.is_dir():
+                _TEMP=Path(tempfile.mkdtemp(prefix='warder-glass-ui-'))
+                _PATHS.clear()
+            p=_TEMP/('%dx%d%s%s.png'%(w,h,'' if palette=='brown' else '-'+palette,'' if outline else '-no-outline'))
+            if p.is_file() and not p.is_symlink() and p.stat().st_size>8:
+                _PATHS[key]=str(p);return str(p)
+            if payload is None:payload=selection_png(w,h,palette,outline)
+            fd,scratch=tempfile.mkstemp(prefix='.selection-',suffix='.png',dir=_TEMP)
+            with os.fdopen(fd,'wb') as f:f.write(payload)
+            os.replace(scratch,p)
+            scratch=None
+            _PATHS[key]=str(p)
+            return str(p)
+        except FileNotFoundError:
+            _TEMP=None
+            _PATHS.clear()
+        except OSError:
+            # Native selection color still works if artwork cannot be cached.
+            return None
+        finally:
+            if scratch:
+                try:os.unlink(scratch)
+                except OSError:pass
+    return None
+
+def selection_picture(w,h,palette="brown",outline=True):
+    from .runtime_selection_palette import palette as safe_palette
+    key=(int(w),int(h),safe_palette(palette),bool(outline))
+    pic=_PIXMAPS.get(key)
+    if pic is not None:return pic
+    path=selection_path(*key)
+    if path is None:return None
+    try:pic=LoadPixmap(path=path)
+    except (OSError,RuntimeError):return None
+    if pic is not None:_PIXMAPS[key]=pic
+    return pic
+
+
+def native_colors(widget,slider=False):
+    pairs=(('setScrollbarForegroundColor','#00b89b56'),('setScrollbarBackgroundColor','#00211d16'),('setScrollbarBorderColor','#00574a30'),('setForegroundColor','#00b89b56'),('setBackgroundColor','#00211d16'),('setBorderColor','#00574a30'))
+    for name,value in (pairs[3:] if slider else pairs[:3]):
+        fn=getattr(widget,name,None)
+        if callable(fn):
+            try:fn(parseColor(value))
+            except (TypeError,RuntimeError):pass
+    for name,value in (('setScrollbarRadius',5),('setScrollbarBorderWidth',1),('setScrollbarWidth',12)):
+        fn=getattr(widget,name,None)
+        if callable(fn):
+            try:
+                if name=='setScrollbarRadius':
+                    try:fn(value,15)
+                    except TypeError:fn(value)
+                else:fn(value)
+            except (TypeError,RuntimeError):pass
+    if slider:
+        fn=getattr(widget,'setCornerRadius',None)
+        if callable(fn):
+            try:fn(5,15)
+            except (TypeError,RuntimeError):pass
+
+
+def slider_of(component):
+    slider=getattr(component,'slider',None)
+    return slider if slider is not None else getattr(component,'scrollbar',None)
+
+def native_entry_geometry(screen,component):
+    """Actual native content rectangle, not arbitrary width minus scrollbar.
+    ConfigContent/MultiContent inherit eListboxPythonStringContent.getItemSize.
+    The native renderer clips text and selection to this same rectangle.
+    """
+    i=component.instance
+    size=i.size();w,h=size.width(),i.getItemHeight()
+    if type(screen).__name__=='SpinnerChoice':
+        w=min(w,getattr(screen,'item_width',w))
+    if w<10 or h<4:return None
+    content=getattr(component,'l',None)
+    for obj in (content,i):
+        for getter in ('getItemSize','getEntrySize'):
+            fn=getattr(obj,getter,None)
+            if callable(fn):
+                try:
+                    entry=fn().width()
+                    if 0<entry<=w:return (entry,h)
+                except (TypeError,AttributeError,RuntimeError):pass
+    # Older builds without native content geometry: use the actual native
+    # row count and scrollbar rule (12px thumb + 5px Enigma2 spacing).
+    attrs=dict(getattr(component,'skinAttributes',None) or ())
+    mode=attrs.get('scrollbarMode','showOnDemand')
+    count=None
+    for obj in (content,component):
+        fn=getattr(obj,'getListSize',None)
+        if callable(fn):
+            try:count=int(fn());break
+            except (TypeError,AttributeError,RuntimeError,ValueError):pass
+    if count is None:
+        rows=getattr(component,'list',None)
+        if isinstance(rows,(list,tuple)):count=len(rows)
+    scroll=mode in ('showAlways','showLeft') or (mode=='showOnDemand' and count is not None and count>max(1,size.height()//h))
+    width=12
+    get_width=getattr(i,'getScrollbarWidth',None)
+    if callable(get_width):
+        try:width=int(get_width())
+        except (TypeError,AttributeError,RuntimeError,ValueError):pass
+    return (max(4,w-width-5 if scroll else w),h)
+
+def paint_list(screen,name,component,previous=None,initial=False):
+    # Local widget decoration ONLY: no native list data, selection or key
+    # mutation. No retained widget/listbox reference.
+    i=component.instance
+    if initial:native_colors(i)
+    attrs=dict(getattr(component,'skinAttributes',None) or ())
+    if name.endswith('log_info') or attrs.get('selectionDisabled')=='1':return None
+    geometry=native_entry_geometry(screen,component)
+    if geometry is None or geometry==previous:return previous
+    setter=getattr(i,'setSelectionPicture',None) or getattr(i,'setSelectionPixmap',None)
+    if callable(setter):
+        pic=selection_picture(*geometry)
+        if pic is not None:
+            if initial:
+                # The PNG supplies rounded corners; native radius would
+                # suppress the selection picture on some Enigma2 painters.
+                radius=getattr(i,'setItemCornerRadiusSelected',None)
+                if callable(radius):
+                    try:radius(0,0)
+                    except (TypeError,RuntimeError):pass
+            setter(pic)
+            repaint=getattr(i,'invalidate',None)
+            if callable(repaint):
+                try:repaint()
+                except (TypeError,RuntimeError):pass
+            return geometry
+    return previous
+
+class ThemeControls:
+    """Only non-interactive decoration lifecycle; no native list references."""
+    def __init__(self,screen):
+        self.screen=screen;self.closed=False;self._decor_state={};self._selection_geometry={}
+        self.footer=getattr(screen,'_warder_footer_lines',())
+        self.live=getattr(screen,'_warder_live_frame_key',None)
+        self.timer=eTimer();self.connection=None;self.callbacks=None
+        self.callback=self.refresh
+        signal=getattr(self.timer,'timeout',None)
+        if hasattr(signal,'connect'):self.connection=signal.connect(self.callback)
+        elif hasattr(signal,'get'):
+            self.callbacks=signal.get();self.callbacks.append(self.callback)
+        else:
+            self.callbacks=self.timer.callback;self.callbacks.append(self.callback)
+        self.shown=getattr(screen,'onShown',screen.onShow)
+        self.hidden=screen.onHide
+        self.shown.append(self.start);self.hidden.append(self.stop);screen.onClose.append(self.close)
+        self.start()
+
+    def start(self):
+        if self.closed:return
+        # Apply paint after layout/visibility change. Only read content geometry.
+        self._selection_geometry.clear()
+        for name,c in tuple(self.screen.items()):
+            i=getattr(c,'instance',None)
+            if i is None:continue
+            try:
+                if isinstance(i,eListbox):self._selection_geometry[name]=paint_list(self.screen,name,c,initial=True)
+                else:
+                    b=slider_of(c)
+                    if b is not None and hasattr(c,'pageHeight'):native_colors(b,slider=True)
+            except (AttributeError,TypeError,RuntimeError,ValueError,OSError):pass
+        self.refresh()
+        if self.footer or self.live or self._selection_geometry:self.timer.start(250,False)
+
+    def refresh(self):
+        if self.closed or self.screen is None:return
+        # The same widget can change from short to scrollable after a native
+        # catalogue refresh or entry into a configuration group. Inspect
+        # only its geometry; update the picture only when dimensions change.
+        for name,old in tuple(self._selection_geometry.items()):
+            try:
+                c=self.screen.get(name)
+                if c is not None and getattr(c,'visible',True) and getattr(c,'instance',None) is not None:
+                    self._selection_geometry[name]=paint_list(self.screen,name,c,previous=old)
+            except (AttributeError,TypeError,RuntimeError,ValueError,OSError):pass
+        for key,label in self.footer:
+            try:
+                target=self.screen[label];get=getattr(target,'getText',None)
+                value=get() if callable(get) else getattr(target,'text','')
+                self._decoration(key,getattr(target,'visible',True) and bool(str(value).strip()))
+            except (AttributeError,RuntimeError,KeyError):pass
+        if self.live:
+            right=getattr(self.screen,'_rightpane',None);ecm=getattr(self.screen,'_inline_ecm',None)
+            try:self._decoration(self.live,not getattr(right,'active',False) and not getattr(ecm,'active',False))
+            except (AttributeError,RuntimeError,KeyError):pass
+
+    def _decoration(self,key,visible):
+        if self._decor_state.get(key)==visible:return
+        self._decor_state[key]=visible
+        widget=self.screen[key]
+        (widget.show if visible else widget.hide)()
+
+    def stop(self):
+        self._decor_state.clear();self._selection_geometry.clear()
+        if self.timer is not None:self.timer.stop()
+
+    def close(self):
+        if self.closed:return
+        self.closed=True;self.stop()
+        if self.callbacks is not None:
+            try:self.callbacks.remove(self.callback)
+            except ValueError:pass
+        if self.connection is not None:
+            disconnect=getattr(self.connection,'disconnect',None)
+            if callable(disconnect):
+                try:disconnect()
+                except (AttributeError,RuntimeError):pass
+        self.connection=None;self.callbacks=None;self.timer=None
+        for hooks,fn in ((self.shown,self.start),(self.hidden,self.stop)):
+            try:hooks.remove(fn)
+            except ValueError:pass
+        self.shown=None;self.hidden=None;self.callback=None;self.screen=None

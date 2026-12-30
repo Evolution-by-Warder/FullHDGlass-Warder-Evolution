@@ -1,0 +1,1311 @@
+"""FullHDGlass 1.0.150: native save + scoped live apply, private test.
+Only verified display-only changes are applied in the running process.
+All other saves retain validation, and offer an explicit restart now/later.
+No patch to Enigma2 core, no global skin reload, no forced restart.
+"""
+from pathlib import Path
+import copy, hashlib, inspect, textwrap, types, os, sys
+from xml.etree import ElementTree as ET
+from .runtime_forecast import FORECAST_KEYS,refresh_forecast
+from .runtime_infobar_weather import refresh_day_night,refresh_mixed_mode
+from .runtime_storage import STORAGE_KEYS,refresh_storage
+from .runtime_eventkeys import EVENT_KEYS,refresh_event_keys,known_owner
+from .runtime_locale import LANGUAGE_KEYS,refresh_language
+from .runtime_menu import GRID,TUNER_KEYS,refresh_tuners,apply_menu_registry
+from .runtime_graphics import SWITCH_KEYS,ANIM_KEYS,apply_switch_icons,refresh_animation_screens
+from .runtime_picons import SOURCE_KEYS,MENU_KEYS,apply_default_picons,apply_picon_source,apply_shortcuts
+from .runtime_misc import MISC_KEYS,apply_mute,apply_recording,apply_number_mode,apply_satellite_names
+from .runtime_config import SPECIAL_KEYS,EXTRA_REBUILD_KEYS,special_pending,configure_special,rebuild_extra,attach_refresh_queue,RetryLater,layered_instantiate
+
+SAVE_SHA='2f938166f709c8a67938e924bdbcc89fb329ad40e1c8aa6328965177b8449caf'
+SAVING_SHA='975a958c74c5589104d2a8cbf84e32a73ae5290024031ea04bb9ff16a4e5cb06'
+# Native save routines that only rewrite display XML, not startup components.
+# Global aliases (EPG list font), service-list replacement, menu/keymap and
+# generated companion layout are intentionally not silently hot-swapped.
+CHANNEL_KEYS={'par19','par109','par110','par111','par117','par145','par146','par147','par148','warderEpgListScroll.enabled'}
+MENU_SCREENS={'Menu','menu_mainmenu','menu_information','menu_setup','menu_scan','menu_system','menu_harddisk','menu_shutdown'}
+XML_KEYS={'par4','par14','par18','par51','par52','par53','par54','par224','par229','par227','par7','par68'}|CHANNEL_KEYS
+XML_SCREENS={'InfoBar','Volume','Mute','EPGSelection','EPGSelectionMulti','EventView','MovieSelection','TimerEditList','TimerLog','NumberZapExt','ChannelSelection'}|MENU_SCREENS
+LIVE_COLORS={'par118':'ecmlabels','par119':'ecmValues','par121':'TP_type','par122':'TP_info','par123':'Video_size'}
+WEATHER_COLORS={'par174':('Weather_Date','obsdate_','#3399FF'),
+                'par175':('Weather_state','txtshort_','#00d100')}
+# City already refreshes through the original saving() implementation.
+WEATHER_LAYOUT={'par171','par172'}
+# The animation speed settings are read each frame by the original callbacks.
+WEATHER_RUNTIME={'par56','par66','par93','par94','par158','par159','par169','par170'}
+# Controller.poll already reads this exact ConfigSelection every second.
+RADIO_RUNTIME={'radioSaverDelay'}
+FONT_KEYS={'par46'}
+EXTRA_COLOURS={'par128','par129','par130','par135','par136','par137','par213','par214','par215'}
+ALLOWED=FORECAST_KEYS|STORAGE_KEYS|EVENT_KEYS|LANGUAGE_KEYS|TUNER_KEYS|SWITCH_KEYS|ANIM_KEYS|SOURCE_KEYS|MENU_KEYS|{'par41'}|MISC_KEYS|{'par44','par45'}|XML_KEYS|set(LIVE_COLORS)|set(WEATHER_COLORS)|WEATHER_LAYOUT|WEATHER_RUNTIME|RADIO_RUNTIME|FONT_KEYS|EXTRA_COLOURS|SPECIAL_KEYS|EXTRA_REBUILD_KEYS|{'par13','par24','par31'}
+PERSISTENT={'InfoBar','Volume','Mute','ChannelSelection'}
+
+def digest(text):return hashlib.sha256(text.encode()).hexdigest()
+
+def _source(fn,expected):
+    src=textwrap.dedent(inspect.getsource(fn))
+    if digest(src)!=expected:raise ValueError('Unknown FullHDGlass save implementation')
+    return src
+
+def _compile(fn,source):
+    temp={}
+    exec(compile(source,'<Warder FullHDGlass native save activation>','exec'),{},temp)
+    f=temp[fn.__name__]
+    return types.FunctionType(f.__code__,fn.__globals__,fn.__name__,fn.__defaults__,fn.__closure__)
+
+def native_methods(save,saving):
+    """Replace only the final restart decision and post-save activation hook."""
+    s=_source(save,SAVE_SHA)
+    start=s.index('\tif self.d[5] != config.plugins.setupGlass17.par7.value:')
+    end=s.index('\tif config.plugins.setupGlass17.par27.value',start)
+    legacy=s[start:end]
+    s=s[:start]+'''\tif globals().get("_warder_icon_menu_ready",False) and self.d[5] != config.plugins.setupGlass17.par7.value:
+\t\tmsg += _("Menu type") + "\\n"
+\t\tif config.plugins.setupGlass17.par7.value not in ("Icons","Icons Right","Icons Bar"):
+\t\t\txxx = changeScreenXml("menu", menusel(config.plugins.setupGlass17.par7.value))
+\telse:
+'''+''.join('\t'+line if line.strip() else line for line in legacy.splitlines(True))+s[end:]
+    marker='\tif msg != _("GUI will now be restarted to activate changes in:") + "\\n":'
+    assert s.count(marker)==1
+    s=s[:s.index(marker)]+'''\tself._warder_live_finish(msg, msgScr, tmp, own_picons_changed)\n'''
+    t=_source(saving,SAVING_SHA)
+    marker='\tconfig.plugins.setupGlass17.par43.value = True\n\tif self.rst:'
+    assert t.count(marker)==1
+    t=t.replace(marker,'\tconfig.plugins.setupGlass17.par43.value = True\n\tif not self.rst and self._warder_live_after_save():\n\t\treturn\n\tif self.rst:')
+    return _compile(save,s),_compile(saving,t)
+
+# Original native InfoBar functions were bound into ActionMap and eTimer at
+# GUI startup. Replacing a method name would leave those bound callbacks
+# stale. Patch only the exact released function code objects, preserving
+# identity, closure and every other native branch, for this test process.
+_TOPOLOGY_SHA={
+    'hdg17inicialize':'c7b93f5c86f242cb4bc3105a34b5f84b090923390687c8d4f4969499441d5dd9',
+    'controlWindow17':'68fa79257c61e4ef258247d53d97059a9f54ac5ac2b2b2f4e302148e9172c41e',
+    'hideWindow17':'dd9b031b6b06a316102953dad137737ff3cf78002192b2f384f8e8489b9427bb',
+    'fadeEvent217':'ad062457d4ed44ed206c121347a62da64a256a96ea7bfc47e19d7beb96f53bce',
+}
+def _permanent_callbacks(module,info):
+    code=module.hdg17inicialize.__code__
+    show=next(c for c in code.co_consts if isinstance(c,types.CodeType) and c.co_names==('g17dialog','show') and c.co_freevars==('self',))
+    hide=next(c for c in code.co_consts if isinstance(c,types.CodeType) and c.co_names==('g17dialog','hide') and c.co_freevars==('self',))
+    return [(lst,fn) for lst,expected in ((info.onShow,show),(info.onHide,hide))
+            for fn in lst if getattr(fn,'__code__',None) is expected]
+
+def _permanent_mode(module,info):
+    if getattr(info,'_warder_live_permanent_mode',None) is not None:return bool(info._warder_live_permanent_mode)
+    # Detect actual native paired callbacks, not current editable config.
+    return len(_permanent_callbacks(module,info))==2
+
+def _user_dialog(info):
+    dialog=getattr(info,'g17dialogUser',None)
+    return dialog is not None and callable(getattr(dialog,'hide',None)) and callable(getattr(dialog,'show',None))
+
+def install_topology_guard(module):
+    if getattr(module,'_warder_live_topology_guard',False):return True
+    try:
+        _source(module.hdg17inicialize,_TOPOLOGY_SHA['hdg17inicialize'])
+        prepared=[]
+        for name in ('controlWindow17','hideWindow17','fadeEvent217'):
+            fn=getattr(module,name)
+            src=_source(fn,_TOPOLOGY_SHA[name])
+            if name=='controlWindow17':
+                assert src.count('if not config.plugins.setupGlass17.par4.value:')==1
+                assert src.count('if config.plugins.setupGlass17.par31.value != "n":')==1
+                src=src.replace('if not config.plugins.setupGlass17.par4.value:','if not _warder_live_permanent(self):')
+                src=src.replace('if config.plugins.setupGlass17.par31.value != "n":','if _warder_live_has_user(self):')
+            else:
+                marker='config.plugins.setupGlass17.par4.value and config.plugins.setupGlass17.par31.value != "n"'
+                assert src.count(marker)==(1 if name=='hideWindow17' else 2)
+                src=src.replace(marker,'_warder_live_permanent(self) and _warder_live_has_user(self)')
+            prepared.append((fn,_compile(fn,src).__code__))
+        module._warder_live_permanent=lambda info:_permanent_mode(module,info)
+        module._warder_live_has_user=_user_dialog
+        for fn,code in prepared:fn.__code__=code
+        module._warder_live_topology_guard=True
+        print('[Warder live apply] INFOBAR_TOPOLOGY_GUARD_OK')
+        return True
+    except (AttributeError,ValueError,OSError,AssertionError,TypeError):
+        print('[Warder live apply] native infobar guard not installed: unknown runtime')
+        return False
+
+# When a saved mode is pending, the live callback guards continue referring
+# only to objects really created. Common user info transitions also get a
+# true scoped live activation, without rebuilding the InfoBar or its keys.
+USER_TOPOLOGY={'par4','par31'}
+def repair_description_layers(dialog):
+    """Apply the original description zPosition to the native ScrollLabel
+    container, not just its child labels. OpenATV's ScrollLabel.applySkin
+    sends zPosition to child labels; the eWidget stays at zero and the
+    later background ePixmap can paint over all of its text.
+    Existing and newly created user-info dialogs use their unchanged XML.
+    """
+    if dialog is None or type(dialog).__name__!='UserInfo17':return 0
+    scrollers=getattr(dialog,'_description_scrollers',{})
+    if not scrollers:return 0
+    root=ET.fromstring(dialog.skin)
+    done=0
+    for name in ('description','description2'):
+        if name not in scrollers:continue
+        node=root.find("widget[@name='%s']"%name)
+        if node is None:continue
+        z=int(node.get('zPosition','0'))
+        if z<=0:continue
+        label=dialog[name]
+        instance=getattr(label,'instance',None)
+        setter=getattr(instance,'setZPosition',None)
+        if not callable(setter):raise ValueError('Native description container not available')
+        setter(z)
+        done+=1
+    return done
+
+def recover_description_layers(module):
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    return repair_description_layers(getattr(info,'g17dialogUser',None))
+
+def normalize_side_panel(module):
+    # Released ExtraInfo17.__init__ sets par5=0 in side-only mode and
+    # immediately saves it. Apply exactly that dependency before the
+    # native Save, so the existing changed-key mechanism schedules
+    # the extra infobar rebuild too. No extra setting added.
+    G=module.config.plugins.setupGlass17
+    if str(G.par31.value)=='si' and str(G.par5.value)!='0':
+        G.par5.value='0'
+
+def _user_class(module,wanted):
+    if wanted=='w':
+        from Plugins.Extensions.setupGlass17.weather import WeatherScreen
+        return WeatherScreen,(module.config.plugins.setupGlass17.par172.value,)
+    if wanted=='a':
+        from Plugins.Extensions.setupGlass17.Netatmo import NetatmoScreen
+        return NetatmoScreen,()
+    from Screens.G17_UserInfo import UserInfo17
+    return UserInfo17,()
+
+def pending_user_topology(module,session):
+    if not getattr(module,'_warder_live_topology_guard',False):return set()
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    if info is None or getattr(info,'session',None) is not session:return set()
+    G=module.config.plugins.setupGlass17
+    permanent=_permanent_mode(module,info)
+    pending=set()
+    if permanent!=bool(G.par4.value):pending.add('par4')
+    if G.par4.value:
+        wanted=str(G.par31.value)
+        if _user_dialog(info)!=(wanted!='n'):pending.add('par31')
+        elif _user_dialog(info) and getattr(info,'_warder_live_user_type',wanted)!=wanted:pending.add('par31')
+    return pending
+
+def user_topology_plan(module,session,changed,base):
+    if not changed&USER_TOPOLOGY:return None
+    if not getattr(module,'_warder_live_topology_guard',False):raise ValueError('Native infobar topology not available')
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    if info is None or info.session is not session or not hasattr(info,'g17dialog'):
+        raise ValueError('Native infobar not initialized')
+    G=module.config.plugins.setupGlass17
+    wanted=bool(G.par4.value);user=str(G.par31.value) if wanted else 'n'
+    old=getattr(info,'g17dialogUser',None)
+    oldtype=getattr(info,'_warder_live_user_type',base.get('par31'))
+    currentmode=_permanent_mode(module,info)
+    if currentmode==wanted and ((user=='n' and old is None) or (user!='n' and old is not None and oldtype==user)):
+        return None # exact requested window already exists
+    if getattr(info,'shown',False):
+        raise RetryLater('Informačná lišta je ešte otvorená')
+    # Only switch native paired callbacks and scoped persistent user dialog.
+    # Refuse to delete a dialog owning a global next/previous key.
+    if old is not None and (user=='n' or user!=oldtype):
+        from GlobalActions import globalActionMap
+        action=globalActionMap.actions.get('eventNextPrev')
+        if getattr(action,'__self__',None) is old and not known_owner(action):raise ValueError('User info owns an unknown global key')
+        if getattr(old,'shown',False) or any(row[0] is old for row in getattr(session,'dialog_stack',())):
+            raise ValueError('User info window is active')
+        if not callable(getattr(session,'deleteDialog',None)):raise ValueError('Native dialog disposal unavailable')
+    build=user!='n' and (old is None or user!=oldtype)
+    cls=args=None
+    if build:
+        if user=='a':raise ValueError('Netatmo needs its own native initialization')
+        cls,args=_user_class(module,user)
+    return info,wanted,user,old,build,cls,args,currentmode
+
+def apply_user_topology(plan,module):
+    if plan is None:return
+    info,wanted,user,old,build,cls,args,currentmode=plan
+    session=info.session
+    new=old
+    if build:
+        G=module.config.plugins.setupGlass17
+        flag=G.par71 if user=='w' else G.par33 if user in ('e','e2','esi') else None
+        enabled=bool(flag and flag.value)
+        if enabled:flag.value=False
+        try:new=layered_instantiate(module,session,cls,args,2)
+        finally:
+            if enabled:flag.value=True
+        if new is None or not callable(getattr(new,'hide',None)) or not callable(getattr(new,'show',None)):
+            raise ValueError('Native user info construction failed')
+        new.hide()
+        repair_description_layers(new)
+    elif user=='n':new=None
+    # The exact old pair belongs to hdg17inicialize only; leave every
+    # unrelated native InfoBar onShow/onHide callback intact.
+    if wanted!=currentmode:
+        for lst,fn in _permanent_callbacks(module,info):lst.remove(fn)
+        old_pair=getattr(info,'_warder_live_permanent_callbacks',())
+        for lst,fn in old_pair:
+            if fn in lst:lst.remove(fn)
+        if wanted:
+            show=lambda:info.g17dialog.show()
+            hide=lambda:info.g17dialog.hide()
+            info.onShow.append(show);info.onHide.append(hide)
+            info._warder_live_permanent_callbacks=((info.onShow,show),(info.onHide,hide))
+        else:
+            info._warder_live_permanent_callbacks=()
+            info.g17dialog.hide()
+        info._warder_live_permanent_mode=wanted
+    info.g17dialogUser=new
+    info._warder_live_user_type=user
+    refresh_event_keys(module,session)
+    if old is not None and old is not new:
+        ctrl=getattr(module,'_warder_special_controller',None)
+        if ctrl is not None and getattr(getattr(ctrl,'previous_next',None),'__self__',None) is old:ctrl.previous_next=None
+        old.hide()
+        session.deleteDialog(old)
+    if _permanent_mode(module,info)!=wanted or _user_dialog(info)!=(user!='n'):
+        raise ValueError('Native infobar topology did not activate')
+
+def _setting_value(obj):
+    return copy.deepcopy(obj.getValue() if hasattr(obj,'getValue') else obj.value)
+
+def snapshot(module):
+    p=module.config.plugins;out={}
+    for i,name in enumerate(module.ALL_CFG,1):
+        obj=getattr(p.setupGlass17,'par%d'%i,None)
+        if name and obj is not None:out['par%d'%i]=_setting_value(obj)
+    for n in ('radioSaverDelay','descriptionScrollSpeed','customLanguageEnabled','customLanguage'):
+        obj=getattr(p.setupGlass17,n,None)
+        if obj is not None:out[n]=_setting_value(obj)
+    for group,names in {'warderSkinMainMenu':('enabled',),'warderEpgListScroll':('enabled',),
+                        'warderPiconExpert':('custom_destination','destination'),
+                        'warderUserPicons':('enabled','path'),
+                        'warderEvolutionPrimeTime':('enabled','clock')}.items():
+        obj=getattr(p,group,None)
+        for n in names:
+            val=getattr(obj,n,None)
+            if val is not None:out[group+'.'+n]=_setting_value(val)
+    return out
+
+def capture(owner,module):
+    try:owner._warder_live_baseline=snapshot(module)
+    except (AttributeError,TypeError,ValueError):owner._warder_live_baseline={}
+
+def _signature(el,ignore_resolution=False):
+    a=tuple(sorted((k,v) for k,v in el.attrib.items() if not (ignore_resolution and k=='resolution')))
+    return (el.tag,a,(el.text or '').strip(),tuple(_signature(x) for x in el))
+
+def _xml(raw):
+    root=ET.fromstring(raw)
+    if root.tag!='skin':raise ValueError('Unknown skin document')
+    screens={};other=[]
+    for node in root:
+        if node.tag=='screen' and node.get('name') in XML_SCREENS:
+            name=node.get('name')
+            if name in screens:raise ValueError('Ambiguous target skin screen')
+            screens[name]=node
+        else:other.append(_signature(node))
+    return screens,other
+
+def xml_plan(before,after,registry,skinfile):
+    """Actual XML diff must consist exclusively of verified owned screens."""
+    a,old_other=_xml(before);b,new_other=_xml(after)
+    if old_other!=new_other or set(a)!=set(b):raise ValueError('Global skin data changed')
+    changed={n for n in a if _signature(a[n])!=_signature(b[n])}
+    if not changed<=XML_SCREENS:raise ValueError('Other skin screens changed')
+    result={}
+    for name in sorted(changed):
+        old,path=registry[name]
+        if os.path.realpath(path)!=os.path.realpath(Path(skinfile).parent):raise ValueError('Screen overridden by another skin')
+        if _signature(old,True)!=_signature(a[name],True):raise ValueError('Prior saved skin change pending')
+        new=copy.deepcopy(b[name])
+        if 'resolution' not in new.attrib and 'resolution' in old.attrib:new.set('resolution',old.get('resolution'))
+        result[name]=((old,path),(new,path))
+    return result
+
+def epg_font_plan(before,after,module,session):
+    """Only the four native EPG font aliases/parameters changed by
+    setFontListEpg. Match the active registry to pre-save XML, then reuse
+    the image's own parser and native alias representation."""
+    import skin
+    old=ET.fromstring(before);new=ET.fromstring(after)
+    selected=module.config.plugins.setupGlass17.par46.value
+    size=32 if str(selected)=='0' else int(selected)
+    result=[]
+    for parent,tag,name,attr,value in (
+        ('fonts','alias','EPGList0','size',str(size)),
+        ('fonts','alias','EPGList1','size',str(size)),
+        ('parameters','parameter','EPGlistFont1','value','Prive4;%s'%size),
+        ('parameters','parameter','EPGlistFont2','value','Prive4;%s'%(size-3))):
+        path="./%s/%s[@name='%s']"%(parent,tag,name)
+        previous=old.findall(path);updated=new.findall(path)
+        if len(previous)!=1 or len(updated)!=1:raise ValueError('Native EPG font definition ambiguous')
+        a,b=previous[0],updated[0]
+        if b.get(attr)!=value:raise ValueError('Native EPG font save did not apply')
+        a1=dict(a.attrib);b1=dict(b.attrib)
+        a1.pop(attr);b1.pop(attr)
+        if a1!=b1:raise ValueError('Other EPG font attributes changed')
+        if a.get(attr)!=b.get(attr):
+            if tag=='alias':
+                registry=skin.fonts
+                prior=(a.get('font'),int(a.get('size')),int(a.get('height',25)),int(a.get('width',18)))
+                wanted=(b.get('font'),int(b.get('size')),int(b.get('height',25)),int(b.get('width',18)))
+            else:
+                registry=skin.parameters
+                prior=skin.parseParameter(a.get('value'));wanted=skin.parseParameter(b.get('value'))
+            if registry.get(name)!=prior:raise ValueError('Active EPG font overridden or pending restart')
+            result.append((registry,name,prior,wanted))
+            b.set(attr,a.get(attr))
+    # Already instantiated EPGs may cache fonts in their list renderer.
+    # Setup should reach this only after EPG selection was closed.
+    if not hasattr(session,'allDialogs'):raise ValueError('Cannot enumerate EPG windows')
+    for d in session.allDialogs:
+        if _skin_names(d)&{'EPGSelection','EPGSelectionMulti','EPGSelectionSingle','EPGSelectionGraph','GraphMultiEPG','EPGSearch'}:
+            raise ValueError('Close active EPG first')
+    return result,ET.tostring(new,encoding='utf-8')
+
+def reconcile_infobar_xml(module,after,registry):
+    from Plugins.Extensions.setupGlass17.warderInstallHealth import screen_variant
+    raw=after.decode('utf-8') if isinstance(after,bytes) else after
+    wanted='3' if module.config.plugins.setupGlass17.par4.value else str(module.config.plugins.setupGlass17.par14.value)
+    # Native save must already have written the actual requested variant.
+    expected=screen_variant(raw,Path(module.SKINALL).read_text(),'InfoBar',wanted,module.isATV)
+    a,_=_xml(raw);b,_=_xml(expected)
+    if _signature(a['InfoBar'])!=_signature(b['InfoBar']):
+        raise ValueError('Saved InfoBar variant is not the selected native template')
+    old,path=registry['InfoBar']
+    if os.path.realpath(path)!=os.path.realpath(Path(module.SKINXML).parent):
+        raise ValueError('InfoBar overridden by another skin')
+    if _signature(old,True)==_signature(a['InfoBar'],True):return {}
+    new=copy.deepcopy(a['InfoBar'])
+    if 'resolution' in old.attrib and 'resolution' not in new.attrib:new.set('resolution',old.get('resolution'))
+    return {'InfoBar':((old,path),(new,path))}
+
+def _skin_names(d):
+    n=getattr(d,'skinName',None)
+    if isinstance(n,str):return {n}
+    if isinstance(n,(list,tuple)):return set(n)
+    return {type(d).__name__}
+
+def _navref(session):
+    fn=getattr(getattr(session,'nav',None),'getCurrentlyPlayingServiceReference',None)
+    ref=fn() if callable(fn) else None
+    return ref.toString() if ref is not None and hasattr(ref,'toString') else None
+
+CHANNEL_FONT_KEYS={'par145','par146'}
+
+def apply_channel_list_fonts(module,session,after,keys):
+    """Change the native, existing service-list typography in place.
+    ATV legacy and OpenPLi 9.2/10.0 expose the same base-font fields
+    and native setFontsize() paint method; PLI also scales next-event
+    fonts using its own mergeScale. No widget deletion, list rebuild,
+    action-map binding or selection mutation is required."""
+    import skin
+    if not keys<=CHANNEL_FONT_KEYS:return False
+    if module.config.skin.primary_skin.value!='hd_glass17/skin.xml':raise ValueError('FullHDGlass not active')
+    registry=skin.domScreens
+    old,path=registry['ChannelSelection']
+    if os.path.realpath(path)!=os.path.realpath(Path(module.SKINXML).parent):raise ValueError('ChannelSelection overridden')
+    desired,_=_xml(after);target=copy.deepcopy(desired['ChannelSelection'])
+    before_list=old.find("widget[@name='list']");target_list=target.find("widget[@name='list']")
+    if before_list is None or target_list is None:raise ValueError('Native channel list skin unavailable')
+    # This path updates only two font attributes, not geometry or any
+    # other pending visual change. Registry retains all other attributes.
+    updated=copy.deepcopy(old);item=updated.find("widget[@name='list']")
+    attrs={'par145':('serviceNameFont','ServiceNameFont'),'par146':('serviceInfoFont','ServiceInfoFont')}
+    for key in keys:
+        attr,_=attrs[key];value=target_list.get(attr)
+        if not value:raise ValueError('Native font attribute missing: '+attr)
+        item.set(attr,value)
+    # Obtain actual persistent native list from InfoBar and session; do
+    # not instantiate another ChannelSelection or alter its model.
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    owner=getattr(info,'servicelist',None)
+    candidates=list(getattr(session,'allDialogs',()))
+    if owner is not None and not any(d is owner for d in candidates):candidates.append(owner)
+    targets=[]
+    for d in candidates:
+        if 'ChannelSelection' not in _skin_names(d):continue
+        # Font setters affect native paint only; the channel list may
+        # legitimately remain shown underneath another modal screen.
+        # Do not gate this operation on the list's shown flag.
+        c=getattr(d,'servicelist',None);method=getattr(c,'setFontsize',None)
+        code=getattr(method,'__code__',None)
+        if code is None or not {'ServiceNameFontName','ServiceNameFontSize','ServiceInfoFontName','ServiceInfoFontSize','setElementFont','celServiceName','celServiceInfo'}<=set(code.co_names):
+            raise ValueError('Native service-list font API unavailable: '+type(c).__name__)
+        if getattr(c,'instance',None) is None or not callable(getattr(getattr(c,'l',None),'setElementFont',None)):raise ValueError('Native list instance unavailable')
+        parser=method.__globals__.get('parseFont',skin.parseFont)
+        scale=((1,1),(1,1)) if getattr(module,'isATV',False) else getattr(d,'scale',((1,1),(1,1)))
+        changes={}
+        for key in keys:
+            attr,prefix=attrs[key];value=target_list.get(attr)
+            font=parser(value,scale)
+            changes[prefix+'Name']=font.family;changes[prefix+'Size']=font.pointSize
+            if key=='par146' and 'ServiceNextInfoFontSize' in code.co_names:
+                merge=method.__globals__.get('mergeScale')
+                if not callable(merge):raise ValueError('Native next-event font scale unavailable')
+                font=parser(value,merge(scale,((5,6),(1,1))))
+                changes['ServiceNextInfoFontName']=font.family;changes['ServiceNextInfoFontSize']=font.pointSize
+        prior={k:getattr(c,k) for k in changes}
+        targets.append((d,c,method,prior,changes,d.getCurrentSelection(),c.l))
+    if not targets:raise ValueError('Persistent native channel list not found')
+    ref=_navref(session);done=[]
+    def refstr(x):return x.toString() if x is not None and hasattr(x,'toString') else x
+    try:
+        registry['ChannelSelection']=(updated,path)
+        for d,c,method,prior,changes,selection,model in targets:
+            done.append((c,method,prior))
+            for k,v in changes.items():setattr(c,k,v)
+            method()
+            if any(getattr(c,k)!=v for k,v in changes.items()) or c.l is not model or d.servicelist is not c or refstr(d.getCurrentSelection())!=refstr(selection):
+                raise RuntimeError('Native list font or selection did not persist')
+        if _navref(session)!=ref:raise RuntimeError('Running service changed')
+    except Exception:
+        registry['ChannelSelection']=(old,path)
+        for c,method,prior in reversed(done):
+            for k,v in prior.items():setattr(c,k,v)
+            try:method()
+            except Exception:pass
+        raise
+    return True
+
+def native_channel_reload_known(method):
+    """Match the pinned upstream method and the actual One's Python
+    3.14 disassembly, not raw code bytes or source-file presence.
+    Both implementations call only the native three-call lifecycle."""
+    import dis
+    def expected(self):
+        selection=self.getCurrentSelection()
+        Screen.reloadSkin(self)
+        self.setCurrentSelection(selection)
+    code=getattr(method,'__code__',None)
+    if code is None:return False
+    if (code.co_names!=('getCurrentSelection','Screen','reloadSkin','setCurrentSelection')
+        or code.co_argcount!=1 or code.co_kwonlyargcount or code.co_freevars or code.co_cellvars
+        or code.co_varnames!=('self','selection') or code.co_consts!=(None,)
+        or getattr(code,'co_exceptiontable',b'')):return False
+    def signature(c):return tuple((i.opname,i.arg) for i in dis.get_instructions(c))
+    # Actual Dreambox One pyc disassembly, OpenATV 1fbae8f, 25 Dec.
+    one=(('RESUME',0),('LOAD_FAST_BORROW',0),('LOAD_ATTR',1),('CALL',0),
+         ('STORE_FAST',1),('LOAD_GLOBAL',2),('LOAD_ATTR',4),('PUSH_NULL',None),
+         ('LOAD_FAST_BORROW',0),('CALL',1),('POP_TOP',None),
+         ('LOAD_FAST_BORROW',0),('LOAD_ATTR',7),('LOAD_FAST_BORROW',1),
+         ('CALL',1),('POP_TOP',None),('LOAD_CONST',0),('RETURN_VALUE',None))
+    return signature(code) in (signature(expected.__code__),one)
+
+def _channel_reload_hidden(d,session):
+    if (d is getattr(session,'current_dialog',None) or getattr(d,'execing',False)
+        or any(row[0] is d for row in getattr(session,'dialog_stack',()))):return False
+    # Native Screen.shown can outlive actual visibility beneath another
+    # screen. A full rebuild requires evidence that the actual root is
+    # hidden and inactive, unlike the paint-only font setters.
+    visible=getattr(getattr(d,'instance',None),'isVisible',None)
+    if callable(visible):
+        try:return not bool(visible())
+        except Exception:return False
+    return not bool(getattr(d,'shown',False))
+
+def _effective_channel_name(d,registry):
+    names=getattr(d,'skinName',None)
+    if isinstance(names,str):names=(names,)
+    elif not isinstance(names,(list,tuple)):names=(type(d).__name__,)
+    return next((n for n in names if n in registry),None)
+
+def apply_xml(plan,registry,session):
+    """Native reload only of changed persistent screens. New dialogs read
+    updated definitions normally. No global reload or service retune.
+    """
+    if not plan:return
+    dialogs=tuple(getattr(session,'allDialogs',()))
+    targets=[]
+    channel_targets=[]
+    for d in dialogs:
+        # Only the actual skin name chosen by the native loader is relevant.
+        names=_skin_names(d)&set(plan)
+        if not names:continue
+        if d is getattr(session,'current_dialog',None):raise ValueError('Changed screen is in use')
+        if not names<=PERSISTENT|MENU_SCREENS:raise ValueError('Changed screen is in use')
+        if 'ChannelSelection' in names:
+            if _effective_channel_name(d,registry)!='ChannelSelection':
+                continue
+            if not _channel_reload_hidden(d,session):
+                raise ValueError('Close channel selection before reloading')
+            # OpenATV native ChannelSelectionBase.reloadSkin preserves the
+            # current reference and list object. Do not emulate it on images
+            # with a different native implementation.
+            if not native_channel_reload_known(d.reloadSkin):
+                code=getattr(d.reloadSkin,'__code__',None)
+                raise ValueError('Unknown channel selection native reload: '+','.join(getattr(code,'co_names',())))
+            list_object=getattr(d,'servicelist',None)
+            channel_targets.append((d,d.getCurrentSelection(),list_object,getattr(list_object,'l',None),getattr(d,'skinName',None),d.getRoot() if callable(getattr(d,'getRoot',None)) else None))
+        if not callable(getattr(d,'reloadSkin',None)) or not hasattr(d,'desktop'):raise ValueError('Native screen reload unavailable')
+        inline=getattr(d,'skin',None)
+        if isinstance(inline,str) and inline.lstrip().startswith('<screen'):raise ValueError('Native screen uses inline layout')
+        targets.append(d)
+    if not hasattr(session,'allDialogs'):raise ValueError('Image cannot enumerate active screens')
+    for n in set(plan)&PERSISTENT:
+        if not any(n in _skin_names(d) for d in targets):
+            raise ValueError('Persistent screen not found for refresh')
+    if 'ChannelSelection' in plan and not channel_targets:raise ValueError('Native ChannelSelection layout is not active')
+    ref=_navref(session);done=[]
+    try:
+        for n,(_,new) in plan.items():registry[n]=new
+        for d in targets:
+            done.append(d);d.reloadSkin()
+        for d,selection,list_object,model,skin_name,root in channel_targets:
+            cur=d.getCurrentSelection()
+            def refstr(x):return x.toString() if x is not None and hasattr(x,'toString') else x
+            if (refstr(cur)!=refstr(selection) or d.servicelist is not list_object
+                or getattr(d.servicelist,'l',None) is not model or d.skinName!=skin_name
+                or (callable(getattr(d,'getRoot',None)) and refstr(d.getRoot())!=refstr(root))):
+                raise RuntimeError('Native channel selection changed')
+        if _navref(session)!=ref:raise RuntimeError('Running service changed')
+    except Exception:
+        for n,(old,_) in plan.items():registry[n]=old
+        for d in reversed(done):
+            try:d.reloadSkin()
+            except Exception:pass
+        raise
+
+def colour_plan(module,session,changed):
+    """Prepare a set of exact existing labels before native paint-only calls.
+    Old colours restored from defined base XML for AutoColors.
+    """
+    from skin import parseColor
+    from Plugins.Extensions.setupGlass17.g17weather_skins import skinWea
+    G=module.config.plugins.setupGlass17
+    if changed & set(WEATHER_COLORS) and not hasattr(session,'allDialogs'):raise ValueError('Image cannot locate live weather dialogs')
+    dialogs=list(getattr(session,'allDialogs',()))
+    ex=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    if ex is not None and not any(d is ex for d in dialogs):dialogs.append(ex)
+    ops=[]
+    def label(d,xml,n,p,default=None):
+        c=d.get(n)
+        if c is None or getattr(c,'instance',None) is None:return
+        sel=getattr(G,p).value
+        if sel=='AutoColors':
+            node=xml.find(".//widget[@name='%s']"%n) if xml is not None else None
+            if node is None and default is None:raise ValueError('Original label colour unknown')
+            sel=(node.get('foregroundColor','white') if node is not None else default)
+        colour=parseColor(sel)
+        setter=getattr(c.instance,'setForegroundColor',None)
+        if not callable(setter):raise ValueError('Native label colour unavailable')
+        ops.append((setter,colour))
+    for p,n in LIVE_COLORS.items():
+        if p not in changed or ex is None:continue
+        original=ET.fromstring(ex.skin)
+        label(ex,original,n,p)
+    for d in dialogs:
+        t=type(d)
+        if t.__name__=='WeatherScreen' and t.__module__.endswith('.weather'):
+            base=ET.fromstring(skinWea[str(d.skin_type)])
+            for p,(prefix,_,default) in WEATHER_COLORS.items():
+                if p in changed:
+                    for n in tuple(d.keys()):
+                        if n.startswith(prefix):label(d,base,n,p)
+        elif t.__name__=='mainmenu' and t.__module__.endswith('.E_weather'):
+            for p,(_,prefix,default) in WEATHER_COLORS.items():
+                if p in changed:
+                    for n in tuple(d.keys()):
+                        if n.startswith(prefix):label(d,None,n,p,default)
+    return ops
+
+def extra_colour_plan(module,session,changed):
+    """Native fromCfg produces the requested layout. Permit only renderer
+    foreground/background paint changes in an otherwise identical tree;
+    retain all native renderers, data sources, events, and remote bindings."""
+    if not changed & EXTRA_COLOURS:return None
+    d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    if d is None:return None # later construction uses fromCfg
+    if d.session is not session:raise ValueError('Extra infobar session unavailable')
+    from skin import parseColor
+    raw=module._warderOpenBH6ExtraInfoLayer(module.fromCfg(),module._WarderOpenBH,sys.version_info,
+                                            module.config.plugins.setupGlass17.par4.value)
+    old=ET.fromstring(d.skin);new=ET.fromstring(raw)
+    if 'resolution' in old.attrib and 'resolution' not in new.attrib:new.set('resolution',old.get('resolution'))
+    if len(list(old))!=len(list(new)):raise ValueError('Extra infobar structure changed')
+    renderers=list(d.renderer)
+    nodes=[n for n in old.iter('widget') if n.get('source') and n.get('render')]
+    if len(nodes)!=len(renderers):raise ValueError('Native renderer list differs from layout')
+    # Native readSkin constructs renderers in XML order. Verify class and
+    # actual skin attributes for every affected candidate.
+    by_id={id(n):r for n,r in zip(nodes,renderers)}
+    ops=[]
+    for a,b in zip(old,new):
+        a1=copy.deepcopy(a);b1=copy.deepcopy(b)
+        for key,setter in (('foregroundColor','setForegroundColor'),('backgroundColor','setBackgroundColor')):
+            prior=a.get(key);wanted=b.get(key)
+            if prior==wanted:continue
+            r=by_id.get(id(a))
+            if r is None or type(r).__name__!=a.get('render') or getattr(r,'instance',None) is None:
+                raise ValueError('Unknown live infobar renderer')
+            attrs=list(getattr(r,'skinAttributes',()))
+            item=[v for k,v in attrs if k==key]
+            if prior is not None and item!=[prior]:raise ValueError('Native renderer attributes do not match')
+            if prior is None or wanted is None:
+                # The actual active FullHDGlass default LabelForeground is
+                # from windowstyle 0, not an invented white replacement.
+                if key!='foregroundColor':raise ValueError('Native background default is unknown')
+                style=ET.parse(module.SKINXML).getroot().find("./windowstyle[@id='0']/color[@name='LabelForeground']")
+                if style is None:raise ValueError('Native label default is unknown')
+                default=style.get('color')
+            else:default=None
+            fn=getattr(r.instance,setter,None)
+            if not callable(fn):raise ValueError('Native renderer paint setter unavailable')
+            ops.append((r,key,prior,wanted,fn,parseColor(wanted or default),parseColor(prior or default)))
+            b1.attrib.pop(key,None);a1.attrib.pop(key,None)
+        if _signature(a1)!=_signature(b1):raise ValueError('Extra infobar geometry or widgets changed')
+    if dict(old.attrib)!=dict(new.attrib):raise ValueError('Extra infobar layout changed')
+    return d,raw,ops
+
+def apply_extra_colours(plan):
+    if plan is None:return
+    d,raw,ops=plan
+    previous=d.skin;done=[]
+    try:
+        for r,key,prior,wanted,fn,value,old_colour in ops:
+            attrs=list(r.skinAttributes)
+            done.append((r,attrs,fn,old_colour))
+            fn(value)
+            r.skinAttributes=[(k,v) for k,v in attrs if k!=key]+([(key,wanted)] if wanted is not None else [])
+        d.skin=raw
+    except Exception:
+        d.skin=previous
+        for r,attrs,fn,old_colour in reversed(done):
+            try:fn(old_colour);r.skinAttributes=attrs
+            except Exception:pass
+        raise
+
+def weather_layout_targets(module,session,changed):
+    """Identify only the two canonical persistent weather windows.
+    The Extensions weather item uses main17() -> new WeatherScreen on open.
+    """
+    from Plugins.Extensions.setupGlass17 import weather
+    from Plugins.Extensions.setupGlass17.g17weather_skins import skinWea
+    G=module.config.plugins.setupGlass17
+    plans=[]
+    for p in sorted(changed & WEATHER_LAYOUT):
+        wanted=str(getattr(G,p).value)
+        if wanted not in skinWea:raise ValueError('Unknown weather layout')
+        if p=='par171':
+            if 'w' not in str(G.par12.value):
+                # Extension menu constructs a fresh WeatherScreen from par171,
+                # so saving alone applies the new layout at its next opening.
+                continue
+            manager=module.keyManage
+            dialog=getattr(manager,'dialogKey',None)
+            if getattr(manager,'session',None) is not session:raise ValueError('Special weather session not available')
+        else:
+            if not (G.par4.value and 'w' in str(G.par31.value)):continue
+            info=getattr(module.InfoBar,'instance',None)
+            dialog=getattr(info,'g17dialogUser',None)
+            if getattr(info,'session',None) is not session:raise ValueError('User weather session not available')
+        if not isinstance(dialog,weather.WeatherScreen):raise ValueError('Weather window not available')
+        if str(dialog.skin_type)==wanted:continue
+        if not callable(getattr(dialog,'reloadSkin',None)) or not hasattr(dialog,'desktop'):
+            raise ValueError('Native weather reload unavailable')
+        if dialog is getattr(session,'current_dialog',None) or any(row[0] is dialog for row in getattr(session,'dialog_stack',())):
+            raise ValueError('Weather screen is modal')
+        xml=skinWea[wanted]
+        # Exactly the existing constructor's colour transformation.
+        if G.par174.value!='AutoColors' or G.par175.value!='AutoColors':
+            result=''
+            for line in xml.split('\n'):
+                if 'name="Weather_Date' in line and G.par174.value!='AutoColors':result+=weather.setFcolor(line,G.par174.value)
+                elif 'name="Weather_state' in line and G.par175.value!='AutoColors':result+=weather.setFcolor(line,G.par175.value)
+                else:result+=line+'\n'
+            xml=result
+        doc=ET.fromstring(xml)
+        if doc.tag!='screen':raise ValueError('Invalid native weather view')
+        # All named weather components already exist in every constructor.
+        names={n.get('name') for n in doc.iter('widget') if n.get('name')}
+        if not names<=set(dialog.keys()):raise ValueError('New weather layout requires other components')
+        light=wanted in ('2','4','8','10')
+        reset='\n'.join([weather.UNKNOWN_STATE]*(8 if light else 7))
+        plans.append((dialog,wanted,xml,light,reset))
+    return plans
+
+def pending_weather(module,session):
+    """Already-saved T8 choice can be applied on the next Save even if
+    the user does not need to type/change it again."""
+    try:
+        G=module.config.plugins.setupGlass17
+        result=set()
+        d=getattr(module.keyManage,'dialogKey',None)
+        if 'w' in str(G.par12.value) and d is not None and hasattr(d,'skin_type') and str(d.skin_type)!=str(G.par171.value):
+            result.add('par171')
+        i=getattr(module.InfoBar,'instance',None);d=getattr(i,'g17dialogUser',None)
+        if G.par4.value and 'w' in str(G.par31.value) and d is not None and hasattr(d,'skin_type') and str(d.skin_type)!=str(G.par172.value):
+            result.add('par172')
+        return result
+    except (AttributeError,TypeError):return set()
+
+def apply_weather_layout(plans,module):
+    """Native re-layout of the existing inactive WeatherScreen, not a
+    second constructor. Global eventNextPrev binding and timer connections
+    keep the same owner. Recompute the same layout-derived fields as init.
+    """
+    G=module.config.plugins.setupGlass17
+    for d,wanted,xml,light,reset in plans:
+        saved={key:getattr(d,key) for key in ('skin','skin_type','LIGHT','RESET_VALUES','TITLE_S','_WeatherScreen__atFirst','defCity')}
+        shown=bool(getattr(d,'shown',False))
+        city=G.par13.value
+        try:
+            if shown:d.hide()
+            # Stop only this weather screen's own timers. Do not disconnect
+            # or rebind keys; native onShow resumes the ordinary weather fetch.
+            for key in ('weaTimer','animTimer','YTimer'):
+                timer=getattr(d,key,None)
+                if timer is not None:timer.stop()
+            G.par13.value=city
+            d.defCity=city;d.skin_type=wanted;d.LIGHT=light;d.RESET_VALUES=reset
+            d._WeatherScreen__atFirst=True;d.TITLE_S=d.readTitleType()
+            d.skin=xml
+            # New layout must not inherit hidden rows from prior format.
+            for name in tuple(d.keys()):
+                if name.startswith(('Weather_picon','Weather_Temperature','Weather_Date','Weather_state')):
+                    item=d.get(name)
+                    if callable(getattr(item,'show',None)):item.show()
+            d.reloadSkin()  # native GUI lifecycle incl. fixMSNlayout
+            d['Weather_items'].setText(d.setLabels())
+            if shown:d.show()
+        except Exception:
+            G.par13.value=city
+            for key,value in saved.items():setattr(d,key,value)
+            try:
+                d.reloadSkin()
+                d['Weather_items'].setText(d.setLabels())
+                if shown and not d.shown:d.show()
+            except Exception:pass
+            raise
+        finally:
+            G.par13.value=city
+
+
+def _weather_dialogs(module,session):
+    """Existing native owners plus modal stack; never construct a second
+    weather screen solely to change a setting or add a remote binding."""
+    result=[]
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    candidates=list(getattr(session,'allDialogs',()))
+    candidates.extend([getattr(getattr(module,'keyManage',None),'dialogKey',None),
+                       getattr(info,'g17dialogUser',None),
+                       getattr(session,'current_dialog',None)])
+    candidates.extend(row[0] for row in getattr(session,'dialog_stack',()) if row)
+    for d in candidates:
+        if d is not None and not any(x is d for x in result):result.append(d)
+    return result
+
+def _loaded_weather(suffix):
+    return sys.modules.get('Plugins.Extensions.setupGlass17.'+suffix)
+
+def pending_weather_runtime(module,session):
+    G=module.config.plugins.setupGlass17
+    result=set()
+    for suffix,p in (('weather','par56'),('E_weather','par66')):
+        mod=_loaded_weather(suffix)
+        setting=getattr(G,p,None)
+        if mod is not None and setting is not None and hasattr(mod,'ENA_ANIM') and bool(mod.ENA_ANIM)!=bool(setting.value):
+            result.add(p)
+    return result
+
+def _new_native_timer(factory,callback):
+    timer=factory()
+    try:connection=timer.timeout.connect(callback)
+    except AttributeError:
+        try:timer.timeout.get().append(callback)
+        except AttributeError:timer.callback.append(callback)
+        connection=None
+    return timer,connection
+
+def weather_runtime_plan(module,session,changed):
+    """Prepare timers before changing module-wide flags used by native
+    constructors, wake/hide and drawing methods. Existing weather dialogs
+    and keymaps are preserved; enhanced weather opens fresh each time."""
+    G=module.config.plugins.setupGlass17
+    plans=[]
+    for suffix,clsname,p,private in (('weather','WeatherScreen','par56','_WeatherScreen__runAnim'),
+                                    ('E_weather','mainmenu','par66','_mainmenu__runAnim')):
+        if p not in changed:continue
+        mod=_loaded_weather(suffix)
+        if mod is None:continue # first subsequent import reads saved config
+        cls=getattr(mod,clsname)
+        wanted=bool(getattr(G,p).value)
+        if not hasattr(session,'allDialogs'):raise ValueError('Native weather dialog registry unavailable')
+        dialogs=[]
+        for d in _weather_dialogs(module,session):
+            if not isinstance(d,cls):continue
+            if suffix=='E_weather':
+                # Enhanced Weather modal normally cannot coexist with Setup.
+                # Never alter a still-active modal or its native exit semantics.
+                raise ValueError('Enhanced Weather must be closed first')
+            callback=getattr(d,private)
+            timer=getattr(d,'animTimer',None)
+            prepared=_new_native_timer(mod.eTimer,callback) if wanted and timer is None else None
+            dialogs.append((d,timer,prepared))
+        plans.append((mod,wanted,dialogs))
+    return plans
+
+def apply_weather_runtime(plans,module,session,changed):
+    G=module.config.plugins.setupGlass17
+    for mod,wanted,dialogs in plans:
+        for d,timer,prepared in dialogs:
+            if timer is not None:timer.stop()
+            if prepared is not None:
+                d.animTimer,d.animTimer_conn=prepared
+            d.slide=None;d.pics=None
+        mod.ENA_ANIM=wanted
+        for d,_,_ in dialogs:
+            if bool(getattr(d,'shown',False)) and getattr(d,'weather_dict',None):
+                # Native render uses already available weather data, no
+                # network, and selects static/animated artwork itself.
+                d._WeatherScreen__startShow()
+    mod=_loaded_weather('weather')
+    if mod is not None:
+        if 'par93' in changed:mod.ENA_W=0 if G.par93.value=='AutoColors' else 9999
+        if 'par94' in changed:mod.ENA_C=0 if G.par94.value=='AutoColors' else -9999
+        if changed & {'par93','par94'}:
+            # Fresh open/refresh uses the same native color thresholds.
+            for d in _weather_dialogs(module,session):
+                if isinstance(d,mod.WeatherScreen) and d.shown and getattr(d,'weather_dict',None):d._WeatherScreen__startShow()
+
+def infobar_animation_plan(module,session,changed):
+    if 'par169' not in changed:return None
+    G=module.config.plugins.setupGlass17
+    if str(G.par8.value)!='3':return None
+    d=getattr(module,'G17_EXTRAINFO_INSTANCE',None)
+    if d is None:return None # future native construction reads par169
+    if not getattr(d,'enaProvSat',False):return None
+    if d.session is not session or not getattr(d,'enaWeainf',False):
+        raise ValueError('Native infobar weather not ready')
+    wanted=bool(G.par169.value)
+    callback=d.animTimerEvent if wanted else d.timerpicsEvent
+    timer,connection=_new_native_timer(module.eTimer,callback)
+    node=ET.fromstring(d.skin).find(".//widget[@name='picProvSat']")
+    if node is None or d['picProvSat'].instance is None:raise ValueError('Native weather picon geometry unavailable')
+    size=tuple(map(int,node.get('size').split(',')))
+    pos=tuple(map(int,node.get('position').split(',')))
+    if len(size)!=2 or len(pos)!=2:raise ValueError('Unknown native geometry')
+    return d,wanted,timer,connection,size,pos
+
+def apply_infobar_animation(plan,module):
+    if plan is None:return
+    d,wanted,timer,connection,size,pos=plan
+    old=d.timerpics
+    oldconn=getattr(d,'timerpics_conn',None)
+    old.stop() # old native callback can no longer run
+    d.timerpics=timer;d.timerpics_conn=connection
+    d.pics=[];d.slideXX=0
+    try:
+        # Restore exact original static widget geometry; normal weather
+        # refresh then loads frames and applies native animated positioning.
+        inst=d['picProvSat'].instance
+        inst.resize(module.eSize(*size));inst.move(module.ePoint(*pos))
+        d.updpicProvSat(d.pngnameWea)
+        if callable(getattr(d['weaTxt'],'show',None)):d['weaTxt'].show()
+        # Schedule the existing weather refresh callback, rather than doing
+        # network I/O in the settings save or starting a new worker.
+        d.clrMemTimer.stop()
+        d.clrMemTimer.start(1,True)
+    except Exception:
+        timer.stop();d.timerpics=old;d.timerpics_conn=oldconn
+        raise
+
+def radio_runtime(module,session,changed):
+    if 'radioSaverDelay' not in changed:return
+    info=getattr(getattr(module,'InfoBar',None),'instance',None)
+    controller=getattr(info,'_warderUnifiedRadioSaver',None)
+    setting=module.config.plugins.setupGlass17.radioSaverDelay
+    if controller is None or controller.setting is not setting or controller.closed or not controller.bound:
+        raise ValueError('Native radio saver controller not available')
+    # No key rebinding. Reset idle countdown to the save time and leave
+    # native poll to apply the actual new delay after leaving setup.
+    import time
+    controller.last_activity=time.monotonic()
+
+def _note(session,text,warning=False):
+    fn=getattr(session,'showWarning' if warning else 'showInfo',None)
+    if callable(fn):
+        try:fn(text)
+        except Exception:pass
+
+# Canonical save's restart-producing fields, audited from 1.0.150. Other
+# fields are already consumed dynamically by its native control code.
+_RESTART_KEYS=set("par1 par4 par6 par7 par8 par12 par14 par15 par18 par19 par23 par31 par33 par34 par40 par41 par44 par45 par46 par47 par48 par49 par50 par51 par52 par53 par54 par56 par58 par59 par62 par66 par67 par68 par71 par78 par92 par93 par94 par109 par110 par111 par114 par117 par118 par119 par121 par122 par123 par126 par128 par129 par130 par135 par136 par137 par141 par143 par145 par146 par147 par148 par153 par154 par155 par156 par157 par161 par162 par163 par164 par165 par166 par167 par169 par171 par172 par174 par175 par180 par183 par189 par190 par198 par200 par201 par202 par203 par207 par208 par209 par210 par211 par213 par214 par215 par222 par223 par224 par226 par227 par229 par230 par231 radioSaverDelay customLanguageEnabled customLanguage warderSkinMainMenu.enabled warderEpgListScroll.enabled warderUserPicons.enabled".split())
+
+def _label(module,key):
+    if key.startswith('par') and key[3:].isdigit():
+        i=int(key[3:])-1
+        if 0<=i<len(module.ALL_CFG) and module.ALL_CFG[i]:return module._(module.ALL_CFG[i])
+    return key
+
+def _registry_plan(module,after,expected):
+    """Update only named native screen definitions owned by active skin.
+    Other changes in a mixed save are not a reason to block these screens.
+    The canonical native save generated the target XML itself."""
+    if not expected:return {},{}
+    from skin import domScreens
+    if getattr(module.config.skin.primary_skin,'value','')!='hd_glass17/skin.xml':
+        raise ValueError('FullHDGlass not active')
+    target,_=_xml(after)
+    result={}
+    if not any(n in target and n in domScreens for n in expected):raise ValueError('Native screen definition unavailable')
+    for name in sorted(expected):
+        if name not in target:continue
+        if name not in domScreens:raise ValueError('Native screen not registered: '+name)
+        old,path=domScreens[name]
+        if os.path.realpath(path)!=os.path.realpath(Path(module.SKINXML).parent):
+            raise ValueError('Native screen overridden: '+name)
+        if _signature(old,True)==_signature(target[name],True):continue
+        new=copy.deepcopy(target[name])
+        if 'resolution' in old.attrib and 'resolution' not in new.attrib:new.set('resolution',old.get('resolution'))
+        result[name]=((old,path),(new,path))
+    return result,domScreens
+
+STYLE_KEYS={'par44','par45'}
+
+def apply_window_style(module,after):
+    """Native OpenATV windowStyles registry is reloadable independently.
+    Re-register only owned desktop style 0, with its persisted title colour
+    and exact selected frame PNGs. Existing windows keep native ownership;
+    newly opened windows use new manager style. No global skin reload."""
+    import skin
+    if not getattr(module,'isATV',False):raise ValueError('Native live windowstyle not verified for this image')
+    if module.config.skin.primary_skin.value!='hd_glass17/skin.xml':raise ValueError('FullHDGlass not active')
+    records=getattr(skin,'windowStyles',None);loader=getattr(skin,'loadSingleSkinData',None)
+    if not isinstance(records,dict) or not callable(loader) or 0 not in records:raise ValueError('Native windowstyle registry unavailable')
+    desktop,screen_id,old,path,scope=records[0]
+    skinpath=Path(module.SKINXML).resolve()
+    if Path(path).resolve()!=skinpath or screen_id!=0:raise ValueError('Native windowstyle overridden')
+    targets=ET.fromstring(after).findall("windowstyle[@id='0']")
+    if len(targets)!=1 or targets[0].get('type')!='skinned':raise ValueError('Native windowstyle template unavailable')
+    target=copy.deepcopy(targets[0]);G=module.config.plugins.setupGlass17
+    number=str(G.par44.value);colour=str(G.par45.value)
+    import re
+    if not re.fullmatch(r'[1-9][0-9]?',number):raise ValueError('Invalid native window style')
+    title=target.find("color[@name='WindowTitleForeground']")
+    if title is None or title.get('color')!=colour:raise ValueError('Saved title colour is not active')
+    frames=target.findall("borderset[@name='bsWindow']/pixmap")
+    expected={'b_b.png','b_bl.png','b_br.png','b_l.png','b_r.png','b_tl.png','b_tr.png','b_t.png'}
+    if {Path(x.get('filename','')).name for x in frames}!=expected or len(frames)!=8:raise ValueError('Native frame definition incomplete')
+    for node in frames:
+        name=Path(node.get('filename')).name
+        original=skinpath.parent/'style'/number/name
+        copied=skinpath.parent/'general'/name
+        if not original.is_file() or not copied.is_file() or original.read_bytes()!=copied.read_bytes():raise ValueError('Saved native frame differs: '+name)
+        # Avoid stale cache of the generic filename. Selected original
+        # style assets are immutable and XML file remains canonical.
+        node.set('filename',str(original))
+    root=ET.Element('skin');root.append(target)
+    # Native loader processes only this root, no other screens, margins,
+    # fonts, templates or desktop resources. Keep registry in sync.
+    record=(desktop,screen_id,root,path,scope)
+    loader(*record)
+    records[0]=record
+
+def fit_eventview(raw):
+    """Fit the shipped framed 1920x1080 poster window inside the desktop.
+    Change only its exact geometry; leave text, providers, fonts and
+    renderer identity unchanged. The native eWindow title needs margins."""
+    import re
+    was_bytes=isinstance(raw,bytes)
+    text=raw.decode('utf-8') if was_bytes else raw
+    pattern=re.compile(r'<screen\s+name="EventView"(?=\s|>)[^>]*>.*?</screen>',re.S)
+    matches=list(pattern.finditer(text))
+    if len(matches)!=1:return raw
+    match=matches[0];block=match.group(0);node=ET.fromstring(block)
+    if node.get('size')!='1920,1080' or node.get('position')!='0,0' or node.get('flags'):return raw
+    # Match the exact poster template geometry, not other EventView layouts.
+    poster=node.find("widget[@render='g17Poster2']")
+    art=node.find("ePixmap[@pixmap='hd_glass17/no_poster.png']")
+    desc=node.find("widget[@name='epg_description']")
+    if any(n is None for n in (poster,art,desc)) or any(n.get('position')!='80,109' or n.get('size')!='605,850' for n in (poster,art)) or desc.get('position')!='703,107' or desc.get('size')!='1137,850':
+        return raw
+    def scaled(m):
+        k,x,y=m.groups()
+        # Round nearest; keep one-pixel divider lines visible.
+        v=lambda a:max(1,(int(a)*55+32)//64) if int(a)>0 else 0
+        return k+'="'+str(v(x))+','+str(v(y))+'"'
+    head,tail=block.split('>',1)
+    head=head.replace('position="0,0"','position="center,center"').replace('size="1920,1080"','size="1650,928"')
+    tail=re.sub(r'\b(position|size)="([0-9]+),([0-9]+)"',scaled,tail)
+    tail=tail.replace('pixmap="hd_glass17/no_poster.png"','pixmap="hd_glass17/no_poster.png" scaleFlags="scale"',1)
+    fitted=head+'>'+tail
+    checked=ET.fromstring(fitted)
+    for child in checked:
+        if child.get('position') and child.get('size'):
+            x,y=map(int,child.get('position').split(','));w,h=map(int,child.get('size').split(','))
+            if x+w>1650 or y+h>928:raise ValueError('Poster widget outside fitted window')
+    result=text[:match.start()]+fitted+text[match.end():]
+    return result.encode('utf-8') if was_bytes else result
+
+def finish(owner,module,msg,msgScr,tmp,own):
+    # Native save() performed its original validation and wrote the native
+    # skin variants. Commit the settings once, then dispatch by live owner.
+    # No restart dialogue or automatic process restart is part of this path.
+    requested_restart=(msg!=module._("GUI will now be restarted to activate changes in:")+"\n") or tmp
+    base=getattr(owner,'_warder_live_baseline',{})
+    try:now=snapshot(module)
+    except (AttributeError,TypeError,ValueError):now={}
+    changed={k for k in set(base)|set(now) if base.get(k)!=now.get(k)}
+    pending=dict(getattr(module,'_warder_config_pending',{}))
+    # Retain exact desired values across subsequent ordinary saves.
+    # Reverted or re-edited settings get their latest committed value.
+    changed|=set(pending)
+    for probe in (pending_weather,pending_weather_runtime,pending_user_topology,special_pending):
+        try:changed|=probe(module,owner.session)
+        except (AttributeError,TypeError,ValueError):pass
+    if own:changed.add('warderUserPicons.enabled')
+    if getattr(owner,'_warderFactoryResetPending',False):changed.add('factoryReset')
+    try:disk=Path(module.SKINXML).read_bytes()
+    except OSError:disk=b''
+    if now.get('par229')=='2' and disk:
+        try:
+            from skin import domScreens
+            current=domScreens.get('EventView',(None,None))[0]
+            if fit_eventview(disk)!=disk or (current is not None and current.get('size')=='1920,1080' and current.find("widget[@render='g17Poster2']") is not None):
+                changed.add('par229')
+        except (ValueError,TypeError,ImportError):pass
+    owner._warder_live_pending=(changed,base,now,requested_restart,getattr(owner,'_warder_live_before_xml',b''),
+                                disk,owner.session)
+    owner.rst=False
+    owner._ownPiconRestartPending=False
+    return owner.saving()
+
+def after_save(owner,module):
+    job=getattr(owner,'_warder_live_pending',None)
+    owner._warder_live_pending=None
+    if job is None:return False
+    changed,base,now,requested_restart,before,after,session=job
+    old_pending=dict(getattr(module,'_warder_config_pending',{}))
+    failed=set();applied=set();details={};retryable=set()
+    # Do not let one unsupported branch mask a successful change elsewhere.
+    # Each domain is isolated, its actual result determines pending status.
+    def run(keys,func):
+        keys=set(keys)&changed
+        if not keys:return True
+        try:func(keys);applied.update(keys);return True
+        except Exception as e:
+            failed.update(keys)
+            for k in keys:details[k]=type(e).__name__+': '+str(e)
+            if isinstance(e,RetryLater):retryable.update(keys)
+            print('[Warder live apply] pending',','.join(sorted(keys)),type(e).__name__,str(e))
+            return False
+    # Update persisted file's exact screen definitions independently by
+    # native ownership. Existing native list models are not touched.
+    def xml_group(keys,names):
+        def act(ignored):
+            plan,registry=_registry_plan(module,after,names)
+            apply_xml(plan,registry,session)
+        return run(keys,act)
+    run(STYLE_KEYS,lambda keys:apply_window_style(module,after))
+    run(SWITCH_KEYS,lambda keys:apply_switch_icons(module,after))
+    run({'par41'},lambda keys:apply_default_picons(module,session))
+    run(SOURCE_KEYS,lambda keys:apply_picon_source(module,session,keys))
+    run(STORAGE_KEYS,lambda keys:refresh_storage(module,session,base))
+    run(FORECAST_KEYS,lambda keys:refresh_forecast(module,session))
+    run(MENU_KEYS,lambda keys:apply_shortcuts(module,keys))
+    run({'par114'},lambda keys:apply_recording(module,session))
+    run({'par126'},lambda keys:apply_number_mode(module,session))
+    run({'par48','par141'},lambda keys:apply_satellite_names(module,session))
+    info_ok=xml_group({'par4','par14'},{'InfoBar'})
+    xml_group({'par18','par51','par52'},{'Volume','Mute'})
+    run({'par47'},lambda keys:apply_mute(module,session,after))
+    def eventview(keys):
+        nonlocal after
+        if str(module.config.plugins.setupGlass17.par229.value)=='2':
+            fitted=fit_eventview(after)
+            if fitted!=after:
+                if Path(module.SKINXML).read_bytes()!=after:raise ValueError('Skin changed during save')
+                if not module._atomicWriteText(module.SKINXML,fitted.decode('utf-8')):raise OSError('Could not save fitted poster layout')
+                after=fitted
+        plan,registry=_registry_plan(module,after,{'EventView'})
+        apply_xml(plan,registry,session)
+    run({'par229'},eventview)
+    xml_group({'par53','par54','par224'},{'EPGSelection','EPGSelectionMulti','EventView','MovieSelection','TimerEditList','TimerLog'})
+    xml_group({'par227'},{'NumberZapExt'})
+    run(CHANNEL_FONT_KEYS,lambda keys:apply_channel_list_fonts(module,session,after,keys))
+    xml_group(CHANNEL_KEYS-CHANNEL_FONT_KEYS,{'ChannelSelection'})
+    run({'par7'},lambda keys:apply_menu_registry(module,after))
+    if 'par68' in changed:
+        run({'par68'},lambda keys:apply_menu_registry(module,after))
+        xml_group({'par68'},{'ChannelSelection','EPGSelection'})
+    run(TUNER_KEYS,lambda keys:refresh_tuners(module,session))
+    run(LANGUAGE_KEYS,lambda keys:refresh_language(module))
+    run({'par161','par162','par165','par166'},lambda keys:refresh_animation_screens(module,session,after,keys))
+    def epg_fonts(keys):
+        ops,_=epg_font_plan(before,after,module,session)
+        for reg,name,_,value in ops:reg[name]=value
+    run(FONT_KEYS,epg_fonts)
+    # First initialize the current native module flags, then rebuild only
+    # owning windows. Existing remote and playback state stays intact.
+    run(WEATHER_RUNTIME-{'par169','par170'},lambda keys:apply_weather_runtime(weather_runtime_plan(module,session,keys),module,session,keys))
+    run(SPECIAL_KEYS,lambda keys:configure_special(module,session,keys,base))
+    def user(keys):
+        if 'par4' in keys and not info_ok:raise ValueError('Native InfoBar XML not active')
+        apply_user_topology(user_topology_plan(module,session,keys,base),module)
+    run(USER_TOPOLOGY,user)
+    def eventkeys(keys):
+        # Rebind the existing special controller to this generation if
+        # weather has not yet been constructed, preserving native context.
+        configure_special(module,session,{'par12'},base)
+        refresh_event_keys(module,session)
+    run(EVENT_KEYS,eventkeys)
+    extra_rebuilt=False
+    if changed&EXTRA_REBUILD_KEYS:
+        def extra(keys):
+            nonlocal extra_rebuilt
+            if getattr(module,'_warder_extra_recovery_only',False):raise ValueError('Obnova infobaru čaká na fyzickú kontrolu')
+            extra_rebuilt=rebuild_extra(module,session,keys)
+        run(EXTRA_REBUILD_KEYS,extra)
+    if extra_rebuilt:
+        applied.update(changed&({'par169','par170'}|EXTRA_COLOURS|set(LIVE_COLORS)))
+    else:
+        def infobar_anim(keys):
+            apply_infobar_animation(infobar_animation_plan(module,session,keys),module)
+            refresh_mixed_mode(module,session,keys)
+        run({'par169','par170'},infobar_anim)
+        run(EXTRA_COLOURS,lambda keys:apply_extra_colours(extra_colour_plan(module,session,keys)))
+        run(set(LIVE_COLORS),lambda keys:[setter(colour) for setter,colour in colour_plan(module,session,keys)])
+    # Newly created special info is lazy: the next HELP creates the
+    # current native layout directly from committed config.
+    def layout(keys):
+        if 'par171' in keys and getattr(getattr(module,'keyManage',None),'dialogKey',None) is None:
+            keys=keys-{'par171'}
+        if keys:apply_weather_layout(weather_layout_targets(module,session,keys),module)
+    run(WEATHER_LAYOUT,layout)
+    run({'par24'},lambda keys:refresh_day_night(module))
+    run(set(WEATHER_COLORS),lambda keys:[setter(colour) for setter,colour in colour_plan(module,session,keys)])
+    run(RADIO_RUNTIME,lambda keys:radio_runtime(module,session,keys))
+    # Native saving() already refreshes the selected city.
+    applied.update(changed&{'par13','par232','par233'})
+    # Native no-restart fields were handled by original save/saving.
+    # Explicit native legacy/startup branches that we did not activate
+    # remain truthful pending values, not a fake successful live refresh.
+    wanted=changed&(_RESTART_KEYS|ALLOWED|set(old_pending)|{'factoryReset'})
+    if not requested_restart:
+        wanted=(changed&ALLOWED)|set(old_pending)|failed
+    remaining=(wanted-applied)|failed
+    pending={k:now.get(k,old_pending.get(k)) for k in remaining}
+    module._warder_config_pending=pending
+    module._warder_live_pending_restart=bool(pending)
+    module._warder_config_pending_reasons=details
+    queue_keys=set(pending)&(EXTRA_REBUILD_KEYS|USER_TOPOLOGY)
+    if queue_keys and getattr(module,'_warder_live_topology_guard',False) and not getattr(module,'_warder_extra_recovery_only',False):
+        job_base=base.copy()
+        q=attach_refresh_queue(module,session,lambda keys:retry_windows(module,session,job_base,keys))
+        q.schedule(queue_keys)
+    elif getattr(module,'_warder_refresh_queue',None):
+        module._warder_refresh_queue.keys.clear()
+    print('[Warder live settings] APPLIED',','.join(sorted(applied-failed)),'PENDING',','.join(sorted(pending)))
+    other=set(pending)-queue_keys
+    if other and pending!=old_pending:
+        _note(session,"Uložené. Za chodu zatiaľ neuplatnené: "+", ".join(_label(module,k) for k in sorted(other)),True)
+    elif not pending and changed:
+        info=getattr(getattr(module,'InfoBar',None),'instance',None)
+        chan=getattr(info,'servicelist',None)
+        sl=getattr(chan,'servicelist',None)
+        native=getattr(getattr(sl,'setItemsPerPage',None),'__code__',None)
+        if ('par147' in changed and str(now.get('par147','0'))!='0'
+            and getattr(module,'isATV',False) and type(sl).__name__=='ServiceListLegacy'
+            and {'serviceitems_per_page','serviceitems_per_page_twolines','setItemHeight'}<=set(getattr(native,'co_names',()))):
+            _note(session,"Nastavenia uložené. Výšku riadka určuje systémový Počet riadkov.")
+        else:
+            _note(session,"Nastavenia uplatnené za chodu.")
+    elif queue_keys:
+        _note(session,"Uložené. Informačná lišta sa obnoví pri ďalšom otvorení.")
+
+    return False
+
+def retry_windows(module,session,base,keys):
+    pending=dict(getattr(module,'_warder_config_pending',{}))
+    reasons=dict(getattr(module,'_warder_config_pending_reasons',{}))
+    keys=set(keys)&set(pending)
+    done=set();retryable=set();again=False
+    def run(group,apply):
+        nonlocal again
+        group=set(group)&keys
+        if not group:return
+        try:apply(group);done.update(group)
+        except Exception as e:
+            if isinstance(e,RetryLater):
+                retryable.update(group)
+                # If only the owning bitrate helper is stopping, let the
+                # same native GUI event loop retry shortly.
+                again|='bitrate' in str(e)
+            for k in group:reasons[k]=type(e).__name__+': '+str(e)
+            print('[Warder live settings] WINDOW_PENDING',','.join(sorted(group)),type(e).__name__,str(e))
+    def user(group):
+        if 'par4' in group:
+            data=Path(module.SKINXML).read_bytes()
+            plan,registry=_registry_plan(module,data,{'InfoBar'})
+            apply_xml(plan,registry,session)
+        apply_user_topology(user_topology_plan(module,session,group,base),module)
+    run(USER_TOPOLOGY,user)
+    def extra(group):
+        # If master/standard picon animation was awaiting another native
+        # owner as well, do not report success until both owners refreshed.
+        shared=set(group)&{'par161','par162'}
+        if shared:refresh_animation_screens(module,session,Path(module.SKINXML).read_bytes(),shared)
+        rebuild_extra(module,session,group)
+    run(EXTRA_REBUILD_KEYS,extra)
+    for k in done:pending.pop(k,None);reasons.pop(k,None)
+    module._warder_config_pending=pending
+    module._warder_config_pending_reasons=reasons
+    module._warder_live_pending_restart=bool(pending)
+    if done:print('[Warder live settings] WINDOW_APPLIED',','.join(sorted(done)))
+    remaining=keys-done
+    if remaining and not again:
+        # Keep the actual diagnostic, not just an opaque pending label.
+        info=getattr(getattr(module,'InfoBar',None),'instance',None)
+        shown=bool(getattr(info,'shown',False) or getattr(getattr(info,'g17dialog',None),'shown',False))
+        if not shown:
+            message="Obnova okna: "+ "; ".join(_label(module,k)+" – "+reasons.get(k,'čaká') for k in sorted(remaining))
+            if getattr(module,'_warder_last_window_diagnostic',None)!=message:
+                module._warder_last_window_diagnostic=message
+                _note(session,message,True)
+    if not remaining:module._warder_last_window_diagnostic=None
+    return retryable,again
+
+
+_METHODS={}
+def cancel_setup(owner):
+    """Cancel, don't save. The original exit() additionally calls
+    checkStyleFull(...,True), writes windowStyle and starts a restart
+    timer if a loaded/edited style differs. Neither is appropriate on
+    Cancel; original exitNow already reverts the edited config and
+    disposes its own timers. Ordinary green Save remains unchanged.
+    """
+    owner.rst=False
+    owner._ownPiconRestartPending=False
+    timer=getattr(owner,'start_rst',None)
+    if timer is not None:timer.stop()
+    return owner.exitNow()
+
+def prepare_instance(owner,cls,module):
+    # Bind to this one private settings instance before its canonical
+    # ActionMap captures self.save. No class/global save replacement.
+    key=(cls.save,cls.saving)
+    try:
+        if key not in _METHODS:_METHODS[key]=native_methods(*key)
+        save,saving=_METHODS[key]
+    except (OSError,ValueError,TypeError,AssertionError) as e:
+        print('[Warder live apply] original save retained:',type(e).__name__)
+        return False
+    def prepare(self):
+        normalize_side_panel(module)
+        try:self._warder_live_before_xml=Path(module.SKINXML).read_bytes()
+        except OSError:self._warder_live_before_xml=b''
+        self._warder_live_pending=None
+        return save(self)
+    owner.save=types.MethodType(prepare,owner)
+    owner.exit=types.MethodType(cancel_setup,owner)
+    owner.saving=types.MethodType(saving,owner)
+    owner._warder_live_finish=types.MethodType(lambda self,msg,msgScr,tmp,own:finish(self,module,msg,msgScr,tmp,own),owner)
+    owner._warder_live_after_save=types.MethodType(lambda self:after_save(self,module),owner)
+    return True
