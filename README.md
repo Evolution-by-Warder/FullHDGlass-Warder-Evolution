@@ -4,7 +4,7 @@ Modern continuation and evolution of the FullHDGlass Enigma2 skin, maintained by
 
 ## Aktuálne stabilné vydanie
 
-**FullHDGlass 1.0.165** (podpísaná prírastková aktualizácia, generácia 13) · [Základný podpísaný IPK 1.0.154](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/latest).
+**FullHDGlass 1.0.166** (podpísaná prírastková aktualizácia, generácia 14) · [Základný podpísaný IPK 1.0.154](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/latest).
 
 ## Installation
 
@@ -12,7 +12,7 @@ Modern continuation and evolution of the FullHDGlass Enigma2 skin, maintained by
 
 Existing supported installations: **Settings → Update → OK** (Nastavenia → Aktualizácia → OK). Signed runtime updates do not need a new IPK. All in One remains separate from individual download selections.
 
-Sedem DTT pozícií má nové vlajkové ikony vrátane Talianska; výbery a dátový katalóg zostávajú nezmenené.
+Názvy siedmich krajín DTT sa zobrazujú podľa zvoleného jazyka rozhrania. Sedem vlajkových ikon vrátane Talianska, výbery a dátový katalóg zostávajú nezmenené.
 
 DAB: vyberajú sa nainštalované pozície. Prenesie sa jeden úplný archív ZIP zvoleného klasického štýlu (Transparent, Black, White alebo Mirror; 220 × 132), z ktorého sa nainštalujú vybrané pozície. Samostatný IPK netreba.
 
