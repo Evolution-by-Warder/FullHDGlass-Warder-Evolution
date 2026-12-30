@@ -116,17 +116,16 @@ jobs:
           migration=json.loads(Path('update.json').read_text())
           current=production['version']
           assert re.fullmatch(r'1[.]0[.][0-9]+',current), 'unexpected stable version'
-          # Four actual rollback versions in the published feed, not a
+          # Three actual rollback versions in the published feed, not a
           # frozen pre-1.0.85 list. The PR source may legitimately already
           # be the next version while the production feed is still old.
           native_prefix='packages/enigma2-plugin-skins-fullhdglass_'
           retained=sorted(
               (name[len(native_prefix):-len('_all.ipk')] for name in ipks
-               if name.startswith(native_prefix) and name.endswith('_all.ipk')
-               and name != native_prefix+'1.0.72_all.ipk'),
+               if name.startswith(native_prefix) and name.endswith('_all.ipk')),
               key=lambda value: tuple(map(int,value.split('.'))), reverse=True)
-          assert len(retained)==4 and retained[0]==current, ('wrong stable retained versions',retained,current)
-          expected={native_prefix+v+'_all.ipk' for v in retained+['1.0.72']}
+          assert len(retained)==3 and retained[0]==current, ('wrong stable retained versions',retained,current)
+          expected={native_prefix+v+'_all.ipk' for v in retained}
           expected.add('packages/enigma2-skin-fullhdglass-warder-evolution_1.0.18_all.ipk')
           assert set(ipks)==expected, ('wrong IPK retained set', set(ipks)^expected)
           assert all(x+'.sha256' in files for x in expected)
@@ -140,7 +139,7 @@ jobs:
           assert production['package_url'].endswith('/enigma2-plugin-skins-fullhdglass_'+current+'_all.ipk')
           assert migration['version']=='1.0.18'
           assert migration['package_url'].endswith('/enigma2-skin-fullhdglass-warder-evolution_1.0.18_all.ipk')
-          print('PASS: four current stable versions, two documented migration exceptions, no orphan SHA')
+          print('PASS: three current stable versions, active migration exception, no orphan SHA')
           PY
       - name: Verify current source, immutable version headers and country-radio installation safety
         if: steps.scope.outputs.radio == 'true'
@@ -160,7 +159,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version="$(cat source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version)"
+          version="$(python3 -c 'import json; print(json.load(open("update-production.json"))["version"])')"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           package="enigma2-plugin-skins-fullhdglass_${version}_all.ipk"
           mkdir -p packages

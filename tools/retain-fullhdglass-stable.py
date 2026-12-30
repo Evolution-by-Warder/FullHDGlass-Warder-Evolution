@@ -3,7 +3,7 @@
 
 GitHub Releases remain immutable; package file removal never deletes a tag,
 Release, artwork, user data or archive in another directory. The old 1.0.18
-migration identity and 1.0.72 legacy TEST-branch target are exceptions.
+migration identity is the only explicit exception; an active feed is always protected.
 """
 import argparse
 import json
@@ -13,8 +13,7 @@ import re
 HERE = Path(__file__).resolve().parents[1]
 PREFIX = "enigma2-plugin-skins-fullhdglass_"
 PAIR = re.compile(r"^enigma2-plugin-skins-fullhdglass_(\d+\.\d+\.\d+)_all\.ipk$")
-MAX_STABLE = 4
-PINNED_LEGACY_TEST = {"1.0.72"}
+MAX_STABLE = 3
 BOOTSTRAP = "enigma2-skin-fullhdglass-warder-evolution_1.0.18_all.ipk"
 
 
@@ -62,9 +61,9 @@ def plan(root):
             raise ValueError("orphan checksum: " + checksum.name)
     ordered = sorted(records, key=version_key, reverse=True)
     if len(ordered) < MAX_STABLE or ordered[0] != current:
-        raise ValueError("latest four stable versions unavailable")
+        raise ValueError("latest three stable versions unavailable")
     kept_stable = ordered[:MAX_STABLE]
-    protected = set(kept_stable) | PINNED_LEGACY_TEST
+    protected = set(kept_stable)
     active_feeds = (feed, bootstrap_feed) if test_retired else (feed, test_feed, bootstrap_feed)
     for field in active_feeds:
         url = field.get("package_url", "")
@@ -85,7 +84,7 @@ def main():
     args = parser.parse_args()
     result = plan(args.root)
     total = sum(p.stat().st_size for p in result["remove"])
-    print("FOUR_STABLE", result["stable"], "EXCEPTIONS", result["exceptions"],
+    print("THREE_STABLE", result["stable"], "EXCEPTIONS", result["exceptions"],
           "OLD_FILES", len(result["remove"]), "BYTES", total)
     if args.apply:
         for path in result["remove"]:

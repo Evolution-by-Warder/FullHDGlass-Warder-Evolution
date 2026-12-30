@@ -15,7 +15,7 @@ SPEC.loader.exec_module(MODULE)
 RUNTIME_VERSION = "source/package-root/usr/lib/enigma2/python/Plugins/Extensions/setupGlass17/version"
 
 
-class FourVersionTests(unittest.TestCase):
+class ThreeVersionTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -47,14 +47,18 @@ class FourVersionTests(unittest.TestCase):
     def digest(self, name):
         return hashlib.sha256((self.root / "packages" / name).read_bytes()).hexdigest()
 
-    def test_prunes_only_old_stable_pair(self):
+    def test_prunes_only_old_stable_and_retired_test_pairs(self):
         result = MODULE.plan(self.root)
-        self.assertEqual(result["stable"], ["1.0.84", "1.0.83", "1.0.82", "1.0.80"])
-        self.assertEqual(result["exceptions"], ["1.0.72"])
-        self.assertEqual(len(result["remove"]), 2)
+        self.assertEqual(result["stable"], ["1.0.84", "1.0.83", "1.0.82"])
+        self.assertEqual(result["exceptions"], [])
+        self.assertEqual(len(result["remove"]), 6)
         self.assertEqual({p.name for p in result["remove"]}, {
+            "enigma2-plugin-skins-fullhdglass_1.0.72_all.ipk",
+            "enigma2-plugin-skins-fullhdglass_1.0.72_all.ipk.sha256",
             "enigma2-plugin-skins-fullhdglass_1.0.79_all.ipk",
-            "enigma2-plugin-skins-fullhdglass_1.0.79_all.ipk.sha256"})
+            "enigma2-plugin-skins-fullhdglass_1.0.79_all.ipk.sha256",
+            "enigma2-plugin-skins-fullhdglass_1.0.80_all.ipk",
+            "enigma2-plugin-skins-fullhdglass_1.0.80_all.ipk.sha256"})
         self.assertTrue((self.root / "packages/enigma2-skin-fullhdglass-warder-evolution_1.0.18_all.ipk").is_file())
 
     def test_old_test_feed_blocks_pruning(self):

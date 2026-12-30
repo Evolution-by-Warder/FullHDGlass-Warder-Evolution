@@ -195,7 +195,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Once the Release is immutable and both feed records are correct,
           # prune only stale checked-in stable IPK+SHA pairs. Never touch tags,
-          # Releases, bootstrap 1.0.18 or the still-used legacy TEST 1.0.72.
+          # Releases or the active bootstrap 1.0.18.
           python3 tools/retain-fullhdglass-stable.py --apply
           git add --sparse -f "packages/${{ steps.version.outputs.package }}" "packages/${{ steps.version.outputs.package }}.sha256" update-production.json update-test.json
           git add --sparse -u packages/
