@@ -1,0 +1,172 @@
+"""Signed stable-v2 full-package bridge for the native FullHDGlass screen.
+
+Own the package-check/install/result flow inside the verified runtime. Reuse
+native download and OPKG health primitives, not the old restart callback.
+The legacy update-production.json remains at the compatible old package.
+"""
+import hashlib, json, os, queue, re, ssl, threading
+from tempfile import mkstemp
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+from pathlib import Path
+from importlib import import_module
+
+PRODUCT='Evolution-by-Warder/FullHDGlass-Warder-Evolution'
+PACKAGE='enigma2-plugin-skins-fullhdglass-warder-evolution'
+FEED='https://raw.githubusercontent.com/'+PRODUCT+'/main/update-production-v2.json'
+PKG_PREFIX='https://raw.githubusercontent.com/'+PRODUCT+'/main/packages/'
+REPO_PKG='Plugins.Extensions.setupGlass17'
+def vkey(v):
+    if not isinstance(v,str) or not re.fullmatch(r'\d+\.\d+\.\d+',v):raise ValueError('Invalid stable version')
+    return tuple(map(int,v.split('.')))
+def parse_offer(raw,base,verify):
+    if not isinstance(raw,bytes) or len(raw)>16000:raise ValueError('Invalid package feed length')
+    item=json.loads(raw)
+    if not isinstance(item,dict):raise ValueError('Invalid package feed')
+    version=item.get('version')
+    if vkey(version)<=vkey(base):return None
+    url=PKG_PREFIX+'enigma2-plugin-skins-fullhdglass_'+version+'_all.ipk'
+    if item.get('package_url')!=url:raise ValueError('Unexpected package URL')
+    digest=item.get('sha256')
+    if not isinstance(digest,str) or not re.fullmatch(r'[0-9a-f]{64}',digest):raise ValueError('Invalid package checksum')
+    opkg=verify(item.get('warder_signature'),PRODUCT,PACKAGE,version,digest)
+    if opkg!=version+'-1':raise ValueError('Unexpected package version')
+    notes=item.get('changelog_i18n',{})
+    if not isinstance(notes,dict) or len(notes)>32 or any(not isinstance(k,str) or not isinstance(v,str) for k,v in notes.items()):raise ValueError('Invalid translated release notes')
+    return dict(version=version,package_version=opkg,url=url,sha256=digest,notes=notes,changelog=str(item.get('changelog','')))
+def fetch_offer(base,verify,opener=urlopen):
+    req=Request(FEED,headers={'User-Agent':'Warder-FullHDGlass-v2','Cache-Control':'no-cache','Accept':'application/json'})
+    try:
+        with opener(req,timeout=12,context=ssl.create_default_context()) as f:
+            if f.geturl()!=FEED:raise ValueError('Unsafe package feed redirect')
+            raw=f.read(16001)
+    except HTTPError as e:
+        if e.code==404:return None
+        raise
+    return parse_offer(raw,base,verify)
+def install_verified(screen,offer,progress):
+    """The native checksum/download and health checks are shared with the
+    legacy installer. This path never invokes a legacy result or restart."""
+    opkg=import_module(REPO_PKG+'.warder_opkg')
+    health=import_module(REPO_PKG+'.warderInstallHealth')
+    errors=import_module(REPO_PKG+'.warder_opkg_output')
+    if vkey(offer['version'])<=vkey(screen.readVersion()):raise ValueError('Package already installed or stale offer')
+    fd,target=mkstemp(prefix='warder-fullhdglass-v2-',suffix='.ipk');os.close(fd)
+    try:
+        received=screen._warderDownload(offer['url'],target,lambda count,total:progress('download',count,total))
+        if received!=offer['sha256']:raise ValueError('Downloaded package checksum does not match')
+        progress('verify',0,0)
+        def execute(cmd):
+            progress('install',0,0);return opkg.stream_command(cmd)
+        result=opkg.run_wait(execute,['opkg','install',target],lambda used,limit:progress('prepare',used,limit))
+        if result.returncode:raise ValueError(errors.error_summary(result))
+        progress('finish',0,0)
+        opkg.wait_for_completion()
+        health.verify_package_state(offer['version'],manager='opkg',expected_package_version=offer['package_version'])
+        health.verify_startup_ready(offer['package_version'])
+        if screen.readVersion()!=offer['version']:raise ValueError('Installed base version not verified')
+        return offer['version']
+    finally:
+        try:os.unlink(target)
+        except FileNotFoundError:pass
+
+class Bridge:
+    def __init__(self,native,screen,hot,thread_factory=threading.Thread,runtime_absent=False):
+        self.native,self.screen,self.hot=native,screen,hot
+        self.thread_factory=thread_factory;self.runtime_absent=runtime_absent
+        self.results=queue.Queue();self.closed=False;self.busy=False;self.phase='check';self.progress=None
+        self.timer=native.eTimer();self.result_timer=native.eTimer()
+        self.timer_conn=self.connect(self.timer,self.poll)
+        self.result_conn=self.connect(self.result_timer,self.show_result)
+        self.screen.onClose.append(self.close)
+    @staticmethod
+    def connect(timer,callback):
+        try:return timer.timeout.connect(callback)
+        except AttributeError:
+            try:timer.timeout.get().append(callback)
+            except AttributeError:timer.callback.append(callback)
+    def start(self):
+        if self.busy or self.closed:return
+        self.busy=True
+        try:self.thread_factory(target=self.check,daemon=True).start()
+        except Exception as e:self.results.put(('checked',None,str(e)))
+        self.timer.start(250,False)
+    def check(self):
+        try:
+            if '-test' in self.screen.readVersion():raise ValueError('Stable package bridge does not install on TEST')
+            verifier=import_module(REPO_PKG+'.warder_podpis').over_verziu_balika
+            value=fetch_offer(self.screen.readVersion(),verifier)
+            self.results.put(('checked',value,None))
+        except Exception as e:self.results.put(('checked',None,str(e)))
+    def poll(self):
+        if self.closed:return
+        try:kind,value,error=self.results.get_nowait()
+        except queue.Empty:return
+        self.timer.stop();self.busy=False
+        from Screens.MessageBox import MessageBox
+        if kind=='checked':
+            if getattr(self.screen.session,'current_dialog',None) is not self.screen:return
+            if error:self.screen.session.open(MessageBox,self.native._('Error reading version info!')+'\n'+error,type=MessageBox.TYPE_ERROR);return
+            if value is None:
+                with self.hot._LOCK:loaded=self.hot._loaded
+                current=loaded[1][0].version if loaded and loaded[1] else self.hot._seed_version()
+                message=(self.native._('Error reading version info!') if self.runtime_absent else self.native.update_text('current','FullHDGlass Warder Evolution',current=current,language=self.native._warderSelectedLanguage(self.native.config,always_osd=True)))
+                self.screen.session.open(MessageBox,message,type=MessageBox.TYPE_INFO,timeout=6);return
+            self.offer=value
+            language=self.native._warderSelectedLanguage(self.native.config,always_osd=True)
+            notes=value['notes'].get(language) or value['notes'].get('en') or value['changelog']
+            msg=self.native.update_text('offer','FullHDGlass Warder Evolution',current=self.screen.readVersion(),new=value['version'],notes=notes,language=language)
+            self.screen.session.openWithCallback(self.answer,MessageBox,msg,type=MessageBox.TYPE_YESNO,default=False)
+        elif kind=='finished':
+            box=getattr(self,'box',None)
+            if box is not None:
+                try:box.close()
+                finally:self.box=None
+            self.finished=(value,error)
+            # Preserve native modal deferral (new OpenATV crashes if progress
+            # close and result open happen in the same event-loop callback).
+            self.result_timer.start(250,True)
+    def answer(self,yes):
+        if not yes or self.closed or self.busy:return
+        if vkey(self.offer['version'])<=vkey(self.screen.readVersion()):return
+        from Screens.MessageBox import MessageBox
+        self.busy=True
+        language=self.native._warderSelectedLanguage(self.native.config,always_osd=True)
+        self.box=self.screen.session.open(MessageBox,self.native.update_text('progress','FullHDGlass Warder Evolution',language=language),type=MessageBox.TYPE_INFO,timeout=0,enable_input=False)
+        try:
+            # The existing native signed-runtime gate tests hot._worker under
+            # hot._LOCK. Register this full-package worker there too so an
+            # automatic small update/activation cannot race the OPKG transaction.
+            with self.hot._LOCK:
+                prior=getattr(self.hot,'_worker',None)
+                if prior is not None and prior.is_alive():raise RuntimeError('Another FullHDGlass update is active')
+                worker=self.thread_factory(target=self.work,daemon=True)
+                self.hot._worker=worker
+                try:worker.start()
+                except BaseException:
+                    if self.hot._worker is worker:self.hot._worker=None
+                    raise
+        except Exception as e:self.results.put(('finished',None,str(e)))
+        self.timer.start(250,False)
+    def work(self):
+        try:value=install_verified(self.screen,self.offer,lambda *p:setattr(self,'progress',p));self.results.put(('finished',value,None))
+        except Exception as e:self.results.put(('finished',None,str(e)))
+    def show_result(self):
+        if self.closed:return
+        from Screens.MessageBox import MessageBox
+        version,error=self.finished
+        if getattr(self.screen.session,'current_dialog',None) is not self.screen:return
+        if error:self.screen.session.open(MessageBox,self.native._('Error while updating to new version!!!')+'\n'+error,type=MessageBox.TYPE_ERROR)
+        else:
+            # Settings/Infobar can reopen normally. Do not unload the live
+            # canonical native skin configuration, invoke sDr or kill GUI.
+            self.screen.session.open(MessageBox,self.hot.hot_text(self.native,'ready')+'\n'+version,type=MessageBox.TYPE_INFO)
+    def close(self):
+        self.closed=True;self.timer.stop();self.result_timer.stop()
+
+def check_package(native,screen,hot,runtime_absent=False):
+    old=getattr(screen,'_warder_v2_package_bridge',None)
+    if old is not None and old.busy:return
+    if old is not None:old.close()
+    bridge=Bridge(native,screen,hot,runtime_absent=runtime_absent)
+    screen._warder_v2_package_bridge=bridge;bridge.start()

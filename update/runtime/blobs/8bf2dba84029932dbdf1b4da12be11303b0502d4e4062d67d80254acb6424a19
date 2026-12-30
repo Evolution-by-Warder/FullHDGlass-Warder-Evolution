@@ -1,0 +1,261 @@
+"""Warder OLED-only 96x64 catalogue. Never treats legacy/native OLED as verified.
+Factory uses the existing signed frame transport helpers; ordinary 220x132 readers
+and their generation state are untouched.
+"""
+import io,json,hashlib,os,stat,struct,zipfile,tempfile,shutil,re
+from pathlib import Path
+STYLES={'black','white','mirror_glass','transparent'}
+STYLES.update('glass_'+b+'_'+c for b in ('black','white','mirror_glass','transparent') for c in ('diamond','emerald','gold','ruby','sapphire','silver'))
+STYLES.update(e+'_'+b for e in ('freeze_frame','ice') for b in ('dark','white','mirror','transparent'))
+FORMAT='warder-picon-oled-archives-v1'
+SIZE='96x64'
+DEST='piconOled'
+SCOPE='608e541d5b608dc5544c7feb7006d0a4cfb5e6d10975305b1de85df35698fa33'
+HEX=re.compile(r'[a-f0-9]{64}\Z')
+REF=re.compile(r'[A-F0-9]+(?:_[A-F0-9]+){9}\.png\Z')
+def require(ok,msg):
+    if not ok: raise ValueError(msg)
+def digest(b):return hashlib.sha256(b).hexdigest()
+def pairs(values):
+    result=dict(values);require(len(result)==len(values),'Duplicate OLED JSON field');return result
+def sha(x):return isinstance(x,str) and HEX.fullmatch(x) is not None
+def integer(x,n):return type(x) is int and 0<x<=n
+def info(r,n):
+    require(isinstance(r,dict) and set(r)=={'sha256','bytes'} and sha(r['sha256']) and integer(r['bytes'],n),'Invalid OLED object')
+def position_map(doc,canonical_position):
+    positions={}
+    for row in doc._data['channels']:
+        if row['family']=='channel-transparent' and row['resolution']=='220x132':
+            sel=row['selector_id'];pos=row.get('orbital_position') or canonical_position(sel)
+            require(sel not in positions or positions[sel]==pos,'Conflicting V3 selector')
+            positions[sel]=pos
+    require(positions,'Empty V3 selector list')
+    return positions
+def foreign_aliases(selector,position,files,position_of):
+    require(position is not None,'Unbound legacy OLED selector is not selectable')
+    foreign={name:position_of(name[:-4]) for name in files if position_of(name[:-4])!=position}
+    if not position.endswith(('e','w')):
+        # The exact signed DTT Italia 9E satellite-feed alias exists in every
+        # 36 generated current-source variant. It is not a DTT destination
+        # identity. Keep it indexed/verified, never stage it as terrestrial.
+        permitted={'DTT_ITALIA':{'1_0_1_1C2A_384_110_5A0000_0_0_0.png':'9.0e'}}
+        require(all(n in permitted.get(selector,{}) and permitted[selector][n]==p for n,p in foreign.items()),'Unexpected non-SAT OLED transport differs')
+    return foreign
+def consumer(frames,standalone):
+    """Same factory bytes work in Hub and Glass package layouts."""
+    class OledCatalogue(frames.FrameCatalogue):
+        def __init__(self,raw,sig,verify,base_raw,positions,opener=standalone.open_archive,generation_floor=1):
+            require(isinstance(raw,bytes) and 0<len(raw)<=4*1024**2 and isinstance(sig,bytes) and len(sig)==64 and verify(raw,sig),'Untrusted OLED catalogue signature')
+            d=json.loads(raw,object_pairs_hook=pairs)
+            fields={'format','scope','complete','generation','catalogue_sha256','source_manifest_sha256','approval_receipt_sha256','legacy_archive_coverage_verified','resolution','source_ref_count','variant_png_count','selector_count','releases','packages'}
+            require(isinstance(d,dict) and set(d)==fields and d['format']==FORMAT and d['scope']=='PRODUCTION' and d['complete'] is True and d['resolution']==SIZE and d['legacy_archive_coverage_verified'] is False,'Incomplete OLED catalogue')
+            require(d['catalogue_sha256']==digest(base_raw) and sha(d['source_manifest_sha256']) and sha(d['approval_receipt_sha256']),'OLED catalogue base differs')
+            require(integer(d['generation'],10**15) and d['generation']>=generation_floor,'OLED generation rollback')
+            require(integer(d['source_ref_count'],200000) and integer(d['selector_count'],512) and d['selector_count']==len(positions) and d['variant_png_count']==d['source_ref_count']*36,'OLED coverage differs')
+            if d['generation']==1:require(d['source_ref_count']==51114 and d['selector_count']==64 and d['source_manifest_sha256']==SCOPE,'OLED initial current-source coverage differs')
+            require(isinstance(d['releases'],dict) and set(d['releases'])==STYLES,'Incomplete OLED styles')
+            self.request=standalone._request;self.redirect=standalone.valid_asset_redirect;self.opener=opener;self.positions=dict(positions);self.releases=d['releases'];self.generation=d['generation'];self.rows={};self._style=None;self._indexes={};self.complete=True;self.version=2;self.styles=STYLES
+            ids=set()
+            for style,r in self.releases.items():
+                tag='piconframes-oled-96x64-'+style.replace('_','-')+'-'+d['source_manifest_sha256'][:16]
+                require(isinstance(r,dict) and set(r)=={'id','tag','receipt_sha256','receipt_bytes','assets','png_count','index_bundle'} and integer(r['id'],10**15) and r['id'] not in ids and r['tag']==tag and sha(r['receipt_sha256']) and integer(r['receipt_bytes'],8*1024**2) and integer(r['assets'],10000) and r['png_count']==d['source_ref_count'],'Invalid OLED release')
+                ids.add(r['id']);info(r['index_bundle'],8*1024**2)
+            receipts={s:r['receipt_sha256'] for s,r in self.releases.items()}
+            require(d['approval_receipt_sha256']==digest(json.dumps(receipts,sort_keys=True,separators=(',',':')).encode()),'OLED receipt aggregate differs')
+            require(isinstance(d['packages'],list) and 36*len(positions)<=len(d['packages'])<=36*len(positions)*128,'Invalid OLED package list')
+            archives=set()
+            for row in d['packages']:
+                require(isinstance(row,dict) and set(row)=={'selector_id','style','resolution','part_index','part_count','sha256','bytes','png_count','index','source_index_sha256','release_id','release_tag'},'Unexpected OLED package fields')
+                style=row['style'];selector=row['selector_id'];require(style in STYLES and selector in positions and row['resolution']==SIZE,'Wrong OLED selector or size')
+                release=self.releases[style];require(row['release_id']==release['id'] and row['release_tag']==release['tag'],'Wrong OLED release')
+                # A cross-style identical ZIP is legitimate; identities are unique within each release.
+                identity=(style,row['sha256'])
+                require(sha(row['sha256']) and identity not in archives and integer(row['bytes'],240*1024**2) and integer(row['png_count'],20000) and sha(row['source_index_sha256']),'Invalid OLED package');archives.add(identity);info(row['index'],8*1024**2)
+                require(integer(row['part_count'],128) and type(row['part_index']) is int and 0<=row['part_index']<row['part_count'],'Invalid OLED part')
+                self.rows.setdefault((style,selector),[]).append(dict(row))
+            require(set(self.rows)=={(s,p) for s in STYLES for p in positions},'Missing OLED selector')
+            for rs in self.rows.values():
+                n=len(rs);require({r['part_index'] for r in rs}==set(range(n)) and all(r['part_count']==n for r in rs) and len({r['source_index_sha256'] for r in rs})==1,'Incomplete OLED parts')
+            for style in STYLES:
+                rows=[r for (s,_),rs in self.rows.items() if s==style for r in rs]
+                require(sum(r['png_count'] for r in rows)==d['source_ref_count'] and self.releases[style]['assets']==len(rows)+2,'OLED count differs')
+            for selector in positions:
+                require(len({sum(r['png_count'] for r in self.rows[(style,selector)]) for style in STYLES})==1 and len({self.rows[(style,selector)][0]['source_index_sha256'] for style in STYLES})==1,'OLED source membership differs across styles')
+        @classmethod
+        def load(cls,document,positions,state_path=None):
+            client=document.client;raw_base,base_sig=client._verified_envelope
+            require(client._multipart and client._verified['format']==standalone.PARTS_FORMAT,'Expected verified V3 source catalogue')
+            floor=frames.generation_floor(state_path) if state_path is not None else 1
+            url=standalone.PARTS_URL.rsplit('/',1)[0]+'/oled-v1.json'
+            snap=getattr(client,'_snapshot',None)
+            def read(endpoint,limit):
+                if snap:endpoint+='?warder_snapshot='+snap
+                return client._read_exact_source(endpoint,limit)
+            def verify(raw,sig):
+                try:return client._verify_ed25519(client._public_key,raw,sig) is None
+                except ValueError:return False
+            sig=read(url+'.sig',64);raw=read(url,4*1024**2)
+            result=cls(raw,sig,verify,raw_base,positions,generation_floor=floor)
+            if state_path is not None:frames.remember_generation(state_path,result.generation)
+            return result
+        def archive_jobs(self,style,selectors,resolution=SIZE,position_of=None):
+            require(style in STYLES and resolution==SIZE and selectors and len(set(selectors))==len(selectors),'Invalid OLED selection')
+            indexes=self._index_bundle(style);jobs=[]
+            for selector in selectors:
+                require((style,selector) in self.rows,'Selected OLED selector unavailable')
+                seen=set();position=self.positions[selector]
+                for row in sorted(self.rows[(style,selector)],key=lambda r:r['part_index']):
+                    idx=indexes[row['index']['sha256']]
+                    require(len(idx)==row['png_count'] and not seen.intersection(idx) and all(REF.fullmatch(k) and not k.startswith('4115_') for k in idx),'Invalid OLED index')
+                    if position_of is not None:foreign_aliases(selector,position,idx,position_of)
+                    seen.update(idx);jobs.append(dict(row,files=idx,orbital_position=position,oled_archive=True))
+            return jobs
+    return OledCatalogue
+def verified_members(archive,job,cancel=lambda:None,wanted=None):
+    require(job.get('oled_archive') is True and job.get('resolution')==SIZE,'Not an OLED job')
+    expected=job['files'];members=archive.infolist()
+    require(len(members)==len(expected)==job['png_count'] and sum(i.file_size for i in members)<=job['bytes'],'OLED ZIP inventory differs')
+    seen=set()
+    for i in members:
+        cancel();name=i.filename
+        require(name in expected and REF.fullmatch(name) and not name.startswith('4115_') and name not in seen and not i.is_dir() and not i.flag_bits&1 and not stat.S_ISLNK(i.external_attr>>16) and i.compress_type==zipfile.ZIP_STORED and i.compress_size==i.file_size and 0<i.file_size<=512*1024,'Unsafe OLED ZIP member');seen.add(name)
+        if wanted is not None and name not in wanted:continue
+        b=archive.read(i);require(len(b)>=24 and b[:8]==bytes.fromhex('89504e470d0a1a0a') and b[12:16]==b'IHDR' and struct.unpack('>II',b[16:24])==(96,64) and digest(b)==expected[name],'OLED PNG integrity failure')
+        yield name,b
+class RangeReader(io.RawIOBase):
+    """Bounded HTTP range reader; accepts neither full response nor wrong extent."""
+    def __init__(self,url,size,request,redirect,cancel):
+        self.url=url;self.size=size;self.request=request;self.redirect=redirect;self.cancel=cancel;self.pos=0;self.begin=0;self.cache=b''
+    def readable(self):return True
+    def seekable(self):return True
+    def tell(self):return self.pos
+    def seek(self,offset,whence=0):
+        pos=offset if whence==0 else self.pos+offset if whence==1 else self.size+offset if whence==2 else -1
+        require(0<=pos<=self.size,'Invalid OLED ZIP offset');self.pos=pos;return pos
+    def prefetch(self,start,stop):
+        self.cancel();require(0<=start<stop<=self.size and stop-start<=4*1024**2,'Invalid OLED ZIP range')
+        with self.request(self.url,'bytes=%d-%d'%(start,stop-1)) as r:
+            require((r.geturl()==self.url or self.redirect(r.geturl())) and r.status==206 and r.headers.get('Content-Range')=='bytes %d-%d/%d'%(start,stop-1,self.size),'Incorrect OLED ZIP range response')
+            b=r.read(stop-start+1);require(len(b)==stop-start,'Incomplete OLED ZIP range')
+        self.begin=start;self.cache=b
+    def read(self,n=-1):
+        if n<0:n=self.size-self.pos
+        n=min(n,self.size-self.pos)
+        if not n:return b''
+        start=self.pos;end=start+n
+        if not self.begin<=start<=end<=self.begin+len(self.cache):self.prefetch(start,end)
+        data=self.cache[start-self.begin:end-self.begin];self.pos=end;return data
+def selective_members(catalogue,job,wanted,cancel=lambda:None):
+    require(any(all(job.get(k)==v for k,v in row.items()) for row in catalogue.rows.get((job['style'],job['selector_id']),())),'Unauthorized OLED package')
+    if not set(job['files']).intersection(wanted):return
+    url=catalogue._url(job['style'],job['sha256'],'.zip')
+    with RangeReader(url,job['bytes'],catalogue.request,catalogue.redirect,cancel) as reader:
+        reader.prefetch(max(0,job['bytes']-65536),job['bytes'])
+        with zipfile.ZipFile(reader) as archive:
+            require(job.get('oled_archive') is True and job.get('resolution')==SIZE,'Not an OLED job')
+            expected=job['files'];members=archive.infolist()
+            require(len(members)==len(expected)==job['png_count'] and sum(i.file_size for i in members)<=job['bytes'],'OLED ZIP inventory differs')
+            seen=set()
+            for i in members:
+                cancel();name=i.filename
+                require(name in expected and REF.fullmatch(name) and not name.startswith('4115_') and name not in seen and not i.is_dir() and not i.flag_bits&1 and not stat.S_ISLNK(i.external_attr>>16) and i.compress_type==zipfile.ZIP_STORED and i.compress_size==i.file_size and 0<i.file_size<=512*1024,'Unsafe OLED ZIP member');seen.add(name)
+            ordered=sorted(members,key=lambda n:n.header_offset)
+            batch=[];start=stop=0
+            def emit(group,left,right):
+                reader.prefetch(left,right)
+                for i in group:
+                    cancel();b=archive.read(i)
+                    require(len(b)>=24 and b[:8]==bytes.fromhex('89504e470d0a1a0a') and b[12:16]==b'IHDR' and struct.unpack('>II',b[16:24])==(96,64) and digest(b)==expected[i.filename],'OLED PNG integrity failure')
+                    yield i.filename,b
+            for j,i in enumerate(ordered):
+                off=i.header_offset;end=ordered[j+1].header_offset if j+1<len(ordered) else archive.start_dir
+                require(0<=off<end<=job['bytes'] and i.file_size+30<=end-off<=i.file_size+131072,'Invalid OLED ZIP local member span')
+                if i.filename not in wanted:
+                    if batch:yield from emit(batch,start,stop);batch=[]
+                    continue
+                if batch and end-start>2*1024**2:
+                    yield from emit(batch,start,stop);batch=[]
+                if not batch:start=off
+                batch.append(i);stop=end
+            if batch:yield from emit(batch,start,stop)
+def hub_storage_root(selected,sync):
+    p=Path(selected or '')
+    require(p.is_absolute() and p.name==DEST and p.parent!=Path('/'),'Choose the OLED piconOled directory')
+    require(sync.destination_storage_available(str(p.parent/'picon')),'OLED target storage is unavailable')
+    destination(p.parent)
+    return p.parent
+
+def destination(root):
+    root=Path(root)
+    require(root.is_absolute() and root.is_dir() and not root.is_symlink() and root.resolve()==root,'Unsafe OLED storage root')
+    d=root/DEST
+    require(not d.is_symlink() and (not d.exists() or d.is_dir()),'Unsafe OLED destination')
+    return d
+class OledStage:
+    def __init__(self,root,jobs,wanted):
+        self.target=destination(root);self.root=root;self.selected=set(wanted) if wanted is not None else None
+        require(Path(root).name not in ('picon','picon_50x30','picon_400x240',DEST),'OLED storage root must be parent of front panel directory')
+        require(jobs and all(j.get('resolution')==SIZE and j.get('oled_archive') is True for j in jobs),'Only exact OLED jobs')
+        self.target.mkdir(mode=0o755,exist_ok=True)
+        needed=sum(j['bytes'] for j in jobs)+max(j['bytes'] for j in jobs) if self.selected is None else min(sum(j['bytes'] for j in jobs),len(self.selected)*512*1024)
+        require(shutil.disk_usage(self.target).free>=needed+8*1024**2,'Insufficient OLED space')
+        self.work=Path(tempfile.mkdtemp(prefix='.warder-oled-',dir=self.target));self.ready=self.work/'ready';self.backup=self.work/'backup'
+        self.ready.mkdir();self.backup.mkdir();self.hashes={};self.moved=[];self.written=[];self.keep=False;self.foreign_aliases=set()
+    def rollback(self):
+        try:
+            for n in reversed(self.written):(self.target/n).unlink()
+            for n in reversed(self.moved):os.replace(self.backup/n,self.target/n)
+            self.written=[];self.moved=[]
+        except BaseException as e:
+            self.keep=True;raise RuntimeError('OLED rollback requires recovery: '+str(self.backup)) from e
+    def apply(self):
+        require(destination(self.root)==self.target,'OLED destination changed')
+        added=changed=0
+        try:
+            for n,h in sorted(self.hashes.items()):
+                p=self.target/n
+                require(not p.is_symlink() and (not p.exists() or p.is_file()),'Unsafe existing OLED file')
+                if p.exists() and digest(p.read_bytes())==h:continue
+                if p.exists():os.replace(p,self.backup/n);self.moved.append(n);changed+=1
+                else:added+=1
+                os.replace(self.ready/n,p);self.written.append(n)
+        except BaseException:
+            self.rollback();raise
+        return {'added':added,'changed':changed,'removed':0}
+    def cleanup(self):
+        if not self.keep:shutil.rmtree(self.work)
+def prepare(catalogue,jobs,root,position_of,wanted=None,progress=lambda a,b:None,cancel=lambda:None):
+    """Stage selected OLED references without touching live data."""
+    stage=OledStage(root,jobs,wanted);selected=stage.selected
+    try:
+        total=sum(j['bytes'] for j in jobs) if selected is None else max(1,sum(len(set(j['files'])&selected) for j in jobs));done=0
+        def stage_data(job,members):
+            nonlocal done
+            for name,data in members:
+                if selected is not None:done+=1;progress(done,total)
+                if job['orbital_position'] and position_of(name[:-4])!=job['orbital_position']:continue
+                h=digest(data);require(name not in stage.hashes or stage.hashes[name]==h,'Conflicting OLED reference')
+                (stage.ready/name).write_bytes(data);stage.hashes[name]=h
+        for job in jobs:
+            cancel()
+            foreign=foreign_aliases(job['selector_id'],job['orbital_position'],job['files'],position_of)
+            stage.foreign_aliases.update((job['selector_id'],name) for name in foreign)
+            if selected is not None:
+                stage_data(job,selective_members(catalogue,job,selected,cancel))
+                continue
+            path=stage.work/'package.zip'
+            def report(i,n):cancel();progress(done+i,total)
+            catalogue.stage_archive(job,path,report)
+            with zipfile.ZipFile(path) as a:stage_data(job,verified_members(a,job,cancel))
+            path.unlink();done+=job['bytes']
+        cancel()
+        return stage
+    except BaseException:
+        stage.cleanup();raise
+def install(catalogue,jobs,root,position_of,wanted=None,progress=lambda a,b:None,cancel=lambda:None):
+    """Non-destructive OLED install only: preserve unrelated legacy OLED and TV files."""
+    stage=prepare(catalogue,jobs,root,position_of,wanted,progress,cancel)
+    try:
+        result=stage.apply()
+        return {'updated':result['added']+result['changed'],'matched':len(stage.hashes),'missing':len(stage.selected-set(stage.hashes)) if stage.selected is not None else 0,'foreign':len(stage.foreign_aliases)}
+    finally:stage.cleanup()
