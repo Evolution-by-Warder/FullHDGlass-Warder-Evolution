@@ -68,6 +68,29 @@ class GuardTests(unittest.TestCase):
         changed = variant + '        self["description"] = Label("new")\n'
         self.assertNotEqual(self.check(changed, '8.0', variant).returncode, 0)
 
+    def test_exact_ref_controller_relocation_preserves_contract_and_fails_drift(self):
+        import ast
+        contract = {'module': 'Screens.Dialog', 'module_by_ref': {'master': 'Screens.Relocated'},
+                    'class': 'Dialog', 'kind': 'display'}
+        contract['expected'] = guard.inspect_contract(ast.parse(SOURCE), contract)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'Screens').mkdir()
+            (root / 'Screens/Dialog.py').write_text('class Other: pass\n')
+            relocated = root / 'Screens/Relocated.py'
+            relocated.write_text(SOURCE)
+            manifest = root / 'interfaces.json'
+            manifest.write_text(json.dumps({'project': 'fixture', 'modules': {}, 'contracts': [contract]}))
+            def run(ref):
+                return subprocess.run([sys.executable, str(SCRIPT), '--manifest', str(manifest), '--upstream', str(root), '--ref', ref], capture_output=True, text=True)
+            self.assertEqual(run('master').returncode, 0)
+            self.assertNotEqual(run('8.0').returncode, 0)
+            self.assertNotEqual(run('8.0-next').returncode, 0)
+            relocated.write_text(SOURCE.replace('Label(title)', 'StaticText(title)'))
+            self.assertNotEqual(run('master').returncode, 0)
+            relocated.write_text(SOURCE.replace('class Dialog:', 'class Renamed:'))
+            self.assertNotEqual(run('master').returncode, 0)
+
 
 if __name__ == '__main__':
     unittest.main()

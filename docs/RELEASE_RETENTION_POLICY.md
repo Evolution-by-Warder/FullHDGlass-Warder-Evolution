@@ -1,19 +1,14 @@
 # Warder Evolution – bezpečná retencia vydaní
 
-**Nové pravidlo vlastníka: 23. 11. 2026 (nadradené staršej politike piatich vydaní).** V distribúcii a v aktuálnych zdrojových balíkoch ponechať **najnovšie ostré vydanie a najviac tri predchádzajúce ostré vydania** každého programu. TEST/RC nie sú ostré verzie. Nemaže sa Git história, tagy, zdrojové testy, schválené grafiky, manifesty dát, používateľské súbory ani Trezor.
+**Aktualizácia vlastníka 30. 12. 2026:** V bežnej distribúcii a v aktuálnom strome ponechávať najnovšie ostré vydanie a najviac dve predchádzajúce ostré vydania. TEST/RC nie sú ostré verzie. Chránia sa živé aktualizačné odkazy, funkčný návrat, originálne zdroje, schválené grafiky, manifesty dát, zdrojové testy, používateľské súbory a Git história/tagy. Samostatné dátové Releases sa nikdy neprerezávajú podľa veku softvéru.
 
-V produkčnom priečinku FullHDGlass `main/packages/` sú po vydaní 1.0.91 štyri stabilné verzie **v1.0.91 / v1.0.90 / v1.0.89 / v1.0.88**. Historická chýbajúca 1.0.81 nie je ostrým vydaním v tejto štvorici.
+## FullHDGlass
 
-## Povinné migrácie a výnimky
+- Aktuálne stabilné inštalačné IPK v `main/packages/`: **1.0.154, 1.0.152, 1.0.151** s presnými SHA-256 súbormi z vydaní. Podpísaný runtime sa aktualizuje nezávisle (aktuálne 1.0.166).
+- **Aktívna výnimka 1.0.18:** `main/update.json` stále ponúka migračný bootstrap zo starej opkg identity. Tento balík, SHA-256 aj feed ostávajú nedotknuté.
+- **TEST kanál ukončený:** `main/update-test.json` neponúka balík (status retired). Historická vetva `warder-modernization-work` už neexistuje, preto starý testovací IPK 1.0.72 a jeho checksum nemajú aktívnu aktualizačnú cestu. Historické skúšobné menu archívy TEST209–TEST221 sa odstránia len z aktuálneho stromu; aktívne `FINAL-221` (small), `FINAL-WARDER-AUDITED-20261117` (big) a `FINAL-221` (big, zdroj publikátora) zostávajú.
+- Autoritatívna príprava a podpis aktuálnych vydaní patria do Trezoru; verejný starší zdrojový snapshot nie je aktuálny balík. Kontrola vydania používa platný stabilný feed, skutočný IPK (control identita/verzia a SHA-256), nemenné Release assety a zhodu signovaných metadát. Bez zostavenia IPK.
 
-- **Legacy 1.0.18:** `update.json` je bootstrap zo starej `enigma2-skin-fullhdglass17` identity. `preinst` aktuálnej identity výslovne blokuje neoverený skok; preto musí pôvodná 1.0.18 zostať dostupná, kým všetky podporované staré inštalácie prejdú bezpečne do ostrého vydania. Číslo 1.0.18 sa nezapočítava do štyroch ostrých rollbackov.
-- **Legacy TEST 1.0.72:** produkčný kód pre staršie `-test` inštalácie používa `warder-modernization-work/update-test.json`, ktorý na 1.0.72 naďalej odkazuje. Tento súbor zatiaľ zostáva v `main/packages/`, kým sa testovacím klientom bezpečne zmení cesta. Nie je to piate ostré vydanie.
-- **História presmerovania main TEST feedu pri vydaní 1.0.86:** `main/update-test.json` prechádza zo zastaranej 1.0.69 na rovnaký overený package URL/SHA ako `update-production.json` (1.0.86). Starý `update.json` zachováva 1.0.18, ale už uvádza následnú produkčnú 1.0.86; jeho prepis na nové meno IPK by mohol poškodiť staré prijímače.
+Pri ďalšom riadnom schválenom vydaní zachováva `tools/retain-fullhdglass-stable.py` najnovšie tri dostupné stabilné verzie, aktívne feedy a migračný bootstrap. Nemení históriu, tagy ani GitHub Releases. Vydanie sa nevykonáva pri dátovej alebo údržbovej zmene. Vydávací systém Trezoru spravuje retenciu softvérových GitHub Releases oddelene od aktuálnych RAW IPK kópií.
 
-## Vydávanie a automatické prerezávanie
-
-`publish-warder-stable.yml` overí zdroj, syntaktiku, existujúce regresie, celé IPK/SHA a nemenný GitHub Release. Až potom publikuje `update-production.json` a `update-test.json` s rovnakou overenou verziou a vykoná `tools/retain-fullhdglass-stable.py --apply`. Tento nástroj odmieta osirelé SHA, neočakávanú identitu, nepripravený legacy bootstrap, nesúlad test/stable feedu alebo chýbajúce štyri ostré dvojice. Zostávajú len štyri ostré verzie a doložené výnimky. Nevyvoláva sa vydanie pri samotnej zmene workflowu; novú ostrú verziu spúšťa zmena zdrojovej verzie/control alebo vedomý dispatch.
-
-Staršie GitHub Releases / TEST artefakty môžu byť odstránené **iba po** nezávislej kontrole aktívnych URL, feedov, inštalačných závislostí a možnosti obnovy. GitHub Release, release asset a tag sú tri odlišné veci. Nikdy neodstráň fungujúci rollback bez náhrady; historické vydanie z Git histórie nie je náhradou za aktívnu aktualizačnú adresu. Pri nemožnosti overiť aktívne odkazy ponechaj označenú výnimku. Súkromné/originálne FTP zálohy sa nemenia.
-
-**Bodový inventár 23.11.2026:** `main/packages/` pôvodne obsahoval 61 položiek, z toho 48 súborov (24 starých dvojíc IPK+SHA) bolo identifikovaných ako kandidáti na odstránenie po kontrole a presmerovaní aktívnych feedov. Presné počty odstránených položiek, zmenené HEAD a výsledky testov udržiava jediný `docs/ECOSYSTEM-CLEANUP-CHECKPOINT-20261123.md`, nie tento historický inventár.
+Staršie GitHub Releases / TEST artefakty sa mažú iba po nezávislej kontrole aktívnych feedov, závislostí a možnosti obnovy. Každú výnimku zdôvodni a neodstraňuj živú aktualizačnú cestu. Predchádzajúce audity a dôkazy sú historickými záznamami, nie dôvodom na zachovanie zastaraných testovacích distribučných kópií.

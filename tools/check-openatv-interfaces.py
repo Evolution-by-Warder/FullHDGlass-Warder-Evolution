@@ -90,7 +90,10 @@ def main():
     parser.add_argument('--cache-dir', type=Path)
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text())
-    paths = sorted(set(manifest['modules']) | {c['module'] for c in manifest['contracts']})
+    # A reviewed relocation is exact to the named upstream ref, not a fallback.
+    def contract_module(contract):
+        return contract.get('module_by_ref', {}).get(args.ref, contract['module'])
+    paths = sorted(set(manifest['modules']) | {contract_module(c) for c in manifest['contracts']})
     def read(module):
         path = module.replace('.', '/') + '.py'
         if args.upstream:
@@ -112,10 +115,10 @@ def main():
             if missing:
                 failures.append('%s: missing imported exports %s' % (module, sorted(missing)))
         for contract in manifest['contracts']:
-            label = '%s.%s%s' % (contract['module'], contract.get('class', contract['kind']), '.' + contract['method'] if 'method' in contract else '')
+            label = '%s.%s%s' % (contract_module(contract), contract.get('class', contract['kind']), '.' + contract['method'] if 'method' in contract else '')
             try:
                 expected = contract.get('expected_by_ref', {}).get(args.ref, contract['expected'])
-                if inspect_contract(trees[contract['module']], contract) != expected:
+                if inspect_contract(trees[contract_module(contract)], contract) != expected:
                     failures.append(label + ': reviewed interface changed; review compatibility before release')
             except (StopIteration, TypeError, ValueError):
                 failures.append(label + ': reviewed controller/method contract is missing')
