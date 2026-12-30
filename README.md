@@ -14,7 +14,7 @@ Existing supported installations: **Settings → Update → OK** (Nastavenia →
 
 DAB: vyberajú sa nainštalované pozície. Prenesie sa jeden úplný archív ZIP zvoleného klasického štýlu (Transparent, Black, White alebo Mirror; 220 × 132), z ktorého sa nainštalujú vybrané pozície. Samostatný IPK netreba.
 
-Radio behavior is based on receiver-confirmed test250: DVB/AAC, RDS, DAB and WDR, physical TV/OpenWebif parity, transparent equalizer, and opaque black radio channel selection with an image preview. Temporary diagnostics are retired on upgrade. The current signed runtime is recorded in the [runtime manifest](plugin/update/runtime/manifest.json); update-production.json records the unchanged base IPK. update-test.json is retired (0.0.0); update.json retains the required legacy migration bridge.
+Radio behavior is based on receiver-confirmed test250: DVB/AAC, RDS, DAB and WDR, physical TV/OpenWebif parity, transparent equalizer, and opaque black radio channel selection with an image preview. Temporary diagnostics are retired on upgrade. The current signed runtime is recorded in the [runtime manifest](update/runtime/manifest.json); update-production.json records the unchanged base IPK. update-test.json is retired (0.0.0); update.json retains the required legacy migration bridge.
 
 
 ## Čo skin dokáže
