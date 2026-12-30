@@ -908,6 +908,9 @@
           "list": "ScrollLabel"
         },
         "mandatory_widgets": []
+      },
+      "module_by_ref": {
+        "master": "Plugins.SystemPlugins.PositionerSetup.ui"
       }
     }
   ],
@@ -926,5 +929,12 @@
     "reviewed_manifest_sha256": "aa4bee21e5602925b564a0471c0effb71b2e9294a2fddd77cf264b79c63ffa44",
     "legacy_contract_preserved": true,
     "verification": "tools/verify-published-setup-summary.py verifies current production signature, activation and both OLED layouts against current OpenATV; new baseline is conditional on successful signed runtime publication."
+  },
+  "reviewed_positioner_relocation": {
+    "master": "da3c80f22a9e9750e746b95010ca29604b9c56c2",
+    "previous_module": "Plugins.SystemPlugins.PositionerSetup.plugin",
+    "actual_module": "Plugins.SystemPlugins.PositionerSetup.ui",
+    "identical_display_contract": true,
+    "legacy_refs_unchanged": true
   }
 }
