@@ -1,6 +1,6 @@
 # Picon catalogue updates after 1.0.14
 
-> **Current:** FullHDGlass 1.0.164 (signed runtime generation 12) uses the current signed [picon data catalogue](https://github.com/Evolution-by-Warder/Picons-Warder-Evolution-Data). DAB installation can select positions; one complete ZIP for the selected classic 220 × 132 style is downloaded and only selected positions are installed. All in One and separate selections remain available. No new IPK is required; signed base 1.0.154 remains unchanged.
+> **Current:** FullHDGlass 1.0.165 (signed runtime generation 13) uses the current signed [picon data catalogue](https://github.com/Evolution-by-Warder/Picons-Warder-Evolution-Data). DAB installation can select positions; one complete ZIP for the selected classic 220 × 132 style is downloaded and only selected positions are installed. All in One and separate selections remain available. No new IPK is required; signed base 1.0.154 remains unchanged.
 
 > **Recovery status, 2026-10-23:** Current release/publication and backup state are in [PROJECT-CONTINUITY.md](../PROJECT-CONTINUITY.md) and [BACKUP-RESTORE.md](BACKUP-RESTORE.md). Older version numbers, publication states and immediate-next-work instructions below are dated history. This banner does not retire graphics/compatibility rules or claim unresolved receiver findings are fixed.
 
