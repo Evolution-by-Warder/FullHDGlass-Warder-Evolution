@@ -147,7 +147,7 @@ class NativeBindingTests(unittest.TestCase):
         return BoundScreen(EDITS['picshow'][variant], fields('Plugins/Extensions/PicturePlayer/ui.py', 'picshow'))
 
     def positioner(self, variant):
-        contract = next(c for c in json.loads((ROOT / 'design/openatv-compatibility/interfaces.json').read_text())['contracts'] if c['class']=='PositionerSetupLog')
+        contract = next(c for c in json.loads((ROOT / 'design/openatv-compatibility/interfaces.json').read_text())['contracts'] if c.get('class')=='PositionerSetupLog')
         module = contract.get('module_by_ref', {}).get(args.ref, contract['module'])
         return BoundScreen(EDITS['PositionerSetupLog'][variant], fields(module.replace('.', '/') + '.py', 'PositionerSetupLog'))
 
