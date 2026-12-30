@@ -1,0 +1,864 @@
+"""Signed native FullHDGlass download-menu overlay, no IPK."""
+from types import FunctionType
+from . import warderGlassDownloadMenu as warderGlassMenu
+from . import warderGlassFrameDownloads as warderGlassFrames
+from . import warderGlassAuxFrames as warderGlassAux
+from . import warder_retro_archives as retro
+
+_GLASS_KEYS = ('Channel picons', 'Provider logos', 'Satellite logos', 'CAM logos', 'Weather logos', 'OLED logos', 'Choose frame', 'Original', 'All in One – all picons at once', 'Choose one background and frame for all picon groups. Only selected satellite positions are downloaded.', 'Updated picons', 'Already correct', 'Not in catalogue')
+_GLASS_LABELS = {'sk': ['Picony staníc', 'Logá poskytovateľov', 'Logá satelitov', 'Logá CAM', 'Logá počasia', 'Logá OLED', 'Výber rámu', 'Pôvodné', 'All in One – všetky picony naraz', 'Vyberte pozadie a rám. Picony staníc podľa tunerov a bouquetov; výber môžete upraviť.', 'Aktualizované', 'Už správne', 'Chýbajú v katalógu'], 'cs': ['Pikony stanic', 'Loga poskytovatelů', 'Loga satelitů', 'Loga CAM', 'Loga počasí', 'Loga OLED', 'Výběr rámečku', 'Původní', 'All in One – všechny pikony najednou', 'Vyberte pozadí a rámeček. Pikony stanic podle tunerů a seznamů oblíbených; výběr lze upravit.', 'Aktualizované', 'Již správné', 'Chybí v katalogu'], 'en': ['Channel picons', 'Provider logos', 'Satellite logos', 'CAM logos', 'Weather logos', 'OLED logos', 'Choose frame', 'Original', 'All in One – all picons at once', 'Choose a background and frame. Channel picons follow configured tuners and bouquets; selection is editable.', 'Updated picons', 'Already correct', 'Not in catalogue'], 'de': ['Senderpicons', 'Anbieterlogos', 'Satellitenlogos', 'CAM-Logos', 'Wetterlogos', 'OLED-Logos', 'Rahmen wählen', 'Original', 'All in One – alle Picons auf einmal', 'Hintergrund und Rahmen wählen. Senderpicons nach Tunern und Bouquets; die Auswahl ist änderbar.', 'Aktualisiert', 'Bereits korrekt', 'Nicht im Katalog'], 'fr': ['Picons des chaînes', 'Logos des fournisseurs', 'Logos des satellites', 'Logos CAM', 'Logos météo', 'Logos OLED', 'Choisir le cadre', 'Original', 'All in One – tous les picons à la fois', 'Choisissez le fond et le cadre. Picons selon les tuners et bouquets configurés; sélection modifiable.', 'Mis à jour', 'Déjà corrects', 'Absents du catalogue'], 'es': ['Piconos de canales', 'Logotipos de proveedores', 'Logotipos de satélites', 'Logotipos CAM', 'Logotipos del tiempo', 'Logotipos OLED', 'Elegir marco', 'Original', 'All in One – todos los piconos a la vez', 'Elija fondo y marco. Piconos según sintonizadores y listas de favoritos; selección editable.', 'Actualizados', 'Ya correctos', 'No están en el catálogo'], 'it': ['Picon dei canali', 'Loghi dei fornitori', 'Loghi dei satelliti', 'Loghi CAM', 'Loghi meteo', 'Loghi OLED', 'Scegli cornice', 'Originale', 'All in One – tutti i picon insieme', 'Scegli sfondo e cornice. Picon dei canali in base a tuner e bouquet; selezione modificabile.', 'Aggiornati', 'Già corretti', 'Non presenti nel catalogo'], 'pt': ['Picons dos canais', 'Logótipos dos fornecedores', 'Logótipos de satélites', 'Logótipos CAM', 'Logótipos meteorológicos', 'Logótipos OLED', 'Escolher moldura', 'Original', 'All in One – todos os picons de uma vez', 'Escolha fundo e moldura. Picons de canais conforme sintonizadores e listas; seleção editável.', 'Atualizados', 'Já corretos', 'Fora do catálogo'], 'pl': ['Pikony kanałów', 'Logo dostawców', 'Logo satelitów', 'Logo CAM', 'Logo pogody', 'Logo OLED', 'Wybierz ramkę', 'Oryginalne', 'All in One – wszystkie pikony naraz', 'Wybierz tło i ramkę. Pikony według tunerów i bukietów; wybór można zmienić.', 'Zaktualizowane', 'Już poprawne', 'Brak w katalogu'], 'hu': ['Csatornapikonok', 'Szolgáltatói logók', 'Műholdlogók', 'CAM-logók', 'Időjáráslogók', 'OLED-logók', 'Keret kiválasztása', 'Eredeti', 'All in One – minden pikon egyszerre', 'Válasszon hátteret és keretet. A pikonok a tunerek és csatornalisták alapján; a választás módosítható.', 'Frissítve', 'Már helyes', 'Nincs a katalógusban'], 'ru': ['Пиконы каналов', 'Логотипы провайдеров', 'Логотипы спутников', 'Логотипы CAM', 'Логотипы погоды', 'Логотипы OLED', 'Выбрать рамку', 'Оригинал', 'All in One – все пиконы сразу', 'Выберите фон и рамку. Пиконы каналов по настроенным тюнерам и букетам; выбор можно изменить.', 'Обновлено', 'Уже верные', 'Нет в каталоге'], 'ro': ['Piconuri de canale', 'Sigle furnizori', 'Sigle sateliți', 'Sigle CAM', 'Sigle meteo', 'Sigle OLED', 'Alegeți rama', 'Original', 'All in One – toate piconurile simultan', 'Alegeți fundalul și rama. Piconuri după tunere și listele de canale; selecția poate fi modificată.', 'Actualizate', 'Deja corecte', 'Lipsesc din catalog'], 'nl': ['Zenderpicons', 'Providerlogo’s', 'Satellietlogo’s', 'CAM-logo’s', 'Weerlogo’s', 'OLED-logo’s', 'Kies kader', 'Origineel', 'All in One – alle picons tegelijk', 'Kies achtergrond en kader. Zenderpicons volgens tuners en boeketten; keuze is aanpasbaar.', 'Bijgewerkt', 'Reeds correct', 'Niet in catalogus'], 'lt': ['Kanalų pikonos', 'Tiekėjų logotipai', 'Palydovų logotipai', 'CAM logotipai', 'Orų logotipai', 'OLED logotipai', 'Pasirinkti rėmelį', 'Originalus', 'All in One – visi pikonai iš karto', 'Pasirinkite foną ir rėmelį. Pikonos pagal imtuvus ir kanalų sąrašus; pasirinkimą galima keisti.', 'Atnaujinta', 'Jau teisinga', 'Nėra kataloge'], 'et': ['Kanalipikoonid', 'Teenusepakkujate logod', 'Satelliidilogod', 'CAM-logod', 'Ilmalogod', 'OLED-logod', 'Vali raam', 'Originaal', 'All in One – kõik pikoonid korraga', 'Vali taust ja raam. Kanalipikoonid tuunerite ja kanaliloendite järgi; valikut saab muuta.', 'Uuendatud', 'Juba õiged', 'Puuduvad kataloogist'], 'al': ['Pikonat e kanaleve', 'Logot e ofruesve', 'Logot e satelitëve', 'Logot CAM', 'Logot e motit', 'Logot OLED', 'Zgjidh kornizën', 'Origjinal', 'All in One – të gjitha pikonat njëherësh', 'Zgjidhni sfondin dhe kornizën. Pikonat sipas tunerëve dhe listave të kanaleve; zgjedhja mund të ndryshohet.', 'Përditësuar', 'Tashmë të sakta', 'Mungojnë në katalog'], 'el': ['Picon καναλιών', 'Λογότυπα παρόχων', 'Λογότυπα δορυφόρων', 'Λογότυπα CAM', 'Λογότυπα καιρού', 'Λογότυπα OLED', 'Επιλογή πλαισίου', 'Αρχικό', 'All in One – όλα τα picon μαζί', 'Επιλέξτε φόντο και πλαίσιο. Picon σύμφωνα με τους δέκτες και τις λίστες καναλιών· η επιλογή αλλάζει.', 'Ενημερώθηκαν', 'Ήδη σωστά', 'Εκτός καταλόγου'], 'tr': ['Kanal piconları', 'Sağlayıcı logoları', 'Uydu logoları', 'CAM logoları', 'Hava durumu logoları', 'OLED logoları', 'Çerçeve seç', 'Orijinal', 'All in One – tüm piconlar bir arada', 'Arka plan ve çerçeve seçin. Kanal piconları tuner ve kanal listelerine göre; seçim değiştirilebilir.', 'Güncellendi', 'Zaten doğru', 'Katalogda yok'], 'fa': ['پیکون\u200cهای کانال', 'لوگوهای ارائه\u200cدهندگان', 'لوگوهای ماهواره', 'لوگوهای CAM', 'لوگوهای آب\u200cوهوا', 'لوگوهای OLED', 'انتخاب قاب', 'اصلی', 'All in One – همه پیکون\u200cها یکجا', 'پس\u200cزمینه و قاب را انتخاب کنید. پیکون\u200cها بر اساس تیونرها و فهرست کانال\u200cها هستند؛ انتخاب قابل تغییر است.', 'به\u200cروزشده', 'از قبل صحیح', 'در فهرست نیست'], 'zh': ['频道图标', '供应商标志', '卫星标志', 'CAM 标志', '天气标志', 'OLED 标志', '选择边框', '原始', 'All in One – 一次选择所有频道图标', '选择背景和边框。频道图标按调谐器和频道收藏列表选择，可手动修改。', '已更新', '已正确', '目录中无此项']}
+def _labels(native,text):
+    try:lang=native._warderSelectedLanguage(native.config,always_osd=True)
+    except Exception:lang="en"
+    if text in _GLASS_KEYS and lang in _GLASS_LABELS:return _GLASS_LABELS[lang][_GLASS_KEYS.index(text)]
+    return native.ui_text(text)
+
+def startDown(self, destination_confirmed=False):
+    if getattr(self, 'warderProgressComplete', False) or not self.ena or self.warderChannelState == 'running':
+        return
+    frame_design = self.warderGlassSelection.selected.get('wp-style')
+    if self.warderPiconPrefs.get('prepared') and frame_design and frame_design.frame and frame_design.frame not in retro.STYLES and self.warderPiconPrefs.get('resolution') != '220x132':
+        self.session.open(historyScreen, _('Result'), _('Framed channel picons require 220x132.'))
+        return
+    if frame_design and frame_design.frame in retro.STYLES and self.warderPiconPrefs.get('resolution') not in ('220x132','50x30','400x240'):
+        self.session.open(historyScreen,_('Result'),retro.label(frame_design.frame)+': 50×30 / 220×132 / 400×240')
+        return
+    self.warderPiconPrefs['destination'] = warderDttSync.skin_picon_destination(config.plugins.setupGlass17.par39.value, self.warderPiconPrefs.get('resolution'))
+    prepared = bool(self.warderPiconPrefs.get('prepared'))
+    if prepared and (not warderDttSync.valid_task_selection(self.warderPiconPrefs)) and (not warderDabRadio.selected(self.warderPiconPrefs)):
+        self.session.open(historyScreen, _('Result'), _('Select at least one satellite position.'))
+        return
+    self.warderDABOnly = bool(warderDabRadio.selected(self.warderPiconPrefs) and (not warderDttSync.valid_task_selection(self.warderPiconPrefs)))
+    if prepared and (warderDabRadio.selected(self.warderPiconPrefs) and (not warderDabRadio.ready(self.warderPiconPrefs)) or (not self.warderDABOnly and (not warderDttSync.channel_preferences_ready(self.warderPiconPrefs)))):
+        self.session.open(historyScreen, _('Result'), _('Choose a resolution, colour and update method before downloading.'))
+        return
+    if not self.toDown:
+        return
+    aux_choices = {group: design.key for group, design in self.warderGlassSelection.selected.items() if group != 'wp-style' and (design.frame or group == 'aux-weather')}
+    if aux_choices or (prepared and frame_design and frame_design.frame):
+        key = (tuple(sorted(aux_choices.items())), frame_design.key if prepared and frame_design and frame_design.frame else None, tuple(self.warderPiconPrefs.get('package_selectors', ())), self.warderPiconPrefs.get('resolution'), self.warderPiconPrefs.get('update_mode'), self.warderPiconPrefs.get('destination'), bool(self.warderPiconPrefs.get('include_dab')),tuple(self.warderPiconPrefs.get('dab_selection',())))
+        if self.warderGlassReady is None or self.warderGlassReady[0] != key:
+            prefs = dict(self.warderPiconPrefs)
+            self.ena = False
+            self.warderGlassPreflightWorker = ManifestWorker(warderDttSync.RUNTIME_MANIFEST_URL, lambda url: self._warderGlassPreflight(url, key, prefs, aux_choices))
+            self.warderGlassPreflightConfirmed = destination_confirmed
+            self['dwn'].setText(_('Downloading') + ': ' + _('Catalog'))
+            self['dwn'].show()
+            self.warderGlassPreflightTimer.start(150, False)
+            self.warderGlassPreflightWorker.start()
+            return
+    storage_target = os.path.realpath(str(config.plugins.setupGlass17.par39.value))
+    if _warderStorageIsInternal(storage_target) and (not _warderStorageHasSpace(storage_target, 512 * 1024 * 1024)) and (getattr(self, '_warderInternalStorageApproved', None) != storage_target):
+        free_mb = _warderStorageFreeBytes(storage_target) // (1024 * 1024)
+        message = ui_text('Internal storage download warning') + '\n' + storage_target + '\n' + ui_text('Large downloads can fill receiver memory.') + '\n' + ui_text('Available space') + ': %d MB' % free_mb
+        choices = [(ui_text('Choose another location'), 'select')]
+        if _warderStorageHasSpace(storage_target):
+            choices.append((ui_text('Continue anyway'), 'continue'))
+        choices.append((ui_text('Cancel'), 'cancel'))
+        self.session.openWithCallback(self._warderStorageChoice, ChoiceBox, title=message, list=choices)
+        return
+    if prepared:
+        destination = warderDttSync.validate_destination(self.warderPiconPrefs.get('destination'))
+        if not destination:
+            self.session.open(historyScreen, _('Result'), _('Invalid picon destination'))
+            return
+        if os.path.islink(destination):
+            self.session.open(historyScreen, _('Result'), _('Invalid picon destination'))
+            return
+        if not warderDttSync.destination_storage_available(destination):
+            self.session.open(historyScreen, _('Result'), _('Selected storage is not mounted'))
+            return
+        if not os.path.isdir(destination):
+            if not destination_confirmed:
+                message = _('Create picon directory?') + '\n' + destination
+                self.session.openWithCallback(self.warderCreateDestinationAnswer, MessageBox, message, MessageBox.TYPE_YESNO, default=False)
+                return
+            try:
+                os.makedirs(destination, exist_ok=True)
+            except OSError:
+                self.session.open(historyScreen, _('Result'), _('Cannot create picon destination'))
+                return
+        if not os.path.isdir(destination) or not os.access(destination, os.W_OK):
+            self.session.open(historyScreen, _('Result'), _('Picon destination is not writable'))
+            return
+        resolution = self.warderPiconPrefs.get('resolution')
+        style = self.warderPiconPrefs.get('style')
+        try:
+            if self.warderDABOnly:
+                pass
+            elif warderDttSync.channel_delivery_backend(resolution, style) == 'warder':
+                queue = warderDttSync.build_runtime_queue(self.warderPiconPrefs, publication=warderDttSync.runtime_publication())
+                if queue.get('state') == warderDttSync.PUBLICATION_LOCKED:
+                    self.warderChannelState = 'locked'
+                    legacy_pending = any((self.menuListAll[x][4] == 'd' and self.menuListAll[x][0] not in self.warderPiconRows for x in self.menuListAll))
+                    legacy_pending = legacy_pending or self.warderLargeSelectionPending
+                    msg = _('Warder channel picon publication is currently unavailable.') + ' '
+                    msg += _('Warder picons were skipped; other selected downloads will continue.')
+                    if not legacy_pending:
+                        self.warderChannelState = 'idle'
+                        self.session.open(historyScreen, _('Result'), msg)
+                        return
+                    self.msg = '(' + _('Warder channel picons') + ') ' + msg + '\n'
+                self.warderChannelQueue = None
+            else:
+                archives = warderDttSync.plan_legacy_channel_archives(self.warderPiconPrefs.get('package_selectors'), SATLIST, resolution, style)
+                for selector_id, archive_id in archives:
+                    if not self._legacyPiconArchiveUrl(archive_id):
+                        raise ValueError(_('Preserved legacy archive is not available in Warder migration catalogue') + ': ' + archive_id)
+                self.warderLegacyChannelQueue = archives
+                self.warderLegacyChannelAvailable = set()
+                self.warderLegacyChannelInstalled = set()
+                self.warderLegacyChannelFailures = 0
+                self.warderLegacyArchivesProcessed = 0
+                self.warderLegacyPiconDestination = destination
+                if self.warderPiconPrefs.get('update_mode') in (warderDttSync.UPDATE_MODE_SYNC_TV, warderDttSync.UPDATE_MODE_SYNC_TV_RADIO):
+                    request = warderDttSync.build_sync_request(selected_positions=list(self.warderPiconPrefs.get('positions', [])), style=style, resolution=resolution, include_radio=self.warderPiconPrefs.get('update_mode') == warderDttSync.UPDATE_MODE_SYNC_TV_RADIO)
+                    self.warderLegacyChannelWanted = warderDttSync.wanted_picon_names(request)
+                else:
+                    self.warderLegacyChannelWanted = None
+        except Exception as err:
+            message = str(err)
+            if message == 'no-satellite-position-selected':
+                message = _('Select at least one satellite position.')
+            elif message == 'no-pinned-channel-archive-for-resolution-and-colour':
+                message = _('No legacy picon archive is available for the selected positions and variant.')
+            self.session.open(historyScreen, _('Result'), _('ERROR') + ': ' + message)
+            return
+    self.warderDABPending = bool(prepared and warderDabRadio.selected(self.warderPiconPrefs))
+    self.warderDABTaskSnapshot = dict(self.warderPiconPrefs) if self.warderDABPending else None
+    needs_sevenzip = bool(self.warderLegacyChannelQueue) or any((self.menuListAll[x][0] == 'oa' and self.menuListAll[x][4] == 'd' and self.warderOledSelection is None for x in self.menuListAll))
+    if needs_sevenzip and (not find_sevenzip(SEVENZIP)):
+        tool_row = next((row for row in self.menuListAll.values() if row[0] == '7z' and row[2]), None)
+        if tool_row is None:
+            self.session.open(historyScreen, _('Result'), ui_text('7zip is not available for this receiver architecture.'))
+            return
+        tool_row[4] = 'd'
+    self.warderOperationSucceeded = False
+    self.warderOperationFailed = False
+    self.warderFailedRows = set()
+    self.warderAuxRequested = [row[0] for row in self.menuListAll.values() if row[4] == 'd' and row[0] in self.warderAuxRows]
+    self.instance.resize(eSize(1920, 1080))
+    self._warderProgressBegin()
+    self.ena = False
+    if self.warderChannelState != 'locked':
+        self.msg = ''
+    self.dwnJob = ''
+    self.dwnTimer.start(25, True)
+
+def _warderGlassPreflight(self, url, key, prefs, aux_choices):
+    from .warder_config_paths import private_dir
+    state = private_dir('fullhdglass')
+    # One bounded refresh of the complete verified snapshot if an active data
+    # generation changes during metadata loading. No extra reads on success.
+    for attempt in range(2):
+        try:
+            document = warderGlassFrames.verified_base_document(url)
+            choices=dict(aux_choices)
+            weather=None
+            if 'aux-weather' in choices:
+                weather=warderWeatherV2.WeatherCatalogue.load(document,state/'weather-cards-generation-v2',choices['aux-weather'],legacy_styles=frozenset(warderGlassAux.V1_FOCUS['aux-weather'])|{'black','white','mirror_glass'})
+                if weather is not None or choices['aux-weather'] in ('black','white','mirror_glass'):
+                    choices.pop('aux-weather')
+            aux = warderGlassAux.AuxCatalogue.load(document, state / 'aux-frame-generation',choices=choices) if choices else None
+            if aux is not None:
+                for group, style in choices.items():
+                    aux.job(group, style)
+            channel_jobs = None
+            dab_catalogue = None
+            if key[1]:
+                if warderDttSync.valid_task_selection(prefs):
+                    queue = warderDttSync.build_runtime_queue(prefs, publication=warderDttSync.runtime_publication())
+                    channel_jobs = warderGlassFrames.frame_jobs(document, queue, key[1], state / 'frame-generation')
+                if warderDabRadio.selected(prefs):
+                    if key[1] in retro.STYLES:
+                        cat=retro.RetroCatalogue.load(document,warderGlassFrames.positions_from_projection(document),state/'retro-generation')
+                        dab_catalogue=retro.DabView(cat,key[1])
+                    else:dab_catalogue=warderDabV2.DabCatalogue.load(document,state/'dab-frames-generation-v2',key[1],prefs.get('dab_selection',['DAB']))
+            return (key, aux, channel_jobs, weather, dab_catalogue)
+        except ValueError as exc:
+            if attempt or str(exc) not in ('Auxiliary frame source differs', 'Frame catalogue base differs',
+                                            'Untrusted frame source catalogue','Untrusted frame catalogue signature',
+                                            'Untrusted signed auxiliary frame catalogue','Frame generation rollback',
+                                            'Auxiliary generation rollback','Weather catalogue source differs','Untrusted signed weather catalogue','DAB effect source differs','Untrusted signed DAB effect catalogue','Retro catalogue base differs','Untrusted Retro catalogue signature','Retro generation rollback'):
+                raise
+
+def _warderGlassPreflightPoll(self):
+    worker = self.warderGlassPreflightWorker
+    if worker is None:
+        return
+    for kind, value in worker.drain():
+        self.warderGlassPreflightTimer.stop()
+        self.warderGlassPreflightWorker = None
+        self.ena = True
+        self['dwn'].hide()
+        if kind == 'done':
+            self.warderGlassReady = value
+            self.startDown(self.warderGlassPreflightConfirmed)
+        else:
+            self.warderGlassReady = None
+            self.session.open(historyScreen, _('Result'), _('ERROR') + ': ' + str(value))
+        return
+
+def _warderProgressFinish(self):
+    """Keep the live log in this screen, finish with a short result summary."""
+    if self.warderProgressComplete:
+        return
+    self.warderProgressComplete = True
+    aux_roots = {'aux-prov': ('piconProv', glass_text('Provider logos')), 'aux-sat': ('piconSat', glass_text('Satellite logos')), 'aux-cam': ('piconCam', glass_text('CAM logos')), 'aux-weather': ('picWeaInf', glass_text('Weather logos'))}
+    verified = []
+    base = config.plugins.setupGlass17.par39.value
+    for row_id in getattr(self, 'warderAuxRequested', []):
+        root, label = aux_roots[row_id]
+        folder = os.path.join(base, root)
+        try:
+            count = sum((1 for name in os.listdir(folder) if name.lower().endswith('.png') and os.path.isfile(os.path.join(folder, name)) and (not os.path.islink(os.path.join(folder, name)))))
+        except OSError:
+            count = 0
+        verified.append('%s: %d PNG' % (label, count) if count else '%s: %s' % (label, _('ERROR') + ': 0 PNG'))
+        if not count:
+            self.warderOperationFailed = True
+            self.warderFailedRows.add(row_id)
+    result_lines = [x.strip() for x in str(self.msg).splitlines() if x.strip()]
+    totals = []
+    for line in result_lines:
+        for marker in dict.fromkeys((_('Total') + ':', _('Failures') + ':', 'Total:', 'Failures:')):
+            if marker in line:
+                row = line[line.find(marker):]
+                if row not in totals:
+                    totals.append(row)
+                break
+    outcome = _('Download completed') if not self.warderOperationFailed else _('Download completed with errors')
+    self['progress_current'].setText(outcome)
+    summary = verified + totals[-3:]
+    history = self.warderProgressLog.tail().splitlines()
+    free = max(0, 9 - len(summary))
+    self['progress_history'].setText('\n'.join((history[-free:] if free else []) + summary))
+    self['progress_count'].setText(_('Completed steps') + ': ' + str(self.warderProgressFinished))
+    self['key_red'].setText(_('Close'))
+    if 'aux-weather' in getattr(self,'warderAuxRequested',[]) and 'aux-weather' not in self.warderFailedRows:
+        warderWeatherCardsRefresh()
+    for key in ('key_green', 'key_yellow', 'key_blue'):
+        self[key].hide()
+
+def _warderRefreshRowText(self):
+    prefs = self.warderPiconPrefs
+    positions = warderDttSync.task_positions_for_display(prefs)
+    position_text = _('No position selected')
+    if positions:
+        position_text = ', '.join(positions[:4])
+        if len(positions) > 4:
+            position_text += ' ...'
+        selectors = prefs.get('package_selectors', [])
+        position_text += ' (' + str(len(selectors)) + ' ' + _('FastScan tables selected') + ')'
+    resolution = prefs.get('resolution')
+    style = prefs.get('style')
+    mode = prefs.get('update_mode')
+    prefs['destination'] = warderDttSync.skin_picon_destination(config.plugins.setupGlass17.par39.value, prefs.get('resolution'))
+    path = prefs.get('destination') or warderDttSync.DEFAULT_DESTINATION
+    preset = dict(((value, label) for value, label in warderDttSync.PICON_DESTINATIONS))
+    skin_destination = warderDttSync.skin_picon_destination(config.plugins.setupGlass17.par39.value, prefs.get('resolution'))
+    location = ui_text('FullHDGlass skin storage') if path == skin_destination else _(preset[path]) if path in preset else _('User defined')
+    mode_labels = dict(((key, _(label)) for key, label in warderDttSync.UPDATE_MODES))
+    labels = {'wp-pos': _('Satellite positions') + ': ' + position_text, 'wp-res': _('Picon resolution') + ': ' + (resolution.replace('x', ' x ') if resolution else _('No resolution selected')), 'wp-style': glass_text('Channel picons') + ': ' + (_(dict(warderDttSync.STYLES).get(style, style.capitalize())) if style else _('No colour selected')), 'wp-mode': _('Update method') + ': ' + mode_labels.get(mode, _('No update method selected'))}
+    selected = self.warderGlassSelection.selected
+    if selected.get('wp-style') and selected['wp-style'].frame:
+        labels['wp-style'] = glass_text('Channel picons') + ': ' + selected['wp-style'].label(_)
+    common = self.warderGlassSelection.common_design()
+    labels[warderGlassMenu.ALL] = glass_text('All in One – all picons at once') + (': ' + common.label(_) if common else '')
+    if warderDabRadio.selected(prefs):
+        labels['wp-pos'] = _('Satellite positions') + ': ' + warderDabRadio.label(prefs, _) + (', ' + position_text if positions else '')
+    for row_id, label in labels.items():
+        for index in self.menuListAll:
+            if self.menuListAll[index][0] == row_id:
+                self.menuListAll[index][1] = label
+                break
+    return path
+
+def createList(self):
+    warder_destination = self._warderRefreshRowText()
+    self.list = []
+    warder_help = {warderGlassMenu.ALL: glass_text('Choose one background and frame for all picon groups. Only selected satellite positions are downloaded.'), 'wp-pos': _('Choose satellite positions for channel picon downloads and updates.'), 'wp-res': _('Choose 50 x 30, 220 x 132, 400 x 240 or 710 x 682 channel selection icons.'), 'wp-style': _('Choose a channel picon colour supported at the selected size.'), 'wp-mode': _('Choose how channel picons are synchronized or copied for selected positions.'), 'aux-prov': _('TV platform and service provider logos.'), 'aux-sat': _('Satellite logos and graphical identifiers.'), 'aux-cam': glass_text('CAM logos'), 'aux-weather': glass_text('Weather logos')}
+    for x in self.menuListAll:
+        row_id = self.menuListAll[x][0]
+        item = [row_id]
+        item.append(MultiContentEntryText(pos=(0, 0), size=(1820, 80), font=0, backcolor_sel=int('0x2a70ad', 16), color_sel=int('0xffffff', 16), text=' '))
+        item.append(MultiContentEntryText(pos=(176, 3), size=(1630, 35), font=0, backcolor_sel=int('0x2a70ad', 16), color_sel=int('0xffffff', 16), color=int('0xffcc00', 16), text=self.menuListAll[x][1]))
+        description = warder_help.get(row_id, helpTxt.get(row_id, ''))
+        item.append(MultiContentEntryText(pos=(176, 42), size=(1630, 30), font=1, backcolor_sel=int('0x2a70ad', 16), color_sel=int('0xffffff', 16), color=int('0xb5d4ec', 16), text=description))
+        item.append(MultiContentEntryPixmapAlphaBlend(pos=(74, 12), size=(56, 56), flags=BT_SCALE | BT_KEEP_ASPECT_RATIO, png=self.downloadIcons[row_id]))
+        item.append(MultiContentEntryPixmapAlphaBlend(pos=(4, 24), size=(30, 30), flags=BT_SCALE | BT_KEEP_ASPECT_RATIO, png=self.downloadIcons[self.menuListAll[x][4]]))
+        self.list.append(item)
+    self['list'].l.setList(self.list)
+    self['list'].l.setItemHeight(_warderPixel(80))
+    if self.firststart:
+        self.firststart = False
+        if not chckPath(config.plugins.setupGlass17.par39.value):
+            self.session.openWithCallback(self.exit, MessageBox, _('Sorry, cannot create dir on path:') + ' ' + config.plugins.setupGlass17.par39.value + '!!!', MessageBox.TYPE_ERROR, 30)
+
+def doSelection(self):
+    if not self.ena:
+        return
+    tmp = self['list'].getSelectedIndex()
+    row_id = self.menuListAll[tmp][0]
+    if row_id == warderGlassMenu.ALL or row_id == 'wp-style' or row_id in self.warderAuxRows:
+        self.openGlassDesignChoice(row_id)
+        return
+    if self.menuListAll[tmp][0] in self.warderPiconRows:
+        warderDttNative.openWarderPiconChoice(self,self.menuListAll[tmp][0])
+        return
+    if self.menuListAll[tmp][0] in self.warderAuxRows:
+        self.openAuxPiconChoice(self.menuListAll[tmp][0])
+        return
+    if self.menuListAll[tmp][0] == '7z' and (not self.menuListAll[tmp][2]):
+        self.session.open(historyScreen, _('Result'), _('ERROR') + ': 7zip helper download is not available for this CPU architecture')
+        return
+    if self.menuListAll[tmp][0] == 'oa':
+        self.session.openWithCallback(self._warderOpenOledChoice,ChoiceBox,title=glass_text("OLED logos"),list=[("Warder OLED 96 x 64","warder"),("Legacy OLED 96 x 64","legacy")])
+    else:
+        self.menuListAll[tmp][4] = {False: 'x', True: 'd'}[self.menuListAll[tmp][4] == 'x']
+        self.createList()
+        self.reactivate()
+
+def _warderOpenOledChoice(self,answer=None):
+    if not isinstance(answer,(tuple,list)) or len(answer)<2:return
+    if answer[1]=='legacy':
+        self.warderOledSelection=None
+        # The old native selector and old archives remain available.
+        self.session.openWithCallback(self.satSelcallback,satSelectorScr,8)
+    elif answer[1]=='warder':
+        self.openGlassDesignChoice("oa")
+
+def _warderOledPositionsChosen(self,design,answer=None):
+    if not answer:return
+    if any(warderDabRadio.is_dab(x) for x in answer):
+        self.session.open(historyScreen,_("Result"),"OLED 96 x 64: DAB / DAB+ "+_("Selected picon pack is unavailable."))
+        return
+    bindings=warderDttSync.normalize_position_bindings(answer)
+    if not bindings or len(bindings)!=len(answer):return
+    choices=[(glass_text(label),mode) for mode,label in warderDttSync.UPDATE_MODES if mode!=warderDttSync.UPDATE_MODE_REPLACE_ALL]
+    self.session.openWithCallback(lambda choice:self._warderOledModeChosen(design,bindings,choice),ChoiceBox,title=_("Select"),list=choices)
+
+def _warderOledModeChosen(self,design,bindings,answer=None):
+    if not isinstance(answer,(tuple,list)) or len(answer)<2:return
+    mode=answer[1]
+    if mode not in dict(warderDttSync.UPDATE_MODES) or mode==warderDttSync.UPDATE_MODE_REPLACE_ALL:return
+    prefs=warderDttSync.set_task_position_bindings({},bindings)
+    self.warderOledSelection=(design.key,list(prefs["package_selectors"]),list(prefs["positions"]),mode)
+    for row in self.menuListAll.values():
+        if row[0]=="oa":
+            row[1]=glass_text("OLED logos")+": "+design.label(glass_text)
+            row[2]=8;row[3]="";row[4]="d";break
+    self.createList();self.reactivate()
+
+def _warderRunOled(self,row,variant_id,progress=None,stage=None):
+    from . import warder_oled_archives as oled
+    from . import warder_frame_archives as frames
+    from .. import warder_standalone as standalone
+    from .warder_config_paths import private_dir
+    import fcntl
+    style,selectors,positions,mode=self.warderOledSelection
+    root=os.path.abspath(str(config.plugins.setupGlass17.par39.value))
+    if os.path.realpath(root)!=root or not _warderStorageHasSpace(root):
+        raise ValueError(_("Invalid picon destination"))
+    # Recognize the actual native piconOled route; never target the TV directory.
+    if self.destDir(8)!=oled.DEST:raise ValueError("Unexpected OLED directory")
+    for mount in ("/media/hdd","/media/usb","/media/sdcard","/media/mmc"):
+        if (root==mount or root.startswith(mount+"/")) and not os.path.ismount(mount):
+            raise ValueError(_("Selected storage is not mounted"))
+    if stage:stage("catalog")
+    with open("/tmp/piconhub-picons.lock","a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        base=warderGlassFrames.verified_base_document(warderDttSync.RUNTIME_MANIFEST_URL)
+        mapping=oled.position_map(base,warderDttSync.canonical_position_for_selector)
+        state=private_dir("fullhdglass")/"oled-generation"
+        cat=retro.RetroCatalogue.load(base,mapping,state.with_name('retro-generation')) if style in retro.STYLES else oled.consumer(frames,standalone).load(base,mapping,state)
+        jobs=cat.archive_jobs(style,selectors,resolution="96x64",position_of=warderDttSync.catalogue_reference_position)
+        wanted=None
+        if mode in (warderDttSync.UPDATE_MODE_SYNC_TV,warderDttSync.UPDATE_MODE_SYNC_TV_RADIO):
+            request=warderDttSync.build_sync_request(selected_positions=positions,style=style,resolution="96x64",include_radio=mode==warderDttSync.UPDATE_MODE_SYNC_TV_RADIO)
+            wanted=warderDttSync.wanted_picon_names(request)
+            if not wanted:raise ValueError(_("Choose a resolution, colour and update method before downloading."))
+        if stage:stage("download")
+        result=oled.install(cat,jobs,root,warderDttSync.catalogue_reference_position,wanted,progress or (lambda i,n:None))
+    return _("SUCCESSFUL")+": %d/%d "%(result["updated"],result["matched"])+_("logos") + (" • "+glass_text("Not in catalogue")+": "+str(result["missing"]) if result["missing"] else "") + (" • OLED: %d foreign signed transport references skipped"%result["foreign"] if result["foreign"] else "")
+
+def openGlassDesignChoice(self, row):
+    choices = list(warderGlassMenu.background_choices(glass_text))
+    if row in ('wp-style','oa'):choices += [(retro.label(s),s) for s in retro.STYLES]
+    self.session.openWithCallback(lambda *answer: self._warderGlassBackgroundChosen(row, answer[0] if len(answer) == 1 else answer), ChoiceBox, title=_('Select'), list=choices)
+
+def _warderGlassBackgroundChosen(self, row, answer=None):
+    if not isinstance(answer, (tuple, list)) or len(answer) < 2:
+        return
+    background = answer[1]
+    if background in retro.STYLES and row in ('wp-style','oa'):
+        return self._warderGlassDesignChosen(row,(answer[0],warderGlassMenu.Design(retro.source_style(background),background)))
+    if background not in dict(warderGlassMenu.BACKGROUNDS):
+        return
+    self.session.openWithCallback(lambda *choice: self._warderGlassEffectChosen(row, background, choice[0] if len(choice) == 1 else choice), ChoiceBox, title=_('Select'), list=list(warderGlassMenu.frame_choices(background, glass_text)))
+
+def _warderGlassEffectChosen(self,row,background,answer=None):
+    if not isinstance(answer,(tuple,list)) or len(answer)<2:return
+    if answer[1]==warderGlassMenu.GLASS_SUBMENU:
+        self.session.openWithCallback(lambda *choice:self._warderGlassDesignChosen(row,choice[0] if len(choice)==1 else choice), ChoiceBox,title=_('Select'),list=list(warderGlassMenu.glass_choices(background,glass_text)))
+        return
+    self._warderGlassDesignChosen(row,answer)
+
+def _warderAutoBouquetPreferences(self, design):
+    """Use configured satellite positions intersected with actual receiver bouquet services."""
+    prefs = dict(self.warderPiconPrefs)
+    configured = set()
+    for slot in nimmanager.nim_slots:
+        try:
+            if not slot.isCompatible('DVB-S'):
+                continue
+            for sat in nimmanager.getSatListForNim(slot.slot):
+                orbital = int(sat[0])
+                if 0 < orbital < 3600:
+                    configured.add(warderDttSync.namespace_to_orbital_position(orbital << 16))
+        except (AttributeError, IndexError, TypeError, ValueError):
+            continue
+    bouquet = {warderDttSync.service_orbital_position(ref)
+               for ref in warderDttSync.bouquet_services(include_radio=True)}
+    positions = configured.intersection(bouquet)
+    bindings = []
+    for pos in sorted(positions):
+        selector = warderDttSync.selector_id_for_position(pos)
+        binding = warderDttSync.task_binding_for_package_selector(selector)
+        if binding:
+            bindings.append(binding)
+    # No guessing and no ALL-satellite fallback. Preserve manual position selection.
+    if not self.warderPositionSelectionAttempted:
+        prefs = warderDttSync.set_task_position_bindings(prefs, bindings)
+    if design.frame or not prefs.get('resolution'):
+        prefs = warderDttSync.set_preference(prefs, 'resolution', '220x132')
+    prefs = warderDttSync.set_preference(prefs, 'update_mode', warderDttSync.UPDATE_MODE_SYNC_TV_RADIO)
+    prefs['destination'] = warderDttSync.skin_picon_destination(config.plugins.setupGlass17.par39.value, prefs.get('resolution'))
+    if not warderDttSync.valid_task_selection(prefs):
+        # Permit auxiliary downloads even on a box with no matching DVB-S services.
+        prefs['prepared'] = False
+        prefs.pop('include_dab', None)
+        prefs.pop('dab_selection',None)
+    return prefs
+
+def _warderGlassDesignChosen(self, row, answer=None):
+    if not isinstance(answer, (tuple, list)) or len(answer) < 2 or (not isinstance(answer[1], warderGlassMenu.Design)):
+        return
+    design = answer[1]
+    if row=="oa":
+        selected=list(self.warderPiconPrefs.get("position_bindings",[]))
+        self.session.openWithCallback(lambda answer=None:self._warderOledPositionsChosen(design,answer),warderDttNative.PositionSelector,selected,lambda url:warderDttNative._warderLoadChannelManifest(self,url))
+        return
+    if design.frame in retro.STYLES and (row!='wp-style' or (self.warderPiconPrefs.get('resolution') and self.warderPiconPrefs['resolution'] not in ('220x132','50x30','400x240'))):
+        self.session.open(historyScreen,_('Result'),retro.label(design.frame)+': 50×30 / 220×132 / 400×240')
+        return
+    groups = warderGlassMenu.GROUPS if row == warderGlassMenu.ALL else (row,)
+    if any((group not in warderGlassMenu.GROUPS for group in groups)):
+        return
+    assets = {}
+    if design.frame is None:
+        for group in groups:
+            if group == 'wp-style':
+                resolution = self.warderPiconPrefs.get('resolution')
+                if resolution and (not warderDttSync.channel_style_supported(resolution, design.background)):
+                    self.session.open(historyScreen, _('Result'), _('Choose a resolution, colour and update method before downloading.'))
+                    return
+                continue
+            if group == 'aux-weather' and design.background == 'transparent':
+                assets[group] = 'transparent'
+                continue
+            kind = {'aux-prov': 'piconProv', 'aux-sat': 'piconSat', 'aux-cam': 'piconCam', 'aux-weather': 'piconWeather'}[group]
+            if kind in warderDttSync.AUXILIARY_VARIANT_IDS:
+                options = warderDttSync.auxiliary_hybrid_variants(kind)
+            else:
+                options = warderDttSync.auxiliary_variants(warderDttSync.AUXILIARY_ASSET_KEYS).get(kind, ())
+            label = dict(warderGlassMenu.BACKGROUNDS)[design.background]
+            asset = next((key for key, name in options if name == label), None)
+            if asset is None:
+                self.session.open(historyScreen, _('Result'), _('Selected picon pack is unavailable.'))
+                return
+            assets[group] = asset
+    self.warderGlassSelection.choose(row, design)
+    if row == warderGlassMenu.ALL:
+        self.warderPiconPrefs = self._warderAutoBouquetPreferences(design)
+        self.warderAllInOneActive = True
+        self.warderLargeSelectionPending = False
+    self.warderGlassReady = None
+    for index in self.menuListAll:
+        item = self.menuListAll[index]
+        group = item[0]
+        if group not in groups:
+            continue
+        if group == 'wp-style':
+            pending = self.warderPiconPrefs.get('prepared', False)
+            self.warderPiconPrefs = warderDttSync.set_preference(self.warderPiconPrefs, 'style', design.background)
+            if row == warderGlassMenu.ALL and not pending:
+                self.warderPiconPrefs['prepared'] = False
+                item[4] = 'x'
+                continue
+        else:
+            item[2] = assets.get(group, design.key)
+            item[1] = _(item[1].split(':')[0]) + ': ' + design.label(_)
+        item[4] = 'd'
+    self.createList()
+    self.reactivate()
+
+def _warderRunAuxiliaryComposite(self, row, variant_id, progress=None, stage=None):
+    design = self.warderGlassSelection.selected.get(row)
+    weather = self.warderGlassReady[3] if self.warderGlassReady is not None else None
+    if row=='aux-weather' and design and weather is not None:
+        updated,total=weather.install_static(design.key,os.path.realpath(str(config.plugins.setupGlass17.par39.value)),progress,stage)
+        return _('SUCCESSFUL') + ': %d/%d ' % (updated,total) + _('logos')
+    if design and (design.frame or (row == 'aux-weather' and design.background == 'transparent')):
+        catalogue = self.warderGlassReady[1]
+        root = warderGlassAux.ROOTS[row]
+        destination = os.path.join(os.path.realpath(str(config.plugins.setupGlass17.par39.value)), root)
+        os.makedirs(destination, exist_ok=True)
+        updated, total = catalogue.install(row, design.key, destination, progress, stage)
+        return _('SUCCESSFUL') + ': %d/%d ' % (updated, total) + _('logos')
+    from .warderCanonicalPicons import install
+    return install(self, row, variant_id, getWarderAssets, _, progress, stage)
+
+def resetWarderWorkingState(self):
+    """Clear only in-memory download choices after the entire run succeeds."""
+    self.warderPiconPrefs = warderDttSync.preferences_after_task(self.warderPiconPrefs, 'success')
+    self.warderGlassSelection = warderGlassMenu.DownloadSelection()
+    self.warderAllInOneActive = False
+    self.warderGlassReady = None
+    self.warderDABOnly = False
+    self.warderDABPending = False
+    self.warderDABTaskSnapshot = None
+    self.warderChannelTaskSnapshot = None
+    self.warderPositionSelectionAttempted = False
+    self.warderLargeSelectionPending = False
+    self.warderAuxChoiceRow = None
+    self.warderOledSelection = None
+    for index in self.menuListAll:
+        row = self.menuListAll[index][0]
+        if row == 'oa':
+            self.menuListAll[index][1] = glass_text('OLED logos');self.menuListAll[index][2]=8;self.menuListAll[index][3]='';self.menuListAll[index][4]='x'
+        elif row in self.warderPiconRows:
+            self.menuListAll[index][4] = 'x'
+        elif row in self.warderAuxRows:
+            self.menuListAll[index][4] = 'x'
+            self.menuListAll[index][2] = {'aux-prov': 'piconProv', 'aux-sat': 'piconSat', 'aux-cam': 'piconCam', 'aux-weather': 'piconWeather'}[row]
+            self.menuListAll[index][1] = {'aux-prov': glass_text('Provider logos'), 'aux-sat': glass_text('Satellite logos'), 'aux-cam': glass_text('CAM logos'), 'aux-weather': glass_text('Weather logos')}[row]
+    self.createList()
+    self.reactivate()
+
+def _warderRunChannelQueue(self):
+    self.warderChannelState = 'running'
+    queue = getattr(self, 'warderChannelQueue', None)
+    if queue is None and self.warderManifestWorker is not None:
+        return None
+    if queue is None and self.warderManifestError is not None:
+        error = self.warderManifestError
+        self.warderManifestError = None
+        raise ValueError(error)
+    if queue is None and self.warderChannelPreparingQueue is None:
+        self.warderChannelTaskSnapshot = dict(self.warderPiconPrefs)
+        queue = warderDttSync.build_runtime_queue(self.warderPiconPrefs, publication=warderDttSync.runtime_publication())
+        if queue.get('state') != warderDttSync.READY:
+            raise ValueError('Warder channel publication is locked')
+        destination = warderDttSync.validate_destination(queue.get('destination'))
+        if not destination:
+            raise ValueError('invalid Warder picon destination')
+        os.makedirs(destination, exist_ok=True)
+        destination = warderDttSync.validate_destination(destination)
+        if not destination or os.path.islink(destination) or (not os.path.isdir(destination)):
+            raise ValueError('unsafe Warder picon destination')
+        queue['destination'] = destination
+        self.warderChannelPreparingQueue = queue
+        self._warderProgressStage(_('Downloading') + ': manifest')
+        load_manifest = lambda url: warderDttNative._warderLoadChannelManifest(self,url)
+        frame_design = self.warderGlassSelection.selected.get('wp-style')
+        if frame_design and frame_design.frame:
+            load_manifest = lambda url: {'frame_jobs': self.warderGlassReady[2]}
+        elif queue.get('style') == warderDttSync.MIRROR_STYLE:
+            load_manifest = lambda url: warderDttNative._warderLoadChannelManifest(self,url, mirror=True)
+        self.warderManifestWorker = ManifestWorker(queue.get('manifest_url'), load_manifest)
+        self.warderChannelTimer.start(150, False)
+        self.warderManifestWorker.start()
+        return None
+    if queue is None:
+        queue = self.warderChannelPreparingQueue
+        self.warderChannelPreparingQueue = None
+        document = self.warderManifestDocument
+        self.warderManifestDocument = None
+        if document is None:
+            raise ValueError('Warder channel manifest is missing')
+        if 'frame_jobs' in document:
+            jobs = {'state': 'ready', 'jobs': document['frame_jobs']}
+        else:
+            plan = warderDttSync.plan_runtime_packages(document, queue, queue.get('manifest_url'))
+            jobs = warderDttSync.build_download_jobs(document, plan, queue.get('manifest_url'))
+        if jobs.get('state') not in ('ready', 'partial'):
+            raise ValueError('Warder channel package plan is not executable')
+        if jobs.get('missing_selectors'):
+            raise ValueError('missing Warder channel packages: ' + ', '.join(jobs['missing_selectors']))
+        self.warderChannelQueue = queue
+        self.warderChannelJobs = list(jobs.get('jobs', []))
+        self._warderProgressStage(_('Preparing channel packages') + ': ' + str(len(self.warderChannelJobs)))
+        self.warderChannelInstalled = set()
+        self.warderChannelAvailable = set()
+        self.warderChannelAlreadyCorrect = set()
+        self.warderChannelWritten = set()
+        self.warderChannelSignedNames = set().union(*(set(warderGlassFrames.logical_files(j)) for j in self.warderChannelJobs)) if 'frame_jobs' in document and queue.get('mode') in (warderDttSync.UPDATE_MODE_SYNC_TV, warderDttSync.UPDATE_MODE_SYNC_TV_RADIO) else None
+        self.warderFrameAssignedNames = warderGlassFrames.assigned_sync_names(self.warderChannelJobs, warderDttSync.wanted_picon_names(queue)) if self.warderChannelSignedNames is not None else None
+        self.warderChannelPackageResults = list({(job.get('selector_id'), job.get('family'), job.get('resolution')): {'package_selector': job.get('selector_id'), 'orbital_position': job.get('orbital_position'), 'family': job.get('family'), 'updated': 0, 'failures': 0} for job in self.warderChannelJobs}.values())
+        if not self.warderChannelJobs and (not (queue.get('mode') in (warderDttSync.UPDATE_MODE_SYNC_TV, warderDttSync.UPDATE_MODE_SYNC_TV_RADIO) and (not queue.get('services')))):
+            self.warderChannelQueue = None
+            self.warderChannelState = 'error'
+            raise ValueError('Warder channel selection resolved to no packages')
+        if queue.get('mode') in (warderDttSync.UPDATE_MODE_SYNC_TV, warderDttSync.UPDATE_MODE_SYNC_TV_RADIO) and (not queue.get('services')):
+            self.warderChannelQueue = None
+            self.warderChannelState = 'error'
+            raise ValueError('no selected TV or radio bouquet services found for Warder selective sync')
+    if not getattr(self, 'warderChannelJobs', []):
+        installed_set = getattr(self, 'warderChannelInstalled', set())
+        wanted = warderDttSync.wanted_picon_names(queue)
+        signed_names = getattr(self, 'warderChannelSignedNames', None)
+        coverage = warderDttSync.classify_requested_picons(wanted, signed_names if signed_names is not None else getattr(self, 'warderChannelAvailable', set()), installed_set)
+        missing_files = sorted(coverage['missing'])
+        for filename in missing_files:
+            position = warderDttSync.service_orbital_position(filename[:-4].replace('_', ':'))
+            for item in self.warderChannelPackageResults:
+                if item.get('orbital_position') == position:
+                    item['failures'] += 1
+                    break
+        summary = warderDttSync.package_result_summary(self.warderChannelPackageResults, _)
+        if queue.get('mode') == warderDttSync.UPDATE_MODE_REPLACE_ALL and (not summary['failures']):
+            self._warderRemoveStaleChannelPicons(queue.get('destination'), queue.get('positions', []), getattr(self, 'warderChannelAvailable', set()))
+        self.warderChannelQueue = None
+        self.warderChannelJobs = []
+        self.warderChannelState = 'done' if not summary['failures'] else 'partial' if summary['updated'] else 'error'
+        result = summary['status'] + ': ' + summary['text']
+        if signed_names is not None:
+            written = self.warderChannelWritten.intersection(installed_set)
+            already = self.warderChannelAlreadyCorrect.intersection(installed_set).difference(written)
+            result = summary['status'] + ': ' + _('Total') + ': ' + glass_text('Updated picons') + ' %d; ' % len(written) + glass_text('Already correct') + ' %d; ' % len(already) + glass_text('Not in catalogue') + ' %d' % len(coverage['outside_selected_packages']) + '\n' + _('Failures') + ': %d' % summary['failures']
+            if summary['failures']:
+                result += '\n' + summary['text']
+        self.warderChannelInstalled = set()
+        return result
+    if self.warderChannelWorker is not None:
+        return None
+    job = self.warderChannelJobs.pop(0)
+    self.warderChannelCurrentJob = job
+    job_label = str(job.get('orbital_position', '')) + ' / ' + str(job.get('selector_id', ''))
+    self._warderProgressStage(_('Downloading') + ': ' + job_label)
+    wanted = warderDttSync.wanted_picon_names(self.warderChannelQueue)
+    installer = lambda archive,dest,names: warderDttNative._warderInstallChannelArchive(self,archive,dest,names)
+    if job.get('dynamic_selector'):
+        position = job['orbital_position']
+        installer = lambda archive, dest, names: warderDttNative._warderInstallChannelArchive(self,archive, dest, names, position, job if 'files' in job else None, dtt_aliases=job.get('dtt_aliases'))
+    if job.get('frame_archive'):
+        group = lambda x: (x.get('selector_id'), x.get('family'), x.get('resolution'))
+        parts = [job] + [x for x in self.warderChannelJobs if group(x) == group(job)]
+        self.warderChannelJobs = [x for x in self.warderChannelJobs if group(x) != group(job)]
+        assignments = getattr(self, 'warderFrameAssignedNames', None)
+        if assignments is not None:
+            wanted = assignments[warderGlassFrames.sync_group_key(job)]
+        self.warderChannelWorker = warderGlassFrames.frame_worker(parts, self.warderChannelQueue['destination'], wanted)
+    elif job.get('part_count', 1) > 1:
+        group = lambda x: (x.get('selector_id'), x.get('family'), x.get('resolution'))
+        parts = [job] + [x for x in self.warderChannelJobs if group(x) == group(job)]
+        self.warderChannelJobs = [x for x in self.warderChannelJobs if group(x) != group(job)]
+        destination = self.warderChannelQueue['destination']
+        position = job.get('orbital_position') if job.get('dynamic_selector') else None
+        self.warderChannelWorker = MultipartChannelWorker(parts, destination, wanted, self._warderFetchChannelJob, lambda archive, stage, names: warderDttNative._warderInstallChannelArchive(self,archive, stage, names, position, None, staging_parent=destination, dtt_aliases={target:entry for part in parts for target,entry in part.get('dtt_aliases',{}).items()}))
+    else:
+        self.warderChannelWorker = ChannelWorker(job, self.warderChannelQueue['destination'], wanted, self._warderFetchChannelJob, installer)
+    self.warderChannelTimer.start(150, False)
+    self.warderChannelWorker.start()
+    return None
+
+def _warderChannelPoll(self):
+    worker = self.warderChannelWorker
+    self._warder_glass_native_poll()
+    if worker is not None and self.warderChannelWorker is None and getattr(self, 'warderChannelSignedNames', None) is not None:
+        stats = getattr(worker, 'stats', {})
+        self.warderChannelAlreadyCorrect.update(stats.get('already', ()))
+        self.warderChannelWritten.update(stats.get('written', ()))
+
+def dwnLoop(self, txt=''):
+    if self.dwnTimer.isActive():
+        self.dwnTimer.stop()
+    if txt:
+        self._recordWarderOperationResult(txt)
+        self._warderProgressDone(txt, _('ERROR') + ':' not in str(txt), separate=True)
+    if self.clrSelectsat:
+        self._warderProgressClose()
+        self.session.openWithCallback(self.dwnFin, historyScreen, _('Result'), txt)
+    else:
+        if txt != '':
+            self.msg += {False: '(' + self.dwnJob + ') ', True: ''}['icon_sets_preview' in self.type_download or self.type_download.isdigit()] + txt + '\n'
+        if not find_sevenzip(SEVENZIP):
+            tool_row = next((row for row in self.menuListAll.values() if row[0] == '7z' and row[4] == 'd' and (row[0] not in self.warderFailedRows)), None)
+            if tool_row is not None:
+                self.warderCurrentActionRow = '7z'
+                tool_row[4] = 'x'
+                self.type_download = str(tool_row[2])
+                self.zzz = self.setWdir()
+                self.dwnJob = '7zip'
+                self._warderProgressStage(_('Downloading') + ': ' + self.dwnJob)
+                self.downAnswerNow()
+                return
+        if self.warderPiconPrefs.get('prepared') and (not self.warderDABOnly) and (warderDttSync.channel_delivery_backend(self.warderPiconPrefs.get('resolution'), self.warderPiconPrefs.get('style')) == 'pinned-legacy') and self.warderLegacyChannelQueue:
+            self.dwnJob = glass_text('Channel picons')
+            self._warderProgressStage(_('Downloading') + ': ' + self.dwnJob)
+            resolution = self.warderPiconPrefs.get('resolution')
+            folder = warderDttSync.legacy_channel_destination(resolution)
+            self.enaSelectsat = True
+            self.type_download = 'legacy-channel-' + str(resolution)
+            self.zzz = self.setWdir()
+            self.warderLegacyChannelFailures = 0
+            self.warderLegacyArchivesProcessed = 0
+            legacy_queue = list(self.warderLegacyChannelQueue)
+            archive_count = len(legacy_queue)
+            self.warderLegacyProcessedPositions = set()
+            self.warderLegacyCurrentPackageLabel = None
+            self.warderLegacyPackageResults = [{'selector_id': str(selector_id), 'orbital_position': warderDttSync.canonical_position_for_selector(str(selector_id)), 'updated': 0, 'failures': 0, 'processed': False} for selector_id, archive_id in legacy_queue]
+            legacy_destination = self.warderLegacyPiconDestination
+            self._warderStartLegacyDownloads(legacy_queue, folder, pinned=True)
+            return
+        if self.warderPiconPrefs.get('prepared') and (not self.warderDABOnly) and (warderDttSync.channel_delivery_backend(self.warderPiconPrefs.get('resolution'), self.warderPiconPrefs.get('style')) == 'warder') and (self.warderChannelState not in ('locked', 'error', 'done', 'partial')):
+            self.dwnJob = _('Warder channel picons')
+            try:
+                warder_result = self._warderRunChannelQueue()
+            except Exception as err:
+                self.warderChannelState = 'error'
+                snapshot = getattr(self, 'warderChannelTaskSnapshot', None)
+                if snapshot is not None:
+                    self.warderPiconPrefs = warderDttSync.preferences_after_task(snapshot, 'error')
+                self.warderChannelTaskSnapshot = None
+                self.warderChannelQueue = None
+                self.warderChannelJobs = []
+                self.warderChannelInstalled = set()
+                self.warderChannelAvailable = set()
+                self.warderOperationFailed = True
+                self.warderFailedRows.add('wp-pos')
+                if str(err) == 'no-satellite-position-selected':
+                    error_text = _('Select at least one satellite position.')
+                else:
+                    error_text = str(err)
+                self.msg += '(' + self.dwnJob + ') ' + _('ERROR') + ': ' + error_text + '\n'
+                self._warderProgressDone(self.dwnJob + ': ' + error_text, False)
+            else:
+                if warder_result is None:
+                    return
+                self.msg += '(' + self.dwnJob + ') ' + warder_result + '\n'
+                self._warderProgressDone(self.dwnJob + ': ' + warder_result, _('ERROR') + ':' not in warder_result)
+                self._recordWarderOperationResult(warder_result)
+        if self.warderDABPending:
+            self.warderDABPending = False
+            warderDabStart(self)
+            return
+        if self.warderLargeSelectionPending:
+            self.warderLargeSelectionPending = False
+            self.warderCurrentActionRow = 'wp-res'
+            for row_index in self.menuListAll:
+                if self.menuListAll[row_index][0] == 'wp-res':
+                    self.menuListAll[row_index][4] = 'x'
+            self.type_download = 'CHSPiconbig'
+            self.zzz = self.setWdir()
+            self.dwnJob = _('Large channel selection icons (710 x 682)')
+            self._warderProgressStage(_('Downloading') + ': ' + self.dwnJob)
+            self.downAnswerNow()
+            return
+        ena = True
+        self.enaSelectsat = False
+        for x in self.menuListAll:
+            if self.menuListAll[x][4] == 'd' and self.menuListAll[x][0] not in self.warderPiconRows and (self.menuListAll[x][0] not in self.warderFailedRows):
+                ena = False
+                self.warderCurrentActionRow = self.menuListAll[x][0]
+                self.menuListAll[x][4] = 'x'
+                self.type_download = str(self.menuListAll[x][2])
+                self.zzz = self.setWdir()
+                self.dwnJob = str(self.menuListAll[x][1])
+                self._warderProgressStage(_('Downloading') + ': ' + self.dwnJob)
+                aux_row = self.menuListAll[x][0]
+                aux_design = self.warderGlassSelection.selected.get(aux_row)
+                if aux_row in ('aux-prov', 'aux-sat') or (aux_row=='aux-weather' and self.warderGlassReady is not None and self.warderGlassReady[3] is not None) or (aux_row in self.warderAuxRows and aux_design and (aux_design.frame or (aux_row == 'aux-weather' and aux_design.background == 'transparent'))):
+                    self.warderAuxWorker = CanonicalWorker(self.menuListAll[x][0], self.type_download, self._warderRunAuxiliaryComposite)
+                    self.warderAuxTimer.start(150, False)
+                    self.warderAuxWorker.start()
+                    return
+                elif self.menuListAll[x][0] == 'oa' and self.warderOledSelection is not None:
+                    self.warderAuxWorker = CanonicalWorker('oa', self.type_download, self._warderRunOled)
+                    self.warderAuxTimer.start(150,False);self.warderAuxWorker.start();return
+                elif self.menuListAll[x][0] == 'oa':
+                    self.enaSelectsat = True
+                    self._warderStartLegacyDownloads(self.menuListAll[x][3], self.destDir(self.menuListAll[x][2]), pinned=False)
+                    return
+                else:
+                    self.downAnswerNow()
+                break
+        if ena:
+            if self.warderOperationSucceeded and (not self.warderOperationFailed):
+                self.resetWarderWorkingState()
+            self._warderProgressFinish()
+
+def _warderDabStartEffect(self):
+    design=self.warderGlassSelection.selected.get('wp-style')
+    if not design or not design.frame:
+        return warderDabNativeStart(self)
+    catalogue=self.warderGlassReady[4] if self.warderGlassReady else None
+    self.dwnJob=warderDabRadio.label(self.warderDABTaskSnapshot or {},_)
+    self._warderProgressStage(_('Downloading')+': '+self.dwnJob)
+    self.type_download='DAB';self.warderCurrentActionRow='wp-pos'
+    try:
+        if catalogue is None:raise ValueError('Signed DAB effect catalogue unavailable')
+        self.warderDABWorker=warderDabRadio.Worker(self.warderDABTaskSnapshot,frame_catalogue=catalogue,effect=design.key)
+        self.warderDABTimer=eTimer()
+        try:self.warderDABTimerConnection=self.warderDABTimer.timeout.connect(self._warderDABPoll)
+        except AttributeError:self.warderDABTimer.timeout.get().append(self._warderDABPoll)
+        self.warderDABTimer.start(150,False);self.warderDABWorker.start()
+    except Exception as error:
+        self.warderPiconPrefs=dict(self.warderDABTaskSnapshot or self.warderPiconPrefs)
+        self.dwnLoop(_('ERROR')+': '+self.dwnJob+': '+str(error))
+
+_PATCH_NAMES = ('startDown', '_warderGlassPreflight', '_warderGlassPreflightPoll', '_warderProgressFinish', '_warderRefreshRowText', 'createList', 'doSelection', 'openGlassDesignChoice', '_warderGlassBackgroundChosen', '_warderGlassEffectChosen', '_warderGlassDesignChosen', '_warderOpenOledChoice', '_warderOledPositionsChosen', '_warderOledModeChosen', '_warderRunOled', '_warderAutoBouquetPreferences', '_warderRunAuxiliaryComposite', 'resetWarderWorkingState', '_warderRunChannelQueue', '_warderChannelPoll', 'dwnLoop')
+def install(native):
+    cls=native.downloadMenu
+    if '_warder_glass_native_poll' not in vars(cls):cls._warder_glass_native_poll=cls._warderChannelPoll
+    if '_warder_glass_native_init' not in vars(cls):cls._warder_glass_native_init=cls.__init__
+    original_init=cls._warder_glass_native_init
+    # Bind functions to the real plugin globals, keeping native objects and
+    # callbacks authoritative rather than importing a second setup plugin.
+    namespace=vars(native)
+    from . import warderDttSync
+    from .warderDttNative import bind
+    from .warderDabRadio import bind as bind_dab
+    radio_adapter=bind_dab(native.warderRadio,warderDttSync)
+    namespace.update(warderDttSync=warderDttSync,warderDttNative=bind(native,radio_adapter),warderDabRadio=radio_adapter)
+    fn=cls._warderDABStart
+    namespace['warderDabNativeStart']=FunctionType(fn.__code__,dict(namespace,warderRadio=radio_adapter),fn.__name__,fn.__defaults__)
+    namespace['warderDabStart']=FunctionType(_warderDabStartEffect.__code__,namespace,'warderDabStart')
+    from .runtime_infobar_weather import refresh_day_night
+    from . import warderWeatherCardsV2,warderDabFramesV2
+    namespace.update(retro=retro,warderGlassMenu=warderGlassMenu,warderGlassFrames=warderGlassFrames,warderGlassAux=warderGlassAux,warderWeatherV2=warderWeatherCardsV2,warderDabV2=warderDabFramesV2,glass_text=lambda text:_labels(native,text),warderWeatherCardsRefresh=lambda:refresh_day_night(native))
+    replacements={}
+    for name in _PATCH_NAMES:
+        f=globals()[name]
+        replacements[name]=FunctionType(f.__code__,namespace,name,f.__defaults__)
+    def initialize(self,*args,**kwargs):
+        self.warderGlassSelection=warderGlassMenu.DownloadSelection()
+        self.warderAllInOneActive=False
+        self.warderGlassReady=None
+        self.warderOledSelection=None
+        self.warderGlassPreflightWorker=None
+        original_init(self,*args,**kwargs)
+        self.warderGlassPreflightTimer=native.eTimer()
+        try:self.warderGlassPreflightConnection=self.warderGlassPreflightTimer.timeout.connect(self._warderGlassPreflightPoll)
+        except AttributeError:self.warderGlassPreflightTimer.timeout.get().append(self._warderGlassPreflightPoll)
+        self.onClose.append(self.warderGlassPreflightTimer.stop)
+        names={'wp-style':'Channel picons','aux-prov':'Provider logos','aux-sat':'Satellite logos','aux-cam':'CAM logos','aux-weather':'Weather logos','oa':'OLED logos'}
+        rows=list(self.menuListAll.values())
+        for row in rows:
+            if row[0] in names:row[1]=_labels(native,names[row[0]])
+        self.menuListAll=dict(enumerate([[warderGlassMenu.ALL,_labels(native,"All in One – all picons at once"),"","","x"]]+rows))
+        self.downloadIcons[warderGlassMenu.ALL]=self.downloadIcons['wp-style']
+    for name,f in replacements.items():setattr(cls,name,f)
+    cls.__init__=initialize
+

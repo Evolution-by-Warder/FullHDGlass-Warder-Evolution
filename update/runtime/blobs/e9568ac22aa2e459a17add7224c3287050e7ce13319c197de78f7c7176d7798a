@@ -1,0 +1,177 @@
+"""Separate signed, exact-reference Retro channel/OLED and DAB catalogue."""
+import hashlib,io,json,os,re,stat,struct,tempfile,zipfile
+from pathlib import Path
+from . import warder_frame_archives as frames
+standalone=frames.standalone
+STYLES={'retro_white':'transparent','retro_black':'transparent','retro_white_on_black':'black','retro_black_on_white':'white'}
+LABELS={'retro_white':'Retro White • Transparent','retro_black':'Retro Black • Transparent','retro_white_on_black':'Retro White • Black','retro_black_on_white':'Retro Black • White'}
+SIZE=('50x30','220x132','400x240','96x64')
+URL=standalone.PARTS_URL.removesuffix('v3.json')+'retro-v1.json'
+MAX_MANIFEST=4*1024**2;MAX_INDEX=8*1024**2;LIMIT=120*1024**2;MAX_PNG=512*1024
+HEX=re.compile(r'[a-f0-9]{64}\Z');REF=re.compile(r'[A-F0-9]+(?:_[A-F0-9]+){9}\.png\Z')
+def require(ok,message):
+    if not ok:raise ValueError(message)
+def digest(b):return hashlib.sha256(b).hexdigest()
+def pairs(values):
+    result=dict(values);require(len(result)==len(values),'Duplicate Retro JSON key');return result
+def sha(x):return isinstance(x,str) and HEX.fullmatch(x) is not None
+def integer(x,n):return type(x) is int and 0<x<=n
+def source_style(style):return STYLES.get(style,style)
+def label(style):return LABELS[style]
+
+class RetroCatalogue:
+    def __init__(self,raw,sig,verify,base_raw,positions,opener=standalone.open_archive,generation_floor=1):
+        require(isinstance(raw,bytes) and 0<len(raw)<=MAX_MANIFEST and isinstance(sig,bytes) and len(sig)==64 and verify(raw,sig),'Untrusted Retro catalogue signature')
+        d=json.loads(raw,object_pairs_hook=pairs);base=json.loads(base_raw,object_pairs_hook=pairs)
+        fields={'format','data_base','source_catalogue_sha256','generation','styles','packages'}
+        require(isinstance(d,dict) and set(d)==fields and d['format']=='warder-retro-v1' and isinstance(d['data_base'],str) and re.fullmatch('[a-f0-9]{40}',d['data_base']) is not None,'Invalid Retro catalogue')
+        require(d['source_catalogue_sha256']==digest(base_raw) and base['format']==standalone.PARTS_FORMAT,'Retro catalogue base differs')
+        require(integer(d['generation'],10**15) and d['generation']>=generation_floor,'Retro generation rollback')
+        require(d['styles']==list(STYLES),'Unexpected Retro style list')
+        self.positions=dict(positions);self.opener=opener;self.request=standalone._request;self.redirect=standalone.valid_asset_redirect;self.generation=d['generation'];self.releases=STYLES;self.rows={};self._assets={};self._dab_source=set(base['dab']['transparent']['files']);self.complete=True
+        expected={('TV_RADIO',r['resolution'],r['selector_id']) for r in base['channels'] if r['family']=='channel-transparent' and r['resolution'] in SIZE and r['resolution']!='96x64'}
+        expected|={('TV_RADIO','96x64',s) for scope,res,s in expected if res=='220x132'}
+        expected.add(('DAB','220x132','DAB'))
+        require({s for scope,res,s in expected if scope=='TV_RADIO' and res=='220x132'}==set(positions),'Retro selector map differs')
+        rows=d['packages'];require(isinstance(rows,list) and len(expected)*4<=len(rows)<=len(expected)*4*32,'Incomplete Retro package inventory')
+        groups={}
+        for row in rows:
+            require(isinstance(row,dict) and set(row)=={'scope','resolution','selector_id','style','part_index','part_count','png_count','bytes','sha256','release_tag','index'},'Unexpected Retro package fields')
+            style=row['style'];res=row['resolution'];selector=row['selector_id'];scope=row['scope'];checksum=row['sha256']
+            require(style in STYLES and (scope,res,selector) in expected,'Invalid Retro scope, selector or size')
+            require(integer(row['part_count'],32) and type(row['part_index']) is int and 0<=row['part_index']<row['part_count'] and integer(row['png_count'],20000) and integer(row['bytes'],LIMIT) and sha(checksum),'Invalid Retro package bounds')
+            idx=row['index'];require(isinstance(idx,dict) and set(idx)=={'sha256','bytes'} and sha(idx['sha256']) and integer(idx['bytes'],MAX_INDEX),'Invalid Retro index pin')
+            tag=row['release_tag'];require(isinstance(tag,str) and re.fullmatch('picons-retro-'+style.replace('_','-')+'-'+res+'-[a-f0-9]{12,64}',tag) is not None,'Invalid Retro release tag')
+            for h,suffix,n in ((checksum,'.zip',row['bytes']),(idx['sha256'],'.picon-index',idx['bytes'])):
+                key=(style,h,suffix);binding=(tag,n)
+                require(key not in self._assets or self._assets[key]==binding,'Conflicting Retro release pin')
+                self._assets[key]=binding
+            groups.setdefault((style,scope,res,selector),[]).append(dict(row))
+            self.rows.setdefault((style,selector),[]).append(dict(row))
+        require(set(groups)=={(s,*g) for s in STYLES for g in expected},'Incomplete Retro style coverage')
+        counts={}
+        for (style,scope,res,selector),rs in groups.items():
+            n=len(rs)
+            require({r['part_index'] for r in rs}==set(range(n)) and all(r['part_count']==n for r in rs) and len({r['sha256'] for r in rs})==n,'Incomplete or duplicate Retro parts')
+            count=sum(r['png_count'] for r in rs);k=(scope,res,selector)
+            require(k not in counts or counts[k]==count,'Retro style coverage differs');counts[k]=count
+            if scope=='DAB':require(count==len(self._dab_source),'DAB coverage differs')
+        self.groups=groups
+    @classmethod
+    def load(cls,document,positions,state_path=None):
+        client=document.client;raw_base,_=client._verified_envelope
+        require(client._multipart and client._verified['format']==standalone.PARTS_FORMAT,'Expected verified V3 source catalogue')
+        floor=frames.generation_floor(state_path) if state_path is not None else 1
+        def verify(raw,sig):
+            try:return client._verify_ed25519(client._public_key,raw,sig) is None
+            except ValueError:return False
+        sig=client._read_exact_source(URL+'.sig',64);raw=client._read_exact_source(URL,MAX_MANIFEST)
+        result=cls(raw,sig,verify,raw_base,positions,generation_floor=floor);result.base_projection=document
+        if state_path is not None:frames.remember_generation(state_path,result.generation)
+        return result
+    def _url(self,style,checksum,suffix):
+        tag,_=self._assets[(style,checksum,suffix)];return standalone.ROOT+tag+'/'+checksum+suffix
+    def _open(self,url):
+        src=self.opener(url)
+        try:require(getattr(src,'status',200)==200 and (src.geturl()==url or standalone.valid_asset_redirect(src.geturl())),'Untrusted Retro asset response')
+        except BaseException:src.close();raise
+        return src
+    def archive_jobs(self,style,selectors,resolution='220x132',position_of=None,scope='TV_RADIO'):
+        require(style in STYLES and resolution in SIZE and selectors and len(set(selectors))==len(selectors),'Invalid Retro selection')
+        jobs=[]
+        for selector in selectors:
+            key=(style,scope,resolution,selector)
+            require(key in self.groups,'Selected Retro package unavailable')
+            seen=set();position=self.positions.get(selector) if scope=='TV_RADIO' else None
+            for row in sorted(self.groups[key],key=lambda r:r['part_index']):
+                pin=row['index'];url=self._url(style,pin['sha256'],'.picon-index')
+                with self._open(url) as src:data=src.read(pin['bytes']+1)
+                require(len(data)==pin['bytes'] and digest(data)==pin['sha256'],'Retro index integrity failure')
+                idx=json.loads(data,object_pairs_hook=pairs)
+                require(isinstance(idx,dict) and len(idx)==row['png_count'] and not seen.intersection(idx) and all(REF.fullmatch(k) and sha(v) and k.startswith('4115_')==(scope=='DAB') for k,v in idx.items()),'Invalid Retro exact references')
+                seen.update(idx)
+                jobs.append(dict(row,files=idx,family='channel-'+style,dynamic_selector=True,orbital_position=position,retro_archive=True,frame_archive=resolution!='96x64' and scope=='TV_RADIO',oled_archive=resolution=='96x64'))
+            if scope=='DAB':require(seen==self._dab_source,'DAB exact source identity differs')
+        return jobs
+    def stage_archive(self,job,target,progress=lambda i,n:None):
+        require(any(all(job.get(k)==v for k,v in row.items()) for row in self.rows.get((job['style'],job['selector_id']),())),'Unauthorized Retro package')
+        target=Path(target);require(target.parent.is_dir() and not target.parent.is_symlink() and not target.is_symlink(),'Unsafe Retro destination')
+        tmp=None;n=0;h=hashlib.sha256();url=self._url(job['style'],job['sha256'],'.zip')
+        try:
+            with self._open(url) as src,tempfile.NamedTemporaryFile(dir=target.parent,prefix='.retro-',delete=False) as out:
+                tmp=out.name
+                while True:
+                    data=src.read(128*1024)
+                    if not data:break
+                    n+=len(data);require(n<=job['bytes'] and len(data)<=128*1024,'Oversized Retro archive');h.update(data);out.write(data);progress(n,job['bytes'])
+                require(n==job['bytes'] and h.hexdigest()==job['sha256'],'Retro archive integrity failure');out.flush();os.fsync(out.fileno())
+            os.replace(tmp,target);tmp=None
+        finally:
+            if tmp:os.unlink(tmp)
+def verified_members(archive,job,cancel=lambda:None,wanted=None):
+    require(job.get('retro_archive') is True and job['resolution'] in SIZE,'Not a Retro job')
+    expected=job['files'];members=archive.infolist();require(len(members)==len(expected)==job['png_count'] and sum(i.file_size for i in members)<=job['bytes'],'Retro ZIP inventory differs')
+    seen=set();size=tuple(map(int,job['resolution'].split('x')))
+    for i in members:
+        cancel();name=i.filename
+        require(name in expected and REF.fullmatch(name) and name not in seen and not i.is_dir() and not i.flag_bits&1 and not stat.S_ISLNK(i.external_attr>>16) and i.compress_type==zipfile.ZIP_STORED and i.compress_size==i.file_size and 0<i.file_size<=MAX_PNG,'Unsafe Retro ZIP member');seen.add(name)
+        if wanted is not None and name not in wanted:continue
+        b=archive.read(i);require(len(b)>=24 and b[:8]==b'\x89PNG\r\n\x1a\n' and b[12:16]==b'IHDR' and struct.unpack('>II',b[16:24])==size and digest(b)==expected[name],'Retro PNG integrity failure')
+        yield name,b
+
+def selective_members(catalogue,job,wanted,cancel=lambda:None):
+    """Read central directory and only requested PNG members; each is SHA-verified."""
+    require(any(all(job.get(k)==v for k,v in row.items()) for row in catalogue.rows.get((job['style'],job['selector_id']),())),'Unauthorized frame package')
+    expected=job['files']
+    targets=set(expected).intersection(wanted)
+    if not targets:return
+    url=catalogue._url(job['style'],job['sha256'],'.zip')
+    from .warder_oled_archives import RangeReader
+    with RangeReader(url,job['bytes'],catalogue.request,catalogue.redirect,cancel) as reader:
+        reader.prefetch(max(0,job['bytes']-65536),job['bytes'])
+        with zipfile.ZipFile(reader) as archive:
+            members=archive.infolist()
+            require(len(members)==len(expected)==job['png_count'] and sum(i.file_size for i in members)<=job['bytes'],'Frame ZIP inventory differs')
+            seen=set()
+            for i in members:
+                name=i.filename
+                require(name in expected and name not in seen and not i.is_dir() and not i.flag_bits&1 and not stat.S_ISLNK(i.external_attr>>16) and i.compress_type==zipfile.ZIP_STORED and i.compress_size==i.file_size and 0<i.file_size<=MAX_PNG,'Unsafe frame ZIP member')
+                seen.add(name)
+            ordered=sorted(members,key=lambda n:n.header_offset)
+            # ZIP local-header spans are found from the central directory.
+            # Only adjacent selected entries are batched; no unwanted PNG payloads.
+            batch=[];start=stop=0
+            def emit(group,left,right):
+                reader.prefetch(left,right)
+                for i in group:
+                    cancel()
+                    b=archive.read(i)
+                    require(len(b)>=24 and b[:8]==b'\x89PNG\r\n\x1a\n' and b[12:16]==b'IHDR' and struct.unpack('>II',b[16:24])==tuple(map(int,job['resolution'].split('x'))) and digest(b)==expected[i.filename],'Frame PNG integrity failure')
+                    yield i.filename,b
+            for idx,i in enumerate(ordered):
+                off=i.header_offset
+                end=ordered[idx+1].header_offset if idx+1<len(ordered) else archive.start_dir
+                require(0<=off<end<=job['bytes'] and i.file_size+30<=end-off<=i.file_size+131072,'Invalid ZIP local member span')
+                if i.filename not in targets:
+                    if batch:yield from emit(batch,start,stop);batch=[]
+                    continue
+                if batch and end-start>2*1024**2:
+                    yield from emit(batch,start,stop);batch=[]
+                if not batch:start=off
+                batch.append(i);stop=end
+            if batch:yield from emit(batch,start,stop)
+
+class DabView:
+    def __init__(self,catalogue,style):
+        self.catalogue=catalogue;self.style=style
+        jobs=catalogue.archive_jobs(style,['DAB'],'220x132',scope='DAB')
+        require(len(jobs)==1,'DAB Retro package must be one exact archive')
+        self.job=dict(jobs[0],url=catalogue._url(style,jobs[0]['sha256'],'.zip'),standalone_dab_projection=self)
+    def package(self,style):
+        require(style==self.style,'Unexpected Retro DAB style')
+        return dict(self.job)
+    def manifest(self):
+        return {'schema':2,'status':'verified','packages':{self.style:self.package(self.style)}}
+    def download_dab(self,job,path,progress):
+        require(all(job.get(k)==v for k,v in self.job.items()),'Unauthorized Retro DAB task')
+        self.catalogue.stage_archive(job,path,progress)
