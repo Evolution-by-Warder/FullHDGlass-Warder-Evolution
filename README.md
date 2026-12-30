@@ -4,7 +4,9 @@ Modern continuation and evolution of the FullHDGlass Enigma2 skin, maintained by
 
 ## Aktuálne stabilné vydanie
 
-**FullHDGlass 1.0.167** (podpísaná prírastková aktualizácia, generácia 15) · [Základný podpísaný IPK 1.0.154](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/latest).
+**FullHDGlass 1.0.168** (podpísaná prírastková aktualizácia, generácia 16) · [Základný podpísaný IPK 1.0.154](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/latest).
+
+Kontrola aktualizácií zobrazuje aktívnu podpísanú verziu skinu, nie staršiu verziu IPK. Bez nového IPK.
 
 Opravené zobrazenie názvu, položky a hodnoty na OLED displeji v nastaveniach nového OpenATV. Vzhľad, ostatné systémy a základný IPK zostávajú nezmenené.
 
