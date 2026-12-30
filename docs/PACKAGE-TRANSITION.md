@@ -18,6 +18,6 @@ Prechodná verzia 1.0.18 ešte pred odstránením pôvodného balíka uloží po
 
 ## Aktualizačné kanály
 
-**Aktuálna politika:** `update.json` zostáva zámerne migračným mostom 1.0.18. `update-production.json` ponúka základný podpísaný IPK 1.0.154. Podpísaná prírastková aktualizácia 1.0.164 (generácia 12) je dostupná cez Nastavenia → Aktualizácia → OK. `update-test.json` je ukončený (0.0.0, žiadna ponúkaná aktualizácia). Starý migračný postup a kompatibilné URL sa zachovávajú.
+**Aktuálna politika:** `update.json` zostáva zámerne migračným mostom 1.0.18. `update-production.json` ponúka základný podpísaný IPK 1.0.154. Podpísaná prírastková aktualizácia 1.0.165 (generácia 13) je dostupná cez Nastavenia → Aktualizácia → OK. `update-test.json` je ukončený (0.0.0, žiadna ponúkaná aktualizácia). Starý migračný postup a kompatibilné URL sa zachovávajú.
 
 Historický postup publikovania: Oba malé IPK sa zostavia a overia proti svojmu payloadu. Najprv sa zverejnia ich presné bajty, overí sa verejné stiahnutie a až potom sa naraz nastavia všetky tri manifesty. Kontroly pokrývajú kategóriu podľa názvu balíka, zachovanie XML/záloh/odkazov, odmietnutie chybných záznamov a poradie publikovania. Fyzický test tejto migrácie na prijímači zatiaľ netvrdíme.

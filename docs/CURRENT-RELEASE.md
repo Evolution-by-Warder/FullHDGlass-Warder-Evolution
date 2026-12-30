@@ -1,8 +1,10 @@
-# FullHDGlass – Warder Evolution 1.0.164
+# FullHDGlass – Warder Evolution 1.0.165
 
-**Aktuálna podpísaná prírastková aktualizácia:** 1.0.164 (generácia 12). **Základný podpísaný IPK:** 1.0.154, nezmenený.
+**Aktuálna podpísaná prírastková aktualizácia:** 1.0.165 (generácia 13). **Základný podpísaný IPK:** 1.0.154, nezmenený.
 
 [Základný stabilný Release 1.0.154](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.154) · [Podpísaný runtime manifest](../update/runtime/manifest.json) · [Podpis](../update/runtime/manifest.sig).
+
+Sedem DTT pozícií má nové vlajkové ikony vrátane Talianska; výbery a dátový katalóg zostávajú nezmenené.
 
 Pri novej inštalácii použite základný IPK 1.0.154. Pri podporovanej existujúcej inštalácii zvoľte **Nastavenia → Aktualizácia → OK**. Prírastková aktualizácia nevyžaduje nový IPK. DAB výber určuje inštalované pozície: prenesie sa jeden úplný ZIP vybraného klasického štýlu (Transparent, Black, White alebo Mirror; 220 × 132), z ktorého sa inštalujú vybrané pozície. All in One zostáva samostatnou možnosťou. [Produktová stránka](https://warder-evolution.eu/fullhdglass.html).
 
