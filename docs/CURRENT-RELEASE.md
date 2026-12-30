@@ -1,8 +1,16 @@
-# FullHDGlass – Warder Evolution 1.0.128
+# FullHDGlass – Warder Evolution 1.0.164
 
-[Oficiálny stabilný Release](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.128) · [Stiahnuť podpísaný IPK](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/download/v1.0.128/enigma2-plugin-skins-fullhdglass_1.0.128_all.ipk).
+**Aktuálna podpísaná prírastková aktualizácia:** 1.0.164 (generácia 12). **Základný podpísaný IPK:** 1.0.154, nezmenený.
 
-Kontrolný súčet SHA-256, podpis a manifest sú v tom istom vydaní. Stabilný aktualizačný kanál zostáva bez zmeny.
+[Základný stabilný Release 1.0.154](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.154) · [Podpísaný runtime manifest](../update/runtime/manifest.json) · [Podpis](../update/runtime/manifest.sig).
+
+Pri novej inštalácii použite základný IPK 1.0.154. Pri podporovanej existujúcej inštalácii zvoľte **Nastavenia → Aktualizácia → OK**. Prírastková aktualizácia nevyžaduje nový IPK. DAB výber určuje inštalované pozície: prenesie sa jeden úplný ZIP vybraného klasického štýlu (Transparent, Black, White alebo Mirror; 220 × 132), z ktorého sa inštalujú vybrané pozície. All in One zostáva samostatnou možnosťou. [Produktová stránka](https://warder-evolution.eu/fullhdglass.html).
+
+## Historický záznam 1.0.128 (nie aktuálne vydanie)
+
+[Historický Release](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/tag/v1.0.128) · [Pôvodný historický odkaz na IPK](https://github.com/Evolution-by-Warder/FullHDGlass-Warder-Evolution/releases/download/v1.0.128/enigma2-plugin-skins-fullhdglass_1.0.128_all.ipk).
+
+Kontrolný súčet SHA-256, podpis a manifest sú v tom istom vydaní. V čase vydania stabilný aktualizačný kanál zostával bez zmeny.
 
 ## Predchádzajúci záznam
 
